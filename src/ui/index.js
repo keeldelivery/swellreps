@@ -1,0 +1,1348 @@
+/* SeaGym v0.0.13 — ui; native ES module. */
+import { EQUIPMENT_LIST, EXERCISES, EXTRA_FIELDS, SHORT_LABELS, findExercise } from '../exercises/index.js';
+import { DEFAULT_PROFILE, LABELS, ZONES, activeGymProfile, state, zoneEquipment } from '../core/index.js';
+import { CURRENT_KEY, clearRecoveryChoices, exportJSON, importBackup, importReviewText, persistAll, recoverChoice, recoveryChoices, reloadCurrentData, resetAllData, retainedData, storageConflict, storageContextText, storageError, validateImport } from '../storage/index.js';
+import { REPLACEMENT_REASONS, REPLACEMENT_SETUP, activeTimerInfo, actualTimeInput, addCoreOption, appendManual, applyReplacement, changeSets, closeAddExercise, closeReplacement, confirmReplacementSetup, currentPlayerItem, currentSet, editWorkoutPlan, extraReplacementSets, finishSession, flatSequence, hydrateLoggedDraft, libraryCandidates, libraryContext, libraryMode, libraryState, libraryVisible, logSet, manualControls, manualEditable, manualOptions, measuredTotals, moveTo, needsWork, nextTimerSide, openAddExercise, openReplacement, parseActualTime, partialActivity, pauseSession, pauseWork, propagateWeight, remaining, reorderCurrent, replacementConstraints, replacementFallback, replacementGym, replacementPlayerNotice, resolvedSetup, restAction, resumeSession, rowDraft, saveEditedSet, saveReplacementEquipment, selectLibraryExercise, sessionLifecycle, sessionSeconds, settleTimers, skipExercise, soundEnabled, soundToggle, startWorkout, stats, statusOf, syncTiming, timerAction, timerDisplay, timerText, useLibrarySelection, workoutFullyPerformed } from '../sessions/index.js';
+import { effectiveSetup, averageSpeed, coreCovered, coreRepairOptions, exerciseAllowed, finalized, healthRestrictionPresent, makeExtraPlan, refreshPrediction, replacementTarget, roundKg, targetText, usesWeightedEquipment } from '../engine/index.js';
+
+function esc(x) {
+  return String(x ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[c]);
+}
+function formatTime(sec) {
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+}
+function shortLabel(ex) {
+  return ex ? SHORT_LABELS[ex.id] || ex.name : 'Unknown';
+}
+function topbar() {
+  return `
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <div class="brand-name">SeaGym</div>
+        <div class="brand-sub">v0.0.13 · Onboard Training</div>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" data-action="go-profile" aria-label="Open profile and settings">⚙</button>
+  </div>`;
+}
+function bottomNav() {
+  const items = [['checkin', '◎', 'Check-In'], ['history', '☰', 'History'], ['profile', '◈', 'Profile']];
+  return `<div class="bottomnav">
+    ${items.map(([r, icon, label]) => `
+      <button type="button" class="nav-item ${state.route === r ? 'active' : ''}" data-action="nav" data-route="${r}" aria-label="${label}">
+        <div class="nav-icon">${icon}</div>${label}
+      </button>`).join('')}
+  </div>`;
+}
+function renderOnboarding() {
+  const d = state.onboardDraft;
+  return `
+  <div style="max-width:480px;margin:0 auto;padding:0 20px 40px;">
+    <div class="hero-wrap">
+      <div class="compass"></div>
+      <h1>Set your baseline</h1>
+      <p>A safe, effective workout for today — built around your vessel, your equipment, and today's sea state.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Role</div>
+      <div class="chip-group" data-group="role">
+        ${['Master', 'ChiefOfficer', 'ChiefEngineer', 'Crew'].map(r => chip(r, LABELS.role[r], d.role === r)).join('')}
+      </div>
+
+      <div class="section-title">Activity level</div>
+      <div class="chip-group" data-group="activityLevel">
+        ${chip('mostly_sitting', 'Mostly sitting', d.activityLevel === 'mostly_sitting')}
+        ${chip('mostly_standing', 'Mostly standing / active', d.activityLevel === 'mostly_standing')}
+      </div>
+
+      <div class="section-title">Fitness level</div>
+      <div class="chip-group" data-group="fitnessLevel">
+        ${['beginner', 'intermediate', 'advanced'].map(f => chip(f, LABELS.fitnessLevel[f], d.fitnessLevel === f)).join('')}
+      </div>
+
+      <div class="section-title">Goal</div>
+      <div class="chip-group" data-group="goal">
+        ${['weight_loss', 'general_fitness', 'strength'].map(g => chip(g, LABELS.goal[g], d.goal === g)).join('')}
+      </div>
+
+      <div class="section-title">Preferred duration</div>
+      <div class="chip-group" data-group="preferredDuration">
+        ${[20, 45, 60].map(m => chip(String(m), m + ' min', normalDuration(d.preferredDuration) === m)).join('')}
+      </div>
+
+      <div class="section-title">Units</div>
+      <div class="chip-group" data-group="units">
+        ${chip('kg', 'Kilograms · metric only', true)}
+        
+      </div>
+    </div>
+
+    <button class="btn btn-primary" data-action="finish-onboarding">Continue to Gym Profile →</button>
+  </div>`;
+}
+function chip(value, label, active) {
+  return `<button type="button" class="chip ${active ? 'active' : ''}" data-chip-value="${esc(value)}" aria-pressed="${active ? 'true' : 'false'}">${label}</button>`;
+}
+function bindOnboarding() {
+  document.querySelectorAll('[data-group]').forEach(group => {
+    const key = group.getAttribute('data-group');
+    group.querySelectorAll('.chip').forEach(c => {
+      c.addEventListener('click', () => {
+        let val = c.getAttribute('data-chip-value');
+        if (key === 'preferredDuration') val = parseInt(val, 10);
+        state.onboardDraft[key] = val;
+        render();
+      });
+    });
+  });
+  const btn = document.querySelector('[data-action="finish-onboarding"]');
+  if (btn) btn.addEventListener('click', () => {
+    state.profile = {
+      ...DEFAULT_PROFILE,
+      ...state.onboardDraft,
+      activeGymProfileId: 'standard_ship_gym'
+    };
+    state.checkinDraft.duration = state.profile.preferredDuration;
+    persistAll();
+    go('gymProfile');
+  });
+}
+function go(route) {
+  if (route === 'player' && state.session?.endedAt) state.route = 'summary';else state.route = route;
+  render();
+  window.scrollTo(0, 0);
+}
+function render() {
+  const focusedId=document.activeElement?.id;
+  const readiness=document.getElementById('readiness-options');
+  if(readiness)state.readinessOpen=readiness.open;
+  syncTiming();
+  const app = document.getElementById('app');
+  if (!state.profile) {
+    app.innerHTML = (state.notice ? `<div class="notice" role="status">${esc(state.notice)}</div>` : '') + renderOnboarding() + `<div style="max-width:440px;margin:auto;padding:0 20px 30px">${dataControls()}</div>`;
+    bindOnboarding();
+    bindData();
+    return;
+  }
+  const routes = {
+    checkin: renderCheckin,
+    gymProfile: renderGymProfile,
+    player: renderPlayer,
+    exerciseDetail: renderExerciseDetail,
+    summary: renderSummary,
+    history: renderHistory,
+    profile: renderProfile
+  };
+  const body = (routes[state.route] || renderCheckin)();
+  app.innerHTML = topbar() + `<main>${storageError ? `<div class="notice error" role="alert">${esc(storageError)}</div>` : ''}${state.notice ? `<div class="notice" role="status">${esc(state.notice)}</div>` : ''}${body}</main>` + (!['player', 'exerciseDetail', 'summary', 'gymProfile'].includes(state.route) ? bottomNav() : '') + (storageConflict ? renderStorageConflict() : state.addDialog ? renderAddExercise() : state.replacementDialog ? renderReplacementSheet() : state.session?.rest && state.route === 'player' && !state.planEditing ? renderRestModal() : '') + (state.route === 'gymProfile' && state.inventoryEditor ? renderInventoryEditor() : '');
+  const modalActive = storageConflict || !!state.addDialog || !!state.replacementDialog || !!state.session?.rest && state.route === 'player' && !state.planEditing || state.route === 'gymProfile' && !!state.inventoryEditor;
+  document.querySelector('main').inert = modalActive;
+  document.querySelector('.topbar').inert = modalActive;
+  bindEvents();
+  bindPlanDrag();
+  if(focusedId)document.getElementById(focusedId)?.focus?.({preventScroll:true});
+}
+function choiceField(label, key, values, current) {
+  return `<div class="section-title">${label}</div><div class="chip-group" data-check="${key}">${values.map(([v, l]) => chip(String(v), l, String(current) === String(v))).join('')}</div>`;
+}
+function checkinCompactField(label, key, values, current) {
+  return `<div class="ci-field"><div class="section-title">${label}</div><div class="chip-group" data-check="${key}">${values.map(([v, l]) => chip(String(v), l, String(current) === String(v))).join('')}</div></div>`;
+}
+function normalDuration(value){return [20,45,60].reduce((best,n)=>Math.abs(n-value)<Math.abs(best-value)?n:best,20)}
+function renderCheckin(){const c=state.checkinDraft;if(c.workoutMode!=='cabin_core')c.duration=normalDuration(c.duration??state.profile.preferredDuration);const g=activeGymProfile(),s=state.session;return `${storageRecoveryHTML()}<div class="ci-head"><h2>Quick Start</h2><p>Ready for your next workout.</p></div>${s?'<div class="ci-session"><div><b>'+ (s.endedAt?'Workout ready to save':'Workout in progress')+'</b><p>'+esc(s.title)+' · '+stats(s).sets+' sets logged</p></div><button class="btn btn-primary btn-sm" data-action="resume-session">'+(s.endedAt?'Review & Save':'Resume Workout')+'</button><details class="saved-options"><summary>Workout options</summary><button class="btn btn-ghost btn-sm" data-action="discard-session">Discard unfinished workout</button></details></div>':''}<div class="card checkin-form">${checkinCompactField('Training zone','zone',c.workoutMode==='cabin_core'?[['cabin',ZONES.cabin]]:Object.entries(ZONES),c.zone)}${checkinCompactField('Sea state','seaState',Object.entries(LABELS.seaState),c.seaState)}${checkinCompactField('Energy','energy',Object.entries(LABELS.energy),c.energy)}${checkinCompactField('Duration','duration',c.workoutMode==='cabin_core'?[[5,'5 min'],[10,'10 min'],[15,'15 min']]:[[20,'20 min'],[45,'45 min'],[60,'60 min']],c.duration??state.profile.preferredDuration)}<details id="readiness-options" class="duration-details" ${state.readinessOpen?'open':''}><summary>Workout options & readiness</summary>${checkinCompactField('Session type','workoutMode',[['normal','Full workout'],['cabin_core','Cabin Core']],c.workoutMode||'normal')}${checkinCompactField('Soreness','soreness',Object.entries(LABELS.soreness),c.soreness)}${checkinCompactField('Pain today','painToday',[['false','No'],['true','Yes']],c.painToday)}${checkinCompactField('Duration preference','durationMode',[['target','Target (approx.)'],['strict','Strict limit']],c.durationMode||state.profile.durationMode||'target')}${checkinCompactField('Recent rest','restQuality',[['not_reported','Not reported'],['rested','Rested'],['interrupted','Interrupted'],['poor','Poor']],c.restQuality||'not_reported')}<button class="btn btn-ghost btn-sm" data-action="zone-inventory">Edit saved equipment</button><p class="small">${zoneEquipment(g,c.zone).map(equipmentName).map(esc).join(' · ')}</p></details></div>${c.painToday?'<p class="safety-note">Pain reported. Rest or gentle movement; do not work through pain.</p>':''}${environmentNote(c)}${['deck','bridge'].includes(c.zone)?setupEditor(c.zone,'checkin'):''}<button class="btn btn-primary" data-action="generate-workout" ${s?'disabled':''}>Generate Workout →</button><button class="btn btn-ghost" data-action="rest-today">Rest today</button>${dataControls()}`}
+function renderGymProfile() {
+  const g = activeGymProfile(),
+    z = state.inventoryZone,
+    d = ensureWeightDraft();
+  return `<h2 style="margin:8px 0 6px">Equipment by zone</h2><p class="instruction">Only equipment confirmed for the selected zone is used when workouts are generated. Cabin starts from a conservative base.</p>
+ <div class="inventory-shell">
+   <div class="inventory-hero">
+     <div class="field"><label>Vessel profile</label><div class="chip-group" data-gym-profiles>${state.gymProfiles.map(g => chip(g.id, esc(g.name), g.id === state.activeGymId)).join('')}</div></div>
+     <div class="section-title" style="margin-top:12px">Training zone</div>
+     <div class="inventory-tabs" data-inventory-zone>${Object.entries(ZONES).map(([v, l]) => `<button type="button" class="inventory-tab ${z === v ? 'active' : ''} chip" data-chip-value="${v}">${esc(l)}</button>`).join('')}</div>
+     <p class="inventory-note">Zone active now: <strong>${esc(ZONES[z])}</strong>. Equipment marked here becomes eligible for workout generation in this zone only.</p>
+   </div>
+   ${[...INVENTORY_GROUPS,{title:'Additional library equipment',items:EQUIPMENT_LIST.map(x=>x[0]).filter(id=>id!=='bike_or_elliptical'&&!INVENTORY_GROUPS.some(g=>g.items.includes(id)))}].filter(g=>g.items.length).map(group => `<div class="inventory-card"><h3>${esc(group.title)}</h3><div class="inventory-group">${group.items.map(id => {
+    const label = EQUIPMENT_LIST.find(e => e[0] === id)?.[1] || id;
+    return equipmentCard(id, label, zoneEquipment(g, z).includes(id), id === 'bodyweight');
+  }).join('')}</div></div>`).join('')}
+   <div class="inventory-card"><h3>Known weights · kg</h3><p class="small">Shared catalogue for this vessel. Use actual measured sizes only, so suggested loads match the ship gym.</p>
+     <div class="catalog-list">
+       <div class="catalog-row"><div class="catalog-icon" aria-hidden="true">◉</div><div class="catalog-copy"><b>Fixed Dumbbells</b><span>${esc(compactList(parseWeightText(d.db)))}</span></div><button class="catalog-edit" data-action="open-editor" data-editor="db">Edit</button></div>
+       <div class="catalog-row"><div class="catalog-icon" aria-hidden="true">━</div><div class="catalog-copy"><b>Bars</b><span>${esc(compactList(parseWeightText(d.bars), 'Enter actual empty-bar weights'))}</span></div><button class="catalog-edit" data-action="open-editor" data-editor="bars">Edit</button></div>
+       <div class="catalog-row"><div class="catalog-icon" aria-hidden="true">◌</div><div class="catalog-copy"><b>Weight Plates</b><span>${esc(compactPlates(parsePlateText(d.plates)))}</span></div><button class="catalog-edit" data-action="open-editor" data-editor="plates">Edit</button></div>
+     </div>
+     <div class="hidden-inputs"><input id="db-weights" value="${esc(d.db)}"><input id="bar-weights" value="${esc(d.bars)}"><textarea id="plates">${esc(d.plates)}</textarea></div>
+     <p class="inventory-note">Barbell totals always mean: <strong>selected empty bar + equal plates on both sides</strong>. Unknown bar weights are never assumed automatically.</p>
+     <button class="btn btn-secondary" data-action="save-weights">Save weight catalogue</button>
+   </div>
+ </div>
+ ${(g.customEquipment || []).filter(e => e.zone === z).map(e => `<p class="small">${esc(e.name)} · recorded for review; no automatic exercise assigned.</p>`).join('')}
+ ${ezInventoryHTML(g)}${setupEditor(z, 'inventory')}<button class="btn btn-primary" style="margin-top:14px" data-action="confirm-gym">Save & Continue →</button>`;
+}
+function renderPlayer() {
+  const s = state.session;
+  if (!s) return renderCheckin();
+  refreshPrediction(s);
+  if(state.playerView==='plan')return renderWorkoutOverview(s);
+  const seq = flatSequence(s),
+    {
+      we,
+      ex
+    } = currentPlayerItem();
+  const paused = s.clock.runningSince == null;
+  return `<div class="session-bar"><div><span class="mono" id="session-time">${formatTime(sessionSeconds(s))}</span> · ${paused ? 'Paused' : 'Session time'}<div class="small" id="plan-estimate">${planEstimateText(s)}</div></div><button class="btn btn-ghost btn-sm" data-action="pause-session">${paused ? 'Resume' : 'Pause'}</button><button class="icon-btn" data-action="exit-player" aria-label="Save and leave workout">✕</button></div>
+ <button class="btn btn-secondary btn-sm" data-action="plan-overview">← Workout Plan</button>${coreCoverageHTML(s)}${recommendationHTML(s)}${workoutPlanHTML(s)}
+ ${paused ? '<div class="notice">Session paused. Timers and elapsed time are stopped.</div>' : ''}
+ ${s.notice ? `<div class="notice" role="status">${esc(s.notice)}</div>` : ''}
+ <div class="timeline" aria-label="Workout exercises">${seq.map(({
+    we,
+    ex
+  }, i) => `<button class="tl-step ${i === s.playerIndex ? 'current' : ''} ${statusOf(we)}" data-index="${i}" aria-label="${esc(ex.name)}: ${statusOf(we)}">${statusOf(we) === 'completed' ? '✓ ' : statusOf(we) === 'skipped' ? '↷ ' : ''}${esc(shortLabel(ex))}</button>`).join('')}</div>
+ <div class="btn-row" style="margin-bottom:12px">${s.playerIndex > 0 ? '<button class="btn btn-ghost btn-sm" data-action="prev-exercise">← Previous Exercise</button>' : ''}${s.playerIndex < seq.length - 1 ? '<button class="btn btn-ghost btn-sm" data-action="next-exercise">Next Exercise →</button>' : ''}</div>
+ <div class="card"><div class="meta-row"><span class="badge badge-${s.dailyCheckIn.seaState}">${LABELS.seaState[s.dailyCheckIn.seaState]} sea</span><span class="meta-chip">${esc(ZONES[s.dailyCheckIn.zone])}</span><span class="meta-chip">${statusOf(we)}</span></div>
+ <h2 class="ex-name">${esc(ex.name)}</h2><p class="small">${ex.equipmentRequired.map(id => EQUIPMENT_LIST.find(e => e[0] === id)?.[1] || id).map(esc).join(' · ')}</p>
+ <div class="set-tracker"><div><div class="big">${we.targetSets} ${we.targetSets === 1 ? 'set' : 'sets'}</div><div class="target-line">${targetText(we, ex)}</div>${we.progression?'<p class="small">'+esc(we.progression.reason)+'</p>':''}<p class="small">Rest: ${we.restBetweenSetsSec}s between sets · ${we.restBetweenExercisesSec}s before next exercise</p></div></div>
+ <details class="player-details"><summary>Technique and previous results</summary>${lastResultHTML(we, ex)}${we.lastResult ? '<p class="small">Actual fields are editable prefills from the last performed result. Today’s recommended target is shown above; Log only what you perform.</p>' : ''}<p class="instruction">${esc(ex.technique)}</p><p class="small">${esc(ex.breathing || 'Breathe continuously.')}</p></details>
+ ${usesWeightedEquipment(ex) ? `<div class="safety-note">${esc(we.suggestedWeightText)}</div>` : ''}
+ ${replacementPlayerNotice(we)}
+ ${we.skipped ? '<div class="notice error">Skipped. Existing logged sets are retained; this exercise is not counted as completed. Log a set to reopen it.</div>' : ''}
+ <div class="set-list">${we.replacedBy ? retiredSetHTML(we, ex) : Array.from({
+    length: we.targetSets
+  }, (_, i) => renderSet(we, ex, i + 1)).join('')}</div>
+ ${!we.replacedBy ? `<button class="add-set-btn" data-action="add-set" ${we.targetSets >= 20 ? 'disabled' : ''}>＋ Add Set</button>` : ''}
+ ${!we.replacedBy ? `<button class="btn btn-secondary" style="margin-top:12px" data-action="replace-exercise" ${we.targetSets - we.actualSets.length <= 0 ? 'disabled' : ''}>Replace Exercise</button>` : ''}
+ <div class="btn-row" style="margin-top:12px"><button class="btn btn-ghost btn-sm" data-action="view-detail">Technique / Detail</button>${!we.replacedBy ? '<button class="btn btn-ghost btn-sm" data-action="skip-exercise">Skip Exercise</button>' : ''}</div></div>
+ ${manualControls(we)}<button class="btn btn-secondary" data-action="finish-session">${s.playerIndex === seq.length - 1 ? 'Finish & review workout' : 'End & review workout'}</button><p class="small">Moving between exercises does not log or skip them. Only “Log set” records work.</p><details><summary>Backup this workout</summary>${dataControls()}</details>`;
+}
+function renderExerciseDetail() {
+  const {
+    ex,
+    we
+  } = currentPlayerItem();
+  return `<button class="btn btn-ghost btn-sm" data-action="back-to-player">← Back to Workout</button><h2>${esc(ex.name)}</h2><div class="card"><div class="detail-box"><b>Target</b><br>${targetText(we, ex)}. ${we.targetSets} sets.</div><div class="detail-box"><b>How to do it</b>${lastResultHTML(we, ex)}${we.lastResult ? '<p class="small">Actual fields are editable prefills from the last performed result. Today’s recommended target is shown above; Log only what you perform.</p>' : ''}<p class="instruction">${esc(ex.technique)}</p></div><div class="detail-box"><b>Breathing</b><p class="instruction">${esc(ex.breathing)}</p></div>${ex.mistakes ? `<div class="detail-box"><b>Avoid</b><p class="instruction">${esc(ex.mistakes)}</p></div>` : ''}<div class="detail-box">${we.targetDurationSec ? 'The timer gives 3 seconds to get into position. The countdown stops at zero. Log confirms actual work; edit Actual Time if needed. Use Next side for a two-sided hold.' : 'Count one complete movement out and back as one rep.'} ${ex.perSide ? 'Complete the stated target on each side; both sides make one set.' : ''}</div></div>`;
+}
+function renderSummary() {
+  const s = state.session;
+  if (!s) return renderCheckin();
+  const a = stats(s),
+    f = s.feedbackDraft;
+  return `<div class="workout-complete-hero"><div class="complete-check">${workoutFullyPerformed(s) ? '✓' : '⚓'}</div><h2>Workout ${workoutFullyPerformed(s) ? 'Complete' : 'Review'}</h2><p class="instruction">${esc(s.title)}</p></div>
+ <div class="summary-grid"><div class="summary-stat"><b>${formatTime(s.elapsedSec ?? sessionSeconds(s))}</b><span>Actual session</span></div><div class="summary-stat"><b>${a.sets}</b><span>Logged sets</span></div><div class="summary-stat"><b>${a.completed}/${a.total}</b><span>Completed exercises</span></div></div>
+ <div class="card"><div class="list-row"><div class="lr-label">Skipped / Partial / Not started / Replaced</div><div class="lr-value">${a.skipped} / ${a.partial} / ${a.pending} / ${a.replaced}</div></div><div class="list-row"><div class="lr-label">Planned duration</div><div class="lr-value">${s.durationTargetMin} min</div></div><div class="list-row"><div class="lr-label">Logged timed results</div><div class="lr-value">${formatTime(a.workSec)}</div></div><p class="small">Session time includes rest and excludes manual pauses. Logged timed results are seconds you confirmed, including both sides where specified. Observed timer time is shown separately.</p><details><summary>Exercise-by-exercise results</summary>${historyRows(s)}</details></div>
+ ${durationFeedbackHTML(s)}
+ <div class="card">${choiceField('How did it feel?', 'difficulty', [['too_easy', 'Too Easy'], ['good', 'Just Right'], ['too_hard', 'Too Hard']], f.difficulty)}${choiceField('Any pain?', 'pain', [['no', 'No'], ['yes', 'Yes']], f.pain)}<label class="section-title" for="feedback-notes">Notes</label><textarea class="notes" id="feedback-notes" placeholder="What worked? What should change?">${esc(f.notes)}</textarea></div>
+ <p class="notice">Your sets are logged, but the workout is not yet in History. Press Save Workout below to finalize it. Export JSON only creates a backup.</p><button class="btn btn-secondary" data-action="add-exercise">＋ Add Exercise</button><button class="btn btn-primary" data-action="save-feedback">Save Workout → History</button><button class="btn btn-ghost" style="margin-top:10px" data-action="reopen-session">Return to workout</button>${dataControls()}`;
+}
+function renderHistory() {
+  return `<h2>History</h2>${state.history.length ? state.history.map(s => {
+    const a = stats(s);
+    return `<div class="card history-card"><h3 style="margin-top:0">${esc(new Date(s.date).toLocaleDateString())} · ${esc(ZONES[s.dailyCheckIn.zone] || 'Workout')}</h3><div class="small">${formatTime(s.elapsedSec ?? sessionSeconds(s))} actual · ${s.durationTargetMin} min planned</div><p class="small">${s.finished ? 'Saved · ' : ''}${s.completed ? 'fully performed' : 'not fully performed'} · ${a.completed}/${a.total} completed · ${a.skipped} skipped · ${a.partial} partial · ${a.pending} not started · ${a.replaced} replaced · ${a.sets} logged sets</p><p class="instruction">${esc(s.feedback?.notes || '')}</p><details><summary>Duration comparison</summary>${durationFeedbackHTML(s)}</details><details><summary>View logged results</summary>${historyRows(s)}</details></div>`;
+  }).join('') : '<div class="empty-state"><div class="em-icon">⛵</div>No history yet. Finish and save a workout to see it here.</div>'}${dataControls()}`;
+}
+function dataControls() {
+  return `<div class="section-title">Portable workout data</div><div class="card"><p class="small">JSON includes profile, equipment, History and the current session with unsaved entries and timers. ${esc(storageContextText())}</p><div class="btn-row"><button class="btn btn-secondary btn-sm" data-action="export-json">Export JSON</button><button class="btn btn-ghost btn-sm" data-action="import-json">Import JSON</button></div><input type="file" id="import-file" accept="application/json,.json" class="hidden" aria-label="Import SeaGym JSON"></div>`;
+}
+let EQUIPMENT_UI;
+function _initializeUi45() {
+  EQUIPMENT_UI = {
+    bodyweight: ['◯', 'Always available for bodyweight training'],
+    exercise_mat: ['▤', 'Floor training and mobility'],
+    fixed_rail: ['≡', 'Fixed steel handrail'],
+    low_bar: ['↧', 'Low fixed bar for inclined rows'],
+    homemade_equipment: ['⚒', 'Verified welded onboard equipment'],
+    resistance_bands: ['≈', 'Optional elastic resistance'],
+    pull_up_bar: ['⊓', 'Fixed pull-up bar'],
+    dip_bars: ['∩', 'Fixed dip station'],
+    fixed_dumbbells: ['◆', 'Measured fixed dumbbells'],
+    adjustable_dumbbells: ['◈', 'Adjustable dumbbells'],
+    homemade_dumbbells: ['⬡', 'Measured welded dumbbells'],
+    barbell: ['━', 'Measured empty bar'],
+    weight_plates: ['◎', 'Known plates and quantities'],
+    bench: ['▰', 'Flat bench'],
+    adjustable_bench: ['▱', 'Adjustable bench'],
+    multigym: ['▣', 'Fixed-path strength station'],
+    cable_machine: ['⋮', 'Cable resistance station'],
+    smith_machine: ['╫', 'Guided barbell machine'],
+    treadmill: ['⇄', 'Walking / running station'],
+    bike_or_elliptical: ['◍', 'Seated / supported cardio'],
+    rowing_machine: ['≋', 'Cardio rowing machine'],
+    fixed_step: ['▇', 'Fixed low step'],
+    band_anchor: ['⌁', 'Fixed anchor for bands']
+  };
+}
+let INVENTORY_GROUPS;
+function _initializeUi46() {
+  INVENTORY_GROUPS = [{
+    title: 'Bodyweight & support',
+    items: ['bodyweight', 'exercise_mat', 'fixed_rail', 'low_bar', 'fixed_step', 'pull_up_bar', 'dip_bars', 'resistance_bands', 'band_anchor']
+  }, {
+    title: 'Free weights',
+    items: ['fixed_dumbbells', 'adjustable_dumbbells', 'homemade_dumbbells', 'barbell', 'weight_plates', 'bench', 'adjustable_bench', 'homemade_equipment']
+  }, {
+    title: 'Machines & cardio',
+    items: ['multigym', 'cable_machine', 'smith_machine', 'treadmill', 'stationary_bike', 'elliptical_trainer', 'rowing_machine']
+  }];
+}
+let INVENTORY_PRESETS;
+function _initializeUi47() {
+  INVENTORY_PRESETS = {
+    db: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 7.5, 8, 9, 10, 12, 15, 18, 20, 22, 24, 26, 30],
+    bars: [5, 7.5, 10, 12, 15, 18, 20, 24, 25, 30],
+    plates: [0.5, 1, 1.25, 2, 2.5, 3, 3.5, 4, 5, 10, 15, 20, 25]
+  };
+}
+function parseWeightText(v) {
+  if (!String(v || '').trim()) return [];
+  return [...new Set(String(v).split(/[,;\n]+/).map(x => Number(x.trim())).filter(x => Number.isFinite(x) && x > 0 && x <= 500))].sort((a, b) => a - b);
+}
+function parsePlateText(v) {
+  const bySize = new Map();
+  for (const row of String(v || '').split('\n')) {
+    const match = row.trim().match(/^(\d+(?:\.\d{1,2})?)\s*[x×]\s*(\d+)$/i);
+    if (!match) continue;
+    const kg = Number(match[1]),
+      count = Number(match[2]);
+    if (kg > 0 && kg <= 100 && count >= 1 && count <= 100) bySize.set(kg, (bySize.get(kg) || 0) + count);
+  }
+  return [...bySize].map(([kg, count]) => ({
+    kg,
+    count
+  })).sort((a, b) => a.kg - b.kg);
+}
+function serializePlateText(a) {
+  return a.filter(x => x.count > 0).sort((a, b) => a.kg - b.kg).map(x => `${x.kg} x ${x.count}`).join('\n');
+}
+function compactList(a, empty = 'Not set yet') {
+  return a.length ? a.map(x => `${x} kg`).join(' · ') : empty;
+}
+function compactPlates(a) {
+  return a.length ? a.map(x => `${x.kg} kg × ${x.count}`).join(' · ') : 'Not set yet';
+}
+function ensureWeightDraft() {
+  const g = activeGymProfile();
+  state.weightDraft ||= {};
+  if (!state.weightDraft[g.id]) state.weightDraft[g.id] = {
+    db: g.dumbbellWeightsKg.join(', '),
+    bars: g.barbellWeightsKg.join(', '),
+    plates: g.plates.map(p => p.kg + ' x ' + p.count).join('\n')
+  };
+  return state.weightDraft[g.id];
+}
+function editorTitle(kind) {
+  return {
+    db: 'Select Dumbbells',
+    bars: 'Select Bars',
+    plates: 'Select Weight Plates'
+  }[kind] || 'Edit Equipment';
+}
+function openInventoryEditor(kind) {
+  if (!['db', 'bars', 'plates'].includes(kind)) return;
+  const d = ensureWeightDraft();
+  state.inventoryEditor = kind;
+  state.inventoryEditorDraft = {
+    type: kind,
+    values: kind === 'plates' ? parsePlateText(d.plates) : parseWeightText(kind === 'db' ? d.db : d.bars)
+  };
+  render();
+}
+function closeInventoryEditor() {
+  state.inventoryEditor = null;
+  state.inventoryEditorDraft = null;
+  render();
+}
+function toggleInventoryChoice(n) {
+  const sc = document.querySelector('.inventory-modal')?.scrollTop || 0;
+  const e = state.inventoryEditorDraft;
+  if (!e || !Number.isFinite(n) || n <= 0) return;
+  e.values = e.values.includes(n) ? e.values.filter(x => x !== n) : [...e.values, n].sort((a, b) => a - b);
+  render();
+  const modal = document.querySelector('.inventory-modal');
+  if (modal) modal.scrollTop = sc;
+}
+function stepPlate(kg, delta) {
+  const sc = document.querySelector('.inventory-modal')?.scrollTop || 0;
+  const e = state.inventoryEditorDraft;
+  if (!e || e.type !== 'plates' || !Number.isFinite(kg)) return;
+  const a = e.values;
+  let entry = a.find(x => x.kg === kg);
+  if (!entry && delta > 0) a.push({
+    kg,
+    count: 1
+  });else if (entry) entry.count = Math.min(100, Math.max(0, entry.count + delta));
+  e.values = a.filter(x => x.count > 0).sort((a, b) => a.kg - b.kg);
+  render();
+  const modal = document.querySelector('.inventory-modal');
+  if (modal) modal.scrollTop = sc;
+}
+function addCustomInventoryWeight() {
+  const e = state.inventoryEditorDraft;
+  if (!e) return;
+  const input = document.getElementById('custom-weight'),
+    n = Number(input?.value);
+  if (!Number.isFinite(n) || n <= 0 || n > (e.type === 'plates' ? 100 : 500) || Math.round(n * 100) !== n * 100) {
+    const message = document.getElementById('custom-weight-feedback');
+    if (message) message.textContent = 'Enter a valid weight in kg (maximum two decimals).';
+    return;
+  }
+  if (e.type === 'plates') stepPlate(n, 1);else toggleInventoryChoice(n);
+}
+function applyInventoryEditor() {
+  const e = state.inventoryEditorDraft;
+  if (!e) return;
+  const d = ensureWeightDraft();
+  if (e.type === 'db') d.db = e.values.join(', ');else if (e.type === 'bars') d.bars = e.values.join(', ');else d.plates = serializePlateText(e.values);
+  state.inventoryEditor = null;
+  state.inventoryEditorDraft = null;
+  render();
+}
+function equipmentCard(id, label, enabled, locked) {
+  const [symbol, desc] = EQUIPMENT_UI[id] || ['◦', 'Equipment'];
+  return `<div class="inventory-eq ${locked ? 'locked' : ''}" title="${esc(desc)}">
+  <div class="eq-top"><div class="eq-icon" aria-hidden="true">${symbol}</div><div class="eq-name">${esc(label)}</div></div>
+  <button type="button" class="eq-toggle ${enabled ? 'active' : ''}" data-eq="${esc(id)}" aria-pressed="${enabled}" aria-label="${enabled ? 'Disable' : 'Enable'} ${esc(label)}" ${locked ? 'disabled' : ''}>${locked ? 'Always' : enabled ? 'Enabled' : 'Off'}</button>
+ </div>`;
+}
+function renderInventoryEditor() {
+  const e = state.inventoryEditorDraft;
+  if (!e) return '';
+  const presets = INVENTORY_PRESETS[e.type];
+  let body = '';
+  if (e.type === 'plates') {
+    const sizes = [...new Set([...presets, ...e.values.map(x => x.kg)])].sort((a, b) => a - b);
+    body = `<div class="plate-editor">${sizes.map(kg => {
+      const n = e.values.find(x => x.kg === kg)?.count || 0;
+      return `<div class="plate-row"><div class="plate-label">${kg} kg<span>individual plates</span></div><button class="stepper" data-action="plate-step" data-kg="${kg}" data-delta="-1" aria-label="Remove one ${kg} kg plate">−</button><div class="plate-count">${n}</div><button class="stepper" data-action="plate-step" data-kg="${kg}" data-delta="1" aria-label="Add one ${kg} kg plate">+</button></div>`;
+    }).join('')}</div><div class="inv-selected">${esc(compactPlates(e.values))}</div>`;
+  } else {
+    const sizes = [...new Set([...presets, ...e.values])].sort((a, b) => a - b);
+    body = `<div class="option-grid">${sizes.map(n => `<button class="option-pill ${e.values.includes(n) ? 'active' : ''}" data-action="inventory-toggle" data-value="${n}" aria-pressed="${e.values.includes(n)}">${n} kg ${e.values.includes(n) ? '✓' : ''}</button>`).join('')}</div><div class="inv-selected">${esc(compactList(e.values))}</div>`;
+  }
+  return `<div class="inventory-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inventory-title"><div class="inventory-modal">
+  <div class="inv-modal-head"><div><div class="section-title" style="margin:0 0 4px">Vessel weight catalogue</div><h3 id="inventory-title">${editorTitle(e.type)}</h3><p class="small">${e.type === 'db' ? 'Weight of ONE dumbbell, not a pair.' : e.type === 'bars' ? 'Only measured empty-bar weights.' : 'Count individual weight plates, not pairs.'}</p></div><button class="inv-close" data-action="close-editor" aria-label="Close selector">×</button></div>
+  ${body}
+  <div class="inventory-custom"><label for="custom-weight" class="small">Add custom weight (kg)</label><div class="btn-row"><input id="custom-weight" type="number" inputmode="decimal" step="0.25" min="0.25" placeholder="e.g. 17.5" aria-label="Custom weight in kilograms"><button class="btn btn-secondary btn-sm" data-action="custom-weight">＋ Add</button></div><div id="custom-weight-feedback" class="small" role="status"></div></div>
+  <div class="inv-actions"><button class="btn btn-ghost" data-action="close-editor">Cancel</button><button class="btn btn-primary" data-action="apply-editor">Apply</button></div>
+ </div></div>`;
+}
+function equipmentName(id) {
+  return EQUIPMENT_LIST.find(e => e[0] === id)?.[1] || id;
+}
+function retiredSetHTML(we, ex) {
+  return `<div class="notice">Replaced after ${we.actualSets.length} of ${we.targetSets} planned sets. These original results are retained.</div>` + we.actualSets.map(x => `<div class="set-row done"><b>Set ${x.setNumber} · Recorded</b><p class="small">${x.actualDurationSec != null ? formatTime(x.actualDurationSec) + ' actual time' : x.actualReps + ' reps' + (x.countScope === 'reps_per_side' ? ' per side' : ' total')}${x.actualWeightKg != null ? ' · ' + roundKg(x.actualWeightKg) + ' kg' : ''}</p></div>`).join('');
+}
+function bindReplacementEvents() {
+  const d = state.replacementDialog;
+  if (!d) return;
+  const update = fn => {
+    const sheet = document.querySelector('.replacement-sheet'),
+      top = sheet?.scrollTop || 0;
+    fn();
+    d.error = '';
+    render();
+    const next = document.querySelector('.replacement-sheet');
+    if (next) next.scrollTop = top;
+  };
+  document.querySelectorAll('[data-replacement-reason]').forEach(el => el.addEventListener('click', () => update(() => {
+    d.reason = el.dataset.replacementReason;
+    if (d.reason === 'equipment' && !d.unavailableEquipment.length) {
+      const item = replacementTarget(d),
+        missing = item.ex.equipmentRequired.find(q => q !== 'bodyweight');
+      if (missing) d.unavailableEquipment = [missing];
+    }
+  })));
+  document.querySelectorAll('[data-replacement-sea]').forEach(el => el.addEventListener('click', () => update(() => {
+    d.seaState = el.dataset.replacementSea;
+  })));
+  document.querySelectorAll('[data-replacement-setup]').forEach(el => el.addEventListener('change', () => update(() => {
+    d.setup[el.dataset.replacementSetup] = el.checked;
+  })));
+  document.querySelectorAll('[data-replacement-equipment]').forEach(el => el.addEventListener('change', () => update(() => {
+    const q = el.dataset.replacementEquipment;
+    d.unavailableEquipment = el.checked ? [...new Set([...d.unavailableEquipment, q])] : d.unavailableEquipment.filter(x => x !== q);
+  })));
+  document.getElementById('replacement-notes')?.addEventListener('input', e => {
+    d.notes = e.target.value;
+  });
+}
+function weightsDraft(g) {
+  state.weightDraft ||= {};
+  return state.weightDraft[g.id] || {
+    db: g.dumbbellWeightsKg.join(', '),
+    bars: g.barbellWeightsKg.join(', '),
+    plates: g.plates.map(p => p.kg + ' x ' + p.count).join('\n')
+  };
+}
+function captureWeights() {
+  const g = activeGymProfile();
+  if (!document.getElementById('db-weights')) return;
+  state.weightDraft ||= {};
+  state.weightDraft[g.id] = {
+    db: document.getElementById('db-weights').value,
+    bars: document.getElementById('bar-weights').value,
+    plates: document.getElementById('plates').value
+  };
+}
+function saveWeights() {
+  captureWeights();
+  const g = activeGymProfile(),
+    d = weightsDraft(g);
+  try {
+    function sizes(s) {
+      if (!s.trim()) return [];
+      const a = s.split(/[,;\n]+/).map(x => {
+        if (!/^\s*\d+(\.\d{1,2})?\s*$/.test(x)) throw Error('Use comma-separated sizes and a dot for decimals.');
+        return Number(x);
+      });
+      if (a.length > 40 || a.some(n => n <= 0 || n > 500)) throw Error('Weights must be between 0.01 and 500 kg, with at most 2 decimal places.');
+      return [...new Set(a)].sort((a, b) => a - b);
+    }
+    const db = sizes(d.db),
+      bars = sizes(d.bars),
+      plates = [];
+    for (const line of d.plates.split('\n').filter(x => x.trim())) {
+      const m = line.trim().match(/^(\d+(?:\.\d{1,2})?)\s*[x×]\s*(\d+)$/i);
+      if (!m || +m[1] <= 0 || +m[1] > 100 || +m[2] > 100 || +m[2] < 1) throw Error('Plates: enter one size per line, e.g. 2.5 x 4. Count individual plates (1–100).');
+      if (plates.some(p => p.kg === +m[1])) throw Error('Combine duplicate plate sizes into one line.');
+      plates.push({
+        kg: +m[1],
+        count: +m[2]
+      });
+    }
+    if (plates.length > 30) throw Error('Use at most 30 plate sizes.');
+    g.dumbbellWeightsKg = db;
+    g.barbellWeightsKg = bars;
+    g.plates = plates;
+    persistAll();
+    state.notice = 'Weight catalogue saved.';
+    return true;
+  } catch (e) {
+    state.notice = e.message;
+    render();
+    return false;
+  }
+}
+function bindEvents() {
+  bindReplacementEvents();
+  const t = state.session?.rest;
+  if (t && !state.replacementDialog && state.route === 'player') queueMicrotask(() => document.querySelector('[data-rest="pause"]')?.focus({
+    preventScroll: true
+  }));
+  document.querySelectorAll('[data-action]').forEach(el => el.addEventListener('click', () => {
+    const a = el.dataset.action,
+      n = Number(el.dataset.n);
+    if (storageConflict && !['reload-current', 'recover-copy', 'export-json', 'import-json', 'export-recovery'].includes(a)) {
+      state.notice = 'This tab has a recovery copy. Export it or reload saved data.';
+      render();
+      return;
+    }
+    state.notice = '';
+    if (handlePlanAction(a, el) || handleV7Action(a, el, n) || handleV6Action(a, el, n) || handleV5Action(a, el, n)) return;
+    if (a === 'nav') go(el.dataset.route);else if (a === 'go-profile') go('profile');else if (a === 'zone-inventory') {
+      state.inventoryZone = state.checkinDraft.zone;
+      go('gymProfile');
+    } else if (a === 'generate-workout') startWorkout();else if (a === 'resume-session') {
+      if (state.session.endedAt) go('summary');else resumeSession();
+    } else if (a === 'discard-session' && state.session && confirm('Discard ONLY the current workout? Logged sets in this unfinished session will be lost. Your profile, equipment and saved history stay.')) {
+      retainedData.discardedSessionIds = [...new Set([...(retainedData.discardedSessionIds || []), state.session.id])].slice(-1000);
+      pauseWork();
+      state.session.rest = null;
+      state.session.activeTimer = null;
+      state.session = null;
+      clearRecoveryChoices();
+      state.notice = 'Unfinished workout discarded. Your saved history and equipment are unchanged.';
+      state.route = 'checkin';
+      persistAll();
+      render();
+      window.scrollTo(0, 0);
+    } else if (a === 'confirm-gym') {
+      if (saveWeights()) go('checkin');
+    } else if (a === 'save-weights') {
+      if (saveWeights()) render();
+    } else if (a === 'open-editor') {
+      openInventoryEditor(el.dataset.editor);
+    } else if (a === 'close-editor') {
+      closeInventoryEditor();
+    } else if (a === 'apply-editor') {
+      applyInventoryEditor();
+    } else if (a === 'inventory-toggle') {
+      toggleInventoryChoice(Number(el.dataset.value));
+    } else if (a === 'plate-step') {
+      stepPlate(Number(el.dataset.kg), Number(el.dataset.delta));
+    } else if (a === 'custom-weight') {
+      addCustomInventoryWeight();
+    } else if (a === 'replace-exercise') {
+      openReplacement();
+    } else if (a === 'replacement-close') {
+      closeReplacement();
+    } else if (a === 'replacement-apply') {
+      applyReplacement(el.dataset.exercise);
+    } else if (a === 'replacement-skip') {
+      replacementFallback('skipped');
+    } else if (a === 'replacement-rest') {
+      replacementFallback('rest');
+    } else if (a === 'replacement-successor') {
+      const i = flatSequence(state.session).findIndex(x => x.we.instanceId === el.dataset.instance);
+      if (i >= 0) moveTo(i);
+    } else if (a === 'sound-toggle') {
+      soundToggle();
+    } else if (a === 'exit-player') {
+      if (confirm('Save this unfinished workout and leave? Resume it later. Finish & review saves it to History.')) {
+        pauseSession();
+        go('checkin');
+      }
+    } else if (a === 'pause-session') {
+      if (state.session.clock.runningSince == null) resumeSession();else {
+        pauseSession();
+        render();
+      }
+    } else if (a === 'prev-exercise') moveTo(state.session.playerIndex - 1);else if (a === 'next-exercise') moveTo(state.session.playerIndex + 1);else if (a === 'skip-exercise') skipExercise();else if (a === 'view-detail') go('exerciseDetail');else if (a === 'back-to-player') go('player');else if (a === 'rest-today') {
+      state.notice = 'Rest day selected. No workout or training load was recorded.';
+      persistAll();
+      render();
+    } else if (a === 'timer-toggle') timerAction(n, 'toggle');else if (a === 'timer-reset') timerAction(n, 'reset');else if (a === 'log-set') logSet(n);else if (a === 'add-set') changeSets(0, 'add');else if (a === 'remove-set') changeSets(n, 'remove');else if (a === 'undo-set') changeSets(n, 'undo');else if (a === 'finish-session') finishSession();else if (a === 'reopen-session') {
+      delete state.session.endedAt;
+      delete state.session.elapsedSec;
+      state.session.notice = '';
+      resumeSession();
+    } else if (a === 'save-feedback') {
+      if (!state.session) return;
+      const s = state.session;
+      if (!s.endedAt) finishSession();
+      s.completed = workoutFullyPerformed(s);
+      s.completedAt = s.endedAt;
+      s.finished = true;
+      s.feedback = {
+        ...s.feedbackDraft
+      };
+      state.history = state.history.filter(x => x.id !== s.id);
+      state.history.unshift(s);
+      state.session = null;
+      state.weightDraft = null;
+      persistAll();
+      go('history');
+    } else if (a === 'reset-app' && confirm('Erase ALL SeaGym data on this device, including saved workouts and equipment? Export JSON first to keep a copy.')) {
+      resetAllData();
+    }
+  }));
+  document.querySelectorAll('[data-check] .chip').forEach(el => el.addEventListener('click', () => {
+    const key = el.parentElement.dataset.check,
+      value = el.dataset.chipValue;
+    if (state.route === 'summary') state.session.feedbackDraft[key] = value;else state.checkinDraft[key] = key === 'duration' ? Number(value) : key === 'painToday' ? value === 'true' : value;
+    if (key === 'workoutMode') {
+      state.checkinDraft.duration = value === 'cabin_core' ? 5 : state.profile.preferredDuration;
+      if (value === 'cabin_core') state.checkinDraft.zone = 'cabin';
+    }
+    if (key === 'durationMode' && state.profile) state.profile.durationMode = value;
+    const details=document.getElementById('readiness-options');
+    state.readinessOpen=!!details?.open;
+    const scrollY=window.scrollY||0;
+    persistAll();
+    render();
+    const selected=Array.from(document.querySelectorAll('[data-check] .chip')).find(button=>button.parentElement.dataset.check===key&&button.dataset.chipValue===value);
+    selected?.focus?.({preventScroll:true});
+    window.scrollTo(0,scrollY);
+  }));
+  document.querySelectorAll('[data-inventory-zone] .chip').forEach(el => el.addEventListener('click', () => {
+    captureWeights();
+    state.inventoryZone = el.dataset.chipValue;
+    render();
+  }));
+  document.querySelectorAll('[data-gym-profiles] .chip').forEach(el => el.addEventListener('click', () => {
+    captureWeights();
+    state.activeGymId = el.dataset.chipValue;
+    state.profile.activeGymProfileId = state.activeGymId;
+    persistAll();
+    render();
+  }));
+  document.querySelectorAll('[data-eq]').forEach(el => el.addEventListener('click', () => {
+    captureWeights();
+    const g = activeGymProfile(),
+      z = state.inventoryZone,
+      e = el.dataset.eq;
+    if (e === 'bodyweight') return;
+    const list = g.zoneEquipment[z];
+    g.zoneEquipment[z] = list.includes(e) ? list.filter(x => x !== e) : [...list, e];
+    if (z === 'gym') g.equipment = [...g.zoneEquipment.gym];
+    persistAll();
+    render();
+  }));
+  document.querySelectorAll('[data-index]').forEach(el => el.addEventListener('click', () => moveTo(Number(el.dataset.index))));
+  document.querySelectorAll('[data-draft],[data-extra]').forEach(el => el.addEventListener('input', () => {
+    const we = currentPlayerItem().we,
+      n = Number(el.dataset.n),
+      d = rowDraft(we, n);
+    if (el.dataset.extra) {
+      d.extras ||= {};
+      d.extras[el.dataset.extra] = el.value;
+      d.edited ||= {};
+      d.edited[el.dataset.extra] = true;
+    } else {
+      if (el.dataset.draft === 'seconds') {
+        const a = activeTimerInfo();
+        if (a?.exerciseIndex === state.session.playerIndex && a.setNumber === n) {
+          pauseWork();
+          state.session.activeTimer = null;
+        }
+      }
+      d[el.dataset.draft] = el.value;
+      d.edited ||= {};
+      d.edited[el.dataset.draft] = true;
+    }
+    saveEditedSet(we, n);
+    if (el.dataset.draft === 'weight') propagateWeight(we, n, d.weight);
+    refreshPrediction(state.session);
+    const estimate = document.getElementById('plan-estimate');
+    if (estimate) estimate.textContent = planEstimateText(state.session);
+    persistAll();
+  }));
+  document.querySelectorAll('[data-rest]').forEach(el => el.addEventListener('click', () => restAction(el.dataset.rest)));
+  document.getElementById('feedback-notes')?.addEventListener('input', e => {
+    state.session.feedbackDraft.notes = e.target.value;
+    persistAll();
+  });
+  bindV5Inputs();
+  bindV6Inputs();
+  bindV7Inputs();
+  bindData();
+  if (state.route === 'gymProfile') {
+    const d = weightsDraft(activeGymProfile());
+    document.getElementById('db-weights').value = d.db;
+    document.getElementById('bar-weights').value = d.bars;
+    document.getElementById('plates').value = d.plates;
+  }
+}
+function componentRows(c) {
+  const labels = {
+    warmup: 'Warm-up work',
+    active: 'Main / core work',
+    restSets: 'Between-set rest',
+    restExercises: 'Between-exercise rest',
+    preparation: 'Set preparation',
+    transitions: 'Setup / transition allowance',
+    cooldown: 'Cooldown work'
+  };
+  return Object.entries(labels).map(([k, l]) => `<div class="list-row"><div class="lr-label">${l}</div><div class="lr-value">${formatTime(c[k] || 0)}</div></div>`).join('');
+}
+function recommendationHTML(s) {
+  const p = s.prediction,
+    personal = flatSequence(s).filter(x => ['personal', 'cautious'].includes(x.we.timingConfidence)).length,
+    rest = flatSequence(s).some(x => (x.we.restSamples?.sets || 0) >= 3 || (x.we.restSamples?.exercises || 0) >= 3);
+  return `<details class="duration-details"><summary>${s.durationMode === 'strict' ? 'Strict limit' : 'Target duration'} · ${s.recovery?.level === 'high' ? 'Gentle session' : s.recovery?.level === 'moderate' ? 'Reduced volume' : 'Plan details'}</summary><p class="small">${esc((s.recovery?.reasons || []).join(' '))}</p><p class="small">${personal ? `${personal} exercise tempo estimate(s) cautiously personalized.` : 'No reliable personal rep timing yet — using exercise-specific standard tempos.'} ${rest ? 'Recent measured rest times inform the rest allowance.' : ''} Timed holds use prescribed seconds. Estimates are approximate; pauses are excluded.</p>${p?.components ? componentRows(p.components) : '<p class="small">Earlier-version estimate retained; no historical component split inferred.</p>'}</details>`;
+}
+function durationFeedbackHTML(s) {
+  const initial = s.initialPrediction?.totalSec ?? s.legacyInitialEstimateSec ?? s.estimatedSec,
+    actual = s.elapsedSec ?? sessionSeconds(s),
+    difference = Number.isFinite(initial) ? Math.round(actual - initial) : null,
+    m = measuredTotals(s);
+  let text = `<div class="card duration-feedback"><div class="list-row"><div class="lr-label">Predicted at start</div><div class="lr-value">${initial != null ? formatTime(initial) : 'Unavailable'}</div></div><div class="list-row"><div class="lr-label">Actual minus prediction</div><div class="lr-value">${difference == null ? 'Unavailable' : (difference >= 0 ? '+' : '−') + formatTime(Math.abs(difference))}</div></div><p class="small">${s.durationMode === 'strict' ? 'Strict limit' : 'Target'}: ${s.durationTargetMin} min. Actual time includes rest and unclassified time, excluding manual pauses.</p>`;
+  if (s.timing && m.totals.waiting > Math.max(180, actual * .25)) text += `<p class="notice">Large unclassified interval: ${formatTime(m.totals.waiting)}. This can include untimed work. Only valid measured components are used for timing calibration.</p>`;
+  if (s.timing) {
+    text += `<details><summary>Observed timing · ${formatTime(m.totals.work)} work on set timers</summary>`;
+    const names = {
+      work: 'Observed set-timer time',
+      rest_sets: 'Measured between-set rest',
+      rest_exercises: 'Measured between-exercise rest',
+      preparation: 'Measured preparation',
+      waiting: 'Unclassified time (may include untimed work)'
+    };
+    for (const [k, l] of Object.entries(names)) text += `<div class="list-row"><div class="lr-label">${l}</div><div class="lr-value">${formatTime(m.totals[k])}</div></div>`;
+    text += `<p class="small">${m.unobserved ? formatTime(m.unobserved) + ' before tracking began. ' : ''}${m.paused != null ? 'Measured manual pauses: ' + formatTime(m.paused) + '. ' : ''}Manual logs do not measure rep tempo. Countdown completion never confirms a performed set.</p>`;
+    const comps = s.initialPrediction?.components,
+      allMeasured = flatSequence(s).every(({
+        we
+      }) => we.actualSets.every(x => x.timing?.precision === 'measured'));
+    if (comps && workoutFullyPerformed(s) && allMeasured && s.timing.startedElapsedMs === 0) {
+      const diffs = [['Work', m.totals.work - comps.warmup - comps.active - comps.cooldown], ['Rest', m.totals.rest_sets + m.totals.rest_exercises - comps.restSets - comps.restExercises], ['Preparation', m.totals.preparation - comps.preparation], ['Unclassified time vs setup allowance', m.totals.waiting - comps.transitions]].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+      text += `<p class="small">Largest observed differences: ${diffs.slice(0, 2).map(([k, v]) => esc(k) + ': ' + (v >= 0 ? '+' : '−') + formatTime(Math.abs(v))).join('; ')}. Unclassified time is not a measured physical transition.</p>`;
+    } else text += '<p class="small">Insufficient measured coverage to attribute the whole prediction difference to individual components.</p>';
+    text += '</details>';
+  } else text += '<p class="small">No measured timing split exists for this earlier session.</p>';
+  return text + '</div>';
+}
+function planEstimateText(s) {
+  return `${s.durationTargetMin} min ${s.durationMode === 'strict' ? 'strict limit' : 'target'} · ~${formatTime(s.estimatedSec)} estimated`;
+}
+function storageRecoveryHTML() {
+  return `${storageConflict ? '<div class="notice error">This tab has a separate recovery copy. <button class="btn btn-secondary btn-sm" data-action="reload-current">Reload saved data</button></div>' : ''}${recoveryChoices.length ? `<details class="duration-details"><summary>Other unfinished local copies (${recoveryChoices.length})</summary><p class="small">These are separate copies. Review and export each one before moving to another browser; a backup contains the selected current workout.</p>${recoveryChoices.slice(0, 10).map((c, i) => `<div class="card"><b>${esc(c.data.session.title)}</b><p class="small">${esc(sessionLifecycle(c.data.session))} · ${stats(c.data.session).sets} logged sets · ${esc(c.raw.appVersion)} · ${esc(new Date(c.time).toLocaleString())}<br>Session ${esc(c.data.session.id)}</p><button class="btn btn-secondary btn-sm" data-action="recover-copy" data-n="${i}">Review this separate workout</button></div>`).join('')}</details>` : ''}`;
+}
+function renderStorageConflict() {
+  return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="recovery-conflict-title"><div class="modal-card"><h2 id="recovery-conflict-title">Another copy saved newer data</h2><p class="small">This tab is paused and its work is preserved as a separate recovery copy. Export it before switching if you want a portable backup. Workouts are not merged automatically.</p><button class="btn btn-primary" data-action="export-recovery">Export this tab’s work</button><button class="btn btn-secondary" data-action="reload-current">Review current saved data</button></div></div>`;
+}
+function lastResultHTML(we, ex) {
+  const r = we.lastResult;
+  if (!r) return '';
+  return `<details class="duration-details"><summary>Last performed: ${r.actualReps != null ? r.actualReps + ' reps' + (r.countScope === 'reps_per_side' ? ' / side' : '') : formatTime(r.actualDurationSec)}${r.actualWeightKg != null ? ' · ' + r.actualWeightKg + ' kg' : ''}</summary><p class="small">${esc(new Date(r.date).toLocaleDateString())} · Actual saved result, separate from today's recommended ${esc(targetText(we, ex))}. ${esc(we.suggestedWeightText || '')}</p></details>`;
+}
+function offerUnknownWeight(we, ex, weight) {
+  if (!ex.equipmentRequired.includes('fixed_dumbbells') || !(weight > 0)) return;
+  const g = replacementGym();
+  if (!g.dumbbellWeightsKg.some(x => Math.abs(x - weight) < .001)) state.weightConfirmation = {
+    kg: weight,
+    gymId: g.id,
+    exerciseId: ex.id
+  };
+}
+function weightConfirmationHTML() {
+  if (!state.weightConfirmation && state.profile) {
+    const g = state.session ? replacementGym() : activeGymProfile();
+    for (const s of [...(state.session ? [state.session] : []), ...state.history.filter(finalized)].filter(s => s.gymProfileSnapshot?.id === g.id)) {
+      const entry = flatSequence(s).find(({
+        we,
+        ex
+      }) => ex.equipmentRequired.includes('fixed_dumbbells') && we.actualSets.some(l => l.actualWeightKg > 0 && !g.dumbbellWeightsKg.includes(l.actualWeightKg) && !(state.dismissedWeightOffers || []).includes(l.actualWeightKg)));
+      if (entry) {
+        const log = entry.we.actualSets.find(l => l.actualWeightKg > 0 && !g.dumbbellWeightsKg.includes(l.actualWeightKg) && !(state.dismissedWeightOffers || []).includes(l.actualWeightKg));
+        state.weightConfirmation = {
+          kg: log.actualWeightKg,
+          gymId: g.id,
+          exerciseId: entry.ex.id
+        };
+        break;
+      }
+    }
+  }
+  const w = state.weightConfirmation;
+  return w ? `<div class="notice">${w.kg} kg per dumbbell was logged and retained. This size is not in the vessel inventory.<div class="btn-row"><button class="btn btn-secondary btn-sm" data-action="confirm-logged-weight">Confirm this dumbbell size</button><button class="btn btn-ghost btn-sm" data-action="dismiss-logged-weight">Later</button></div></div>` : '';
+}
+function confirmLoggedWeight() {
+  const w = state.weightConfirmation,
+    g = state.gymProfiles.find(g => g.id === w?.gymId);
+  if (!g) return;
+  if (!g.dumbbellWeightsKg.includes(w.kg)) g.dumbbellWeightsKg.push(w.kg);
+  g.dumbbellWeightsKg.sort((a, b) => a - b);
+  if (state.session?.gymProfileSnapshot?.id === g.id) state.session.gymProfileSnapshot.dumbbellWeightsKg = [...g.dumbbellWeightsKg];
+  state.weightDraft = null;
+  state.weightConfirmation = null;
+  persistAll();
+  render();
+}
+function coreCoverageHTML(s) {
+  if (coreCovered(s)) return '';
+  const options = coreRepairOptions(s);
+  return `<details class="notice"><summary>Abdominal/core slot is currently missing</summary><p class="small">${options.length ? 'You can add a suitable core option, or keep your decision to skip. Adding work may exceed a strict target.' : 'No suitable core option is available under current conditions. Rest or skip; safety takes priority.'}</p>${options.map(ex => `<button class="btn btn-secondary btn-sm" data-action="add-core-option" data-exercise="${ex.id}">${esc(ex.name)} · 1 set</button>`).join('')}</details>`;
+}
+function handleV5Action(action, el, n) {
+  const actions = {
+    'export-recovery': exportJSON,
+    'reload-current': reloadCurrentData,
+    'recover-copy': () => recoverChoice(n),
+    'timer-next-side': () => nextTimerSide(n),
+    'replacement-confirm': () => confirmReplacementSetup(el.dataset.exercise),
+    'replacement-unconfirm': () => {
+      state.replacementDialog.confirmCandidate = null;
+      render();
+    },
+    'replacement-add-equipment': () => {
+      state.replacementDialog.equipmentEditor = true;
+      render();
+    },
+    'replacement-equipment-cancel': () => {
+      state.replacementDialog.equipmentEditor = false;
+      render();
+    },
+    'replacement-equipment-save': saveReplacementEquipment,
+    'confirm-logged-weight': confirmLoggedWeight,
+    'dismiss-logged-weight': () => {
+      state.dismissedWeightOffers = [...(state.dismissedWeightOffers || []), state.weightConfirmation?.kg];
+      state.weightConfirmation = null;
+      render();
+    },
+    'add-core-option': () => addCoreOption(el.dataset.exercise)
+  };
+  if (!actions[action]) return false;
+  actions[action]();
+  return true;
+}
+function bindV5Inputs() {
+  document.querySelectorAll('[data-actual-time]').forEach(el => el.addEventListener('input', () => {
+    if (storageConflict) return;
+    const n = Number(el.dataset.actualTime),
+      we = currentPlayerItem().we,
+      d = rowDraft(we, n);
+    pauseWork();
+    state.session.activeTimer = null;
+    d.timeText = el.value;
+    d.actualTimeEdited = true;
+    const sec = parseActualTime(el.value);
+    d.seconds = sec == null ? '' : String(sec);
+    saveEditedSet(we, n);
+    persistAll();
+  }));
+}
+function visibleExtras(ex) {
+  return (EXTRA_FIELDS[ex.id] || []).filter(f => f.key !== 'speedKmh');
+}
+function loggedSummary(log, ex) {
+  return `✓ Set ${log.setNumber} · ${log.actualDurationSec != null ? formatTime(log.actualDurationSec) : log.actualReps + ' reps' + (log.countScope === 'reps_per_side' ? ' per side' : ' total')}${log.actualWeightKg != null ? ' · ' + log.actualWeightKg + ' kg' + (ex.equipmentRequired.includes('fixed_dumbbells') ? ' / dumbbell' : ex.equipmentRequired.some(q => ['barbell', 'ez_curl_bar'].includes(q)) ? ' total' : ' stack') : ''}`;
+}
+function partialHTML(e) {
+  return partialActivity(e).map(p => `<p class="small">Interrupted / partially completed: Set ${p.setNumber} · ${formatTime(p.actualDurationSec)}${p.sidesCompleted === 1 && findExercise(e.originalExerciseId)?.perSide ? ' · one side' : ''} · ${esc(p.provenance.precision)} (${esc(p.provenance.source.replaceAll('_', ' '))}). Not logged as a completed set.</p>`).join('');
+}
+function replacementAuditHTML(s) {
+  return function (s) {
+    return (s.replacements || []).length ? `<div class="section-title">Replacement history</div>` + (s.replacements || []).map(e => `<div class="replacement-audit"><b>${esc(findExercise(e.originalExerciseId)?.name)}${e.replacementExerciseId ? ' → ' + esc(findExercise(e.replacementExerciseId)?.name) : ' · ' + (e.outcome === 'rest' ? 'Rest' : 'Skipped')}</b><p class="small">${esc(REPLACEMENT_REASONS[e.reason])} · ${e.completedSetsBefore} original sets retained · ${esc(new Date(e.timestamp).toLocaleString())}</p>${e.notes ? `<p class="small">${esc(e.notes)}</p>` : ''}</div>`).join('') : '';
+  }(s) + (s.replacements || []).map(e => `<div class="replacement-audit">${partialActivity(e).length ? '<b>' + esc(findExercise(e.originalExerciseId)?.name) + '</b>' + partialHTML(e) : ''}${e.outcome === 'replaced' ? `<p class="small">${e.remainingSets} prescribed replacement set(s) · ${extraReplacementSets(s, e)} additional set(s) beyond the replacement prescription${extraReplacementSets(s, e) && !flatSequence(s).find(x => x.we.instanceId === e.replacementInstanceId)?.we.setChanges ? ' (retained from earlier version)' : ''}.</p>` : ''}</div>`).join('');
+}
+function historyRows(s) {
+  return function (s) {
+    return flatSequence(s).map(({
+      we,
+      ex
+    }) => `<div class="list-row"><div class="lr-label">${esc(ex?.name)}<div class="small">${we.actualSets.length}/${we.targetSets} sets logged</div></div><div class="lr-value">${statusOf(we)}</div></div>${we.replacedBy ? '<div class="small">Remaining sets transferred; original plan retained.</div>' : ''}${we.actualSets.map(x => `<div class="small">Set ${x.setNumber}: ${x.actualDurationSec != null ? formatTime(x.actualDurationSec) + (x.countScope === 'both_sides_total_seconds' ? x.sidesCompleted === 1 ? ' total · only one side recorded' : ' total, both sides' : '') : x.actualReps + ' reps' + (x.countScope === 'reps_per_side' ? ' per side' : ' total')}${x.actualWeightKg != null ? ' · ' + roundKg(x.actualWeightKg) + ' kg' : ''}</div>`).join('')}`).join('') + replacementAuditHTML(s);
+  }(s) + flatSequence(s).filter(x => x.we.origin === 'manual_addition').map(x => `<p class="small">${esc(x.ex.name)} · Manually added · ${x.we.actualSets.length} logged set(s).</p>`).join('') + flatSequence(s).filter(x => ['SG-0234', 'ex_treadmill_walk'].includes(x.ex.id)).map(({
+    we,
+    ex
+  }) => we.actualSets.map(l => `<p class="small">${esc(ex.name)}: ${l.distanceKm != null ? l.distanceKm + ' km' : 'Distance not recorded'} · ${l.inclinePercent != null ? l.inclinePercent + '% incline' : 'Incline not recorded'}${averageSpeed(l) != null ? ' · Average ' + averageSpeed(l) + ' km/h (compare similar duration and incline)' : ''}</p>`).join('')).join('');
+}
+function setupEditor(zone, where) {
+  const g = activeGymProfile(),
+    setup = where === 'checkin' ? effectiveSetup(g,{...state.checkinDraft,zone}) : g.verifiedSetup?.[zone] || {},
+    keys = zone === 'deck' ? ['operationalClear','deckSurface','motionStable','jumpClearance',...(['moderate','rough'].includes(state.checkinDraft.seaState)?['motionControlled','wallSupport','fixedSupport']:[])] : zone === 'bridge' ? ['standingSpace', 'operationalClear'] : ['floorSpace', 'standingSpace', 'benchStable', 'fixedSupport', 'wallSupport', 'overheadSpace', 'machineSecured', 'jumpClearance', 'motionStable', 'operationalClear'];
+  return `<details class="duration-details" ${where==='checkin'&&zone==='deck'&&setup.operationalClear!==true?'open':''}><summary>Space & conditions · ${esc(ZONES[zone])}</summary><p class="small">Change these when the setup changes. Deck surface and movement must be checked today.</p>${keys.map(k => `<label class="setup-option"><input type="checkbox" data-zone-setup="${k}" data-where="${where}" data-zone="${zone}" ${setup[k] ? 'checked' : ''}>${esc(REPLACEMENT_SETUP[k])}</label>`).join('')}</details>`;
+}
+function ezInventoryHTML(g) {
+  return `<details class="card"><summary>EZ Curl Bar · independent catalogue</summary><label for="ez-bars">Empty EZ bar weights kg (comma separated)</label><input id="ez-bars" value="${esc((g.ezBarWeightsKg || []).join(', '))}" placeholder="e.g. 8"><label for="ez-plates">Compatible individual plates only · kg x count</label><textarea id="ez-plates" placeholder="2.5 x 2">${esc((g.ezPlates || []).map(p => p.kg + ' x ' + p.count).join('\n'))}</textarea><button class="btn btn-secondary" data-action="save-ez">Save EZ catalogue</button><p class="small">Straight bar changes belong in Bars → Edit. Historical actual loads are never changed by catalogue edits.</p></details>`;
+}
+function saveEZ() {
+  try {
+    const text = document.getElementById('ez-bars').value,
+      weights = text.trim() ? text.split(/[,;\n]/).map(s => Number(s.trim())) : [];
+    if (weights.length > 40 || weights.some(n => !Number.isFinite(n) || n <= 0 || n > 500)) throw Error('Use actual empty EZ bar weights from 0.01 to 500 kg.');
+    const plates = document.getElementById('ez-plates').value.split('\n').filter(s => s.trim()).map(s => {
+      const m = s.trim().match(/^(\d+(?:\.\d{1,2})?)\s*[x×]\s*(\d+)$/i);
+      if (!m || +m[1] <= 0 || +m[1] > 100 || +m[2] < 1 || +m[2] > 100) throw Error('Plates use kg x individual count.');
+      return {
+        kg: +m[1],
+        count: +m[2]
+      };
+    });
+    if (plates.length > 30 || new Set(plates.map(p => p.kg)).size !== plates.length) throw Error('Use unique plate sizes.');
+    activeGymProfile().ezBarWeightsKg = [...new Set(weights)].sort((a, b) => a - b);
+    activeGymProfile().ezPlates = plates;
+    state.notice = 'EZ catalogue saved.';
+    persistAll();
+    render();
+  } catch (e) {
+    state.notice = e.message;
+    render();
+  }
+}
+function renderProfile() {
+  const p = state.profile;
+  if (!state.profileEdit) return renderProfileReadOnly();
+  return `<h2>Edit Profile</h2><div class="card profile-edit">${['role', 'fitnessLevel', 'goal', 'activityLevel'].map(k => `<label for="profile-${k}">${{
+    role: 'Maritime role',
+    fitnessLevel: 'Fitness level',
+    goal: 'Fitness goal',
+    activityLevel: 'Typical workday (optional)'
+  }[k]}</label><select id="profile-${k}">${Object.entries(LABELS[k]).map(([v, l]) => `<option value="${v}" ${p[k] === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`).join('')}<label for="profile-customRole">Custom role (when Other selected)</label><input id="profile-customRole" maxlength="100" value="${esc(p.customRole || '')}"><label for="profile-duration">Preferred duration</label><select id="profile-duration">${[20, 45, 60].map(n => `<option value="${n}" ${normalDuration(p.preferredDuration) === n ? 'selected' : ''}>${n} minutes</option>`).join('')}</select><label for="profile-units">Units</label><select id="profile-units"><option value="kg">Metric · kg / km / seconds</option></select><p class="small">Metric units remain the project standard. Today’s readiness takes priority over typical workday; role does not determine fitness.</p><button class="btn btn-primary" data-action="save-profile">Save Profile</button><button class="btn btn-ghost" data-action="cancel-profile">Cancel</button></div>`;
+}
+function saveProfile() {
+  const p = {
+    ...state.profile
+  };
+  for (const k of ['role', 'fitnessLevel', 'goal', 'activityLevel']) {
+    const v = document.getElementById('profile-' + k).value;
+    if (!Object.hasOwn(LABELS[k], v)) return;
+    p[k] = v;
+  }
+  p.preferredDuration = +document.getElementById('profile-duration').value;
+  if (![20, 45, 60].includes(p.preferredDuration)) return;
+  p.customRole = document.getElementById('profile-customRole').value.trim().slice(0, 100);
+  p.units = 'kg';
+  state.profile = p;
+  state.checkinDraft.duration = p.preferredDuration;
+  state.profileEdit = false;
+  persistAll();
+  render();
+}
+function renderRestModal() {
+  const r = state.session.rest,
+    seq = flatSequence(state.session),
+    next = seq[r.nextIndex ?? state.session.playerIndex];
+  return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rest-title"><div class="modal-card"><div class="section-title" id="rest-title">${r.nextIndex != null ? 'Rest between exercises' : 'Rest between sets'}</div><h3>${esc(next.ex.name)}${r.nextSet ? ' · Set ' + r.nextSet : ''}</h3><details class="rest-preview"><summary>Upcoming exercise details</summary><p>${esc(next.ex.technique)}</p><p class="small">${esc(next.ex.breathing)}</p><b>${next.we.targetSets} set(s) · ${targetText(next.we, next.ex)}</b></details><button class="btn btn-ghost btn-sm" data-action="sound-toggle">${soundEnabled ? '🔊 Countdown sound ON' : '🔇 Countdown sound OFF'}</button><div class="porthole"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pgrad"><stop offset="0%" stop-color="#3AAFD9"/><stop offset="100%" stop-color="#2DD4BF"/></linearGradient></defs><circle class="porthole-ring-bg" cx="100" cy="100" r="88"/><circle id="rest-ring" class="porthole-ring" cx="100" cy="100" r="88" stroke-dasharray="${2 * Math.PI * 88}" style="stroke-dashoffset:${2 * Math.PI * 88 * (1 - remaining(r) / Math.max(1, r.total * 1000))}"/></svg><div class="porthole-center"><div class="porthole-time mono" id="rest-time">${formatTime(Math.ceil(remaining(r) / 1000))}</div><div class="porthole-label">remaining</div></div></div><p class="small">${r.running ? 'Resting' : 'Rest paused'}</p><div class="btn-row"><button class="btn btn-secondary btn-sm" data-rest="minus">−10s</button><button class="btn btn-secondary btn-sm" data-rest="pause">${r.running ? 'Pause' : 'Resume'}</button><button class="btn btn-secondary btn-sm" data-rest="plus">+10s</button></div><button class="btn btn-primary" style="margin-top:12px" data-rest="skip">Skip rest</button><button class="btn btn-secondary btn-sm" style="margin-top:10px" data-action="replace-exercise">${r.nextIndex != null ? 'Replace next exercise' : 'Replace Exercise'}</button><button class="btn btn-secondary btn-sm" data-action="plan-edit">Edit Workout Plan</button><button class="btn btn-ghost btn-sm" style="margin-top:10px" data-action="exit-player">Save & leave workout</button></div></div>`;
+}
+function handleV6Action(a, el, n) {
+  const actions = {
+    'add-exercise': () => openAddExercise(),
+    'edit-manual': () => openAddExercise(true),
+    'remove-manual': () => {
+      const s = state.session,
+        w = currentPlayerItem().we;
+      if (!manualEditable(w) || s.replacements.some(e => e.originalInstanceId === w.instanceId)) return;
+      const index = s.playerIndex;
+      pauseWork();
+      s.activeTimer = null;
+      s.rest = null;
+      for (const b of Object.keys(s.blocks)) s.blocks[b] = s.blocks[b].filter(x => x !== w);
+      s.playerIndex = Math.max(0, Math.min(index, flatSequence(s).length - 1));
+      refreshPrediction(s);
+      persistAll();
+      render();
+    },
+    'add-close': closeAddExercise,
+    'add-search': () => {
+      state.addDialog.search = document.getElementById('add-search').value.slice(0, 100);
+      render();
+    },
+    'add-select': () => {
+      const o = manualOptions().find(x => x.ex.id === el.dataset.exercise);
+      if (!o) return;
+      const d = state.addDialog,
+        w = makeExtraPlan(o.ex, state.session, 1);
+      d.exerciseId = o.ex.id;
+      d.reps = String(w.targetReps || 10);
+      d.seconds = String(w.targetDurationSec || 30);
+      d.weight = w.suggestedWeightKg != null ? String(w.suggestedWeightKg) : '';
+      render();
+    },
+    'add-back': () => {
+      state.addDialog.exerciseId = null;
+      render();
+    },
+    'add-confirm': appendManual,
+    'edit-profile': () => {
+      state.profileEdit = true;
+      render();
+    },
+    'cancel-profile': () => {
+      state.profileEdit = false;
+      render();
+    },
+    'save-profile': saveProfile,
+    'save-ez': saveEZ
+  };
+  if (!actions[a]) return false;
+  actions[a]();
+  return true;
+}
+function bindV6Inputs() {
+  document.querySelectorAll('[data-add-field]').forEach(el => el.addEventListener('input', () => {
+    state.addDialog[el.dataset.addField] = el.value;
+  }));
+  document.querySelectorAll('[data-add-setup]').forEach(el => el.addEventListener('change', () => {
+    state.addDialog.setup[el.dataset.addSetup] = el.checked;
+  }));
+  document.querySelectorAll('[data-zone-setup]').forEach(el => el.addEventListener('change', () => {
+    if (storageConflict) return;
+    const {
+        zone,
+        zoneSetup: key,
+        where
+      } = el.dataset,
+      g = activeGymProfile();
+    g.verifiedSetup ||= {};
+    g.verifiedSetup[zone] ||= {};
+    if(zone==='deck'&&state.checkinDraft.setupCheckedDay?.deck!==new Date().toDateString()){
+      for(const field of ['deckSurface','motionStable','jumpClearance','operationalClear','motionControlled']){
+        for(const setup of [g.verifiedSetup.deck,state.checkinDraft.setupByZone?.deck,state.checkinDraft.setup])if(setup?.[field]===true)delete setup[field];
+      }
+    }
+    g.verifiedSetup[zone][key] = el.checked;
+    {
+      state.checkinDraft.setupCheckedDay ||= {};
+      state.checkinDraft.setupCheckedDay[zone] = new Date().toDateString();
+      state.checkinDraft.setupByZone ||= {};
+      state.checkinDraft.setupByZone[zone] ||= {};
+      state.checkinDraft.setupByZone[zone][key] = el.checked;
+    }
+    if (state.session?.dailyCheckIn.zone === zone) {
+      state.session.replacementConstraints ||= {};
+      const c = replacementConstraints(state.session);
+      state.session.replacementConstraints[zone] = {
+        ...c,
+        setup: {
+          ...resolvedSetup(state.session),
+          [key]: el.checked
+        },
+        setupContext:{zone,seaState:state.session.dailyCheckIn.seaState,day:new Date().toDateString()}
+      };
+    }
+    persistAll();
+  }));
+}
+function renderSet(we, ex, n) {
+  hydrateLoggedDraft(we, n);
+  return function (we, ex, n) {
+    const html = function (we, ex, n) {
+        const d = rowDraft(we, n),
+          log = we.actualSets.find(x => x.setNumber === n),
+          timed = !!we.targetDurationSec,
+          t = d.timer,
+          isCurrent = currentSet(we) === n && !we.skipped,
+          hasTimer = !log && isCurrent;
+        return `<details class="set-row ${log ? 'done' : ''} ${isCurrent ? 'current' : ''}" data-set="${n}" ${isCurrent?'open':''} ${isCurrent ? 'aria-current="step"' : ''}>
+ <summary class="set-row-head"><span class="set-row-title">Set ${n}</span><span class="set-row-status">${log?'✓ '+(timed?formatTime(log.actualDurationSec):log.actualReps+' reps'):isCurrent?'● Current set':'Planned · '+(timed?formatTime(we.targetDurationSec):we.targetReps+' reps')}</span></summary>
+ ${hasTimer ? `${!timed && ex.id !== 'SG-0061' ? '<details class="rep-stopwatch" ' + (t ? 'open' : '') + '><summary>Optional set stopwatch</summary>' : ''}<div class="timer-value mono" data-timer-value="${n}">${t ? timerDisplay(t) : timed ? formatTime(we.targetDurationSec * (ex.perSide ? 2 : 1)) : ex.id === 'SG-0061' ? formatTime(we.targetReps * 6) : '0:00'}</div><div class="timer-label" data-timer-label="${n}">${esc(timerText(t, ex))}</div><div class="btn-row" style="margin:10px 0"><button class="btn btn-secondary btn-sm" data-action="timer-toggle" data-n="${n}" ${log ? 'disabled' : ''}>${t?.running ? t.continuous ? 'Stop' : 'Pause' : t?.stage === 'ready' ? 'Repeat timer' : t ? 'Resume' : 'Start' + (ex.id === 'SG-0061' ? ' tempo' : '')}</button><button class="btn btn-ghost btn-sm" data-action="timer-reset" data-n="${n}" ${log ? 'disabled' : ''}>Reset timer</button>${timed && ex.perSide && t && t.side === 0 ? `<button class="btn btn-secondary btn-sm" data-action="timer-next-side" data-n="${n}">Next side</button>` : ''}</div>${!timed && ex.id !== 'SG-0061' ? '<p class="small">Start just before the set; Log confirms your reps. Untimed reps remain valid.</p></details>' : ''}` : ''}
+ ${log && timed ? `<div class="timer-value mono">${formatTime(log.actualDurationSec)}</div><div class="timer-label">Recorded actual work${ex.perSide ? log.sidesCompleted === 1 ? ' · only one side recorded' : ' · both sides total' : ''}</div>` : ''}
+ <div class="set-row-fields ${!usesWeightedEquipment(ex) && !(EXTRA_FIELDS[ex.id] || []).length ? 'single-field' : ''}"><div class="num-field">${timed ? actualTimeInput(we, ex, n, d) : `<label for="actual-${n}">Actual reps${ex.perSide ? ' · per side' : ' · total'}</label><input id="actual-${n}" type="number" inputmode="numeric" min="1" step="1" data-draft="reps" data-n="${n}" value="${esc(d.reps)}">`}</div>
+ ${usesWeightedEquipment(ex) ? `<div class="num-field"><label for="weight-${n}">Weight (${state.profile.units})${ex.equipmentRequired.includes('fixed_dumbbells') ? ' / dumbbell' : (ex.equipmentRequired.some(q => ['barbell', 'ez_curl_bar'].includes(q))||ex.catalog?.loadKind==='total') ? ' TOTAL' : ''}</label><input id="weight-${n}" type="number" inputmode="decimal" min="0" step="any" data-draft="weight" data-n="${n}" value="${esc(d.weight)}" placeholder="Actual load"></div>` : ''}
+ ${visibleExtras(ex).map(f => `<div class="num-field"><label for="extra-${n}-${f.key}">${f.label}</label><input type="number" placeholder="Optional" id="extra-${n}-${f.key}" min="0" step="${f.step}" data-extra="${f.key}" data-n="${n}" value="${esc(d.extras?.[f.key] ?? f.default ?? '')}"></div>`).join('')}
+ ${log ? '<p class="small" id="edit-status-' + n + '" role="status">Changes save automatically.</p>' : `<button class="set-log-btn" data-action="log-set" data-n="${n}">Log set ${n}</button>`}</div>
+ <div class="btn-row" style="margin-top:8px">${log ? `<button class="btn btn-ghost btn-sm" data-action="undo-set" data-n="${n}">Undo log</button>` : ''}${we.targetSets > 1 ? `<button class="btn btn-ghost btn-sm" data-action="remove-set" data-n="${n}">Remove set</button>` : ''}</div></details>`;
+      }(we, ex, n),
+      log = we.actualSets.find(x => x.setNumber === n);
+    return log ? `<details class="logged-set"><summary id="logged-summary-${n}">${esc(loggedSummary(log, ex))}</summary>${html}</details>` : html;
+  }(we, ex, n);
+}
+function safetyPhrase(keys) {
+  const labels = {
+    floorSpace: 'clear floor space',
+    standingSpace: 'clear standing space',
+    deckSurface: 'a clean, dry, non-slip surface',
+    jumpClearance: 'clearance around and above the rope',
+    motionStable: 'stable vessel motion',
+    operationalClear: 'an authorized area away from operations',
+    benchStable: 'a stable bench',
+    fixedSupport: 'the fixed support',
+    wallSupport: 'the fixed bulkhead',
+    overheadSpace: 'overhead clearance',
+    machineSecured: 'a secured machine',
+    motionControlled: 'controlled movement'
+  };
+  return keys.map(k => labels[k] || REPLACEMENT_SETUP[k]).join(', ');
+}
+function libraryConditionsHTML(mode) {
+  return `<details><summary>Conditions changed?</summary><div class="library-filters">${Object.entries(LABELS.seaState).map(([sea, label]) => `<button class="chip ${state.session.dailyCheckIn.seaState === sea ? 'active' : ''}" data-action="library-sea" data-sea="${sea}">${label}</button>`).join('')}</div><button class="btn btn-ghost btn-sm" data-action="library-recheck">Recheck current space</button></details>`;
+}
+function renderLibrary(mode) {
+  const s = state.session,
+    d = libraryState(mode),
+    rows = libraryVisible(mode),
+    option = d.selectedId ? libraryCandidates(mode).find(x => x.ex.id === d.selectedId) : null,
+    ex = option?.ex,
+    selected = !!d.selectedId,
+    source = mode === 'replace' ? replacementTarget(d) : null,
+    c = libraryContext(mode),
+    eq = zoneEquipment(replacementGym(s),c.zone).filter(id=>!(c.unavailableEquipment||[]).includes(id)),
+    groups = [...new Set(libraryCandidates(mode).map(x => x.ex.muscleGroup))];
+  return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="library-title"><div class="modal-card replacement-sheet exercise-library"><div class="inv-modal-head"><h2 id="library-title">${mode === 'replace' ? 'Replace' : 'Add'} Exercise</h2><button class="icon-btn" data-action="library-close" aria-label="Close exercise library">✕</button></div>${source ? '<p class="small">' + esc(source.ex.name) + ' · ' + source.we.actualSets.length + ' logged · ' + (source.we.targetSets - source.we.actualSets.length) + ' remaining</p>' : ''}${d.error ? '<p class="notice error" role="alert">' + esc(d.error) + '</p>' : ''}${selected ? ex ? `<h3>${esc(ex.name)}</h3>${mode==='add'?additionPositionHTML(d):''}${source && (!option.similarity || option.similarity.points < 65) ? '<p class="small">Different training purpose from ' + esc(source.ex.name) + '.</p>' : ''}<details class="player-details"><summary>How to do it</summary><p class="instruction">${esc(ex.technique)}</p></details>${option.hard.some(text=>/equipment|weights|weight|machine/i.test(text))?'<button class="btn btn-secondary btn-sm" data-action="library-equipment">Edit saved equipment</button>':''}${option.cautions?.length ? '<p class="safety-note">' + esc(option.cautions.join(' · ')) + '</p>' : ''}<p class="small">${esc(ex.breathing)} · ${ex.equipmentRequired.map(equipmentName).map(esc).join(' · ')}</p><div class="manual-fields"><div><label for="library-sets">Sets</label><input id="library-sets" type="number" min="1" max="20" inputmode="numeric" data-library-field="sets" value="${esc(d.sets)}" ${mode === 'replace' ? 'readonly aria-describedby="remaining-note"' : ''}>${mode === 'replace' ? '<p id="remaining-note" class="small">Remaining prescribed sets. Use Add Set afterward for extra work.</p>' : ''}</div><div><label for="library-target">${ex.defaultDurationSec ? 'Seconds ' + (ex.perSide ? 'per side' : 'per set') : 'Reps ' + (ex.perSide ? 'per side' : 'total')}</label><input id="library-target" type="number" min="1" max="${ex.defaultDurationSec ? 3600 : 1000}" inputmode="numeric" data-library-field="${ex.defaultDurationSec ? 'seconds' : 'reps'}" value="${esc(ex.defaultDurationSec ? d.seconds : d.reps)}"></div>${usesWeightedEquipment(ex) ? `<div><label for="library-weight">kg ${ex.equipmentRequired.includes('fixed_dumbbells') ? 'per dumbbell' : (ex.equipmentRequired.some(q => ['barbell', 'ez_curl_bar'].includes(q))||ex.catalog?.loadKind==='total') ? 'total' : 'stack'}</label><input id="library-weight" type="number" inputmode="decimal" min="0" max="2000" data-library-field="weight" value="${esc(d.weight)}"></div>` : ''}</div>${option.missing.length ? `<label class="setup-option"><input id="library-safety" type="checkbox">I confirm ${esc(safetyPhrase(option.missing))} now.</label>` : ''}<button class="btn btn-primary" data-action="library-use" ${option.hard.length?'disabled':''}>${d.editInstanceId ? 'Save changes' : mode === 'replace' ? 'Use replacement' : additionLabel(d)}</button><button class="btn btn-ghost" data-action="library-back">Back to exercises</button>` : '<p class="notice">This exercise is no longer available under current conditions.</p><button class="btn btn-ghost" data-action="library-back">Back to exercises</button>' : `<div class="library-search"><label for="library-search">Search exercises</label><div class="library-search-row"><input id="library-search" type="search" maxlength="100" placeholder="Name or exercise ID" value="${esc(d.search || '')}"><button class="btn btn-secondary btn-sm" data-action="library-search">Search</button></div></div><div class="library-tabs" role="tablist" aria-label="Browse exercises">${['best', 'muscles', 'equipment'].map(tab => `<button id="library-tab-${tab}" tabindex="${d.libraryTab===tab?0:-1}" class="chip ${d.libraryTab === tab ? 'active' : ''}" data-action="library-tab" data-tab="${tab}" role="tab" aria-selected="${d.libraryTab === tab}">${{
+    best: 'Best',
+    muscles: 'Muscles',
+    equipment: 'Equipment'
+  }[tab]}</button>`).join('')}</div>${d.libraryTab === 'muscles' || d.libraryTab === 'equipment' ? `<div class="library-filters"><button class="chip ${!d.libraryFilter ? 'active' : ''}" data-action="library-filter" data-filter="">All</button>${(d.libraryTab === 'muscles' ? groups.map(k => [k, k.replaceAll('_', ' ')]) : eq.map(k => [k, equipmentName(k)])).map(([key, name]) => `<button class="chip ${d.libraryFilter === key ? 'active' : ''}" data-action="library-filter" data-filter="${esc(key)}">${esc(name)}</button>`).join('')}</div>` : ''}<div class="library-results">${rows.slice(0, d.showAll ? rows.length : 20).map(({
+    ex,
+    hard
+  }) => `<button class="library-exercise-row" data-action="library-select" data-exercise="${ex.id}"><span><b>${esc(ex.name)}</b><span class="small">${ex.equipmentRequired.map(equipmentName).map(esc).join(' · ')}${hard?.length ? ' · Check suitability' : ''}</span></span><span class="library-chevron" aria-hidden="true">›</span></button>`).join('') || '<p class="notice">No available exercises match. Check your search or rest.</p>'}${rows.length > 20 && !d.showAll ? '<button class="btn btn-ghost" data-action="library-more">Show more exercises</button>' : ''}</div><details><summary>Selection context</summary><p class="small">All exercises are available for manual choice. Best ranks current inventory, conditions and recent work. Equipment outside your saved inventory is not verified.</p>${c.zone === 'deck' && !c.setup.deckSurface ? '<p class="small">Floor work needs a clean, dry, non-slip surface.</p>' : ''}${c.painToday || c.painReported || healthRestrictionPresent(s) ? '<p class="small">Pain or a health restriction: rest or skip; do not work through discomfort.</p>' : ''}</details>${mode === 'replace' ? '<div class="replacement-footer"><button class="btn btn-ghost btn-sm" data-action="replacement-close">Cancel</button><button class="btn btn-secondary btn-sm" data-action="replacement-rest">Rest 60s</button><button class="btn btn-ghost btn-sm" data-action="replacement-skip">Skip Exercise</button></div>' : ''}`}</div></div>`;
+}
+function additionLabel(d){const rows=flatSequence(state.session);const target=rows.find(x=>x.we.instanceId===(d.beforeInstanceId||d.afterInstanceId));return target?'Add '+(d.beforeInstanceId?'before ':'after ')+target.ex.name:'Add at end';}
+function additionPositionHTML(d){const rows=flatSequence(state.session);const value=d.beforeInstanceId?'before:'+d.beforeInstanceId:d.afterInstanceId?'after:'+d.afterInstanceId:'end';return `<label for="addition-position">Place in workout</label><select id="addition-position"><option value="end" ${value==='end'?'selected':''}>At end</option>${rows.map(x=>['before','after'].map(side=>`<option value="${side}:${esc(x.we.instanceId)}" ${value===side+':'+x.we.instanceId?'selected':''}>${side==='before'?'Before':'After'} ${esc(x.ex.name)}</option>`).join('')).join('')}</select>`;}
+function renderAddExercise() {
+  return renderLibrary('add');
+}
+function renderReplacementSheet() {
+  return renderLibrary('replace');
+}
+function bindV7Inputs() {
+ document.querySelectorAll('[data-action="library-tab"]').forEach(tab=>tab.addEventListener('keydown',event=>{
+  const tabs=['best','muscles','equipment'],index=tabs.indexOf(tab.dataset.tab);
+  const next=event.key==='Home'?0:event.key==='End'?2:['ArrowRight','ArrowDown'].includes(event.key)?(index+1)%3:['ArrowLeft','ArrowUp'].includes(event.key)?(index+2)%3:null;
+  if(next===null)return;event.preventDefault();handleV7Action('library-tab',{dataset:{tab:tabs[next]}});document.getElementById('library-tab-'+tabs[next])?.focus?.({preventScroll:true});
+ }));
+ document.getElementById('addition-position')?.addEventListener('change',e=>{const d=state.addDialog;if(!d)return;delete d.beforeInstanceId;delete d.afterInstanceId;const [side,id]=e.target.value.split(':');if(side==='before')d.beforeInstanceId=id;if(side==='after')d.afterInstanceId=id;d.atEnd=side==='end';render();});
+  document.querySelectorAll('[data-library-field]').forEach(el => el.addEventListener('input', () => {
+    libraryState(libraryMode())[el.dataset.libraryField] = el.value;
+  }));
+  document.getElementById('library-search')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      libraryState(libraryMode()).search = e.target.value;
+      render();
+    }
+  });
+}
+function handleV7Action(a, el) {
+  if (a === 'library-sea' || a === 'library-recheck') {
+    const s = state.session,
+      z = s.dailyCheckIn.zone,
+      d = libraryState(libraryMode()),
+      old = s.dailyCheckIn.seaState;
+    s.replacementConstraints ||= {};
+    const prior = replacementConstraints(s, z),
+      setup = {
+        ...resolvedSetup(s, z)
+      };
+    if (a === 'library-sea') {
+      if (!Object.hasOwn(LABELS.seaState, el.dataset.sea)) return true;
+      s.dailyCheckIn.seaState = el.dataset.sea;
+      d.seaState = el.dataset.sea;
+      if (old !== d.seaState) {
+        setup.motionStable = false;
+        setup.motionControlled = false;
+        if (z === 'deck') setup.deckSurface = false;
+      }
+    } else for (const k of Object.keys(setup)) setup[k] = false;
+    s.replacementConstraints[z] = {
+      ...prior,
+      setup,
+      setupContext: {
+        zone: z,
+        seaState: s.dailyCheckIn.seaState,
+        day: new Date().toDateString()
+      }
+    };
+    d.setup = {
+      ...setup
+    };
+    d.selectedId = null;
+    persistAll();
+    render();
+    return true;
+  }
+  return function (a, el) {
+    if (a === 'order-earlier' || a === 'order-later') {
+      reorderCurrent(a === 'order-earlier' ? -1 : 1);
+      return true;
+    }
+    if (!a.startsWith('library-')) return false;
+    const mode = libraryMode(),
+      d = libraryState(mode);
+    if (!d) return true;
+    if (a === 'library-close') {
+      if (mode === 'replace') closeReplacement();else closeAddExercise();
+      return true;
+    }
+    if(a==='library-equipment'){const zone=state.session.dailyCheckIn.zone;state.activeGymId=state.session.gymProfileSnapshot.id;if(mode==='replace')closeReplacement();else closeAddExercise();state.inventoryZone=zone;go('gymProfile');return true;}
+    if (a === 'library-tab') {
+      d.search = document.getElementById('library-search')?.value || d.search || '';
+      d.libraryTab = el.dataset.tab;
+      d.libraryFilter = '';
+      d.showAll = false;
+    } else if (a === 'library-filter') d.libraryFilter = el.dataset.filter;else if (a === 'library-search') {
+      d.search = document.getElementById('library-search').value;
+      d.showAll = false;
+    } else if (a === 'library-more') d.showAll = true;else if (a === 'library-back') {
+      d.selectedId = null;
+      d.exerciseId = null;
+      d.error = '';
+    } else if (a === 'library-select') {
+      selectLibraryExercise(mode, el.dataset.exercise);
+      return true;
+    } else if (a === 'library-use') {
+      useLibrarySelection();
+      return true;
+    }
+    render();
+    return true;
+  }(a, el);
+}
+function unavailableSearchHTML(mode) {
+  const d = libraryState(mode),
+    query = (d.search || '').trim().toLowerCase();
+  if (!query || d.selectedId) return '';
+  const c = libraryContext(mode),
+    g = replacementGym(),
+    eq = zoneEquipment(g, c.zone).filter(q => !c.unavailableEquipment.includes(q)),
+    visible = new Set(libraryCandidates(mode).map(x => x.ex.id)),
+    groups = new Map();
+  for (const ex of EXERCISES) {
+    if (!(ex.name + ' ' + ex.id).toLowerCase().includes(query) || visible.has(ex.id)) continue;
+    let why = 'Not suitable for the current conditions.';
+    if (c.painToday || c.painReported || healthRestrictionPresent(state.session)) why = 'Rest is recommended after reported pain or a health restriction.';else if (ex.id === 'SG-0247' && ['cabin', 'bridge'].includes(c.zone)) why = 'Jump Rope is not suitable in ' + ZONES[c.zone] + '.';else if (ex.equipmentRequired.some(q => !eq.includes(q))) why = 'Required equipment is not enabled for ' + ZONES[c.zone] + '.';else if (!exerciseAllowed(ex, g, c, true)) why = 'This movement is not suitable for the current sea state or location.';else if (ex.generationDisabled) why = 'Choose a confirmed machine type in Equipment.';
+    if (!groups.has(why)) groups.set(why, []);
+    groups.get(why).push(ex.name);
+  }
+  return [...groups].slice(0, 3).map(([why, names]) => '<p class="small">' + esc(names.slice(0, 2).join(' / ')) + ': ' + esc(why) + '</p>').join('');
+}
+function bindData() {
+  document.querySelector('[data-action="export-json"]')?.addEventListener('click', exportJSON);
+  document.querySelector('[data-action="import-json"]')?.addEventListener('click', () => document.getElementById('import-file').click());
+  document.getElementById('import-file')?.addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 5 * 1024 * 1024) throw Error('JSON file is larger than 5 MB.');
+      const raw = JSON.parse(await file.text());
+      const data = validateImport(raw);
+      const reviewedHead = localStorage.getItem(CURRENT_KEY);
+      if (!confirm(importReviewText(data))) return;
+      importBackup(raw, data, reviewedHead);
+      settleTimers();
+      render();
+    } catch (error) {
+      state.notice = 'Import failed: ' + error.message;
+      render();
+    }
+  });
+}
+function environmentNote(c) {
+  return c.zone === 'deck' ? '<p class="small">Deck at sea: clear authorized route, dry footing and stable motion. Stop if conditions change. Use ship stairs and rails only when available; mooring lines stay stowed.</p>' : c.zone === 'cabin' ? '<p class="small">Cabin: about 2.5 m headroom, limited space and neighbours. Quiet, low-impact movements come first.</p>' : '';
+}
+function goalPlanNote(s){
+ if(s.workoutMode==='cabin_core')return 'Short core session. Current conditions and readiness take priority.';
+ if(s.dailyCheckIn.energy==='low'||s.recovery?.level!=='standard')return 'Reduced effort today. Current readiness and conditions take priority over your usual goal.';
+ return ({strength:'Strength focus: repeat your working level, with more recovery between working sets.',weight_loss:'Conditioning focus: suitable dynamic movements and denser pacing. Extend rest whenever needed.',general_fitness:'General fitness: a balance of strength, movement and conditioning.'})[s.profileSnapshot.goal]||'';
+}
+function renderWorkoutOverview(s){
+ state.planOpen=true;
+ return `<div class="session-bar"><div><span class="mono" id="session-time">${formatTime(sessionSeconds(s))}</span> · ${s.clock.runningSince==null?'Paused':'Session time'}<div class="small" id="plan-estimate">${planEstimateText(s)}</div></div><button class="btn btn-ghost btn-sm" data-action="pause-session">${s.clock.runningSince==null?'Resume':'Pause'}</button><button class="icon-btn" data-action="exit-player" aria-label="Save and leave workout">✕</button></div>${s.notice?'<div class="notice" role="status">'+esc(s.notice)+'</div>':''}<p class="small">${esc(goalPlanNote(s))}</p>${workoutPlanHTML(s)}${flatSequence(s).some(x=>needsWork(x.we))?'<button class="btn btn-primary" data-action="plan-return">Continue active exercise</button>':'<div class="notice" role="status">All planned exercises completed. Add an exercise, review the plan, or finish when ready.</div>'}<button class="btn btn-ghost" data-action="finish-session">End & review workout</button>`;
+}
+function workoutPlanHTML(s) {
+ const rows=flatSequence(s);
+ return `<details class="card workout-plan" ${state.planOpen||state.planEditing?'open':''}><summary>Workout Plan · ${rows.length} exercises</summary><p class="small">Drag a handle to reorder. Tap an exercise to open it.</p>${s.rest?'<div class="notice">Rest <span id="rest-time">'+formatTime(Math.ceil(remaining(s.rest)/1000))+'</span><button class="btn btn-ghost btn-sm" data-action="plan-close">Back to rest</button></div>':''}<div class="plan-list">${rows.map(({we,ex},i)=>`<div class="plan-entry" data-plan-id="${esc(we.instanceId)}"><button class="drag-handle" aria-label="Drag ${esc(ex.name)} to reorder" data-drag-id="${esc(we.instanceId)}">⠿</button><button class="plan-open" data-action="plan-go" data-instance="${esc(we.instanceId)}"><b>${esc(ex.name)}</b><span>${we.targetSets} × ${we.targetDurationSec?formatTime(we.targetDurationSec):we.targetReps+' reps'}${ex.perSide?' / side':''}${we.suggestedWeightKg!=null?' · '+we.suggestedWeightKg+' kg':''}</span><small>${we.actualSets.length}/${we.targetSets} logged · ${statusOf(we)}</small></button><div class="plan-inline-actions"><button class="btn btn-ghost btn-sm" data-action="plan-replace" data-instance="${esc(we.instanceId)}" ${!needsWork(we)?'disabled':''}>Replace</button><button class="btn btn-danger btn-sm" data-action="plan-remove" data-instance="${esc(we.instanceId)}" ${!needsWork(we)?'disabled':''}>Remove remaining</button></div></div><button class="insert-line" data-action="plan-insert-after" data-instance="${esc(we.instanceId)}" aria-label="Add after ${esc(ex.name)}">＋</button>`).join('')}</div><button class="btn btn-secondary" data-action="plan-add-end">＋ Add at end</button><button class="btn btn-ghost btn-sm" data-action="plan-return">Return to active exercise</button></details>`;
+}
+function bindPlanDrag(){
+ document.querySelectorAll('[data-drag-id]').forEach(handle=>{
+  let id=null,y=0;
+  handle.addEventListener('pointerdown',e=>{if(e.button!=null&&e.button!==0)return;id=handle.dataset.dragId;y=e.clientY;handle.setPointerCapture?.(e.pointerId);handle.classList.add('dragging');});
+  handle.addEventListener('pointermove',e=>{if(!id)return;e.preventDefault();y=e.clientY;const target=document.elementFromPoint?.(e.clientX,y)?.closest('[data-plan-id]');document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));target?.classList.add('drop-target');});
+  handle.addEventListener('pointerup',e=>{if(!id)return;const target=document.elementFromPoint?.(e.clientX,e.clientY)?.closest('[data-plan-id]');const moving=id;id=null;handle.classList.remove('dragging');document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));if(target){const at=flatSequence(state.session).findIndex(x=>x.we.instanceId===target.dataset.planId);if(at>=0)editWorkoutPlan(moving,'move',at);}});
+  handle.addEventListener('pointercancel',()=>{id=null;handle.classList.remove('dragging');document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));});
+ });
+}
+function handlePlanAction(a, el) {
+  if (!a.startsWith('plan-')) return false;
+  if(a==='plan-overview'){state.playerView='plan';state.planOpen=true;if(state.session?.rest)state.planEditing=true;render();return true;}
+  if(a==='plan-add-end'){openAddExercise();if(state.addDialog){delete state.addDialog.beforeInstanceId;delete state.addDialog.afterInstanceId;state.addDialog.keepCurrentId=currentPlayerItem()?.we.instanceId;state.addDialog.atEnd=true;render();}return true;}
+  if(a==='plan-return'){const s=state.session;if(s){const id=s.activeTimer?flatSequence(s)[s.activeTimer.exerciseIndex]?.we.instanceId:s.rest?.nextIndex!=null?flatSequence(s)[s.rest.nextIndex]?.we.instanceId:state.planReturnId||currentPlayerItem()?.we.instanceId;const rows=flatSequence(s);const at=rows.findIndex(x=>x.we.instanceId===id);const target=at>=0&&needsWork(rows[at].we)?at:rows.findIndex(x=>needsWork(x.we));if(target>=0)s.playerIndex=target;state.playerView='exercise';state.planEditing=false;delete state.planReturnId;persistAll();render()}return true;}
+  if (a === 'plan-edit' || a === 'plan-close') {
+    state.planEditing = a === 'plan-edit';
+    state.playerView=a==='plan-edit'?'plan':'exercise';
+    state.planOpen = state.planEditing;
+    render();
+    return true;
+  }
+  const s = state.session,
+    id = el.dataset.instance,
+    item = flatSequence(s).find(x => x.we.instanceId === id);
+  if (!item || s.endedAt || storageConflict) return true;
+  state.planOpen = true;
+  if (a === 'plan-remove') editWorkoutPlan(id, a.slice(5));else if (a === 'plan-go'){state.planReturnId||=currentPlayerItem()?.we.instanceId;s.playerIndex=flatSequence(s).findIndex(x=>x.we.instanceId===id);state.playerView='exercise';state.planOpen=false;state.planEditing=false;persistAll();render();}else if (a === 'plan-insert'||a==='plan-insert-after') {
+    openAddExercise();
+    if (state.addDialog) {
+      if(a==='plan-insert-after'){state.addDialog.afterInstanceId=id;delete state.addDialog.beforeInstanceId}else{state.addDialog.beforeInstanceId=id;delete state.addDialog.afterInstanceId}
+      state.addDialog.keepCurrentId = currentPlayerItem()?.we.instanceId;
+      render();
+    }
+  } else if (a === 'plan-replace' && needsWork(item.we)) {
+    openReplacement(id);
+    if (state.replacementDialog) {
+      state.replacementDialog.instanceId = id;
+      state.replacementDialog.selectedId = null;
+      render();
+    }
+  }
+  return true;
+}
+function renderProfileReadOnly() {
+  const p = state.profile;
+  return `<h2>Profile</h2><button class="btn btn-primary" data-action="edit-profile">Edit Profile</button><button class="btn btn-secondary btn-sm" data-action="sound-toggle">Sound countdown: ${soundEnabled ? 'ON 🔊' : 'OFF 🔇'}</button><div class="card">${['role', 'activityLevel', 'fitnessLevel', 'goal'].map(k => `<div class="list-row"><div class="lr-label">${esc({
+    role: 'Role',
+    activityLevel: 'Typical workday',
+    fitnessLevel: 'Fitness',
+    goal: 'Goal'
+  }[k])}</div><div class="lr-value">${esc(k === 'role' && p.role === 'Other' && p.customRole ? p.customRole : LABELS[k][p[k]])}</div></div>`).join('')}<div class="list-row"><div class="lr-label">Preferred duration</div><div class="lr-value">${p.preferredDuration} min</div></div><div class="list-row"><div class="lr-label">Units</div><div class="lr-value">${p.units}</div></div></div><button class="btn btn-secondary" data-action="nav" data-route="gymProfile">Edit Equipment & Known Weights</button>${dataControls()}<details><summary>Timer help</summary><p class="small">Mobile browsers may mute sound while locked. On return timers recalculate deadlines. Save &amp; Leave pauses your workout; Log records only work you confirm.</p></details><div class="section-title">Local storage</div><p class="small">${esc(storageContextText())} Data stays in this browser on this site. To move from a local HTML file or another device: Export JSON there, then Import JSON here. Keep using the same site address.</p><button class="btn btn-danger" data-action="reset-app">Reset All Data</button>`;
+}
+
+export { esc, formatTime, shortLabel, topbar, bottomNav, renderOnboarding, chip, bindOnboarding, go, render, choiceField, checkinCompactField, renderCheckin, renderGymProfile, renderPlayer, renderExerciseDetail, renderSummary, renderHistory, dataControls, EQUIPMENT_UI, _initializeUi45, INVENTORY_GROUPS, _initializeUi46, INVENTORY_PRESETS, _initializeUi47, parseWeightText, parsePlateText, serializePlateText, compactList, compactPlates, ensureWeightDraft, editorTitle, openInventoryEditor, closeInventoryEditor, toggleInventoryChoice, stepPlate, addCustomInventoryWeight, applyInventoryEditor, equipmentCard, renderInventoryEditor, equipmentName, retiredSetHTML, bindReplacementEvents, weightsDraft, captureWeights, saveWeights, bindEvents, componentRows, recommendationHTML, durationFeedbackHTML, planEstimateText, storageRecoveryHTML, renderStorageConflict, lastResultHTML, offerUnknownWeight, weightConfirmationHTML, confirmLoggedWeight, coreCoverageHTML, handleV5Action, bindV5Inputs, visibleExtras, loggedSummary, partialHTML, replacementAuditHTML, historyRows, setupEditor, ezInventoryHTML, saveEZ, renderProfile, saveProfile, renderRestModal, handleV6Action, bindV6Inputs, renderSet, safetyPhrase, libraryConditionsHTML, renderLibrary, renderAddExercise, renderReplacementSheet, bindV7Inputs, handleV7Action, unavailableSearchHTML, bindData, environmentNote, workoutPlanHTML, handlePlanAction, renderProfileReadOnly };

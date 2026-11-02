@@ -1,0 +1,2436 @@
+{
+  "release": "639b98bfbee041ff",
+  "sourceRows": 347,
+  "totalRuntime": 396,
+  "rows": [
+    {
+      "sourceId": "SG-0001",
+      "sourceName": "Bodyweight Squat",
+      "runtimeId": "SG-0001",
+      "runtimeName": "Bodyweight Squat",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0002",
+      "sourceName": "Supported Squat",
+      "runtimeId": "SG-0002",
+      "runtimeName": "Supported Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0003",
+      "sourceName": "Box / Bench Squat",
+      "runtimeId": "SG-0003",
+      "runtimeName": "Box / Bench Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0004",
+      "sourceName": "Wall Sit",
+      "runtimeId": "SG-0004",
+      "runtimeName": "Wall Sit",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0005",
+      "sourceName": "Tempo Squat",
+      "runtimeId": "SG-0005",
+      "runtimeName": "Tempo Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0006",
+      "sourceName": "Pause Squat",
+      "runtimeId": "SG-0006",
+      "runtimeName": "Pause Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0007",
+      "sourceName": "Wide-Stance / Sumo Squat",
+      "runtimeId": "SG-0007",
+      "runtimeName": "Wide-Stance / Sumo Squat",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0008",
+      "sourceName": "Squat to Calf Raise",
+      "runtimeId": "SG-0008",
+      "runtimeName": "Squat to Calf Raise",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0009",
+      "sourceName": "Mini-Band Squat",
+      "runtimeId": "SG-0009",
+      "runtimeName": "Mini-Band Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0010",
+      "sourceName": "Goblet Squat",
+      "runtimeId": "SG-0010",
+      "runtimeName": "Goblet Squat",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0011",
+      "sourceName": "Dumbbell Front Squat",
+      "runtimeId": "SG-0011",
+      "runtimeName": "Dumbbell Front Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0012",
+      "sourceName": "Dumbbell Sumo Squat",
+      "runtimeId": "SG-0012",
+      "runtimeName": "Dumbbell Sumo Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0013",
+      "sourceName": "Barbell Back Squat",
+      "runtimeId": "SG-0013",
+      "runtimeName": "Barbell Back Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0014",
+      "sourceName": "Barbell Front Squat",
+      "runtimeId": "SG-0014",
+      "runtimeName": "Barbell Front Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0015",
+      "sourceName": "Split Squat",
+      "runtimeId": "SG-0015",
+      "runtimeName": "Split Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0016",
+      "sourceName": "Supported Split Squat",
+      "runtimeId": "SG-0016",
+      "runtimeName": "Supported Split Squat",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0017",
+      "sourceName": "Split Squat Isometric Hold",
+      "runtimeId": "SG-0017",
+      "runtimeName": "Split Squat Isometric Hold",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0018",
+      "sourceName": "Reverse Lunge",
+      "runtimeId": "SG-0018",
+      "runtimeName": "Reverse Lunge",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0019",
+      "sourceName": "Supported Reverse Lunge",
+      "runtimeId": "SG-0019",
+      "runtimeName": "Supported Reverse Lunge",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0020",
+      "sourceName": "Forward Lunge",
+      "runtimeId": "SG-0020",
+      "runtimeName": "Forward Lunge",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0021",
+      "sourceName": "Lateral Lunge",
+      "runtimeId": "SG-0021",
+      "runtimeName": "Lateral Lunge",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0022",
+      "sourceName": "Supported Lateral Lunge",
+      "runtimeId": "SG-0022",
+      "runtimeName": "Supported Lateral Lunge",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0023",
+      "sourceName": "Curtsy / Drop Lunge",
+      "runtimeId": "SG-0023",
+      "runtimeName": "Curtsy / Drop Lunge",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0024",
+      "sourceName": "Low Step-Up",
+      "runtimeId": "SG-0024",
+      "runtimeName": "Low Step-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0025",
+      "sourceName": "Supported Step-Up",
+      "runtimeId": "SG-0025",
+      "runtimeName": "Supported Step-Up",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0026",
+      "sourceName": "Step-Down",
+      "runtimeId": "SG-0026",
+      "runtimeName": "Step-Down",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0027",
+      "sourceName": "Sit-to-Stand",
+      "runtimeId": "SG-0027",
+      "runtimeName": "Sit-to-Stand",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0028",
+      "sourceName": "Single-Leg Sit-to-Stand to Bench",
+      "runtimeId": "SG-0028",
+      "runtimeName": "Single-Leg Sit-to-Stand to Bench",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0029",
+      "sourceName": "Assisted Pistol Squat to Bench",
+      "runtimeId": "SG-0029",
+      "runtimeName": "Assisted Pistol Squat to Bench",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0030",
+      "sourceName": "Bodyweight Hip Hinge",
+      "runtimeId": "SG-0030",
+      "runtimeName": "Bodyweight Hip Hinge",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0031",
+      "sourceName": "Dumbbell Romanian Deadlift",
+      "runtimeId": "SG-0031",
+      "runtimeName": "Dumbbell Romanian Deadlift",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0032",
+      "sourceName": "Single-Dumbbell Romanian Deadlift",
+      "runtimeId": "SG-0032",
+      "runtimeName": "Single-Dumbbell Romanian Deadlift",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0033",
+      "sourceName": "Barbell Romanian Deadlift",
+      "runtimeId": "SG-0033",
+      "runtimeName": "Barbell Romanian Deadlift",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0034",
+      "sourceName": "Conventional Deadlift",
+      "runtimeId": "SG-0034",
+      "runtimeName": "Conventional Deadlift",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0035",
+      "sourceName": "Trap-Bar Deadlift",
+      "runtimeId": "SG-0035",
+      "runtimeName": "Trap-Bar Deadlift",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0036",
+      "sourceName": "Supported Single-Leg RDL",
+      "runtimeId": "SG-0036",
+      "runtimeName": "Supported Single-Leg RDL",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0037",
+      "sourceName": "Single-Leg RDL",
+      "runtimeId": "SG-0037",
+      "runtimeName": "Single-Leg RDL",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0038",
+      "sourceName": "Glute Bridge",
+      "runtimeId": "SG-0038",
+      "runtimeName": "Glute Bridge",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0039",
+      "sourceName": "Glute Bridge Isometric Hold",
+      "runtimeId": "SG-0039",
+      "runtimeName": "Glute Bridge Isometric Hold",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0040",
+      "sourceName": "Single-Leg Glute Bridge",
+      "runtimeId": "SG-0040",
+      "runtimeName": "Single-Leg Glute Bridge",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0041",
+      "sourceName": "Bridge March",
+      "runtimeId": "SG-0041",
+      "runtimeName": "Bridge March",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0042",
+      "sourceName": "Frog Pump",
+      "runtimeId": "SG-0042",
+      "runtimeName": "Frog Pump",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0043",
+      "sourceName": "Bench Hip Thrust",
+      "runtimeId": "SG-0043",
+      "runtimeName": "Bench Hip Thrust",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0044",
+      "sourceName": "Dumbbell Hip Thrust",
+      "runtimeId": "SG-0044",
+      "runtimeName": "Dumbbell Hip Thrust",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0045",
+      "sourceName": "Donkey Kick",
+      "runtimeId": "SG-0045",
+      "runtimeName": "Donkey Kick",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0046",
+      "sourceName": "Fire Hydrant",
+      "runtimeId": "SG-0046",
+      "runtimeName": "Fire Hydrant",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0047",
+      "sourceName": "Side-Lying Hip Abduction",
+      "runtimeId": "SG-0047",
+      "runtimeName": "Side-Lying Hip Abduction",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0048",
+      "sourceName": "Clamshell",
+      "runtimeId": "SG-0048",
+      "runtimeName": "Clamshell",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0049",
+      "sourceName": "Standing Hip Abduction \u2013 Supported",
+      "runtimeId": "SG-0049",
+      "runtimeName": "Standing Hip Abduction \u2013 Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0050",
+      "sourceName": "Mini-Band Lateral Walk",
+      "runtimeId": "SG-0050",
+      "runtimeName": "Mini-Band Lateral Walk",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0051",
+      "sourceName": "Mini-Band Monster Walk",
+      "runtimeId": "SG-0051",
+      "runtimeName": "Mini-Band Monster Walk",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0052",
+      "sourceName": "Standing Calf Raise",
+      "runtimeId": "SG-0052",
+      "runtimeName": "Standing Calf Raise",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0053",
+      "sourceName": "Supported Single-Leg Calf Raise",
+      "runtimeId": "SG-0053",
+      "runtimeName": "Supported Single-Leg Calf Raise",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0054",
+      "sourceName": "Seated Calf Raise",
+      "runtimeId": "SG-0054",
+      "runtimeName": "Seated Calf Raise",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0055",
+      "sourceName": "Wall Tibialis Raise",
+      "runtimeId": "SG-0055",
+      "runtimeName": "Wall Tibialis Raise",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0056",
+      "sourceName": "Band Ankle Dorsiflexion",
+      "runtimeId": "SG-0056",
+      "runtimeName": "Band Ankle Dorsiflexion",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0057",
+      "sourceName": "Wall Push-Up",
+      "runtimeId": "SG-0057",
+      "runtimeName": "Wall Push-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0058",
+      "sourceName": "Incline Push-Up",
+      "runtimeId": "SG-0058",
+      "runtimeName": "Incline Push-Up",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0059",
+      "sourceName": "Knee Push-Up",
+      "runtimeId": "SG-0059",
+      "runtimeName": "Knee Push-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0060",
+      "sourceName": "Standard Push-Up",
+      "runtimeId": "SG-0060",
+      "runtimeName": "Standard Push-Up",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0061",
+      "sourceName": "Tempo Push-Up",
+      "runtimeId": "SG-0061",
+      "runtimeName": "Tempo Push-Up",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0062",
+      "sourceName": "Pause Push-Up",
+      "runtimeId": "SG-0062",
+      "runtimeName": "Pause Push-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0063",
+      "sourceName": "Wide Push-Up",
+      "runtimeId": "SG-0063",
+      "runtimeName": "Wide Push-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0064",
+      "sourceName": "Close-Grip Push-Up",
+      "runtimeId": "SG-0064",
+      "runtimeName": "Close-Grip Push-Up",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0065",
+      "sourceName": "Diamond Push-Up",
+      "runtimeId": "SG-0065",
+      "runtimeName": "Diamond Push-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0066",
+      "sourceName": "Staggered Push-Up",
+      "runtimeId": "SG-0066",
+      "runtimeName": "Staggered Push-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0067",
+      "sourceName": "Hand-Release Push-Up",
+      "runtimeId": "SG-0067",
+      "runtimeName": "Hand-Release Push-Up",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0068",
+      "sourceName": "Decline Push-Up",
+      "runtimeId": "SG-0068",
+      "runtimeName": "Decline Push-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0069",
+      "sourceName": "Pike Push-Up",
+      "runtimeId": "SG-0069",
+      "runtimeName": "Pike Push-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0070",
+      "sourceName": "Scapular Push-Up",
+      "runtimeId": "SG-0070",
+      "runtimeName": "Scapular Push-Up",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0071",
+      "sourceName": "Bench/Chair Triceps Dip",
+      "runtimeId": "SG-0071",
+      "runtimeName": "Bench/Chair Triceps Dip",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0072",
+      "sourceName": "Parallel-Bar Dip",
+      "runtimeId": "SG-0072",
+      "runtimeName": "Parallel-Bar Dip",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0073",
+      "sourceName": "Dumbbell Floor Press",
+      "runtimeId": "SG-0073",
+      "runtimeName": "Dumbbell Floor Press",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0074",
+      "sourceName": "Single-Arm Dumbbell Floor Press",
+      "runtimeId": "SG-0074",
+      "runtimeName": "Single-Arm Dumbbell Floor Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0075",
+      "sourceName": "Dumbbell Bench Press",
+      "runtimeId": "SG-0075",
+      "runtimeName": "Dumbbell Bench Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0076",
+      "sourceName": "Neutral-Grip Dumbbell Bench Press",
+      "runtimeId": "SG-0076",
+      "runtimeName": "Neutral-Grip Dumbbell Bench Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0077",
+      "sourceName": "Incline Dumbbell Press",
+      "runtimeId": "SG-0077",
+      "runtimeName": "Incline Dumbbell Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0078",
+      "sourceName": "Dumbbell Squeeze Press",
+      "runtimeId": "SG-0078",
+      "runtimeName": "Dumbbell Squeeze Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0079",
+      "sourceName": "Alternating Dumbbell Bench Press",
+      "runtimeId": "SG-0079",
+      "runtimeName": "Alternating Dumbbell Bench Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0080",
+      "sourceName": "Barbell Bench Press",
+      "runtimeId": "SG-0080",
+      "runtimeName": "Barbell Bench Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0081",
+      "sourceName": "Incline Barbell Bench Press",
+      "runtimeId": "SG-0081",
+      "runtimeName": "Incline Barbell Bench Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0082",
+      "sourceName": "Machine Chest Press",
+      "runtimeId": "SG-0082",
+      "runtimeName": "Machine Chest Press",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0083",
+      "sourceName": "Pec Deck / Machine Fly",
+      "runtimeId": "SG-0083",
+      "runtimeName": "Pec Deck / Machine Fly",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0084",
+      "sourceName": "Cable Chest Press \u2013 Standing",
+      "runtimeId": "SG-0084",
+      "runtimeName": "Cable Chest Press \u2013 Standing",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0085",
+      "sourceName": "Cable Chest Press \u2013 Half-Kneeling",
+      "runtimeId": "SG-0085",
+      "runtimeName": "Cable Chest Press \u2013 Half-Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0086",
+      "sourceName": "Cable Fly \u2013 Standing",
+      "runtimeId": "SG-0086",
+      "runtimeName": "Cable Fly \u2013 Standing",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0087",
+      "sourceName": "Band Chest Press \u2013 Standing",
+      "runtimeId": "SG-0087",
+      "runtimeName": "Band Chest Press \u2013 Standing",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0088",
+      "sourceName": "Band Chest Press \u2013 Half-Kneeling",
+      "runtimeId": "SG-0088",
+      "runtimeName": "Band Chest Press \u2013 Half-Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0089",
+      "sourceName": "Band Chest Press \u2013 Supine",
+      "runtimeId": "SG-0089",
+      "runtimeName": "Band Chest Press \u2013 Supine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0090",
+      "sourceName": "Band Fly",
+      "runtimeId": "SG-0090",
+      "runtimeName": "Band Fly",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0091",
+      "sourceName": "Seated Dumbbell Shoulder Press",
+      "runtimeId": "SG-0091",
+      "runtimeName": "Seated Dumbbell Shoulder Press",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0092",
+      "sourceName": "Seated Neutral-Grip Dumbbell Press",
+      "runtimeId": "SG-0092",
+      "runtimeName": "Seated Neutral-Grip Dumbbell Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0093",
+      "sourceName": "Standing Dumbbell Shoulder Press",
+      "runtimeId": "SG-0093",
+      "runtimeName": "Standing Dumbbell Shoulder Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0094",
+      "sourceName": "Arnold Press \u2013 Seated",
+      "runtimeId": "SG-0094",
+      "runtimeName": "Arnold Press \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0095",
+      "sourceName": "Machine Shoulder Press",
+      "runtimeId": "SG-0095",
+      "runtimeName": "Machine Shoulder Press",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0096",
+      "sourceName": "Band Overhead Press \u2013 Half-Kneeling",
+      "runtimeId": "SG-0096",
+      "runtimeName": "Band Overhead Press \u2013 Half-Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0097",
+      "sourceName": "Band Overhead Press \u2013 Seated",
+      "runtimeId": "SG-0097",
+      "runtimeName": "Band Overhead Press \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0098",
+      "sourceName": "Dumbbell Lateral Raise \u2013 Seated",
+      "runtimeId": "SG-0098",
+      "runtimeName": "Dumbbell Lateral Raise \u2013 Seated",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0099",
+      "sourceName": "Dumbbell Lateral Raise \u2013 Standing",
+      "runtimeId": "SG-0099",
+      "runtimeName": "Dumbbell Lateral Raise \u2013 Standing",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0100",
+      "sourceName": "Dumbbell Front Raise \u2013 Seated",
+      "runtimeId": "SG-0100",
+      "runtimeName": "Dumbbell Front Raise \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0101",
+      "sourceName": "Dumbbell Reverse Fly \u2013 Chest-Supported",
+      "runtimeId": "SG-0101",
+      "runtimeName": "Dumbbell Reverse Fly \u2013 Chest-Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0102",
+      "sourceName": "Dumbbell Bent-Over Reverse Fly",
+      "runtimeId": "SG-0102",
+      "runtimeName": "Dumbbell Bent-Over Reverse Fly",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0103",
+      "sourceName": "Band Pull-Apart",
+      "runtimeId": "SG-0103",
+      "runtimeName": "Band Pull-Apart",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0104",
+      "sourceName": "Band Face Pull",
+      "runtimeId": "SG-0104",
+      "runtimeName": "Band Face Pull",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0105",
+      "sourceName": "Cable Face Pull",
+      "runtimeId": "SG-0105",
+      "runtimeName": "Cable Face Pull",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0106",
+      "sourceName": "Band External Rotation \u2013 Elbows by Sides",
+      "runtimeId": "SG-0106",
+      "runtimeName": "Band External Rotation \u2013 Elbows by Sides",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0107",
+      "sourceName": "Cable External Rotation",
+      "runtimeId": "SG-0107",
+      "runtimeName": "Cable External Rotation",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0108",
+      "sourceName": "Wall Slide",
+      "runtimeId": "SG-0108",
+      "runtimeName": "Wall Slide",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0109",
+      "sourceName": "Inverted Row / Australian Row",
+      "runtimeId": "SG-0109",
+      "runtimeName": "Inverted Row / Australian Row",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0110",
+      "sourceName": "Feet-Elevated Inverted Row",
+      "runtimeId": "SG-0110",
+      "runtimeName": "Feet-Elevated Inverted Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0111",
+      "sourceName": "Scapular Row / Inverted Row Shrug",
+      "runtimeId": "SG-0111",
+      "runtimeName": "Scapular Row / Inverted Row Shrug",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0112",
+      "sourceName": "Pull-Up",
+      "runtimeId": "SG-0112",
+      "runtimeName": "Pull-Up",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0113",
+      "sourceName": "Chin-Up",
+      "runtimeId": "SG-0113",
+      "runtimeName": "Chin-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0114",
+      "sourceName": "Neutral-Grip Pull-Up",
+      "runtimeId": "SG-0114",
+      "runtimeName": "Neutral-Grip Pull-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0115",
+      "sourceName": "Assisted Pull-Up Machine",
+      "runtimeId": "SG-0115",
+      "runtimeName": "Assisted Pull-Up Machine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0116",
+      "sourceName": "Band-Assisted Pull-Up",
+      "runtimeId": "SG-0116",
+      "runtimeName": "Band-Assisted Pull-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0117",
+      "sourceName": "Dead Hang",
+      "runtimeId": "SG-0117",
+      "runtimeName": "Dead Hang",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0118",
+      "sourceName": "Scapular Pull-Up",
+      "runtimeId": "SG-0118",
+      "runtimeName": "Scapular Pull-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0119",
+      "sourceName": "One-Arm Supported Dumbbell Row",
+      "runtimeId": "SG-0119",
+      "runtimeName": "One-Arm Supported Dumbbell Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0120",
+      "sourceName": "Chest-Supported Dumbbell Row",
+      "runtimeId": "SG-0120",
+      "runtimeName": "Chest-Supported Dumbbell Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0121",
+      "sourceName": "Incline Dumbbell Row",
+      "runtimeId": "SG-0121",
+      "runtimeName": "Incline Dumbbell Row",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0122",
+      "sourceName": "Dumbbell Bent-Over Row",
+      "runtimeId": "SG-0122",
+      "runtimeName": "Dumbbell Bent-Over Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0123",
+      "sourceName": "Alternating Dumbbell Row",
+      "runtimeId": "SG-0123",
+      "runtimeName": "Alternating Dumbbell Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0124",
+      "sourceName": "Dumbbell Pullover \u2013 Floor",
+      "runtimeId": "SG-0124",
+      "runtimeName": "Dumbbell Pullover \u2013 Floor",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0125",
+      "sourceName": "Dumbbell Pullover \u2013 Bench",
+      "runtimeId": "SG-0125",
+      "runtimeName": "Dumbbell Pullover \u2013 Bench",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0126",
+      "sourceName": "Barbell Bent-Over Row",
+      "runtimeId": "SG-0126",
+      "runtimeName": "Barbell Bent-Over Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0127",
+      "sourceName": "Pendlay Row",
+      "runtimeId": "SG-0127",
+      "runtimeName": "Pendlay Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0128",
+      "sourceName": "Reverse-Grip Barbell Row",
+      "runtimeId": "SG-0128",
+      "runtimeName": "Reverse-Grip Barbell Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0129",
+      "sourceName": "Landmine Row",
+      "runtimeId": "SG-0129",
+      "runtimeName": "Landmine Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0130",
+      "sourceName": "Seated Cable Row",
+      "runtimeId": "SG-0130",
+      "runtimeName": "Seated Cable Row",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0131",
+      "sourceName": "Single-Arm Cable Row \u2013 Seated",
+      "runtimeId": "SG-0131",
+      "runtimeName": "Single-Arm Cable Row \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0132",
+      "sourceName": "Cable High Row \u2013 Seated",
+      "runtimeId": "SG-0132",
+      "runtimeName": "Cable High Row \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0133",
+      "sourceName": "Machine Row",
+      "runtimeId": "SG-0133",
+      "runtimeName": "Machine Row",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0134",
+      "sourceName": "Chest-Supported Machine Row",
+      "runtimeId": "SG-0134",
+      "runtimeName": "Chest-Supported Machine Row",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0135",
+      "sourceName": "Band Seated Row \u2013 Feet Anchor",
+      "runtimeId": "SG-0135",
+      "runtimeName": "Band Seated Row \u2013 Feet Anchor",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0136",
+      "sourceName": "Band Seated Row \u2013 Fixed Anchor",
+      "runtimeId": "SG-0136",
+      "runtimeName": "Band Seated Row \u2013 Fixed Anchor",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0137",
+      "sourceName": "Band Standing Row",
+      "runtimeId": "SG-0137",
+      "runtimeName": "Band Standing Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0138",
+      "sourceName": "Band One-Arm Row \u2013 Half-Kneeling",
+      "runtimeId": "SG-0138",
+      "runtimeName": "Band One-Arm Row \u2013 Half-Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0139",
+      "sourceName": "Lat Pulldown",
+      "runtimeId": "SG-0139",
+      "runtimeName": "Lat Pulldown",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0140",
+      "sourceName": "Neutral-Grip / V-Bar Lat Pulldown",
+      "runtimeId": "SG-0140",
+      "runtimeName": "Neutral-Grip / V-Bar Lat Pulldown",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0141",
+      "sourceName": "Wide-Grip Lat Pulldown",
+      "runtimeId": "SG-0141",
+      "runtimeName": "Wide-Grip Lat Pulldown",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0142",
+      "sourceName": "Reverse-Grip Lat Pulldown",
+      "runtimeId": "SG-0142",
+      "runtimeName": "Reverse-Grip Lat Pulldown",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0143",
+      "sourceName": "Single-Arm Lat Pulldown \u2013 Seated",
+      "runtimeId": "SG-0143",
+      "runtimeName": "Single-Arm Lat Pulldown \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0144",
+      "sourceName": "Band Lat Pulldown \u2013 Kneeling",
+      "runtimeId": "SG-0144",
+      "runtimeName": "Band Lat Pulldown \u2013 Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0145",
+      "sourceName": "Band Lat Pulldown \u2013 Seated",
+      "runtimeId": "SG-0145",
+      "runtimeName": "Band Lat Pulldown \u2013 Seated",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0146",
+      "sourceName": "Straight-Arm Cable Pulldown",
+      "runtimeId": "SG-0146",
+      "runtimeName": "Straight-Arm Cable Pulldown",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0147",
+      "sourceName": "Straight-Arm Band Pulldown \u2013 Half-Kneeling",
+      "runtimeId": "SG-0147",
+      "runtimeName": "Straight-Arm Band Pulldown \u2013 Half-Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0148",
+      "sourceName": "Dumbbell Shrug \u2013 Seated",
+      "runtimeId": "SG-0148",
+      "runtimeName": "Dumbbell Shrug \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0149",
+      "sourceName": "Dumbbell Shrug \u2013 Standing",
+      "runtimeId": "SG-0149",
+      "runtimeName": "Dumbbell Shrug \u2013 Standing",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0150",
+      "sourceName": "Biceps Curl \u2013 Dumbbells Seated",
+      "runtimeId": "SG-0150",
+      "runtimeName": "Biceps Curl \u2013 Dumbbells Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0151",
+      "sourceName": "Alternating Dumbbell Curl \u2013 Seated",
+      "runtimeId": "SG-0151",
+      "runtimeName": "Alternating Dumbbell Curl \u2013 Seated",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0152",
+      "sourceName": "Hammer Curl \u2013 Seated",
+      "runtimeId": "SG-0152",
+      "runtimeName": "Hammer Curl \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0153",
+      "sourceName": "Cross-Body Hammer Curl",
+      "runtimeId": "SG-0153",
+      "runtimeName": "Cross-Body Hammer Curl",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0154",
+      "sourceName": "Concentration Curl",
+      "runtimeId": "SG-0154",
+      "runtimeName": "Concentration Curl",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0155",
+      "sourceName": "Zottman Curl \u2013 Seated",
+      "runtimeId": "SG-0155",
+      "runtimeName": "Zottman Curl \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0156",
+      "sourceName": "Band Biceps Curl \u2013 Standing",
+      "runtimeId": "SG-0156",
+      "runtimeName": "Band Biceps Curl \u2013 Standing",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0157",
+      "sourceName": "Band Biceps Curl \u2013 Seated",
+      "runtimeId": "SG-0157",
+      "runtimeName": "Band Biceps Curl \u2013 Seated",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0158",
+      "sourceName": "Cable Biceps Curl",
+      "runtimeId": "SG-0158",
+      "runtimeName": "Cable Biceps Curl",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0159",
+      "sourceName": "Cable Rope Hammer Curl",
+      "runtimeId": "SG-0159",
+      "runtimeName": "Cable Rope Hammer Curl",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0160",
+      "sourceName": "Barbell / EZ-Bar Curl",
+      "runtimeId": "SG-0160",
+      "runtimeName": "Barbell / EZ-Bar Curl",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0161",
+      "sourceName": "Cable Triceps Pushdown",
+      "runtimeId": "SG-0161",
+      "runtimeName": "Cable Triceps Pushdown",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0162",
+      "sourceName": "Cable Triceps Pushdown \u2013 Seated/Kneeling",
+      "runtimeId": "SG-0162",
+      "runtimeName": "Cable Triceps Pushdown \u2013 Seated/Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0163",
+      "sourceName": "Band Triceps Pushdown \u2013 Kneeling",
+      "runtimeId": "SG-0163",
+      "runtimeName": "Band Triceps Pushdown \u2013 Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0164",
+      "sourceName": "Seated Dumbbell Overhead Triceps Extension",
+      "runtimeId": "SG-0164",
+      "runtimeName": "Seated Dumbbell Overhead Triceps Extension",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0165",
+      "sourceName": "Band Overhead Triceps Extension \u2013 Seated",
+      "runtimeId": "SG-0165",
+      "runtimeName": "Band Overhead Triceps Extension \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0166",
+      "sourceName": "Dumbbell Triceps Kickback \u2013 Supported",
+      "runtimeId": "SG-0166",
+      "runtimeName": "Dumbbell Triceps Kickback \u2013 Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0167",
+      "sourceName": "Dumbbell Skull Crusher \u2013 Floor",
+      "runtimeId": "SG-0167",
+      "runtimeName": "Dumbbell Skull Crusher \u2013 Floor",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0168",
+      "sourceName": "Close-Grip Dumbbell Floor Press",
+      "runtimeId": "SG-0168",
+      "runtimeName": "Close-Grip Dumbbell Floor Press",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0169",
+      "sourceName": "Wrist Curl \u2013 Seated",
+      "runtimeId": "SG-0169",
+      "runtimeName": "Wrist Curl \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0170",
+      "sourceName": "Wrist Extension \u2013 Seated",
+      "runtimeId": "SG-0170",
+      "runtimeName": "Wrist Extension \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0171",
+      "sourceName": "Dumbbell Pronation/Supination \u2013 Seated",
+      "runtimeId": "SG-0171",
+      "runtimeName": "Dumbbell Pronation/Supination \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0172",
+      "sourceName": "Forearm Plank",
+      "runtimeId": "SG-0172",
+      "runtimeName": "Forearm Plank",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0173",
+      "sourceName": "High Plank",
+      "runtimeId": "SG-0173",
+      "runtimeName": "High Plank",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0174",
+      "sourceName": "Knee Plank",
+      "runtimeId": "SG-0174",
+      "runtimeName": "Knee Plank",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0175",
+      "sourceName": "Side Plank \u2013 Knees Bent",
+      "runtimeId": "SG-0175",
+      "runtimeName": "Side Plank \u2013 Knees Bent",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0176",
+      "sourceName": "Side Plank \u2013 Full",
+      "runtimeId": "SG-0176",
+      "runtimeName": "Side Plank \u2013 Full",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0177",
+      "sourceName": "Side Plank with Reach-Through",
+      "runtimeId": "SG-0177",
+      "runtimeName": "Side Plank with Reach-Through",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0178",
+      "sourceName": "Dead Bug",
+      "runtimeId": "SG-0178",
+      "runtimeName": "Dead Bug",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0179",
+      "sourceName": "Dead Bug \u2013 Heel Taps",
+      "runtimeId": "SG-0179",
+      "runtimeName": "Dead Bug \u2013 Heel Taps",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0180",
+      "sourceName": "Dead Bug \u2013 Straight Leg",
+      "runtimeId": "SG-0180",
+      "runtimeName": "Dead Bug \u2013 Straight Leg",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0181",
+      "sourceName": "Bird Dog",
+      "runtimeId": "SG-0181",
+      "runtimeName": "Bird Dog",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0182",
+      "sourceName": "Bird Dog \u2013 Arm Only",
+      "runtimeId": "SG-0182",
+      "runtimeName": "Bird Dog \u2013 Arm Only",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0183",
+      "sourceName": "Bird Dog \u2013 Leg Only",
+      "runtimeId": "SG-0183",
+      "runtimeName": "Bird Dog \u2013 Leg Only",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0184",
+      "sourceName": "Pallof Press \u2013 Standing",
+      "runtimeId": "SG-0184",
+      "runtimeName": "Pallof Press \u2013 Standing",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0185",
+      "sourceName": "Pallof Press \u2013 Half-Kneeling",
+      "runtimeId": "SG-0185",
+      "runtimeName": "Pallof Press \u2013 Half-Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0186",
+      "sourceName": "Pallof Press \u2013 Tall-Kneeling",
+      "runtimeId": "SG-0186",
+      "runtimeName": "Pallof Press \u2013 Tall-Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0187",
+      "sourceName": "Pallof Press Hold",
+      "runtimeId": "SG-0187",
+      "runtimeName": "Pallof Press Hold",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0188",
+      "sourceName": "Crunch",
+      "runtimeId": "SG-0188",
+      "runtimeName": "Crunch",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0189",
+      "sourceName": "Reverse Crunch",
+      "runtimeId": "SG-0189",
+      "runtimeName": "Reverse Crunch",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0190",
+      "sourceName": "Alternating Heel Touch",
+      "runtimeId": "SG-0190",
+      "runtimeName": "Alternating Heel Touch",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0191",
+      "sourceName": "Supine Bicycle",
+      "runtimeId": "SG-0191",
+      "runtimeName": "Supine Bicycle",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0192",
+      "sourceName": "Straight Leg Lowering \u2013 Alternating",
+      "runtimeId": "SG-0192",
+      "runtimeName": "Straight Leg Lowering \u2013 Alternating",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0193",
+      "sourceName": "Bent-Knee Leg Lowering",
+      "runtimeId": "SG-0193",
+      "runtimeName": "Bent-Knee Leg Lowering",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0194",
+      "sourceName": "Lying Leg Raise \u2013 Bent Knee",
+      "runtimeId": "SG-0194",
+      "runtimeName": "Lying Leg Raise \u2013 Bent Knee",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0195",
+      "sourceName": "Lying Leg Raise \u2013 Straight",
+      "runtimeId": "SG-0195",
+      "runtimeName": "Lying Leg Raise \u2013 Straight",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0196",
+      "sourceName": "Hollow Body Hold \u2013 Bent Knee",
+      "runtimeId": "SG-0196",
+      "runtimeName": "Hollow Body Hold \u2013 Bent Knee",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0197",
+      "sourceName": "Hollow Body Hold \u2013 Full",
+      "runtimeId": "SG-0197",
+      "runtimeName": "Hollow Body Hold \u2013 Full",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0198",
+      "sourceName": "Tuck V-Sit Hold",
+      "runtimeId": "SG-0198",
+      "runtimeName": "Tuck V-Sit Hold",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0199",
+      "sourceName": "V-Sit / V-Up",
+      "runtimeId": "SG-0199",
+      "runtimeName": "V-Sit / V-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0200",
+      "sourceName": "Russian Twist \u2013 Feet Down",
+      "runtimeId": "SG-0200",
+      "runtimeName": "Russian Twist \u2013 Feet Down",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0201",
+      "sourceName": "Weighted Russian Twist",
+      "runtimeId": "SG-0201",
+      "runtimeName": "Weighted Russian Twist",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0202",
+      "sourceName": "Plank with Arm Lift",
+      "runtimeId": "SG-0202",
+      "runtimeName": "Plank with Arm Lift",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0203",
+      "sourceName": "Plank Shoulder Tap",
+      "runtimeId": "SG-0203",
+      "runtimeName": "Plank Shoulder Tap",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0204",
+      "sourceName": "Slow Mountain Climber",
+      "runtimeId": "SG-0204",
+      "runtimeName": "Slow Mountain Climber",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0205",
+      "sourceName": "Cross-Body Mountain Climber \u2013 Slow",
+      "runtimeId": "SG-0205",
+      "runtimeName": "Cross-Body Mountain Climber \u2013 Slow",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0206",
+      "sourceName": "Running Mountain Climber",
+      "runtimeId": "SG-0206",
+      "runtimeName": "Running Mountain Climber",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0207",
+      "sourceName": "Bear Plank Hold",
+      "runtimeId": "SG-0207",
+      "runtimeName": "Bear Plank Hold",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0208",
+      "sourceName": "Bear Crawl \u2013 Slow Forward/Backward",
+      "runtimeId": "SG-0208",
+      "runtimeName": "Bear Crawl \u2013 Slow Forward/Backward",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0209",
+      "sourceName": "Bear Crawl \u2013 Lateral",
+      "runtimeId": "SG-0209",
+      "runtimeName": "Bear Crawl \u2013 Lateral",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0210",
+      "sourceName": "Crab Walk",
+      "runtimeId": "SG-0210",
+      "runtimeName": "Crab Walk",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0211",
+      "sourceName": "Crab Reach",
+      "runtimeId": "SG-0211",
+      "runtimeName": "Crab Reach",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0212",
+      "sourceName": "Quadruped Thoracic Rotation",
+      "runtimeId": "SG-0212",
+      "runtimeName": "Quadruped Thoracic Rotation",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0213",
+      "sourceName": "Kneeling Plank Walkout",
+      "runtimeId": "SG-0213",
+      "runtimeName": "Kneeling Plank Walkout",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0214",
+      "sourceName": "Inchworm to High Plank",
+      "runtimeId": "SG-0214",
+      "runtimeName": "Inchworm to High Plank",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0215",
+      "sourceName": "Squat Thrust \u2013 Step Back",
+      "runtimeId": "SG-0215",
+      "runtimeName": "Squat Thrust \u2013 Step Back",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0216",
+      "sourceName": "Squat Thrust \u2013 Jump Back",
+      "runtimeId": "SG-0216",
+      "runtimeName": "Squat Thrust \u2013 Jump Back",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0217",
+      "sourceName": "Burpee \u2013 Step Back / No Jump",
+      "runtimeId": "SG-0217",
+      "runtimeName": "Burpee \u2013 Step Back / No Jump",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0218",
+      "sourceName": "Burpee \u2013 Standard",
+      "runtimeId": "SG-0218",
+      "runtimeName": "Burpee \u2013 Standard",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0219",
+      "sourceName": "8-Count Push-Up",
+      "runtimeId": "SG-0219",
+      "runtimeName": "8-Count Push-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0220",
+      "sourceName": "Swimmer / Prone Alternating Arm-Leg Lift",
+      "runtimeId": "SG-0220",
+      "runtimeName": "Swimmer / Prone Alternating Arm-Leg Lift",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0221",
+      "sourceName": "Prone Y Raise",
+      "runtimeId": "SG-0221",
+      "runtimeName": "Prone Y Raise",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0222",
+      "sourceName": "Prone T Raise",
+      "runtimeId": "SG-0222",
+      "runtimeName": "Prone T Raise",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0223",
+      "sourceName": "Prone W Raise",
+      "runtimeId": "SG-0223",
+      "runtimeName": "Prone W Raise",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0224",
+      "sourceName": "March in Place",
+      "runtimeId": "SG-0224",
+      "runtimeName": "March in Place",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0225",
+      "sourceName": "High-Knee March",
+      "runtimeId": "SG-0225",
+      "runtimeName": "High-Knee March",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0226",
+      "sourceName": "Step Touch",
+      "runtimeId": "SG-0226",
+      "runtimeName": "Step Touch",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0227",
+      "sourceName": "Low-Impact Jack / Step Jack",
+      "runtimeId": "SG-0227",
+      "runtimeName": "Low-Impact Jack / Step Jack",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0228",
+      "sourceName": "Half Jack",
+      "runtimeId": "SG-0228",
+      "runtimeName": "Half Jack",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0229",
+      "sourceName": "Jumping Jack",
+      "runtimeId": "SG-0229",
+      "runtimeName": "Jumping Jack",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0230",
+      "sourceName": "Shadow Boxing \u2013 Light",
+      "runtimeId": "SG-0230",
+      "runtimeName": "Shadow Boxing \u2013 Light",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0231",
+      "sourceName": "Shadow Boxing \u2013 Seated",
+      "runtimeId": "SG-0231",
+      "runtimeName": "Shadow Boxing \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0232",
+      "sourceName": "Brisk Deck Walk",
+      "runtimeId": "SG-0232",
+      "runtimeName": "Brisk Deck Walk",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0233",
+      "sourceName": "Indoor Corridor Walk",
+      "runtimeId": "SG-0233",
+      "runtimeName": "Indoor Corridor Walk",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0234",
+      "sourceName": "Treadmill Walk",
+      "runtimeId": "SG-0234",
+      "runtimeName": "Treadmill Walk",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0235",
+      "sourceName": "Treadmill Incline Walk",
+      "runtimeId": "SG-0235",
+      "runtimeName": "Treadmill Incline Walk",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0236",
+      "sourceName": "Treadmill Run",
+      "runtimeId": "SG-0236",
+      "runtimeName": "Treadmill Run",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0237",
+      "sourceName": "Stationary Bike \u2013 Steady",
+      "runtimeId": "SG-0237",
+      "runtimeName": "Stationary Bike \u2013 Steady",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0238",
+      "sourceName": "Stationary Bike \u2013 Intervals",
+      "runtimeId": "SG-0238",
+      "runtimeName": "Stationary Bike \u2013 Intervals",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0239",
+      "sourceName": "Rower \u2013 Steady",
+      "runtimeId": "SG-0239",
+      "runtimeName": "Rower \u2013 Steady",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0240",
+      "sourceName": "Rower \u2013 Intervals",
+      "runtimeId": "SG-0240",
+      "runtimeName": "Rower \u2013 Intervals",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0241",
+      "sourceName": "Elliptical \u2013 Steady",
+      "runtimeId": "SG-0241",
+      "runtimeName": "Elliptical \u2013 Steady",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0242",
+      "sourceName": "Elliptical \u2013 Intervals",
+      "runtimeId": "SG-0242",
+      "runtimeName": "Elliptical \u2013 Intervals",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0243",
+      "sourceName": "Low Step-Ups \u2013 Conditioning Pace",
+      "runtimeId": "SG-0243",
+      "runtimeName": "Low Step-Ups \u2013 Conditioning Pace",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0244",
+      "sourceName": "Squat to Reach",
+      "runtimeId": "SG-0244",
+      "runtimeName": "Squat to Reach",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0245",
+      "sourceName": "Skater Step \u2013 No Jump",
+      "runtimeId": "SG-0245",
+      "runtimeName": "Skater Step \u2013 No Jump",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0246",
+      "sourceName": "Lateral Shuffle \u2013 Controlled",
+      "runtimeId": "SG-0246",
+      "runtimeName": "Lateral Shuffle \u2013 Controlled",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0247",
+      "sourceName": "Jump Rope",
+      "runtimeId": "SG-0247",
+      "runtimeName": "Jump Rope",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0248",
+      "sourceName": "Squat Jump",
+      "runtimeId": "SG-0248",
+      "runtimeName": "Squat Jump",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0249",
+      "sourceName": "Tuck Jump",
+      "runtimeId": "SG-0249",
+      "runtimeName": "Tuck Jump",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0250",
+      "sourceName": "Box Jump",
+      "runtimeId": "SG-0250",
+      "runtimeName": "Box Jump",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0251",
+      "sourceName": "Farmer Carry",
+      "runtimeId": "SG-0251",
+      "runtimeName": "Farmer Carry",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0252",
+      "sourceName": "Suitcase Carry",
+      "runtimeId": "SG-0252",
+      "runtimeName": "Suitcase Carry",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0253",
+      "sourceName": "Farmer March in Place",
+      "runtimeId": "SG-0253",
+      "runtimeName": "Farmer March in Place",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0254",
+      "sourceName": "Suitcase Hold \u2013 Static",
+      "runtimeId": "SG-0254",
+      "runtimeName": "Suitcase Hold \u2013 Static",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0255",
+      "sourceName": "Sandbag Bear-Hug Hold / Carry",
+      "runtimeId": "SG-0255",
+      "runtimeName": "Sandbag Bear-Hug Hold / Carry",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0256",
+      "sourceName": "90/90 Thoracic Stretch",
+      "runtimeId": "SG-0256",
+      "runtimeName": "90/90 Thoracic Stretch",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0257",
+      "sourceName": "Open Book Thoracic Rotation",
+      "runtimeId": "SG-0257",
+      "runtimeName": "Open Book Thoracic Rotation",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0258",
+      "sourceName": "Thread the Needle",
+      "runtimeId": "SG-0258",
+      "runtimeName": "Thread the Needle",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0259",
+      "sourceName": "Cat-Cow",
+      "runtimeId": "SG-0259",
+      "runtimeName": "Cat-Cow",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0260",
+      "sourceName": "Child's Pose",
+      "runtimeId": "SG-0260",
+      "runtimeName": "Child's Pose",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0261",
+      "sourceName": "Cobra / Prone Press-Up",
+      "runtimeId": "SG-0261",
+      "runtimeName": "Cobra / Prone Press-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0262",
+      "sourceName": "Supine Knee Hug",
+      "runtimeId": "SG-0262",
+      "runtimeName": "Supine Knee Hug",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0263",
+      "sourceName": "Supine Figure-4 / Leg Cradle",
+      "runtimeId": "SG-0263",
+      "runtimeName": "Supine Figure-4 / Leg Cradle",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0264",
+      "sourceName": "Half-Kneeling Hip Flexor Stretch",
+      "runtimeId": "SG-0264",
+      "runtimeName": "Half-Kneeling Hip Flexor Stretch",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0265",
+      "sourceName": "Standing Quad Stretch \u2013 Supported",
+      "runtimeId": "SG-0265",
+      "runtimeName": "Standing Quad Stretch \u2013 Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0266",
+      "sourceName": "Prone Quad Stretch with Strap",
+      "runtimeId": "SG-0266",
+      "runtimeName": "Prone Quad Stretch with Strap",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0267",
+      "sourceName": "Straight-Leg Hamstring Stretch with Strap",
+      "runtimeId": "SG-0267",
+      "runtimeName": "Straight-Leg Hamstring Stretch with Strap",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0268",
+      "sourceName": "Bent-Knee Hamstring Stretch",
+      "runtimeId": "SG-0268",
+      "runtimeName": "Bent-Knee Hamstring Stretch",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0269",
+      "sourceName": "Standing Hamstring Hinge Stretch \u2013 Supported",
+      "runtimeId": "SG-0269",
+      "runtimeName": "Standing Hamstring Hinge Stretch \u2013 Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0270",
+      "sourceName": "Calf Stretch \u2013 Wall",
+      "runtimeId": "SG-0270",
+      "runtimeName": "Calf Stretch \u2013 Wall",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0271",
+      "sourceName": "Calf Stretch with Strap \u2013 Supine",
+      "runtimeId": "SG-0271",
+      "runtimeName": "Calf Stretch with Strap \u2013 Supine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0272",
+      "sourceName": "Adductor Rock-Back",
+      "runtimeId": "SG-0272",
+      "runtimeName": "Adductor Rock-Back",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0273",
+      "sourceName": "Adductor Stretch with Strap \u2013 Supine",
+      "runtimeId": "SG-0273",
+      "runtimeName": "Adductor Stretch with Strap \u2013 Supine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0274",
+      "sourceName": "Hip Abductor Stretch with Strap \u2013 Supine",
+      "runtimeId": "SG-0274",
+      "runtimeName": "Hip Abductor Stretch with Strap \u2013 Supine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0275",
+      "sourceName": "90/90 Hip Switch \u2013 Seated",
+      "runtimeId": "SG-0275",
+      "runtimeName": "90/90 Hip Switch \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0276",
+      "sourceName": "Knee Hug \u2013 Standing Supported",
+      "runtimeId": "SG-0276",
+      "runtimeName": "Knee Hug \u2013 Standing Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0277",
+      "sourceName": "Leg Cradle \u2013 Standing Supported",
+      "runtimeId": "SG-0277",
+      "runtimeName": "Leg Cradle \u2013 Standing Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0278",
+      "sourceName": "Reverse Lunge Elbow-to-Instep \u2013 Kneeling",
+      "runtimeId": "SG-0278",
+      "runtimeName": "Reverse Lunge Elbow-to-Instep \u2013 Kneeling",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0279",
+      "sourceName": "World's Greatest Stretch \u2013 Dynamic",
+      "runtimeId": "SG-0279",
+      "runtimeName": "World's Greatest Stretch \u2013 Dynamic",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0280",
+      "sourceName": "Ankle Rock / Knee-to-Wall",
+      "runtimeId": "SG-0280",
+      "runtimeName": "Ankle Rock / Knee-to-Wall",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0281",
+      "sourceName": "Arm Circles",
+      "runtimeId": "SG-0281",
+      "runtimeName": "Arm Circles",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0282",
+      "sourceName": "Shoulder Rolls",
+      "runtimeId": "SG-0282",
+      "runtimeName": "Shoulder Rolls",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0283",
+      "sourceName": "Chest Expansion / Scapular Retraction",
+      "runtimeId": "SG-0283",
+      "runtimeName": "Chest Expansion / Scapular Retraction",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0284",
+      "sourceName": "Torso Rotation \u2013 Seated",
+      "runtimeId": "SG-0284",
+      "runtimeName": "Torso Rotation \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0285",
+      "sourceName": "Neck Rotation \u2013 Gentle",
+      "runtimeId": "SG-0285",
+      "runtimeName": "Neck Rotation \u2013 Gentle",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0286",
+      "sourceName": "Neck Side Tilt \u2013 Gentle",
+      "runtimeId": "SG-0286",
+      "runtimeName": "Neck Side Tilt \u2013 Gentle",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0287",
+      "sourceName": "Wrist Circles",
+      "runtimeId": "SG-0287",
+      "runtimeName": "Wrist Circles",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0288",
+      "sourceName": "Wrist Flexor Stretch",
+      "runtimeId": "SG-0288",
+      "runtimeName": "Wrist Flexor Stretch",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0289",
+      "sourceName": "Wrist Extensor Stretch",
+      "runtimeId": "SG-0289",
+      "runtimeName": "Wrist Extensor Stretch",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0290",
+      "sourceName": "Bench T-Spine / Lat Stretch",
+      "runtimeId": "SG-0290",
+      "runtimeName": "Bench T-Spine / Lat Stretch",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0291",
+      "sourceName": "Doorway / Bulkhead Chest Stretch",
+      "runtimeId": "SG-0291",
+      "runtimeName": "Doorway / Bulkhead Chest Stretch",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0292",
+      "sourceName": "Diaphragmatic Breathing \u2013 Supine",
+      "runtimeId": "SG-0292",
+      "runtimeName": "Diaphragmatic Breathing \u2013 Supine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0293",
+      "sourceName": "Diaphragmatic Breathing \u2013 Side-Lying",
+      "runtimeId": "SG-0293",
+      "runtimeName": "Diaphragmatic Breathing \u2013 Side-Lying",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0294",
+      "sourceName": "Diaphragmatic Breathing \u2013 Seated",
+      "runtimeId": "SG-0294",
+      "runtimeName": "Diaphragmatic Breathing \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0295",
+      "sourceName": "Box Breathing \u2013 Seated",
+      "runtimeId": "SG-0295",
+      "runtimeName": "Box Breathing \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0296",
+      "sourceName": "Muscle-Up",
+      "runtimeId": "SG-0296",
+      "runtimeName": "Muscle-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0297",
+      "sourceName": "Bar Muscle-Up",
+      "runtimeId": "SG-0297",
+      "runtimeName": "Bar Muscle-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0298",
+      "sourceName": "Butterfly / Kipping Pull-Up",
+      "runtimeId": "SG-0298",
+      "runtimeName": "Butterfly / Kipping Pull-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0299",
+      "sourceName": "Archer Pull-Up",
+      "runtimeId": "SG-0299",
+      "runtimeName": "Archer Pull-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0300",
+      "sourceName": "Rope Climb",
+      "runtimeId": "SG-0300",
+      "runtimeName": "Rope Climb",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0301",
+      "sourceName": "Handstand",
+      "runtimeId": "SG-0301",
+      "runtimeName": "Handstand",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0302",
+      "sourceName": "Handstand Push-Up",
+      "runtimeId": "SG-0302",
+      "runtimeName": "Handstand Push-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0303",
+      "sourceName": "Freestanding Pistol Squat",
+      "runtimeId": "SG-0303",
+      "runtimeName": "Freestanding Pistol Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0304",
+      "sourceName": "Shrimp Squat",
+      "runtimeId": "SG-0304",
+      "runtimeName": "Shrimp Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0305",
+      "sourceName": "Nordic Hamstring Curl \u2013 Unsecured Feet",
+      "runtimeId": "SG-0305",
+      "runtimeName": "Nordic Hamstring Curl \u2013 Unsecured Feet",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0306",
+      "sourceName": "Nordic Hamstring Curl \u2013 Proper Station",
+      "runtimeId": "SG-0306",
+      "runtimeName": "Nordic Hamstring Curl \u2013 Proper Station",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0307",
+      "sourceName": "Sissy Squat",
+      "runtimeId": "SG-0307",
+      "runtimeName": "Sissy Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0308",
+      "sourceName": "Depth Jump",
+      "runtimeId": "SG-0308",
+      "runtimeName": "Depth Jump",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0309",
+      "sourceName": "Broad Jump",
+      "runtimeId": "SG-0309",
+      "runtimeName": "Broad Jump",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0310",
+      "sourceName": "Lateral Bound",
+      "runtimeId": "SG-0310",
+      "runtimeName": "Lateral Bound",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0311",
+      "sourceName": "Overhead Dumbbell Walking Lunge",
+      "runtimeId": "SG-0311",
+      "runtimeName": "Overhead Dumbbell Walking Lunge",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0312",
+      "sourceName": "Turkish Get-Up",
+      "runtimeId": "SG-0312",
+      "runtimeName": "Turkish Get-Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0313",
+      "sourceName": "Kettlebell Swing",
+      "runtimeId": "SG-0313",
+      "runtimeName": "Kettlebell Swing",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0314",
+      "sourceName": "Dumbbell Snatch",
+      "runtimeId": "SG-0314",
+      "runtimeName": "Dumbbell Snatch",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0315",
+      "sourceName": "Barbell Clean",
+      "runtimeId": "SG-0315",
+      "runtimeName": "Barbell Clean",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0316",
+      "sourceName": "Barbell Jerk / Push Jerk",
+      "runtimeId": "SG-0316",
+      "runtimeName": "Barbell Jerk / Push Jerk",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0317",
+      "sourceName": "Battle Rope Waves",
+      "runtimeId": "SG-0317",
+      "runtimeName": "Battle Rope Waves",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0318",
+      "sourceName": "Medicine Ball Slam",
+      "runtimeId": "SG-0318",
+      "runtimeName": "Medicine Ball Slam",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0319",
+      "sourceName": "Wall Ball",
+      "runtimeId": "SG-0319",
+      "runtimeName": "Wall Ball",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0320",
+      "sourceName": "Leg Press Machine",
+      "runtimeId": "SG-0320",
+      "runtimeName": "Leg Press Machine",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0321",
+      "sourceName": "Hack Squat Machine",
+      "runtimeId": "SG-0321",
+      "runtimeName": "Hack Squat Machine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0322",
+      "sourceName": "Leg Extension Machine",
+      "runtimeId": "SG-0322",
+      "runtimeName": "Leg Extension Machine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0323",
+      "sourceName": "Seated Leg Curl Machine",
+      "runtimeId": "SG-0323",
+      "runtimeName": "Seated Leg Curl Machine",
+      "retainedLegacy": true
+    },
+    {
+      "sourceId": "SG-0324",
+      "sourceName": "Lying Leg Curl Machine",
+      "runtimeId": "SG-0324",
+      "runtimeName": "Lying Leg Curl Machine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0325",
+      "sourceName": "Hip Abduction Machine",
+      "runtimeId": "SG-0325",
+      "runtimeName": "Hip Abduction Machine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0326",
+      "sourceName": "Hip Adduction Machine",
+      "runtimeId": "SG-0326",
+      "runtimeName": "Hip Adduction Machine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0327",
+      "sourceName": "Cable Pull-Through",
+      "runtimeId": "SG-0327",
+      "runtimeName": "Cable Pull-Through",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0328",
+      "sourceName": "Band Good Morning",
+      "runtimeId": "SG-0328",
+      "runtimeName": "Band Good Morning",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0329",
+      "sourceName": "Band Romanian Deadlift",
+      "runtimeId": "SG-0329",
+      "runtimeName": "Band Romanian Deadlift",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0330",
+      "sourceName": "Band Squat",
+      "runtimeId": "SG-0330",
+      "runtimeName": "Band Squat",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0331",
+      "sourceName": "Band Reverse Lunge \u2013 Supported",
+      "runtimeId": "SG-0331",
+      "runtimeName": "Band Reverse Lunge \u2013 Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0332",
+      "sourceName": "Band Lateral Leg Raise \u2013 Standing Supported",
+      "runtimeId": "SG-0332",
+      "runtimeName": "Band Lateral Leg Raise \u2013 Standing Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0333",
+      "sourceName": "Mini-Band Clamshell",
+      "runtimeId": "SG-0333",
+      "runtimeName": "Mini-Band Clamshell",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0334",
+      "sourceName": "Mini-Band Glute Bridge",
+      "runtimeId": "SG-0334",
+      "runtimeName": "Mini-Band Glute Bridge",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0335",
+      "sourceName": "Cable Glute Kickback \u2013 Supported",
+      "runtimeId": "SG-0335",
+      "runtimeName": "Cable Glute Kickback \u2013 Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0336",
+      "sourceName": "Cable Hip Abduction \u2013 Supported",
+      "runtimeId": "SG-0336",
+      "runtimeName": "Cable Hip Abduction \u2013 Supported",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0337",
+      "sourceName": "Back Extension Machine",
+      "runtimeId": "SG-0337",
+      "runtimeName": "Back Extension Machine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0338",
+      "sourceName": "45-Degree Back Extension",
+      "runtimeId": "SG-0338",
+      "runtimeName": "45-Degree Back Extension",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0339",
+      "sourceName": "Seated Cable Chest-Supported Row",
+      "runtimeId": "SG-0339",
+      "runtimeName": "Seated Cable Chest-Supported Row",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0340",
+      "sourceName": "Pullover Machine",
+      "runtimeId": "SG-0340",
+      "runtimeName": "Pullover Machine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0341",
+      "sourceName": "Assisted Dip Machine",
+      "runtimeId": "SG-0341",
+      "runtimeName": "Assisted Dip Machine",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0342",
+      "sourceName": "Seated Cable Shoulder Press",
+      "runtimeId": "SG-0342",
+      "runtimeName": "Seated Cable Shoulder Press",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0343",
+      "sourceName": "Cable Lateral Raise \u2013 Seated",
+      "runtimeId": "SG-0343",
+      "runtimeName": "Cable Lateral Raise \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0344",
+      "sourceName": "Cable Reverse Fly \u2013 Seated",
+      "runtimeId": "SG-0344",
+      "runtimeName": "Cable Reverse Fly \u2013 Seated",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0345",
+      "sourceName": "Band Y Raise \u2013 Bent Over",
+      "runtimeId": "SG-0345",
+      "runtimeName": "Band Y Raise \u2013 Bent Over",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0346",
+      "sourceName": "Band Horizontal Pull / Pull-Apart Palms Up",
+      "runtimeId": "SG-0346",
+      "runtimeName": "Band Horizontal Pull / Pull-Apart Palms Up",
+      "retainedLegacy": false
+    },
+    {
+      "sourceId": "SG-0347",
+      "sourceName": "Band Arm Pulldown \u2013 No Anchor",
+      "runtimeId": "SG-0347",
+      "runtimeName": "Band Arm Pulldown \u2013 No Anchor",
+      "retainedLegacy": false
+    }
+  ]
+}

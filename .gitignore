@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.qa/
+.netlify/
+.env
+.env.*
+!.env.example
+tests/results/
+tests/legacy/*-results.json
+tests/legacy/reports/
+tests/fixtures/*backup*.json
+tests/legacy/*.original.json
+assets/
+results/
+*.log
+.DS_Store

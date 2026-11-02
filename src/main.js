@@ -1,0 +1,16 @@
+import { initializeEnvironmentMetadata } from './exercises/environment.js';
+import { initializeApplication } from './bootstrap.js';
+import { state } from './core/index.js';
+import { recoverStorage, persistAll } from './storage/index.js';
+import { initTiming, settleTimers, heartbeat } from './sessions/index.js';
+import { render } from './ui/index.js';
+import { registerPWA } from './pwa/client.js';
+initializeApplication();
+initializeEnvironmentMetadata();
+recoverStorage();
+initTiming(state.session);
+persistAll();
+settleTimers();
+render();
+setInterval(heartbeat,200);
+registerPWA();

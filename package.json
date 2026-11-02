@@ -1,0 +1,21 @@
+{
+  "name": "seagym-web",
+  "version": "0.0.13",
+  "private": true,
+  "type": "module",
+  "description": "SeaGym modular offline PWA for Netlify; native ES modules, dependency-free Node build",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "node tests/run-all.cjs",
+    "test:pwa": "node tests/pwa.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "build:standalone": "node scripts/build.mjs && node scripts/standalone.mjs",
+    "test:standalone": "node scripts/standalone.mjs && node tests/standalone.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,6 @@
+{
+  "optional": true,
+  "playwright": "1.62.1",
+  "browser": "Chromium (Playwright) or PLAYWRIGHT_EXECUTABLE",
+  "moduleOverride": "PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs"
+}

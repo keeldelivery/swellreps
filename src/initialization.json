@@ -1,0 +1,358 @@
+[
+  {
+    "domain": "storage",
+    "name": "_initializeStorage0"
+  },
+  {
+    "domain": "storage",
+    "name": "_initializeStorage1"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore2"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore3"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore4"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore5"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises6"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises7"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises8"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore9"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises10"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises11"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises12"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore13"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore14"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises15"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises16"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore17"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises18"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises19"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises20"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises21"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore22"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore23"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore24"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore25"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore26"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore27"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore28"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore29"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore30"
+  },
+  {
+    "domain": "storage",
+    "name": "_initializeStorage31"
+  },
+  {
+    "domain": "storage",
+    "name": "_initializeStorage32"
+  },
+  {
+    "domain": "storage",
+    "name": "_initializeStorage33"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore34"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore35"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore36"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore37"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore38"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore39"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore40"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions41"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions42"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions43"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions44"
+  },
+  {
+    "domain": "ui",
+    "name": "_initializeUi45"
+  },
+  {
+    "domain": "ui",
+    "name": "_initializeUi46"
+  },
+  {
+    "domain": "ui",
+    "name": "_initializeUi47"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions48"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions49"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions50"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises51"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore52"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions53"
+  },
+  {
+    "domain": "engine",
+    "name": "_initializeEngine54"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions55"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises56"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore57"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore58"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore59"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore60"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore61"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore62"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore63"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore64"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore65"
+  },
+  {
+    "domain": "storage",
+    "name": "_initializeStorage66"
+  },
+  {
+    "domain": "storage",
+    "name": "_initializeStorage67"
+  },
+  {
+    "domain": "storage",
+    "name": "_initializeStorage68"
+  },
+  {
+    "domain": "storage",
+    "name": "_initializeStorage69"
+  },
+  {
+    "domain": "storage",
+    "name": "_initializeStorage70"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions71"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions72"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions73"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions74"
+  },
+  {
+    "domain": "sessions",
+    "name": "_initializeSessions75"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore76"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore77"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore78"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore79"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore80"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore81"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore82"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore83"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore84"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore85"
+  },
+  {
+    "domain": "engine",
+    "name": "_initializeEngine86"
+  },
+  {
+    "domain": "exercises",
+    "name": "_initializeExercises87"
+  },
+  {
+    "domain": "core",
+    "name": "_initializeCore88"
+  }
+]

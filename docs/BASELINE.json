@@ -1,0 +1,27 @@
+{
+  "version": "0.0.13",
+  "release": "639b98bfbee041ff",
+  "sourceProject": "seagym-web-v0.0.13",
+  "applicationSourceUnchanged": true,
+  "sourceFiles": {
+    "src/initialization.json": "4932e95c19e0d02896c6bb79a8f81922b799abc0ca7eef700cb1adad4a8f66fa",
+    "src/main.js": "c6c8e02b16355a7141d817cb87c1732d372ff3850fc3038c66df1fa8923b4b57",
+    "src/bootstrap.js": "e44d872dbf0bb607873858db77a3eaa4d5b32514574927b49a7a342d82ee67fe",
+    "src/core/index.js": "01eb7d6e32c20cbdf2672881b634db55a64d2fac5aef6479e748b188027fc472",
+    "src/engine/index.js": "20cb9b615f3f8d3c4bed69bc650aee79dc9d68527c3849640240e990a718e31d",
+    "src/engine/progression.js": "a407629437b000f3ff15511cef204b8df9eb26f24a81a0138e1ea42baedce067",
+    "src/styles/app.css": "2cdf9e389be084d0398357529567d3dd38c564b8ccb4f8d0b3e7e4dece3e6203",
+    "src/pwa/policy.js": "3420666f259de4f7f97491130a1d2b818bb11ebf7d2d2e2f94c2332a36103371",
+    "src/pwa/client.js": "247f2ebe5760538807c9481ee390bccbf7bb1695559fa1788d8b3431cd653bc4",
+    "src/pwa/worker.js": "045da135d6ad942f9354f85cde56e7de2b727a495dd9bf4a4fc843b29b9e71e5",
+    "src/exercises/index.js": "2ace3649073fa5a215491fec1e5a4cacfa61f5985a4b9ff0e374de86db1c58cd",
+    "src/exercises/environment.js": "f5db3920c005b04ff5eef3a1de9341117aba5a039d29bec07676aae8f8d89075",
+    "src/exercises/catalog.js": "06a47f346e50e304f02df72aac70a53079b79277834c0ae6d5ffab999ca226b7",
+    "src/exercises/master-data.js": "8abd6f3d08335143af476d48b569bde666cf396689c446c99c22536279553780",
+    "src/sessions/index.js": "12327ec49be40144764d5fc6c8d2ccee9ff0d7130e2be710db3ddc2a0bc10a9b",
+    "src/storage/index.js": "d00b70000838d56ccf54ee690cd16e5396819aec38dd9c653244ff9f6278a2d8",
+    "src/ui/index.js": "c84beb9271aaefffa3cfb2195f4cb3abd1c35484538f4d86b634fc715fc61ff8"
+  },
+  "privateFixtureFilesExcluded": 5,
+  "functionalChanges": false
+}

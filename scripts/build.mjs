@@ -1,0 +1,20 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import { fileURLToPath } from 'node:url';import vm from 'node:vm';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)])}
+const sources=files(path.join(root,'src')).filter(p=>/\.(js|css|json)$/.test(p)).sort();
+const id=crypto.createHash('sha256').update(sources.map(p=>path.relative(root,p)+'\0'+fs.readFileSync(p)).join('\0')+fs.readFileSync(root+'/index.html')+fs.readFileSync(root+'/package-lock.json')+files(root+'/public').sort().map(p=>path.relative(root,p)+'\0'+fs.readFileSync(p)).join('\0')+fs.readFileSync(root+'/scripts/build.mjs')).digest('hex').slice(0,16);
+const out=root+'/dist';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out+'/assets',{recursive:true});
+const modules=sources.filter(p=>p.endsWith('.js')&&!p.endsWith('/worker.js'));const names=new Map(modules.map(p=>[p,path.relative(root+'/src',p).replaceAll('/','-').replace(/\.js$/,'.'+id+'.js')]));
+for(const file of modules){let code=fs.readFileSync(file,'utf8').replaceAll('__BUILD_ID__',id).replace("new URL('../../sw.js'","new URL('../sw.js'");
+ code=code.replace(/(from\s+['"])(\.[^'"]+)(['"])/g,(match,a,ref,b)=>{const target=path.resolve(path.dirname(file),ref);if(!names.has(target))throw Error('Missing module '+ref+' in '+file);return a+'./'+names.get(target)+b});fs.writeFileSync(out+'/assets/'+names.get(file),code)}
+const cssName='app.'+id+'.css';fs.writeFileSync(out+'/assets/'+cssName,fs.readFileSync(root+'/src/styles/app.css'));
+for(const file of files(root+'/public')){const dest=out+'/'+path.relative(root+'/public',file);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(file,dest)}
+let html=fs.readFileSync(root+'/index.html','utf8').replace('./src/main.js','./assets/'+names.get(root+'/src/main.js')).replace('./src/styles/app.css','./assets/'+cssName).replace('<head>','<head>\n<base href="/">');
+fs.writeFileSync(out+'/index.html',html);
+const shell=['./','./index.html',...files(out).filter(p=>!p.endsWith('/_headers')&&!p.endsWith('/_redirects')&&!p.endsWith('/index.html')).map(p=>'./'+path.relative(out,p).replaceAll('\\','/'))];
+const worker=fs.readFileSync(root+'/src/pwa/worker.js','utf8').replaceAll('__BUILD_ID__',id).replace('__PRECACHE__',JSON.stringify(shell));new vm.Script(worker);fs.writeFileSync(out+'/sw.js',worker);
+fs.writeFileSync(out+'/build-info.json',JSON.stringify({app:'SeaGym',version:'0.0.13',release:id,assets:shell,sha256:Object.fromEntries(files(out).map(p=>[path.relative(out,p),crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')]))},null,2));
+// VM compatibility adapter generated from the same native modules; never deployed.
+fs.mkdirSync(root+'/.qa',{recursive:true});const flat=modules.filter(p=>!p.includes('/pwa/')&&!p.endsWith('/main.js')&&!p.endsWith('/bootstrap.js')).map(p=>fs.readFileSync(p,'utf8').replace(/^import .*?;\n/gm,'').replace(/^export \{[^}]+\};?\s*$/gm,'').replace(/^export (?=function |const |let )/gm,'')).join('\n');
+const initialization=JSON.parse(fs.readFileSync(root+'/src/initialization.json'));const runtime=flat+'\n'+initialization.map(x=>x.name+'();').join('\n')+'\ninitializeEnvironmentMetadata();\nrecoverStorage();initTiming(state.session);persistAll();settleTimers();render();setInterval(heartbeat,200);';new vm.Script(runtime);fs.writeFileSync(root+'/.qa/runtime.js',runtime);fs.writeFileSync(root+'/.qa/runtime.html','<style>'+fs.readFileSync(root+'/src/styles/app.css','utf8')+'</style><script>'+runtime+'</script>');
+console.log('SeaGym v0.0.13 release '+id+' → dist ('+files(out).length+' files)');
