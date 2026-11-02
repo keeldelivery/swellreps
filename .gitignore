@@ -5,7 +5,8 @@ dist/
 .env
 .env.*
 !.env.example
-tests/results/
+tests/results/*
+!tests/results/.gitkeep
 tests/legacy/*-results.json
 tests/legacy/reports/
 tests/fixtures/*backup*.json
