@@ -26,7 +26,7 @@ node tests/pwa.test.mjs
 npm run test:standalone
 ```
 
-`npm test` runs the complete legacy regression set. Several historical tests require private local workout fixtures, which are deliberately NOT uploaded. See [tests/PRIVATE_FIXTURES.md](tests/PRIVATE_FIXTURES.md). Their absence must be reported; do not fabricate data or weaken tests to hide it.
+`npm test` runs the complete legacy regression set. The owner has now authorized the historical workout JSON in this private repository. The original fixture paths are populated; see [tests/PRIVATE_FIXTURES.md](tests/PRIVATE_FIXTURES.md) and [the dataset index](data/workouts/manifest.json). Do not fabricate records, combine overlapping histories blindly, or weaken tests.
 
 The local baseline QA recorded 289/289 groups before publication, including tests with private fixtures. That is historical evidence, not a claim that GitHub Actions or physical Android tests have run. Physical Android and browser rendering are not certified; see QA_Report.md.
 

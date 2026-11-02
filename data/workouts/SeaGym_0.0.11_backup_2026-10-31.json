@@ -1,0 +1,1083 @@
+{
+  "schemaVersion": 4,
+  "lineageId": "mvw1pqvo-boukoq5",
+  "revision": 111,
+  "updatedAt": 1793465171653,
+  "writerId": "mvwman6b-qj9965s",
+  "app": "SeaGym",
+  "appVersion": "0.0.11",
+  "exportedAt": "2026-10-31T16:46:11.655Z",
+  "data": {
+    "profile": {
+      "role": "Master",
+      "activityLevel": "mostly_sitting",
+      "fitnessLevel": "beginner",
+      "goal": "general_fitness",
+      "preferredDuration": 30,
+      "units": "kg",
+      "activeGymProfileId": "standard_ship_gym",
+      "healthLimitations": "none"
+    },
+    "gymProfiles": [
+      {
+        "id": "standard_ship_gym",
+        "name": "Standard Ship Gym",
+        "type": "vessel",
+        "equipment": [
+          "bodyweight",
+          "exercise_mat",
+          "fixed_rail",
+          "bench",
+          "multigym",
+          "treadmill",
+          "bike_or_elliptical",
+          "dip_bars",
+          "resistance_bands",
+          "low_bar",
+          "pull_up_bar",
+          "adjustable_dumbbells",
+          "barbell",
+          "weight_plates",
+          "adjustable_bench",
+          "stationary_bike",
+          "ez_curl_bar",
+          "jump_rope"
+        ],
+        "dumbbellWeightsKg": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          12.5,
+          15,
+          18,
+          20,
+          30
+        ],
+        "notes": "",
+        "zoneEquipment": {
+          "gym": [
+            "bodyweight",
+            "exercise_mat",
+            "fixed_rail",
+            "bench",
+            "multigym",
+            "treadmill",
+            "bike_or_elliptical",
+            "dip_bars",
+            "resistance_bands",
+            "low_bar",
+            "pull_up_bar",
+            "adjustable_dumbbells",
+            "barbell",
+            "weight_plates",
+            "adjustable_bench",
+            "stationary_bike",
+            "ez_curl_bar",
+            "jump_rope"
+          ],
+          "cabin": [
+            "bodyweight",
+            "exercise_mat",
+            "dip_bars",
+            "bench"
+          ],
+          "bridge": [
+            "bodyweight"
+          ],
+          "deck": [
+            "bodyweight",
+            "fixed_rail",
+            "fixed_step",
+            "jump_rope"
+          ]
+        },
+        "barbellWeightsKg": [
+          15
+        ],
+        "plates": [
+          {
+            "kg": 1.25,
+            "count": 4
+          },
+          {
+            "kg": 2,
+            "count": 4
+          },
+          {
+            "kg": 2.5,
+            "count": 4
+          },
+          {
+            "kg": 3,
+            "count": 4
+          },
+          {
+            "kg": 5,
+            "count": 6
+          },
+          {
+            "kg": 10,
+            "count": 4
+          },
+          {
+            "kg": 20,
+            "count": 4
+          }
+        ]
+      }
+    ],
+    "activeGymId": "standard_ship_gym",
+    "history": [
+      {
+        "id": "mvwmarla-chxkovu",
+        "version": "0.0.11",
+        "title": "20-Minute Cabin Workout",
+        "date": "2026-10-31T16:30:34.030Z",
+        "startedAt": 1793464234030,
+        "durationTargetMin": 20,
+        "durationMode": "target",
+        "initialConditions": {
+          "zone": "cabin",
+          "seaState": "calm"
+        },
+        "profileSnapshot": {
+          "role": "Master",
+          "activityLevel": "mostly_sitting",
+          "fitnessLevel": "beginner",
+          "goal": "general_fitness",
+          "preferredDuration": 30,
+          "units": "kg",
+          "activeGymProfileId": "standard_ship_gym",
+          "healthLimitations": "none"
+        },
+        "gymProfileSnapshot": {
+          "id": "standard_ship_gym",
+          "name": "Standard Ship Gym",
+          "type": "vessel",
+          "equipment": [
+            "bodyweight",
+            "exercise_mat",
+            "fixed_rail",
+            "bench",
+            "multigym",
+            "treadmill",
+            "bike_or_elliptical",
+            "dip_bars",
+            "resistance_bands",
+            "low_bar",
+            "pull_up_bar",
+            "adjustable_dumbbells",
+            "barbell",
+            "weight_plates",
+            "adjustable_bench",
+            "stationary_bike",
+            "ez_curl_bar",
+            "jump_rope"
+          ],
+          "dumbbellWeightsKg": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            12,
+            12.5,
+            15,
+            18,
+            20,
+            30
+          ],
+          "notes": "",
+          "zoneEquipment": {
+            "gym": [
+              "bodyweight",
+              "exercise_mat",
+              "fixed_rail",
+              "bench",
+              "multigym",
+              "treadmill",
+              "bike_or_elliptical",
+              "dip_bars",
+              "resistance_bands",
+              "low_bar",
+              "pull_up_bar",
+              "adjustable_dumbbells",
+              "barbell",
+              "weight_plates",
+              "adjustable_bench",
+              "stationary_bike",
+              "ez_curl_bar",
+              "jump_rope"
+            ],
+            "cabin": [
+              "bodyweight",
+              "exercise_mat",
+              "dip_bars",
+              "bench"
+            ],
+            "bridge": [
+              "bodyweight"
+            ],
+            "deck": [
+              "bodyweight",
+              "fixed_rail",
+              "fixed_step",
+              "jump_rope"
+            ]
+          },
+          "barbellWeightsKg": [
+            15
+          ],
+          "plates": [
+            {
+              "kg": 1.25,
+              "count": 4
+            },
+            {
+              "kg": 2,
+              "count": 4
+            },
+            {
+              "kg": 2.5,
+              "count": 4
+            },
+            {
+              "kg": 3,
+              "count": 4
+            },
+            {
+              "kg": 5,
+              "count": 6
+            },
+            {
+              "kg": 10,
+              "count": 4
+            },
+            {
+              "kg": 20,
+              "count": 4
+            }
+          ]
+        },
+        "dailyCheckIn": {
+          "durationMode": "target",
+          "restQuality": "not_reported",
+          "seaState": "calm",
+          "zone": "cabin",
+          "energy": "normal",
+          "soreness": "none",
+          "painToday": false,
+          "duration": 20,
+          "setup": {}
+        },
+        "blocks": {
+          "warmup": [
+            {
+              "instanceId": "mvwmarlb-j7w95jg",
+              "exerciseId": "cabin_march",
+              "targetSets": 1,
+              "targetReps": null,
+              "targetDurationSec": 180,
+              "restBetweenSetsSec": 45,
+              "restBetweenExercisesSec": 45,
+              "suggestedWeightKg": null,
+              "suggestedWeightText": "Bodyweight · controlled movement",
+              "loadPlan": null,
+              "actualSets": [
+                {
+                  "setNumber": 1,
+                  "completed": true,
+                  "timestamp": 1793464434764,
+                  "targetDurationSec": 180,
+                  "actualDurationSec": 180,
+                  "timing": {
+                    "source": "set_timer",
+                    "precision": "reported",
+                    "activeSec": 180
+                  },
+                  "actualWeightKg": null,
+                  "countScope": "total",
+                  "perSide": false,
+                  "loadPlan": null
+                }
+              ],
+              "drafts": {
+                "1": {
+                  "reps": "",
+                  "weight": "",
+                  "seconds": "180",
+                  "extras": {},
+                  "edited": {},
+                  "timer": {
+                    "mode": "target",
+                    "continuous": true,
+                    "measuredFromStart": true,
+                    "stage": "ready",
+                    "running": false,
+                    "remainingMs": 0,
+                    "completedMs": 180000,
+                    "segmentMs": 0,
+                    "totalMs": 180000,
+                    "parts": 1,
+                    "side": 0,
+                    "sideDurationsMs": [],
+                    "overrunMs": 0,
+                    "overrunSince": null,
+                    "milestoneReached": true,
+                    "lastObservedAt": 1793464433113,
+                    "deadline": 1793464432984,
+                    "interrupted": true
+                  },
+                  "actualTimeEdited": false
+                }
+              },
+              "skipped": false,
+              "tempoSec": 3,
+              "timingConfidence": "prescribed",
+              "timingSamples": 0,
+              "baseRestBetweenSetsSec": 45,
+              "baseRestBetweenExercisesSec": 45,
+              "restSamples": {
+                "sets": 0,
+                "exercises": 0
+              },
+              "selectedSet": null
+            }
+          ],
+          "main": [
+            {
+              "instanceId": "mvwmarlb-zv8tnpc",
+              "exerciseId": "ex_incline_pushup",
+              "targetSets": 2,
+              "targetReps": 9,
+              "targetDurationSec": null,
+              "restBetweenSetsSec": 60,
+              "restBetweenExercisesSec": 60,
+              "suggestedWeightKg": null,
+              "suggestedWeightText": "Bodyweight · controlled movement",
+              "loadPlan": null,
+              "actualSets": [
+                {
+                  "setNumber": 1,
+                  "completed": true,
+                  "timestamp": 1793464512544,
+                  "targetReps": 9,
+                  "actualReps": 12,
+                  "timing": {
+                    "source": "manual",
+                    "precision": "reported",
+                    "activeSec": null
+                  },
+                  "actualWeightKg": null,
+                  "countScope": "total",
+                  "perSide": false,
+                  "loadPlan": null
+                },
+                {
+                  "setNumber": 2,
+                  "completed": true,
+                  "timestamp": 1793464568621,
+                  "targetReps": 9,
+                  "actualReps": 12,
+                  "timing": {
+                    "source": "manual",
+                    "precision": "reported",
+                    "activeSec": null
+                  },
+                  "actualWeightKg": null,
+                  "countScope": "total",
+                  "perSide": false,
+                  "loadPlan": null
+                }
+              ],
+              "drafts": {
+                "1": {
+                  "reps": "12",
+                  "weight": "",
+                  "seconds": "",
+                  "extras": {},
+                  "edited": {
+                    "reps": true
+                  },
+                  "actualTimeEdited": false
+                },
+                "2": {
+                  "reps": "12",
+                  "weight": "",
+                  "seconds": "",
+                  "extras": {},
+                  "edited": {},
+                  "fromPrevious": true,
+                  "actualTimeEdited": false
+                }
+              },
+              "skipped": false,
+              "tempoSec": 3,
+              "timingConfidence": "baseline",
+              "timingSamples": 0,
+              "baseRestBetweenSetsSec": 60,
+              "baseRestBetweenExercisesSec": 60,
+              "restSamples": {
+                "sets": 0,
+                "exercises": 0
+              },
+              "selectedSet": null
+            },
+            {
+              "instanceId": "mvwmarlb-i6d64z0",
+              "exerciseId": "ex_bw_squat",
+              "targetSets": 1,
+              "targetReps": 12,
+              "targetDurationSec": null,
+              "restBetweenSetsSec": 20,
+              "restBetweenExercisesSec": 45,
+              "suggestedWeightKg": null,
+              "suggestedWeightText": "Bodyweight · controlled movement",
+              "loadPlan": null,
+              "actualSets": [
+                {
+                  "setNumber": 1,
+                  "completed": true,
+                  "timestamp": 1793464679643,
+                  "targetReps": 12,
+                  "actualReps": 12,
+                  "timing": {
+                    "source": "manual",
+                    "precision": "reported",
+                    "activeSec": null
+                  },
+                  "actualWeightKg": null,
+                  "countScope": "total",
+                  "perSide": false,
+                  "loadPlan": null
+                }
+              ],
+              "drafts": {
+                "1": {
+                  "reps": "12",
+                  "weight": "",
+                  "seconds": "",
+                  "extras": {},
+                  "edited": {},
+                  "actualTimeEdited": false
+                }
+              },
+              "skipped": false,
+              "tempoSec": 3,
+              "timingConfidence": "baseline",
+              "timingSamples": 0,
+              "baseRestBetweenSetsSec": 20,
+              "baseRestBetweenExercisesSec": 45,
+              "restSamples": {
+                "sets": 0,
+                "exercises": 0
+              },
+              "selectedSet": null
+            },
+            {
+              "instanceId": "mvwmarlb-fny2zel",
+              "exerciseId": "ex_glute_bridge",
+              "targetSets": 3,
+              "targetReps": 12,
+              "targetDurationSec": null,
+              "restBetweenSetsSec": 20,
+              "restBetweenExercisesSec": 45,
+              "suggestedWeightKg": null,
+              "suggestedWeightText": "Bodyweight · controlled movement",
+              "loadPlan": null,
+              "actualSets": [
+                {
+                  "setNumber": 1,
+                  "completed": true,
+                  "timestamp": 1793464764921,
+                  "targetReps": 12,
+                  "actualReps": 12,
+                  "timing": {
+                    "source": "manual",
+                    "precision": "reported",
+                    "activeSec": null
+                  },
+                  "actualWeightKg": null,
+                  "countScope": "total",
+                  "perSide": false,
+                  "loadPlan": null
+                },
+                {
+                  "setNumber": 2,
+                  "completed": true,
+                  "timestamp": 1793464824391,
+                  "targetReps": 12,
+                  "actualReps": 12,
+                  "timing": {
+                    "source": "manual",
+                    "precision": "reported",
+                    "activeSec": null
+                  },
+                  "actualWeightKg": null,
+                  "countScope": "total",
+                  "perSide": false,
+                  "loadPlan": null
+                },
+                {
+                  "setNumber": 3,
+                  "completed": true,
+                  "timestamp": 1793464884094,
+                  "targetReps": 12,
+                  "actualReps": 12,
+                  "timing": {
+                    "source": "manual",
+                    "precision": "reported",
+                    "activeSec": null
+                  },
+                  "actualWeightKg": null,
+                  "countScope": "total",
+                  "perSide": false,
+                  "loadPlan": null
+                }
+              ],
+              "drafts": {
+                "1": {
+                  "reps": "12",
+                  "weight": "",
+                  "seconds": "",
+                  "extras": {},
+                  "edited": {},
+                  "actualTimeEdited": false
+                },
+                "2": {
+                  "reps": "12",
+                  "weight": "",
+                  "seconds": "",
+                  "extras": {},
+                  "edited": {},
+                  "fromPrevious": true,
+                  "actualTimeEdited": false
+                },
+                "3": {
+                  "reps": "12",
+                  "weight": "",
+                  "seconds": "",
+                  "extras": {},
+                  "edited": {},
+                  "fromPrevious": true,
+                  "actualTimeEdited": false
+                }
+              },
+              "skipped": false,
+              "tempoSec": 3,
+              "timingConfidence": "baseline",
+              "timingSamples": 0,
+              "baseRestBetweenSetsSec": 20,
+              "baseRestBetweenExercisesSec": 45,
+              "restSamples": {
+                "sets": 0,
+                "exercises": 0
+              },
+              "selectedSet": null
+            },
+            {
+              "instanceId": "mvwmarlb-n1p04fv",
+              "exerciseId": "ex_bicycle_crunch",
+              "targetSets": 3,
+              "targetReps": 16,
+              "targetDurationSec": null,
+              "restBetweenSetsSec": 30,
+              "restBetweenExercisesSec": 45,
+              "suggestedWeightKg": null,
+              "suggestedWeightText": "Bodyweight · controlled movement",
+              "loadPlan": null,
+              "actualSets": [
+                {
+                  "setNumber": 1,
+                  "completed": true,
+                  "timestamp": 1793464964231,
+                  "targetReps": 16,
+                  "actualReps": 16,
+                  "timing": {
+                    "source": "manual",
+                    "precision": "reported",
+                    "activeSec": null
+                  },
+                  "actualWeightKg": null,
+                  "countScope": "total",
+                  "perSide": false,
+                  "loadPlan": null
+                },
+                {
+                  "setNumber": 2,
+                  "completed": true,
+                  "timestamp": 1793465029658,
+                  "targetReps": 16,
+                  "actualReps": 20,
+                  "timing": {
+                    "source": "manual",
+                    "precision": "reported",
+                    "activeSec": null
+                  },
+                  "actualWeightKg": null,
+                  "countScope": "total",
+                  "perSide": false,
+                  "loadPlan": null
+                },
+                {
+                  "setNumber": 3,
+                  "completed": true,
+                  "timestamp": 1793465102647,
+                  "targetReps": 16,
+                  "actualReps": 16,
+                  "timing": {
+                    "source": "manual",
+                    "precision": "reported",
+                    "activeSec": null
+                  },
+                  "actualWeightKg": null,
+                  "countScope": "total",
+                  "perSide": false,
+                  "loadPlan": null
+                }
+              ],
+              "drafts": {
+                "1": {
+                  "reps": "16",
+                  "weight": "",
+                  "seconds": "",
+                  "extras": {},
+                  "edited": {},
+                  "actualTimeEdited": false
+                },
+                "2": {
+                  "reps": "20",
+                  "weight": "",
+                  "seconds": "",
+                  "extras": {},
+                  "edited": {
+                    "reps": true
+                  },
+                  "fromPrevious": true,
+                  "actualTimeEdited": false
+                },
+                "3": {
+                  "reps": "16",
+                  "weight": "",
+                  "seconds": "",
+                  "extras": {},
+                  "edited": {
+                    "reps": true
+                  },
+                  "fromPrevious": true,
+                  "actualTimeEdited": false
+                }
+              },
+              "skipped": false,
+              "tempoSec": 2,
+              "timingConfidence": "baseline",
+              "timingSamples": 0,
+              "baseRestBetweenSetsSec": 30,
+              "baseRestBetweenExercisesSec": 45,
+              "restSamples": {
+                "sets": 0,
+                "exercises": 0
+              },
+              "selectedSet": null
+            }
+          ],
+          "core": [],
+          "cooldown": [
+            {
+              "instanceId": "mvwmarlb-h05uiw1",
+              "exerciseId": "ex_breathing",
+              "targetSets": 1,
+              "targetReps": null,
+              "targetDurationSec": 120,
+              "restBetweenSetsSec": 0,
+              "restBetweenExercisesSec": 45,
+              "suggestedWeightKg": null,
+              "suggestedWeightText": "Bodyweight · controlled movement",
+              "loadPlan": null,
+              "actualSets": [],
+              "drafts": {
+                "1": {
+                  "reps": "",
+                  "weight": "",
+                  "seconds": "",
+                  "extras": {},
+                  "edited": {}
+                }
+              },
+              "skipped": true,
+              "tempoSec": 6,
+              "timingConfidence": "prescribed",
+              "timingSamples": 0,
+              "baseRestBetweenSetsSec": 0,
+              "baseRestBetweenExercisesSec": 45,
+              "restSamples": {
+                "sets": 0,
+                "exercises": 0
+              }
+            }
+          ]
+        },
+        "clock": {
+          "elapsedMs": 881146,
+          "runningSince": null
+        },
+        "playerIndex": 5,
+        "rest": null,
+        "activeTimer": null,
+        "feedbackDraft": {
+          "difficulty": "good",
+          "seaChange": "same",
+          "pain": "no",
+          "notes": ""
+        },
+        "completed": false,
+        "recovery": {
+          "level": "standard",
+          "reasons": [
+            "Standard plan. Recovery data are limited; watchkeeping and physical work may still affect readiness.",
+            "Strict limit: removed 1 optional exercise(s) / extra set(s); warm-up and rest retained.",
+            "Useful movement and normal recovery intervals balance this duration."
+          ],
+          "model": "readiness-1"
+        },
+        "replacements": [],
+        "replacementConstraints": {},
+        "durationFit": {
+          "limitSec": 1200,
+          "fits": true,
+          "adjustments": [
+            "extra set"
+          ]
+        },
+        "durationFidelity": {
+          "preferredMinSec": 1020,
+          "preferredMaxSec": 1200,
+          "plannedSec": 1135,
+          "met": true,
+          "adjustments": [],
+          "reason": "Useful movement and normal recovery intervals balance this duration."
+        },
+        "prediction": {
+          "model": "components-1",
+          "totalSec": 985,
+          "components": {
+            "warmup": 180,
+            "active": 320,
+            "restSets": 160,
+            "restExercises": 195,
+            "preparation": 30,
+            "transitions": 100,
+            "cooldown": 0
+          },
+          "observedInterruptedSec": 0
+        },
+        "estimatedSec": 985,
+        "initialPrediction": {
+          "model": "components-1",
+          "totalSec": 1135,
+          "components": {
+            "warmup": 180,
+            "active": 294,
+            "restSets": 160,
+            "restExercises": 240,
+            "preparation": 33,
+            "transitions": 108,
+            "cooldown": 120
+          },
+          "observedInterruptedSec": 0
+        },
+        "calibration": "Component estimate; no total-session multiplier. Measured observations require finalized comparable workouts.",
+        "timing": {
+          "version": 1,
+          "startedElapsedMs": 5,
+          "segments": [
+            {
+              "kind": "waiting",
+              "fromMs": 5,
+              "context": "unclassified",
+              "toMs": 15953
+            },
+            {
+              "kind": "preparation",
+              "fromMs": 15953,
+              "instanceId": "mvwmarlb-j7w95jg",
+              "exerciseId": "cabin_march",
+              "block": "warmup",
+              "setNumber": 1,
+              "precision": "measured",
+              "toMs": 18953
+            },
+            {
+              "kind": "work",
+              "fromMs": 18953,
+              "instanceId": "mvwmarlb-j7w95jg",
+              "exerciseId": "cabin_march",
+              "block": "warmup",
+              "setNumber": 1,
+              "precision": "measured",
+              "toMs": 138644
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 138644,
+              "context": "timer_unverified",
+              "toMs": 148288
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 148288,
+              "context": "timer_unverified",
+              "toMs": 175805
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 175805,
+              "context": "timer_unverified",
+              "toMs": 198953
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 198953,
+              "context": "unclassified",
+              "toMs": 200735,
+              "restEnd": "abandoned"
+            },
+            {
+              "kind": "rest_exercises",
+              "fromMs": 200735,
+              "id": "mvwmf2ha-99zikzs",
+              "instanceId": "mvwmarlb-j7w95jg",
+              "exerciseId": "cabin_march",
+              "baseRestSec": 45,
+              "plannedRestSec": 45,
+              "precision": "measured",
+              "restId": "mvwmf2ha-99zikzs",
+              "toMs": 245735,
+              "restEnd": "completed"
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 245735,
+              "context": "unclassified",
+              "toMs": 278514,
+              "restEnd": "abandoned"
+            },
+            {
+              "kind": "rest_sets",
+              "fromMs": 278514,
+              "id": "mvwmgqht-9p258rx",
+              "instanceId": "mvwmarlb-zv8tnpc",
+              "exerciseId": "ex_incline_pushup",
+              "baseRestSec": 60,
+              "plannedRestSec": 60,
+              "precision": "measured",
+              "restId": "mvwmgqht-9p258rx",
+              "toMs": 308514,
+              "restEnd": "completed"
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 308514,
+              "context": "unclassified",
+              "toMs": 334591,
+              "restEnd": "abandoned"
+            },
+            {
+              "kind": "rest_exercises",
+              "fromMs": 334591,
+              "id": "mvwmhxri-3uixla7",
+              "instanceId": "mvwmarlb-zv8tnpc",
+              "exerciseId": "ex_incline_pushup",
+              "baseRestSec": 60,
+              "plannedRestSec": 60,
+              "precision": "measured",
+              "restId": "mvwmhxri-3uixla7",
+              "toMs": 394591,
+              "restEnd": "completed"
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 394591,
+              "context": "unclassified",
+              "toMs": 445614,
+              "restEnd": "abandoned"
+            },
+            {
+              "kind": "rest_exercises",
+              "fromMs": 445614,
+              "id": "mvwmkbfh-w8cabii",
+              "instanceId": "mvwmarlb-i6d64z0",
+              "exerciseId": "ex_bw_squat",
+              "baseRestSec": 45,
+              "plannedRestSec": 45,
+              "precision": "measured",
+              "restId": "mvwmkbfh-w8cabii",
+              "toMs": 490614,
+              "restEnd": "completed"
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 490614,
+              "context": "unclassified",
+              "toMs": 530893,
+              "restEnd": "abandoned"
+            },
+            {
+              "kind": "rest_sets",
+              "fromMs": 530893,
+              "id": "mvwmm58c-chwu4bp",
+              "instanceId": "mvwmarlb-fny2zel",
+              "exerciseId": "ex_glute_bridge",
+              "baseRestSec": 20,
+              "plannedRestSec": 20,
+              "precision": "measured",
+              "restId": "mvwmm58c-chwu4bp",
+              "toMs": 550893,
+              "restEnd": "completed"
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 550893,
+              "context": "unclassified",
+              "toMs": 590363,
+              "restEnd": "abandoned"
+            },
+            {
+              "kind": "rest_sets",
+              "fromMs": 590363,
+              "id": "mvwmnf4a-t4qgwsf",
+              "instanceId": "mvwmarlb-fny2zel",
+              "exerciseId": "ex_glute_bridge",
+              "baseRestSec": 20,
+              "plannedRestSec": 20,
+              "precision": "measured",
+              "restId": "mvwmnf4a-t4qgwsf",
+              "toMs": 610363,
+              "restEnd": "completed"
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 610363,
+              "context": "unclassified",
+              "toMs": 650069,
+              "restEnd": "abandoned"
+            },
+            {
+              "kind": "rest_exercises",
+              "fromMs": 650069,
+              "id": "mvwmop6s-26ql1xb",
+              "instanceId": "mvwmarlb-fny2zel",
+              "exerciseId": "ex_glute_bridge",
+              "baseRestSec": 45,
+              "plannedRestSec": 45,
+              "precision": "measured",
+              "restId": "mvwmop6s-26ql1xb",
+              "toMs": 695069,
+              "restEnd": "completed"
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 695069,
+              "context": "unclassified",
+              "toMs": 730202,
+              "restEnd": "abandoned"
+            },
+            {
+              "kind": "rest_sets",
+              "fromMs": 730202,
+              "id": "mvwmqf0p-j09fqac",
+              "instanceId": "mvwmarlb-n1p04fv",
+              "exerciseId": "ex_bicycle_crunch",
+              "baseRestSec": 30,
+              "plannedRestSec": 30,
+              "precision": "measured",
+              "restId": "mvwmqf0p-j09fqac",
+              "toMs": 760202,
+              "restEnd": "completed"
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 760202,
+              "context": "unclassified",
+              "toMs": 795629,
+              "restEnd": "abandoned"
+            },
+            {
+              "kind": "rest_sets",
+              "fromMs": 795629,
+              "id": "mvwmrti4-slu58mj",
+              "instanceId": "mvwmarlb-n1p04fv",
+              "exerciseId": "ex_bicycle_crunch",
+              "baseRestSec": 30,
+              "plannedRestSec": 30,
+              "precision": "measured",
+              "restId": "mvwmrti4-slu58mj",
+              "toMs": 825629,
+              "restEnd": "completed"
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 825629,
+              "context": "unclassified",
+              "toMs": 868624,
+              "restEnd": "abandoned"
+            },
+            {
+              "kind": "rest_exercises",
+              "fromMs": 868624,
+              "id": "mvwmtdtr-vzr4bw9",
+              "instanceId": "mvwmarlb-n1p04fv",
+              "exerciseId": "ex_bicycle_crunch",
+              "baseRestSec": 45,
+              "plannedRestSec": 45,
+              "precision": "measured",
+              "restId": "mvwmtdtr-vzr4bw9",
+              "toMs": 879101,
+              "restEnd": "skipped"
+            },
+            {
+              "kind": "waiting",
+              "fromMs": 879101,
+              "context": "unclassified",
+              "toMs": 881146,
+              "restEnd": "abandoned"
+            }
+          ],
+          "current": null,
+          "pausedWallMs": 0
+        },
+        "updatedAt": 1793465115181,
+        "notice": "Rest skipped. Start the next set when ready.",
+        "endedAt": 1793465115181,
+        "elapsedSec": 881,
+        "completedAt": 1793465115181,
+        "finished": true,
+        "feedback": {
+          "difficulty": "good",
+          "seaChange": "same",
+          "pain": "no",
+          "notes": ""
+        }
+      }
+    ],
+    "session": null,
+    "checkinDraft": {
+      "seaState": "calm",
+      "zone": "cabin",
+      "energy": "normal",
+      "soreness": "none",
+      "painToday": false,
+      "duration": 20
+    }
+  },
+  "conflictBranch": false
+}

@@ -1,0 +1,72 @@
+{
+  "environment": "Node VM with simulated DOM and storage; not physical Android. Existing QA runtime, read-only input backup.",
+  "result": {
+    "history": 0,
+    "remembered": {
+      "targetReps": 9,
+      "lastResult": {
+        "sessionId": "mvwmarla-chxkovu",
+        "date": "2026-10-31T16:30:34.030Z",
+        "exerciseId": "ex_incline_pushup",
+        "actualReps": 12,
+        "actualDurationSec": null,
+        "actualWeightKg": null,
+        "countScope": "total",
+        "extras": {}
+      },
+      "entryReps": 12
+    },
+    "plan": [
+      {
+        "id": "cabin_march",
+        "sets": 1,
+        "reps": null,
+        "rest": 45
+      },
+      {
+        "id": "SG-0061",
+        "sets": 1,
+        "reps": 8,
+        "rest": 45
+      },
+      {
+        "id": "SG-0004",
+        "sets": 2,
+        "reps": null,
+        "rest": 45
+      },
+      {
+        "id": "SG-0040",
+        "sets": 2,
+        "reps": 10,
+        "rest": 45
+      },
+      {
+        "id": "ex_plank",
+        "sets": 2,
+        "reps": null,
+        "rest": 30
+      },
+      {
+        "id": "ex_breathing",
+        "sets": 1,
+        "reps": null,
+        "rest": 0
+      }
+    ],
+    "prediction": {
+      "model": "components-1",
+      "totalSec": 1148,
+      "components": {
+        "warmup": 180,
+        "active": 378,
+        "restSets": 120,
+        "restExercises": 225,
+        "preparation": 27,
+        "transitions": 98,
+        "cooldown": 120
+      },
+      "observedInterruptedSec": 0
+    }
+  }
+}

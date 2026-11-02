@@ -1,6 +1,6 @@
-# Private fixture requirements
+# Historical fixtures — authorized private analysis
 
-These existing fixture paths are intentionally not committed:
+The owner explicitly authorized upload of the available workout JSON on2026-11-02. This repository was verified private. The five historical fixture paths previously omitted are now present at their original paths:
 
 - tests/fixtures/SeaGym_0.0.10.5_backup_2026-10-29.json
 - tests/fixtures/SeaGym_0.0.10.6_backup_2026-10-30.json
@@ -8,6 +8,6 @@ These existing fixture paths are intentionally not committed:
 - tests/legacy/onboard-2026-10-29.original.json
 - tests/legacy/onboard-2026-10-30.original.json
 
-The owner retains the original files locally in the versioned project. To run the entire unchanged historical regression set locally, place authorized copies at these ignored paths. Never upload them just to make CI green.
+Their bytes are unchanged. The29/30October original files duplicate the corresponding backup snapshots; they remain in both paths because unchanged legacy tests refer to both names. See data/workouts/manifest.json for hashes and overlap guidance. Additional31October/2November exports and a separately labelled simulation are also available.
 
-The native-module, PWA, v12/v13 and standalone suites do not require these personal exports. The engine suite also uses synthetic history. Some other suites, including web-flows, read real-history fixtures and will not complete without them. A missing fixture is a test prerequisite failure, not a reason to silently skip, fabricate, or weaken a test.
+The existing npm test prerequisites still apply: Node22+ and Python3 with lxml. Uploading fixtures is not a new claim of a complete test run or physical Android verification. Do not expose these personal records or add future exports automatically. The previous baseline branch intentionally remains without these fixtures.

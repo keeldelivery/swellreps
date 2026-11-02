@@ -1,0 +1,83 @@
+{
+  "authorization": "Owner explicitly requested uploading available workout JSON for analysis to this private repository on 2026-11-02",
+  "repositoryVisibility": "private",
+  "uniqueOriginalBackups": 5,
+  "originalBackupFiles": 7,
+  "simulations": 1,
+  "sourceBytesPreserved": true,
+  "warning": "Backups contain overlapping history; do not sum historyCount or import them into one profile automatically. Simulations are not performed workouts.",
+  "files": [
+    {
+      "path": "tests/fixtures/SeaGym_0.0.10.5_backup_2026-10-29.json",
+      "sha256": "8ae333165179f461c52a72b2930f396d4146e96c44c7555ca91f2a9786a578e4",
+      "kind": "original_workout_backup",
+      "schemaVersion": 4,
+      "appVersion": "0.0.10.5",
+      "historyCount": 5,
+      "duplicateOf": null
+    },
+    {
+      "path": "tests/fixtures/SeaGym_0.0.10.6_backup_2026-10-30.json",
+      "sha256": "f7abe366e0c725b2125116b7ef27b145626d9ba51bd452d94d7f1fea111028a1",
+      "kind": "original_workout_backup",
+      "schemaVersion": 4,
+      "appVersion": "0.0.10.6",
+      "historyCount": 6,
+      "duplicateOf": null
+    },
+    {
+      "path": "tests/legacy/onboard-2026-10-25.original.json",
+      "sha256": "84892107b911f255189757b747d556e8006fdba455806c303d85da4d341ba802",
+      "kind": "original_workout_backup",
+      "schemaVersion": 3,
+      "appVersion": "0.0.10.4",
+      "historyCount": 2,
+      "duplicateOf": null
+    },
+    {
+      "path": "tests/legacy/onboard-2026-10-29.original.json",
+      "sha256": "8ae333165179f461c52a72b2930f396d4146e96c44c7555ca91f2a9786a578e4",
+      "kind": "original_workout_backup",
+      "schemaVersion": 4,
+      "appVersion": "0.0.10.5",
+      "historyCount": 5,
+      "duplicateOf": "tests/fixtures/SeaGym_0.0.10.5_backup_2026-10-29.json"
+    },
+    {
+      "path": "tests/legacy/onboard-2026-10-30.original.json",
+      "sha256": "f7abe366e0c725b2125116b7ef27b145626d9ba51bd452d94d7f1fea111028a1",
+      "kind": "original_workout_backup",
+      "schemaVersion": 4,
+      "appVersion": "0.0.10.6",
+      "historyCount": 6,
+      "duplicateOf": "tests/fixtures/SeaGym_0.0.10.6_backup_2026-10-30.json"
+    },
+    {
+      "path": "data/workouts/SeaGym_0.0.11_backup_2026-11-02.json",
+      "sha256": "1d8f6a5e48a5bffdaf3ea25945745581a9a847d0381d4cb8cc61e25b9d5f808d",
+      "kind": "original_workout_backup",
+      "schemaVersion": 4,
+      "appVersion": "0.0.11",
+      "historyCount": 2,
+      "duplicateOf": null
+    },
+    {
+      "path": "data/workouts/SeaGym_0.0.11_backup_2026-10-31.json",
+      "sha256": "f76fc634b0a7662c0475d20aad0557113f984606ab534eaadd65282498c29270",
+      "kind": "original_workout_backup",
+      "schemaVersion": 4,
+      "appVersion": "0.0.11",
+      "historyCount": 1,
+      "duplicateOf": null
+    },
+    {
+      "path": "data/simulations/Next_Workout_Simulation_2026-10-31.json",
+      "sha256": "2ce30fdf7844f8f3292833df66a6c5dd41a7e15717df016e7dad14c9d5b0536c",
+      "kind": "simulation",
+      "schemaVersion": null,
+      "appVersion": null,
+      "historyCount": null,
+      "duplicateOf": null
+    }
+  ]
+}

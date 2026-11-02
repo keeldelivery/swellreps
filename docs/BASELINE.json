@@ -22,6 +22,9 @@
     "src/storage/index.js": "d00b70000838d56ccf54ee690cd16e5396819aec38dd9c653244ff9f6278a2d8",
     "src/ui/index.js": "c84beb9271aaefffa3cfb2195f4cb3abd1c35484538f4d86b634fc715fc61ff8"
   },
-  "privateFixtureFilesExcluded": 5,
-  "functionalChanges": false
+  "functionalChanges": false,
+  "privateFixtureFilesExcludedAtInitialImport": 5,
+  "historicalFixtureFilesNowPresent": 5,
+  "workoutJSONAuthorizedOn": "2026-11-02",
+  "workoutJSONManifest": "data/workouts/manifest.json"
 }
