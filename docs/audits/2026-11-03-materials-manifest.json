@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-03",
+  "purpose": "Rest Timer freeze investigation",
+  "appVersion": "0.0.13",
+  "buildId": "639b98bfbee041ff",
+  "files": [
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-120133.png",
+      "sha256": "1d53c6024b412d16db4631584fb38937b86ab6ecc88c7ea642ff4bed855b57c9",
+      "gitSha": "d45d20be31cd47ad0f813189c4a452d020a4bdce",
+      "size": 266686
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-105239.png",
+      "sha256": "099266c285bf2b8f0768ca00fe09cf515c41b5324b2cbc9c5b618578879dfb84",
+      "gitSha": "e36aa36725e16ab0c7d03369d3f2484d150a63ba",
+      "size": 217663
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-120035.png",
+      "sha256": "e416c6ea95e91d4225e9f4b4cf4752b7449bd3f32fb2ecb51badda6b396e12c8",
+      "gitSha": "8c853721e13e5ba3dcd0077063d4a94c7b8eeb74",
+      "size": 245197
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-125909.png",
+      "sha256": "eb17b8450550c0bc4c710a09c377fe07dd5a3a2341b78c8856b20399f30f7e3b",
+      "gitSha": "058b536d9cd0aad633c6e3042fbc44e12756b254",
+      "size": 298649
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-114423.png",
+      "sha256": "c7b26268f949adbc4e2aa9d95327d10d252b861f88244c795dfb58e3ea2ac3d8",
+      "gitSha": "16e2bc423f1877aec4cfc94c1c92cdbd8fe84e5b",
+      "size": 212276
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-125902.png",
+      "sha256": "ae7c2027bfe3541983c0aaf7835e10c1f135b8555f97bcfb13d1f3cedf9dfabd",
+      "gitSha": "c70cdf60ea58393837be7ad855b5363758952e3e",
+      "size": 309359
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-120510.png",
+      "sha256": "cfac3cb1d3cc0f3bbfe0f7c74d5e604a418efdb783feaa34065573d12a0bedae",
+      "gitSha": "3381e766a2fa132c4d6f9423243e0e825cb8992d",
+      "size": 278562
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-110553.png",
+      "sha256": "f0dba97539d18612758ce8d06332c4acbe4e412f429f702ada63d266641366b1",
+      "gitSha": "5138665255497e05eca5e9a16d5a8e106ef17174",
+      "size": 210166
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-120504.png",
+      "sha256": "baa561522474ff0a7258b4b74489d3b25d2a5c65b8aeadbcf66fe73e1caa3540",
+      "gitSha": "8069640f97593864f48d78f02d7ff03565058c3c",
+      "size": 240092
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-112504.png",
+      "sha256": "4b7de6d9f085d052eb296155c4ad048f6d4b2a77200dbb3ab8592babebdfdd13",
+      "gitSha": "63ae8f2d28c497f6714f6bad8b2f592138a8cd66",
+      "size": 300618
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-111542.png",
+      "sha256": "6be3814121100757f87d93946238298ff2838e936f7ab8ce2862bf9c3644d06c",
+      "gitSha": "9ab3902a14bd6faf57f3e9182d794a68e342f8d9",
+      "size": 303487
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-120213.png",
+      "sha256": "0934046771e512da80191165d9c994046a98232ccfd413daf8f37d0d12cec10f",
+      "gitSha": "a473b4ad7c61d13abcbfabf8401d8e517efac0b9",
+      "size": 274854
+    },
+    {
+      "path": "assets/2026-11-03/Screenshot_20261103-111928.png",
+      "sha256": "6e4e0f162e25da0e3f2148d746551bff58b0327450691bf894eba6f1f7065104",
+      "gitSha": "74cb50404a432107d5c9c4881954ea1839906463",
+      "size": 263653
+    },
+    {
+      "path": "assets/SeaGym_0.0.11_backup_2026-11-03.json",
+      "sha256": "0bd5e861e080fba550e138d38fbe5449dcb6deae1af1dc88afeaa0cb51808bee",
+      "gitSha": "7554b9559504c589eb6ad9bb490d364578d2c94c",
+      "size": 142370
+    }
+  ]
+}
