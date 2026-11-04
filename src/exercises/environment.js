@@ -1,8 +1,10 @@
+import { registerRequestedCoreVariations } from './core-variations.js';
 import { initializeMasterCatalog } from './catalog.js';
 import { muscleWeights } from '../engine/index.js';
 import { EXERCISES, REPLACEMENT_META } from './index.js';
 export function initializeEnvironmentMetadata(){
   initializeMasterCatalog();
+  registerRequestedCoreVariations();
   if(!EXERCISES.some(e=>e.id==='deck_jacks')){
     EXERCISES.push({id:'deck_jacks',name:'Jumping Jacks',muscleGroup:'legs',movementPattern:'cardio',category:'main',equipmentRequired:['bodyweight'],seaStateAllowed:['calm'],position:'standing',safetyLevel:'high',defaultSets:2,defaultReps:15,defaultDurationSec:null,defaultRestSec:45,technique:'In a clear authorized deck area, jump feet apart while raising arms, then return feet and arms to the start. One out-and-back is one total rep. Land softly and keep a small range; use step jacks manually when impact is unsuitable.',breathing:'Breathe steadily; do not hold the breath.',mistakes:'Hard landings, locked knees or insufficient side/overhead clearance.',shipSafety:'Calm stable motion and dry non-slip footing; stop when conditions change.',source:'SeaGym v0.0.11 maritime library'});
     REPLACEMENT_META.set('deck_jacks',{pattern:'cardio',difficulty:3,variant:'jumping_jacks'});
