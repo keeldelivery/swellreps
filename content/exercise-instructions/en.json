@@ -180,5 +180,136 @@
     "breathing": "Breathe out as you round the back and in as you arch.",
     "commonMistakes": ["Moving too quickly through the range.", "Forcing the arch with pain.", "Hands drifting forward of the shoulders."],
     "shipNotes": "Use a wide base and move slowly when the ship is rolling."
+  },
+  "SG-0001": {
+    "setup": "Stand with feet about hip-width apart, toes turned out slightly. Let your arms hang naturally, keep your chest tall and look straight ahead.",
+    "steps": [
+      "Brace your stomach lightly and keep your weight spread across both feet.",
+      "Push your hips back a little, then bend your knees and hips together.",
+      "Keep your knees tracking over your second toes and your heels down.",
+      "Lower until your thighs are about parallel with the floor, or as far as you can keep a flat back.",
+      "Push the floor away and stand tall, hips and chest rising together."
+    ],
+    "counting": "One lowering and one stand-up is one repetition.",
+    "breathing": "Breathe in as you lower and breathe out as you stand up.",
+    "commonMistakes": ["Letting the knees cave inward.", "Lifting the heels off the floor.", "Rounding the lower back at the bottom."],
+    "shipNotes": "On a moving ship use a slightly wider stance and keep a fixed support within reach without holding it hard."
+  },
+  "SG-0002": {
+    "setup": "Stand with feet about hip-width apart beside a fixed, dry support. Place one or both fingertips lightly on the support; do not grip or lean on it.",
+    "steps": [
+      "Keep your chest tall and your weight even across both feet.",
+      "Push your hips back, then bend your knees and hips together.",
+      "Let your fingertips rest on the support only for balance.",
+      "Lower to a comfortable depth with heels down, then push through the whole foot to stand."
+    ],
+    "counting": "One lowering and one stand-up is one repetition.",
+    "breathing": "Breathe in as you lower and out as you stand.",
+    "commonMistakes": ["Pulling on the support instead of using the legs.", "Letting the knees move inward.", "Rounding the back at the bottom."],
+    "shipNotes": "Use only a fixed structure. SeaGym adaptation: fingertip support is added for shipboard balance."
+  },
+  "SG-0003": {
+    "setup": "Stand facing a stable chair, bench or box that will not slide. Leave a small gap between your body and the seat, feet about hip-width apart.",
+    "steps": [
+      "Keep your chest tall and shift your hips back and down.",
+      "Lower until your buttocks lightly touch the seat.",
+      "Do not sit down fully or relax onto the seat.",
+      "Push through your heels and mid-foot to stand back up."
+    ],
+    "counting": "One controlled lower to the seat and one stand-up is one repetition.",
+    "breathing": "Breathe in as you lower and out as you stand.",
+    "commonMistakes": ["Dropping quickly onto the seat.", "Letting the knees cave inward.", "Using the hands to push off the legs."],
+    "shipNotes": "Check that the seat cannot slide. SeaGym adaptation: use a fixed bench or chair suitable for the available space."
+  },
+  "SG-0004": {
+    "setup": "Stand with your back flat against a wall or bulkhead. Walk your feet forward about 30 to 45 cm, feet hip-width apart and fully on the floor.",
+    "steps": [
+      "Slide down the wall until your knees are bent about 90 degrees, or to a comfortable lower angle.",
+      "Keep your whole back, including shoulders and hips, against the wall.",
+      "Keep knees over ankles and do not let them pass far beyond the toes.",
+      "Hold the position without sliding down or locking the knees."
+    ],
+    "counting": "Timed hold: the result is the time held.",
+    "breathing": "Breathe steadily; do not hold your breath.",
+    "commonMistakes": ["Letting the hips drop below the knees.", "Putting weight onto the toes.", "Sliding down the wall instead of holding still."],
+    "shipNotes": "Use a dry wall and non-slip flooring. Stop if your feet begin to slide."
+  },
+  "SG-0005": {
+    "setup": "Stand with feet about hip-width apart, toes slightly out, arms relaxed or hands on hips. Keep a fixed support nearby if the deck is moving.",
+    "steps": [
+      "Brace your stomach and keep your chest tall.",
+      "Lower slowly for about three to four seconds, pushing hips back and bending knees together.",
+      "Keep heels down and knees over your second toes.",
+      "Stop at a comfortable depth, then stand up at a normal controlled speed."
+    ],
+    "counting": "One slow lowering and one stand-up is one repetition.",
+    "breathing": "Breathe in during the slow lowering and out as you stand.",
+    "commonMistakes": ["Rushing the lowering phase.", "Letting the heels lift.", "Rounding the back at the bottom."],
+    "shipNotes": "SeaGym adaptation: the slow lowering tempo is used to add difficulty without equipment."
+  },
+  "SG-0006": {
+    "setup": "Stand with feet about hip-width apart, toes slightly out. Keep your chest tall and brace your stomach.",
+    "steps": [
+      "Push hips back and bend knees to lower with control.",
+      "Keep heels down and knees over your second toes.",
+      "Pause for one to three seconds at a stable depth without bouncing.",
+      "Push through the whole foot to stand back up."
+    ],
+    "counting": "One lower, pause and stand-up is one repetition.",
+    "breathing": "Breathe in as you lower, keep breathing during the pause, and breathe out as you stand.",
+    "commonMistakes": ["Bouncing out of the bottom position.", "Letting the knees cave inward.", "Rounding the back during the pause."],
+    "shipNotes": "SeaGym adaptation: the pause is used to improve control without external load."
+  },
+  "SG-0007": {
+    "setup": "Stand with feet wider than shoulders, toes turned out comfortably, about 30 to 45 degrees. Let arms hang or hold hands in front of your chest.",
+    "steps": [
+      "Brace your stomach and keep your chest tall.",
+      "Bend knees and hips together, letting knees travel in the same direction as the toes.",
+      "Keep your weight spread across both feet and heels down.",
+      "Lower to a comfortable depth, then push through the floor to stand."
+    ],
+    "counting": "One lowering and one stand-up is one repetition.",
+    "breathing": "Breathe in as you lower and out as you stand.",
+    "commonMistakes": ["Letting knees fall inward.", "Leaning far forward.", "Lifting the heels."],
+    "shipNotes": "Use a stance that feels stable on the available deck; reduce depth if the ship moves."
+  },
+  "SG-0008": {
+    "setup": "Stand with feet about hip-width apart on a dry, non-slip surface. Keep your arms relaxed or hands lightly on hips.",
+    "steps": [
+      "Perform a bodyweight squat: push hips back, bend knees, keep chest tall and heels down.",
+      "Stand up fully until knees and hips are straight.",
+      "Then rise onto the balls of both feet, lifting heels as high as comfortable.",
+      "Lower heels slowly to the floor before the next repetition."
+    ],
+    "counting": "One squat plus one calf raise is one repetition.",
+    "breathing": "Breathe in as you squat, out as you stand, and keep breathing during the calf raise.",
+    "commonMistakes": ["Rushing from the squat into the calf raise.", "Letting ankles roll outward at the top.", "Letting knees cave during the squat."],
+    "shipNotes": "SeaGym adaptation: perform the calf raise only when deck motion is minimal; use a wall or rail nearby for balance."
+  },
+  "SG-0009": {
+    "setup": "Place a mini band above both knees. Stand with feet about hip-width apart, slight tension in the band, knees softly bent and chest tall.",
+    "steps": [
+      "Press your knees gently outward against the band without moving your feet.",
+      "Keep your weight across the whole foot and your back flat.",
+      "Push hips back and bend knees to squat to a comfortable depth.",
+      "Keep pressing outward through the band, then stand back up."
+    ],
+    "counting": "One lowering and one stand-up is one repetition.",
+    "breathing": "Breathe in as you lower and out as you stand.",
+    "commonMistakes": ["Letting knees collapse inward against the band.", "Standing fully upright and losing band tension.", "Leaning too far forward."],
+    "shipNotes": "Use a band that cannot snap back toward your face and keep clear space around your feet."
+  },
+  "SG-0010": {
+    "setup": "Hold a dumbbell or kettlebell vertically against your chest with both hands, elbows pointing down. Stand with feet about hip-width apart, chest tall.",
+    "steps": [
+      "Brace your stomach and keep the load close to your chest.",
+      "Push hips back and bend knees to lower with control.",
+      "Keep heels down and knees over your second toes.",
+      "Lower to a comfortable depth, then drive through the floor to stand."
+    ],
+    "counting": "One lowering and one stand-up is one repetition.",
+    "breathing": "Breathe in as you lower and out as you stand.",
+    "commonMistakes": ["Letting the load drift away from the chest.", "Letting knees cave inward.", "Rounding the upper back under the load."],
+    "shipNotes": "Use a moderate load only. Keep the weight secure and stop if deck motion affects your balance."
   }
 }
