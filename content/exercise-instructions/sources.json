@@ -1,0 +1,23 @@
+{
+  "retrievedAt": "2026-11-05",
+  "entries": {
+    "ex_bird_dog": {"status": "verified", "url": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/", "section": "ACE Bird-dog", "adaptations": "Breathing cue and ship notes are SeaGym additions."},
+    "SG-0025": {"status": "verified", "url": "https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/", "section": "ACE Step-up (no dumbbells used here)", "adaptations": "Handrail use is SeaGym adaptation; ACE does not describe a rail."},
+    "SG-0024": {"status": "verified", "url": "https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/", "section": "ACE Step-up", "adaptations": "Bodyweight version, total counting and breathing cues are SeaGym adaptations."},
+    "deck_stairs": {"status": "verified", "url": "https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/", "section": "ACE Step-up", "adaptations": "Use of a ship stair and rail is a SeaGym adaptation."},
+    "SG-0112": {"status": "verified", "url": "https://www.acefitness.org/resources/everyone/exercise-library/191/pull-ups/", "section": "ACE Pull-ups (palms away)", "adaptations": "Grip width is the app's existing description; ship notes are SeaGym."},
+    "SG-0113": {"status": "verified", "url": "https://www.acefitness.org/resources/everyone/exercise-library/190/chin-ups/", "section": "ACE Chin-ups (palms facing you)", "adaptations": "Ship notes are SeaGym."},
+    "SG-0041": {"status": "verified", "url": "https://www.navyfitness.org/modules/media/?do=download&id=6a1ab6c0-292d-4ba9-a6d8-449535d39836", "section": "NOFFS Operational Training Instructor Guide: Glute Bridge-Marching (Hip Flexion)", "adaptations": "Total counting follows existing app metadata, not NOFFS."},
+    "SG-0045": {"status": "needs_review", "url": "https://www.acefitness.org/resources/everyone/exercise-library/270/quadruped-bent-knee-hip-extensions/", "section": "ACE Quadruped Bent-knee Hip Extensions", "adaptations": "ACE completes all reps one leg then the other; app records total. Needs review."},
+    "SG-0096": {"status": "verified", "url": "https://www.navyfitness.org/modules/media/?do=download&id=6a1ab6c0-292d-4ba9-a6d8-449535d39836", "section": "NOFFS Operational Training Instructor Guide: Overhead Press-1/2 Kneeling w/ band", "adaptations": "Breathing and ship notes are SeaGym."},
+    "SG-0247": {"status": "verified", "url": "https://contentcdn.eacefitness.com/assets/education-resources/lifestyle/fitfacts/pdfs/fitfacts/itemid_36.pdf", "section": "ACE Fit Facts: Jumping Rope basics", "adaptations": "Rope length cue also appears in the same ACE fact sheet. Ship notes are SeaGym."},
+    "ex_bw_squat": {"status": "verified", "url": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/", "section": "ACE Bodyweight Squat", "adaptations": "Ship notes are SeaGym."},
+    "ex_plank": {"status": "verified", "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/", "section": "ACE Front Plank (forearm, straight legs)", "adaptations": "Ship notes are SeaGym."},
+    "SG-0172": {"status": "verified", "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/", "section": "ACE Front Plank", "adaptations": "Ship notes are SeaGym."},
+    "ex_catcow": {"status": "verified", "url": "https://www.acefitness.org/resources/everyone/exercise-library/15/cat-cow/", "section": "ACE Cat-Cow", "adaptations": "Rep counting instead of timed holds is a SeaGym adaptation."},
+    "SG-0174": {"status": "needs_review", "url": null, "section": null, "adaptations": "ACE Front Plank uses straight legs; no knee-plank primary source read yet."},
+    "SG-0257": {"status": "needs_review", "url": null, "section": null, "adaptations": "HSS 90/90 peel and NOFFS 90/90 and quadruped rotation are different variants; exact open-book source not found."},
+    "deck_jump": {"status": "needs_review", "url": null, "section": null, "adaptations": "No primary source for generic low two-foot jumps read yet."},
+    "SG-0114": {"status": "needs_review", "url": null, "section": null, "adaptations": "No neutral-grip pull-up primary source read yet."}
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "ex_bird_dog": {
+    "setup": "Start on hands and knees on a mat or non-slip floor. Put your hands directly under your shoulders with fingers pointing forward, and your knees directly under your hips, about hip-width apart. Brace your belly lightly so your back is flat, not sagging or arched.",
+    "steps": [
+      "Slowly raise one leg back and straighten it until it is level with your hip, keeping both hips pointing at the floor.",
+      "At the same time, reach the opposite arm forward until it is about level with your shoulder, keeping your head in line with your spine.",
+      "Raise the limbs only as high as you can without your lower back sagging.",
+      "Lower both limbs gently to the start, then repeat with the other arm and leg."
+    ],
+    "counting": "This exercise is recorded per side: one reach with an arm and its opposite leg, then lowering, is one rep for that side. Complete the prescribed reps on one side, then on the other.",
+    "breathing": "Breathe out as you reach, breathe in as you lower.",
+    "commonMistakes": ["Twisting or tipping the hips as the leg lifts.", "Lifting the leg higher than you can control, which makes the lower back sag.", "Tilting the shoulders to one side when the arm reaches."],
+    "shipNotes": "In a rolling sea keep your knees and hands wide enough to feel stable, and shorten the reach rather than lose balance."
+  },
+  "SG-0025": {
+    "setup": "Stand facing a low, fixed step with a secure handrail within easy reach. Feet about hip-width apart, torso upright, one hand lightly on the rail.",
+    "steps": [
+      "Place your whole lead foot flat on the step, with your knee over your second toe.",
+      "Press down through the lead foot and stand up until the trailing foot is beside it on the step.",
+      "Step the trailing foot back to the floor, then the lead foot, slowly and without dropping.",
+      "Finish all reps with the same lead leg, then repeat with the other leg."
+    ],
+    "counting": "Recorded per side: each step up and down with the lead leg is one rep for that side. Do the prescribed reps with one lead leg, then the same on the other leg.",
+    "breathing": "Breathe out as you stand up onto the step and in as you step down.",
+    "commonMistakes": ["Leaning hard on the rail instead of using the leg.", "Letting the lead knee fall inward or outward.", "Pushing off the back foot instead of the lead foot."],
+    "shipNotes": "Use only a step that is fixed, low and non-slip and not needed by crew. Wait for a steady moment between rolls before stepping."
+  },
+  "SG-0024": {
+    "setup": "Stand facing a low, fixed, non-slip step. Feet about hip-width apart, arms relaxed at your sides, chest up.",
+    "steps": [
+      "Place your whole right foot flat on the step.",
+      "Press through that foot and stand up so both feet are on the step.",
+      "Step back down with the trailing foot first, then the lead foot.",
+      "Next time, lead with the other leg, and keep alternating."
+    ],
+    "counting": "Recorded as a total: each step up and down is one rep, so a left step and a right step together count as two reps.",
+    "breathing": "Breathe out as you rise onto the step and in as you step down.",
+    "commonMistakes": ["Landing on only the toes of the lead foot.", "Letting the knee collapse inward.", "Dropping down quickly instead of stepping back with control."],
+    "shipNotes": "Use only a fixed platform meant for exercise, not an operational stairway."
+  },
+  "deck_stairs": {
+    "setup": "Stand facing the lowest fixed ship stair, with a secure handrail you can reach without stretching. Feet about hip-width apart, torso upright.",
+    "steps": [
+      "Place your whole foot flat on the tread.",
+      "Press down through it and stand up onto the stair with both feet.",
+      "Step back down one foot at a time.",
+      "Alternate which foot leads each rep."
+    ],
+    "counting": "One step up and back down is one rep in total, whichever leg leads. Alternating left and right gives two reps.",
+    "breathing": "Breathe out as you step up and in as you step down.",
+    "commonMistakes": ["Gripping the rail hard and pulling yourself up.", "Placing only the toes on the tread.", "Blocking the stairway for other people."],
+    "shipNotes": "Keep the stairway clear for crew. Step only when the ship is steady and the surface is dry."
+  },
+  "SG-0112": {
+    "setup": "Stand under a fixed pull-up bar and reach up with palms facing away from you. Hold the bar with a full grip, thumbs wrapped around it, hands a little wider than shoulders. Hang with straight arms, shoulders pulled down and back, belly braced.",
+    "steps": [
+      "Pull your elbows down toward your sides to lift your body.",
+      "Keep your body straight without swinging.",
+      "Pull until your chin is level with or above the bar.",
+      "Pause briefly, then lower slowly until your arms are straight again."
+    ],
+    "counting": "One pull up and one slow lowering is one rep, recorded as a total.",
+    "breathing": "Breathe out as you pull up and in as you lower.",
+    "commonMistakes": ["Swinging or kicking to get over the bar.", "Shrugging the shoulders toward the ears.", "Dropping quickly instead of lowering slowly."],
+    "shipNotes": "Use only a bar that is built to hold body weight and is fixed in place. Do not use pipes or rails that merely look strong."
+  },
+  "SG-0113": {
+    "setup": "Stand under a fixed bar and reach up with palms facing you. Grip with thumbs wrapped around the bar, hands about shoulder-width apart. Hang with arms straight, shoulders down and back, belly braced.",
+    "steps": [
+      "Pull your elbows down and slightly forward to lift your body.",
+      "Keep your body in a straight vertical line without swinging.",
+      "Pull until your chin is level with or above the bar.",
+      "Pause briefly, then lower slowly to straight arms."
+    ],
+    "counting": "One pull and one slow lowering is one rep, recorded as a total.",
+    "breathing": "Breathe out as you pull and in as you lower.",
+    "commonMistakes": ["Using momentum to jerk the body up.", "Letting the shoulders roll forward at the bottom.", "Lowering too fast."],
+    "shipNotes": "Use only a fixed bar rated for body weight."
+  },
+  "SG-0041": {
+    "setup": "Lie face up on a mat or non-slip floor, knees bent, heels on the floor, arms at your sides. Lift your hips so your knees, hips and shoulders form a straight line.",
+    "steps": [
+      "Hold the bridge with your hips high and squeeze your buttocks.",
+      "Lift one knee toward your chest without letting the hips drop or twist.",
+      "Return that foot to the floor, still holding the bridge.",
+      "Lift the other knee in the same way, then keep alternating."
+    ],
+    "counting": "Recorded as a total: each knee lift is one rep, so a left lift and a right lift together count as two reps.",
+    "breathing": "Breathe steadily and out as the knee lifts; do not hold your breath.",
+    "commonMistakes": ["Letting the hips sag as a knee rises.", "Arching the lower back to push the hips higher.", "Swinging the leg instead of lifting it slowly."],
+    "shipNotes": "Works well in a cabin. Check that your heels have grip on the floor and brace for ship movement."
+  },
+  "SG-0045": {
+    "setup": "Kneel on a mat, knees under hips, hands under shoulders with fingers pointing forward. Brace your belly so your spine stays flat.",
+    "steps": [
+      "Keep the knee bent and squeeze the buttock on one side.",
+      "Lift that leg up behind you, moving only at the hip.",
+      "Stop where your lower back would start to sag.",
+      "Lower the leg and repeat, then switch legs."
+    ],
+    "counting": "Count each lift of one leg as one rep. Metadata is recorded as a total, so the split between legs needs confirmation (see audit).",
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "commonMistakes": ["Arching the lower back to lift higher.", "Rotating the hip open.", "Letting the support arm collapse."],
+    "shipNotes": "Keep a wide base and a small range when the ship is moving."
+  },
+  "SG-0096": {
+    "setup": "Kneel on one knee on a soft pad, other foot flat in front. Put the middle of a band under the front foot and hold one handle in each hand at shoulder height.",
+    "steps": [
+      "Stand tall and squeeze the buttock of the back leg.",
+      "Press both hands straight up, keeping the arms in line with your body.",
+      "Do not let the band pull your arms forward.",
+      "Lower the handles to your shoulders under control."
+    ],
+    "counting": "Recorded as a total: each press up and down is one rep. Switch your front leg about halfway through the reps; this is not a second full set.",
+    "breathing": "Breathe out as you press up and in as you lower.",
+    "commonMistakes": ["Leaning back or arching as the hands go overhead.", "Letting the band pull the arms forward.", "Rocking sideways because the back leg is relaxed."],
+    "shipNotes": "Check overhead clearance before pressing. Keep the band anchored only under your own foot."
+  },
+  "SG-0247": {
+    "setup": "Choose a rope that reaches about chest height when you stand on its middle. Hold the handles lightly near the rope end, elbows close to your body, forearms a little away from your sides, knees slightly bent.",
+    "steps": [
+      "Turn the rope from your wrists, not your whole arms.",
+      "Jump low, just enough for the rope to pass, pushing off the balls of your feet.",
+      "Land softly with knees relaxed and keep a steady rhythm."
+    ],
+    "counting": "Timed exercise: the result is the time worked, not counted jumps.",
+    "breathing": "Breathe steadily through the rhythm; do not hold your breath.",
+    "commonMistakes": ["Jumping high and landing stiffly.", "Swinging the rope with big arm circles.", "Hunching forward."],
+    "shipNotes": "Needs ceiling clearance for the rope arc and a dry, non-slip surface. Stop when the ship moves unexpectedly."
+  },
+  "ex_bw_squat": {
+    "setup": "Stand with feet slightly wider than hip-width, toes turned out a little, arms at your sides, shoulders down and back.",
+    "steps": [
+      "Brace your belly and keep your chest up.",
+      "Push your hips back first, then bend the knees and lower.",
+      "Keep your knees pointing over your second toe and your heels on the floor.",
+      "Lower until the thighs are about parallel, or as far as you can keep your back flat.",
+      "Push the floor away to stand up, with hips and chest rising together."
+    ],
+    "counting": "One lowering and one standing up is one rep.",
+    "breathing": "Breathe in as you lower and out as you stand up.",
+    "commonMistakes": ["Knees collapsing inward.", "Heels lifting off the floor.", "Rounding the back at the bottom."],
+    "shipNotes": "Use a wider stance on a moving ship and keep a wall or fixed support within reach."
+  },
+  "ex_plank": {
+    "setup": "Lie face down with forearms on the floor, elbows directly under shoulders, palms down. Legs straight, toes pulled toward the shins.",
+    "steps": [
+      "Brace your belly and squeeze your legs.",
+      "Lift your whole body off the floor so you form a straight line from head to heels.",
+      "Hold without letting the hips rise or the back sag.",
+      "Lower gently when time ends."
+    ],
+    "counting": "Timed hold: the result is the time held.",
+    "breathing": "Keep breathing steadily during the hold.",
+    "commonMistakes": ["Sagging the lower back.", "Hiking the hips up.", "Shrugging the shoulders toward the ears."],
+    "shipNotes": "Use a dry non-slip mat; stop the hold if the ship rolls and you lose position."
+  },
+  "SG-0172": {
+    "setup": "Lie face down with forearms on a mat, elbows under shoulders, palms down and fingers pointing forward. Legs straight, toes pulled toward the shins.",
+    "steps": [
+      "Brace your belly and squeeze your legs.",
+      "Lift your torso and hips off the floor in one straight line.",
+      "Hold with shoulders over elbows.",
+      "Lower gently at the end."
+    ],
+    "counting": "Timed hold: the result is the time held.",
+    "breathing": "Breathe steadily; do not hold your breath.",
+    "commonMistakes": ["Sagging at the lower back.", "Raising the hips.", "Bending the knees."],
+    "shipNotes": "Needs a dry floor. Cabin-friendly because it needs little headroom."
+  },
+  "ex_catcow": {
+    "setup": "Kneel on a mat with knees under hips, hands under shoulders and fingers pointing forward. Start with a flat back.",
+    "steps": [
+      "Breathe out, tighten your belly and round your spine up toward the ceiling, letting your head drop toward your chest.",
+      "Then relax and let your belly sink toward the floor, arching your lower back gently.",
+      "Let your shoulder blades come together.",
+      "Return to the start and repeat."
+    ],
+    "counting": "SeaGym adaptation: one round up and one round down is one rep, recorded as a total. ACE describes holds of 10 to 15 seconds.",
+    "breathing": "Breathe out as you round the back and in as you arch.",
+    "commonMistakes": ["Moving too quickly through the range.", "Forcing the arch with pain.", "Hands drifting forward of the shoulders."],
+    "shipNotes": "Use a wide base and move slowly when the ship is rolling."
+  }
+}

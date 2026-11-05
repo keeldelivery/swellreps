@@ -1,0 +1,10 @@
+{
+  "sourceSha": "31ba5beefe429acbd1863f72765a4bb750c7005e",
+  "expectedCount": 396,
+  "masterLibraryCount": 347,
+  "expectedIds": ["ex_row","ex_db_bench","ex_machine_chest","ex_goblet_squat","ex_bench_row","ex_shoulder_press","ex_rdl","ex_incline_pushup","ex_curl","ex_cable_curl","ex_hammer_curl","ex_cable_fly","ex_superman","ex_bicycle_crunch","ex_plank","ex_dead_bug","ex_bird_dog","ex_glute_bridge","ex_side_plank","ex_cardio_bike","ex_treadmill_walk","ex_bw_squat","ex_breathing","ex_stretch_general","ex_catcow","r_floor_push","r_deadbug","r_bridge","r_plank","r_crunch","r_catcow","r_lowrow","r_wallpush","v9_barbell_rdl","local_preacher_db","deck_walk","deck_hinge","deck_calf","deck_jog","deck_run","deck_jump","deck_burpee","deck_pushup","deck_stairs","deck_core","cabin_march","bike_easy","elliptical_easy","deck_jacks","SG-0001 through SG-0347 (347 Master Library IDs)"],
+  "processed": ["ex_bird_dog","SG-0025","SG-0024","deck_stairs","SG-0112","SG-0113","SG-0041","SG-0096","SG-0247","ex_bw_squat","ex_plank","SG-0172","ex_catcow","SG-0045"],
+  "unresolved": {"SG-0045": "count split between legs", "SG-0174": "no knee-plank source", "SG-0257": "open-book source not found", "deck_jump": "no source", "SG-0114": "no source"},
+  "missingNote": "All other expected IDs have no instruction yet: 396 expected minus 14 processed minus 4 unresolved without text = 378 missing.",
+  "counts": {"expected": 396, "verified": 13, "needs_review_with_text": 1, "needs_review_without_text": 4, "missing": 378}
+}
