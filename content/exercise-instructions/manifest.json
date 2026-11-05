@@ -5,7 +5,7 @@
   "expectedIds": ["ex_row","ex_db_bench","ex_machine_chest","ex_goblet_squat","ex_bench_row","ex_shoulder_press","ex_rdl","ex_incline_pushup","ex_curl","ex_cable_curl","ex_hammer_curl","ex_cable_fly","ex_superman","ex_bicycle_crunch","ex_plank","ex_dead_bug","ex_bird_dog","ex_glute_bridge","ex_side_plank","ex_cardio_bike","ex_treadmill_walk","ex_bw_squat","ex_breathing","ex_stretch_general","ex_catcow","r_floor_push","r_deadbug","r_bridge","r_plank","r_crunch","r_catcow","r_lowrow","r_wallpush","v9_barbell_rdl","local_preacher_db","deck_walk","deck_hinge","deck_calf","deck_jog","deck_run","deck_jump","deck_burpee","deck_pushup","deck_stairs","deck_core","cabin_march","bike_easy","elliptical_easy","deck_jacks","SG-0001 through SG-0347 (347 Master Library IDs)"],
   "manifestStatus": "incomplete",
   "manifestNote": "The SG-0001 through SG-0347 placeholder must be replaced with 347 individual IDs after the full master-data.js and index.js files are extracted without truncation. The readable portion of index.js contains 25 base ex_ IDs, not 24.",
-  "processed": ["ex_bird_dog","SG-0025","SG-0024","deck_stairs","SG-0112","SG-0113","SG-0041","SG-0096","SG-0247","ex_bw_squat","ex_plank","SG-0172","ex_catcow","SG-0045","SG-0001","SG-0002","SG-0003","SG-0004","SG-0005","SG-0006","SG-0007","SG-0008","SG-0009","SG-0010"],
+  "processed": ["ex_bird_dog","SG-0025","SG-0024","deck_stairs","SG-0112","SG-0113","SG-0041","SG-0096","SG-0247","ex_bw_squat","ex_plank","SG-0172","ex_catcow","SG-0045","SG-0001","SG-0002","SG-0003","SG-0004","SG-0005","SG-0006","SG-0007","SG-0008","SG-0009","SG-0010","SG-0011","SG-0012","SG-0013","SG-0014","SG-0015","SG-0016","SG-0017","SG-0018","SG-0019","SG-0020"],
   "unresolved": {
     "SG-0045": "count split between legs",
     "SG-0174": "NHS knee-plank source found; instruction text not yet added",
@@ -20,8 +20,18 @@
     "SG-0007": "wide-stance or sumo squat primary source not yet read",
     "SG-0008": "squat-to-calf-raise combination is a SeaGym adaptation",
     "SG-0009": "NOFFS mini-band squat section not yet read",
-    "SG-0010": "goblet squat primary source not yet read"
+    "SG-0010": "goblet squat primary source not yet read",
+    "SG-0011": "dumbbell overhead press primary source not yet read",
+    "SG-0012": "dumbbell sumo squat primary source not yet read",
+    "SG-0013": "Royal Navy barbell back squat section not yet read",
+    "SG-0014": "Royal Navy barbell front squat section not yet read",
+    "SG-0015": "Royal Navy split squat section not yet read",
+    "SG-0016": "supported split squat is a SeaGym adaptation",
+    "SG-0017": "NOFFS split-squat hold section not yet read",
+    "SG-0018": "Royal Navy reverse lunge section not yet read",
+    "SG-0019": "supported reverse lunge is a SeaGym adaptation",
+    "SG-0020": "Royal Navy forward lunge section not yet read"
   },
-  "missingNote": "All other expected IDs have no instruction yet: 396 expected minus 24 instructions minus 4 unresolved without text = 368 missing.",
-  "counts": {"expected": 396, "verified": 14, "needs_review_with_text": 10, "needs_review_without_text": 4, "missing": 368}
+  "missingNote": "All other expected IDs have no instruction yet: 396 expected minus 34 instructions minus 4 unresolved without text = 358 missing.",
+  "counts": {"expected": 396, "verified": 14, "needs_review_with_text": 20, "needs_review_without_text": 4, "missing": 358}
 }
