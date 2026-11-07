@@ -22,3 +22,6 @@ results/
 !tests/legacy/onboard-2026-10-25.original.json
 !tests/legacy/onboard-2026-10-29.original.json
 !tests/legacy/onboard-2026-10-30.original.json
+
+# Portable anonymized audit derivative, not a personal backup.
+!tests/fixtures/schema4-history-six-sessions.sanitized.json

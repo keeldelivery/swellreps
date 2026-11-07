@@ -1,25 +1,18 @@
-# SeaGym 0.0.13
+# SeaGym 0.0.15
 
-Дата: 2026-11-02. Продолжение модульного проекта 0.0.12.1; прежние релизы сохранены для отката. Без облачной синхронизации и ребрендинга.
+Continues 0.0.14; no rewrite, cloud dependency, new storage key for workout data, or schema migration. SchemaVersion stays 4. Rollback: prior 0.0.14 source and Netlify ZIP are untouched.
 
-## Что изменено
+- Fixed native-module Replace/Add failure caused by missing equipmentName import. Replace no longer offers the identical current ID. Cancelling and save-and-leave clear transient dialogs; completed original work survives replacement.
+- Timed targets can be typed as MM:SS or changed by ±5s. A running adjustment changes remaining time and retains elapsed work. Preparation stays three seconds. Per-side targets show one side, not doubled totals; the Next side flow is preserved. Shortening a target cannot erase actual elapsed work.
+- Completed timed results can be edited directly in their one disclosure. Current completed-time correction is optional and collapsed. Logged results retain their original prescribed target even after later target changes or JSON import.
+- Active set automatically opens; previous/future sets collapse. Removed positional disclosure restoration that reopened the wrong card. Compact borders, fields and secondary buttons; rest controls remain in one line with a larger pause button. Porthole timer retained.
+- Successful full prescriptions now progress from actual achieved work (e.g. 12+12 → 13, not catalog9). Beginner steps remain cautious; easy feedback can increase the step. Stable higher reps can add a set or use a next known dumbbell size. Incomplete volume, pain, low energy and current relevant soreness are not treated as unrestricted progression. Clock interruption classification alone no longer blocks reported successful work. No automatic reduction solely for a long break was added.
+- Readiness resets on the local calendar day and after saving: soreness none, energy normal, pain false, rest quality unreported, duration from saved preference (20/45/60; otherwise20). Today's explicit selections survive renders/reloads. Active/saved workout conditions are not reset.
+- Removed Rest today. Repeated timed/mobility sets no longer silently have zero rest; minimum20s. Longer existing exercise/cardio transitions remain.
+- New unilateral plans consistently use per-side targets. Old records retain their original total/per-side convention and actual values. Initial combined default reps are split for newly changed IDs rather than doubled.
+- English / Русский selector in onboarding and Profile. Preference stays on this device, independent of workout schema. Offline English exercise instructions for all396 IDs are included with starting position, steps, cues, breathing and counting; exercise names/instructions remain English. Untranslated specialist diagnostics fall back to English.
+- Retained prior duration choices20/45/60, drag ordering, optional cooldown, manual equipment selection, balanced generator rules, atomic import/recovery and offline PWA update protection.
 
-- Одна оценка применимости для Generate, Add и Replace: оборудование текущего судна/зоны, недоступное оборудование, параметры движения, известные веса, текущие условия. Все 396 записей остаются в ручном поиске; неподходящий выбор получает конкретную причину. Отсутствующий инвентарь не регистрируется автоматически. В карточке доступен переход в редактирование оборудования. Подтверждение условий требуется только для недостающих актуальных условий и сохраняется, а не повторяется при каждом открытии.
-- Deck: убран общий запрет Moderate/Rough. Ограничения отдельных движений сохраняются. При подтверждённых контролируемом контакте, свободной от операций зоне и подходящей опоре может остаться короткая поддерживаемая нагрузка; генератор честно сообщает сокращённый план. Это не разрешение бега, прыжков или стоячей работы при любой качке. Лежачая работа и plank автоматически на палубе не предлагаются.
-- Сохранённое оборудование отделено от изменяемых палубных условий. Явное false учитывается; устаревшее положительное подтверждение превращается в неизвестное, а не в неявное разрешение. Перед Generate доступны текущие условия Deck. Изменять инвентарь каждый день не требуется.
-- Последний Log/Skip больше не вызывает Finish. Плеер остаётся открытым: можно добавить упражнение, просмотреть план или явно завершить. Только Finish открывает Review, а Save записывает History. Это состояние переживает перезапуск; завершённые подходы не проигрываются заново.
-- Strength имеет более компактную структуру основных движений и более длинный отдых, стартовые повторения ограничиваются 5–8, если нет освоенного рабочего уровня. Известные достигнутые повторения и рабочие подходы не сбрасываются к значениям каталога. Weight Loss отдаёт приоритет подходящей динамической работе и более плотному темпу; освоенный отдых не заменяется новым только ради цели. Энергия, восстановление и условия имеют приоритет. План не обещает расход калорий или снижение веса по одному дыханию/поту.
-- Вариативность ограничена близкими по пригодности кандидатами. Сохраняемый selectionSeed позволяет воспроизвести выбор; история, ограничения и существенные различия пригодности сильнее случайного разброса. В одной генерации варианты по-прежнему не повторяются автоматически.
-- Equipment показывает оборудование текущего судна и зоны. Поиск по всему каталогу сохранён. Вкладки поддерживают стрелки, Home/End и фокус; осветлён мелкий вторичный текст.
+Content evidence: 55 retrieved sources in the original research pack. 80 direct named-movement references,15 same-movement adaptations,300 family adaptations,1 incomplete detailed source. This is editorial content, not396 independently verified physical demonstrations.74 review flags remain visible to maintainers; unsecured-foot Nordic is presented only as a do-not-perform warning. Original content/exercises files describe the v14 authoring baseline; the live v15 per-side policy overrides its old counting rules in the app.
 
-## Сохранено
-
-schemaVersion 4 и существующие ключи хранения; 347 ID Master Library / 396 уникальных рабочих записей; история, резервные копии, атомарный импорт и восстановление; работа с подходами, весами, таймерами, отдыхом; нормальная длительность 20/45/60; отдельный Cabin Core; отсутствие стандартной заминки; модульные исходники и сборка одного автономного HTML.
-
-## Ограничения
-
-Это доработка правил, а не валидированная физиологическая модель персонального тренера. В ограниченной среде цели могут использовать одни движения; различия выражаются также дозировкой, порядком и отдыхом. Короткий подходящий план предпочтительнее искусственного заполнения времени.
-
-Совпадающие названия/исторические ID не объединялись: это требует отдельного отображения вариантов и политики связей прогрессии. Шаблонные инструкции части библиотеки остаются техническим долгом. Изменение архитектуры _initialize и полноценная облачная синхронизация в этот выпуск не входят.
-
-Браузерная визуальная и физическая Android-проверки отделены от автоматической симуляции; см. QA_Report.md и Android_Test_Checklist.md.
+Deployment: upload the CONTENTS of dist (or the supplied Netlify ZIP) to the existing site. No cloud upload or deployment was performed by Codex.

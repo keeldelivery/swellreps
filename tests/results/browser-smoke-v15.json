@@ -1,0 +1,51 @@
+{
+  "version": "0.0.15",
+  "release": "40c9a24f84aad100",
+  "date": "2026-11-07",
+  "environment": "Existing Codex in-app desktop browser; real DOM/rendering/service-worker, synthetic test data on 127.0.0.1. Not physical Android.",
+  "physicalAndroid": false,
+  "downloadedDependencies": false,
+  "finalScriptObserved": "assets/main.40c9a24f84aad100.js",
+  "checks": {
+    "russianOnboardingAndProfileSwitch": "passed",
+    "languagePersistsReload": "passed",
+    "generateAndPlayerNavigation": "passed",
+    "replaceOpensAndClosesWithoutPageErrors": "passed",
+    "typed8MinutesStarts8Minutes": "passed",
+    "plus5ChangesTarget8_00to8_05WithoutResettingElapsed": "passed: final target8:05, remaining7:55 after actual elapsed work",
+    "timedLogStartsRest": "passed on earlier candidate with identical timer/rest code",
+    "restPlus10AndOneRowLargerPause": "passed: side buttons48px wide, pause189.76px, common top498.95px, all54px tall",
+    "finishReviewAndSave": "passed",
+    "waitingUpdateDisabledDuringWorkout": "observed",
+    "explicitUpdateAfterSavedWorkout": "passed",
+    "finalHomeWidths": [
+      {
+        "requested": 320,
+        "actualInnerWidth": 320,
+        "scrollWidth": 305,
+        "buttonsBelow44px": 0
+      },
+      {
+        "requested": 360,
+        "actualInnerWidth": 360,
+        "scrollWidth": 345,
+        "buttonsBelow44px": 0
+      },
+      {
+        "requested": 390,
+        "actualInnerWidth": 391,
+        "scrollWidth": 375,
+        "buttonsBelow44px": 0
+      }
+    ],
+    "horizontalOverflow": "none in tested home/player/modal/rest views",
+    "finalBrowserErrors": []
+  },
+  "screenshots": "Active timer and Porthole rest captures emitted inline in the chat; not physical-device screenshots.",
+  "notRun": [
+    "Physical Android/Vivaldi",
+    "Real screen lock/background audio deadline",
+    "Full automated offline browser replay",
+    "Actual hosting deployment"
+  ]
+}

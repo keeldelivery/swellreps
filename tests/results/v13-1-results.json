@@ -1,0 +1,76 @@
+{
+  "version": "0.0.15",
+  "environment": "Node VM simulated DOM/time/storage; not physical Android or real browser",
+  "passed": 17,
+  "total": 17,
+  "results": [
+    {
+      "name": "both rest displays tick without interaction, IDs unique, ring follows same deadline",
+      "passed": true
+    },
+    {
+      "name": "three and four rapid minus presses never freeze either text or log work",
+      "passed": true
+    },
+    {
+      "name": "pause and resume preserve remainder; both displays continue afterwards",
+      "passed": true
+    },
+    {
+      "name": "plan-only view keeps ticking; reopening rest shows the same remainder",
+      "passed": true
+    },
+    {
+      "name": "zero and next rest retain signal and never go negative or replay completed work",
+      "passed": true
+    },
+    {
+      "name": "one disclosure edits a completed set and every visible summary updates",
+      "passed": true
+    },
+    {
+      "name": "invalid edit keeps recorded value and warns instead of replacing the log",
+      "passed": true
+    },
+    {
+      "name": "search aliases find original knee-to-elbow ID across order and stale filters",
+      "passed": true
+    },
+    {
+      "name": "Best offers current muscle context without hiding all other groups",
+      "passed": true
+    },
+    {
+      "name": "manual gym knee raise does not inherit automatic Deck-only warning",
+      "passed": true
+    },
+    {
+      "name": "authored instructions explain initial position and movement without provenance jargon",
+      "passed": true
+    },
+    {
+      "name": "new march uses per-side target and legacy totals remain available",
+      "passed": true
+    },
+    {
+      "name": "new rest policy preserves learned set rest, extends transition and cardio recovery",
+      "passed": true
+    },
+    {
+      "name": "new plans fit their computed budget or explicitly report insufficient budget",
+      "passed": true
+    },
+    {
+      "name": "failed storage preflight prevents new workout and offers usable export",
+      "passed": true
+    },
+    {
+      "name": "export filename identifies patch version while payload remains schema four",
+      "passed": true
+    },
+    {
+      "name": "catalog retains 347 master and 396 unique runtime IDs",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "contentVersion": "1.0.0-draft",
+  "files": {
+    "Content_QA_Report.md": "4f02966a0762dbbd984dc91a1c1badf97f3c36442c813a1a409464f41cac1d1f",
+    "Editorial_Review_RU.md": "5193db5031e7d45a5df1f65330babef79a87ad7551809bf99bc3be4cb745fc8b",
+    "Examples_EN.md": "d96453fa1f01ca225b6b432be2fb2a2ffbb9ae2890c1edb99b5c6142a5061797",
+    "Instructions_EN.md": "52bfa54c9a3b5af15048346927500783c7eed35fa62f6b4311d0c88dd8feab3e",
+    "LOCALIZATION.md": "9a5f95cfad79d4570472072c4cf7a65d65dfa6c988347118e19015474469435f",
+    "README_RU.md": "3464a1e4a13d799615ff3338e4108187913ee3a25da1692a853868fd90a350c2",
+    "authoring/001-056.txt": "331aa69708eb9e403a373a2187706b087d1fb52f0f4b2a9ea9fb31e3ce2e8ebe",
+    "authoring/057-118.txt": "7eb7c763608eb7498ecd3970a8f1965be1542c7df652139c5f8a61525499b1f3",
+    "authoring/119-171.txt": "5b47d9799726e6c0bb26aff4b950db46a6b84dd6d4ee2a9b5962e6f87c1c8733",
+    "authoring/172-223.txt": "5f9e3ed76e82a85c158f5e9a806aeffea2404a796272a64518b749e95886a2c2",
+    "authoring/224-295.txt": "efd8ab3bacaf498653e824f0628a4333607b965cec11330453ec039f7c3b745c",
+    "authoring/296-347.txt": "e4f081fb9cbc469d4dde194496c6e6a91b02b58bfa17720a98b870010cefc845",
+    "authoring/build_content.py": "b40d8b929eb60e47c2907be02b84d5bd67401ab6772241836d93557ef21dde72",
+    "authoring/build_reports.py": "0cd05afc3ac3751005fe53e909b1bc5066691cca83ee5a624482987f64dacd6e",
+    "authoring/runtime-extra.txt": "d16914d02e3d30387d7d48eae7b6edc0e89278b9e2bfa021ef63a9451305abbc",
+    "exercises.en.csv": "2f92833ba4f70486dca537d441b661c1f990e3bf46daf80d8fb712a5d47abf8f",
+    "inputs/master-library.csv": "f3be989d4e1d049f7b7b8eb7c4fd50be812d2f04a82652b1ca47faf007026f4f",
+    "inputs/runtime-exercises.json": "731720d7173cb4f5504749d8a0f53d9d6c98a9ef1b1ecfb8adf887e25f2f65a3",
+    "locale.schema.json": "30606e27f610eeef0ac86f32d95a254589d6f9b24f9cb1c8991e3da45fd9655b",
+    "locales/en.json": "94e0897c39384343bf89c2a70d26093e1168a3713dac32329c1b0fa0e5108287",
+    "manifest.json": "a0e0e0630a7384b92a7734e092be5a9f9d904ac65af9700716c20d9498d5ab67",
+    "research/additional-sources.json": "d9dab40ee25b5b126991d06044a2d3c01a648fa893494b47e7ebd66af1f10fce",
+    "research/baseline-app-sha256.json": "cb16b5c2bc5658b7da3475cacf98fa8d163d91507e7665d5d8bc217428818a28",
+    "research/sources.json": "41e7a94f093d231ad1a69fe212fee9a36dd651dc5b92adacf66ad89dca5657ce",
+    "review-needed.csv": "e9794a03996fdadbd4c6d3db1b4cfbf8c78a3ec76f44f6a6f6322fc816af2684",
+    "technique.en.json": "b06bad6ce8fbc577eacb9ee61b4c111d0f838ba101b37d15d170a738297be209",
+    "tests/validate_content.py": "b0a016714f2212d85508523c22a28ca964961daacd9592d07b8312f89a900122",
+    "tests/validation-results.json": "108c27dfece289ee3ea22ba9c75b78223f7a600f7731f4d718090de497b337fd"
+  }
+}

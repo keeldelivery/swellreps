@@ -493,3 +493,54 @@ button{overflow-wrap:anywhere;}
 .chip{border-radius:12px}
 .plan-inline-actions{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px}
 .plan-inline-actions .btn{width:auto;margin:0;flex:1;min-height:44px}
+
+/* 0.0.13.1: stable mobile fields, rest controls and readable instructions. */
+.set-row-fields{align-items:start}
+.set-row-fields .num-field label{display:flex;align-items:flex-end;min-height:2.8em;margin:0 0 8px}
+.set-row-fields .num-field input{margin:0;font-size:22px}
+.set-row-fields .num-field input::placeholder{font-size:16px;letter-spacing:0}
+.set-row-fields .num-field .small{display:block;margin-top:6px;font-size:11px;line-height:1.4}
+.rest-controls{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:8px;flex-wrap:nowrap}
+.rest-controls>.btn{width:100%;min-width:0;min-height:48px;margin:0;padding:10px 6px;display:flex;align-items:center;justify-content:center}
+.rest-preview,.rest-preview p,.player-details,.instruction,.rest-next-load{text-align:left;max-width:100%;overflow-wrap:anywhere}
+.rest-next-load{font-size:14px;font-weight:600}
+.modal-overlay{align-items:flex-start}
+.modal-card{margin-block:auto}
+.library-context{text-align:left}
+.logged-set>.set-row-head{color:var(--accent);overflow-wrap:anywhere}
+@media(max-width:350px){.set-row-fields{grid-template-columns:minmax(0,1fr)}.set-row-fields .num-field label{min-height:0}.rest-controls{gap:6px}}
+
+/* SeaGym v0.0.14 premium maritime visual layer. */
+:root{--bg:#080C11;--bg-elev:#0E141B;--surface:#111823;--surface-hi:#18212D;--line:rgba(255,255,255,.08);--line-hi:rgba(255,255,255,.15);--accent:#3ECFB2;--accent-deep:#22A18A;--accent-2:#7FB6C9;--warn:#F0B357;--danger:#FF7777;--text:#F4F7F9;--text-dim:#AAB6C1;--text-faint:#8795A2;--radius:18px;--radius-sm:12px;--shadow-1:0 1px 2px rgba(0,0,0,.28),0 8px 24px rgba(0,0,0,.18);--shadow-2:0 18px 48px rgba(0,0,0,.42);--focus:#7FE7D2}
+html{background:var(--bg)}body{background:linear-gradient(180deg,#0A1017 0%,#080C11 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.005em}
+#app{max-width:520px}main{padding-left:18px;padding-right:18px}.topbar{padding:22px 18px 12px}.brand-mark{border-radius:12px;background:#111823;border:1px solid rgba(62,207,178,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.28)}.brand-sub{color:#8795A2}
+.card,.checkin-form,.workout-plan,.inventory-card,.inventory-hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-1)}.section-title{color:#8795A2}.small,.instruction,.ci-head p{color:#AAB6C1;line-height:1.55}
+.btn{min-height:48px;border-radius:14px;font-weight:650}.btn-primary{background:#3ECFB2;color:#04211C;box-shadow:0 6px 18px rgba(62,207,178,.12)}.btn-primary:hover{background:#52D9BF}.btn-secondary{background:#18212D;border-color:var(--line-hi);color:var(--text)}.btn-ghost{color:#3ECFB2;border-color:rgba(62,207,178,.26)}.btn-sm{min-height:44px;border-radius:11px}.chip{border-radius:12px;background:rgba(255,255,255,.03);border-color:var(--line);color:#AAB6C1}.chip.active{background:rgba(62,207,178,.11);border-color:rgba(62,207,178,.5);color:#DFFAF3;box-shadow:none}
+input,select,textarea{background:#0E141B;border-color:var(--line-hi);border-radius:12px;color:var(--text)}input:focus,select:focus,textarea:focus{border-color:rgba(62,207,178,.65);box-shadow:0 0 0 3px rgba(62,207,178,.1)}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #7FE7D2;outline-offset:2px}
+.bottomnav{background:rgba(10,15,21,.94);border-top-color:var(--line-hi)}.nav-item{color:#8795A2}.nav-item.active{color:#3ECFB2}.set-row,.logged-set{background:#111823;border-color:var(--line);border-radius:14px;box-shadow:none}.set-row.done,.logged-set{border-color:rgba(62,207,178,.32);background:rgba(62,207,178,.045)}.logged-set>summary{padding:9px 12px;min-height:44px;margin:0}.logged-set[open]>summary{margin-bottom:4px}.logged-set .set-row-fields{padding-top:2px}
+.modal-card,.inventory-modal{background:#111823;border:1px solid var(--line-hi);border-radius:22px;box-shadow:var(--shadow-2)}.modal-overlay,.inventory-modal-backdrop{background:rgba(4,7,10,.8);backdrop-filter:blur(12px)}.replacement-sheet .inv-modal-head{background:#111823}.library-exercise-row{border-bottom-color:rgba(255,255,255,.07);border-radius:12px}.library-exercise-row:hover{background:rgba(255,255,255,.035)}.plan-entry{background:rgba(255,255,255,.025);border-color:var(--line)}.drag-handle{min-width:44px;min-height:44px}
+.porthole{width:184px;height:184px}.porthole-ring-bg{stroke:rgba(255,255,255,.07)}.porthole-time,.timer-value{font-family:"IBM Plex Mono","Roboto Mono",ui-monospace,monospace}.rest-controls{grid-template-columns:48px minmax(96px,1fr) 48px;gap:10px}.rest-controls>.btn{min-height:48px}.rest-controls>[data-rest="pause"]{min-height:54px}.timed-target-controls{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;align-items:center;margin:10px auto;max-width:310px}.timed-target-controls>.btn{min-width:44px;min-height:44px;padding:6px;font-size:12px}.timer-target{text-align:center;font-size:18px;font-weight:650}.timer-target span{display:block;font:600 10px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8795A2}
+.plan-row .btn,.plan-inline-actions .btn{min-height:44px}.checkin-form .chip{border-radius:12px}.duration-details summary{color:#AAB6C1}.instruction,.player-details,.rest-preview,.library-context{text-align:left;max-width:none}.exercise-library .safety-note{line-height:1.5}.setup-option{border-radius:12px}
+@media(max-width:390px){main{padding-left:14px;padding-right:14px}.card{padding:15px}.topbar{padding-left:14px;padding-right:14px}.rest-controls{grid-template-columns:48px minmax(88px,1fr) 48px;gap:8px}.timed-target-controls{max-width:280px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* v15: compact set cards and editable time per side. */
+.set-row{padding:8px 12px;margin:8px 0;border-width:1px;border-radius:12px;min-width:0}
+.set-row.current{border:1px solid var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.set-row>summary,.logged-set>summary{min-height:44px;padding:6px 0;margin:0;display:flex;align-items:center;gap:10px}
+.set-row-title{font-size:14px;white-space:nowrap}.set-row-status{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.set-row[open]>summary{margin-bottom:8px}.logged-set{opacity:1;background:rgba(62,207,178,.025)}
+.set-row:not([open]){padding-top:2px;padding-bottom:2px}.logged-set .set-row-fields input{font-size:18px;padding:8px 10px;min-height:44px}
+.set-row-fields{gap:8px}.set-row-fields .num-field label{min-height:0;font-size:11px;margin-bottom:5px}
+.set-minor-actions{margin:8px 0 0;gap:8px}.set-minor-actions>.btn{font-size:12px;padding:8px;min-height:44px}
+.edit-status{font-size:11px;color:var(--text-dim);margin:2px 0;grid-column:1/-1}
+.timer-target-input{width:100%;min-width:0;min-height:48px;text-align:center;font-size:24px;padding:6px;color:var(--text);background:var(--bg-elev);border:1px solid var(--line-hi);border-radius:10px}
+.timed-target-controls{max-width:340px;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
+.timed-target-controls label{display:block;text-align:center;font-size:11px;line-height:1.4;margin-bottom:4px;color:var(--text-dim)}
+.timer-actions{margin:8px 0;gap:8px}.timer-value{font-size:34px}.timer-label{line-height:1.5}
+.language-control{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px}
+.language-control select{min-height:44px;max-width:65%;background:var(--bg-elev);color:var(--text);border:1px solid var(--line-hi);border-radius:10px;padding:8px 12px}
+.exercise-instructions{font-size:14px;line-height:1.65;text-align:left;overflow-wrap:anywhere}.exercise-instructions ol{padding-left:22px}.exercise-instructions li{margin:6px 0}.counting-note{color:var(--accent);font-size:13px}
+.rep-stopwatch{margin:4px 0 10px}.rep-stopwatch>summary{font-size:12px}
+@media(max-width:350px){.set-row{padding-left:10px;padding-right:10px}.set-row-title{font-size:13px}.timer-target-input{font-size:22px}.timer-actions{flex-wrap:wrap}.language-control{font-size:13px}}
+.chip,.checkin-form .chip{min-height:44px}.session-bar .icon-btn{min-width:44px;min-height:44px}

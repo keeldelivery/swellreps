@@ -1,0 +1,55 @@
+{
+  "environment": "Node VM / lxml simulated DOM and clocks; not physical Android",
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "name": "Quick Start exposes four primary daily fields and retains readiness/core options in a disclosure",
+      "passed": true
+    },
+    {
+      "name": "Insert after a chosen row uses the common picker and retains the current partially logged exercise",
+      "passed": true
+    },
+    {
+      "name": "Move to any position preserves manually edited weights and draft evidence across block boundaries",
+      "passed": true
+    },
+    {
+      "name": "Removed position popup cannot be opened; stable-ID drag move remains available",
+      "passed": true
+    },
+    {
+      "name": "Return to active exercise returns to the original row after opening another plan row",
+      "passed": true
+    },
+    {
+      "name": "No automatic Finish when completed last row has earlier unfinished work",
+      "passed": true
+    },
+    {
+      "name": "PWA activation lock prevents generating a new session during the update handshake",
+      "passed": true
+    },
+    {
+      "name": "Low-energy real-history Deck programs stay near 30 minutes without high-impact additions",
+      "passed": true
+    },
+    {
+      "name": "Jumping Jacks is relevant to calm Deck, quiet Cabin ranks it down, and manual search remains complete",
+      "passed": true
+    },
+    {
+      "name": "Generator uses metadata for cabin clearance, noise and locomotion ranking",
+      "passed": true
+    },
+    {
+      "name": "Camera-style background/foreground interruption preserves real timer draft and flags unverified work",
+      "passed": true
+    },
+    {
+      "name": "Profile/navigation controls are native keyboard buttons and daily choices expose selection",
+      "passed": true
+    }
+  ]
+}

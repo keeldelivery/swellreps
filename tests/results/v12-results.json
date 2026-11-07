@@ -1,0 +1,132 @@
+{
+  "version": "0.0.13",
+  "environment": "Node VM, simulated DOM/time/storage; not browser or physical Android",
+  "passed": 31,
+  "total": 31,
+  "results": [
+    {
+      "name": "all 347 source IDs exist with unique records, provenance and offline technique",
+      "passed": true
+    },
+    {
+      "name": "all entries are discoverable manually including source Exclude rows",
+      "passed": true
+    },
+    {
+      "name": "known 12+12 supersedes catalog9 without requiring complete cooldown",
+      "passed": true
+    },
+    {
+      "name": "repeated achieved level progresses from12 to13, not catalog10",
+      "passed": true
+    },
+    {
+      "name": "too-easy feedback supports a next repetition after known working level",
+      "passed": true
+    },
+    {
+      "name": "low-energy suggestion does not erase history or permanently reset baseline",
+      "passed": true
+    },
+    {
+      "name": "reported pain blocks learning that result as an achieved working level",
+      "passed": true
+    },
+    {
+      "name": "unclassified manual work is not falsely classified as interruption",
+      "passed": true
+    },
+    {
+      "name": "new normal plans contain no automatic cooldown or breathing-as-main workaround",
+      "passed": true
+    },
+    {
+      "name": "weight-loss Cabin plan retains quiet cardio without a duplicated march within budget",
+      "passed": true
+    },
+    {
+      "name": "duration adaptation needs at least five complete comparable version12 sessions",
+      "passed": true
+    },
+    {
+      "name": "five consistently short complete workouts allow a bounded duration adjustment",
+      "passed": true
+    },
+    {
+      "name": "low-energy history does not replace previously established normal working level",
+      "passed": true
+    },
+    {
+      "name": "pointer reorder event uses target row and preserves logs, not just markup",
+      "passed": true
+    },
+    {
+      "name": "independent bike and elliptical can each be present, both, or neither",
+      "passed": true
+    },
+    {
+      "name": "new Deck profiles include steps while explicit saved Off survives normalization",
+      "passed": true
+    },
+    {
+      "name": "summary has no interruption checkbox and prefills do not log work",
+      "passed": true
+    },
+    {
+      "name": "compact plan retains handles, inline actions and insertion without removed menus",
+      "passed": true
+    },
+    {
+      "name": "Add shows one explicit position selector and named insertion action",
+      "passed": true
+    },
+    {
+      "name": "add/cancel during rest retains exact running countdown and its deadline",
+      "passed": true
+    },
+    {
+      "name": "adding before rest target preserves countdown and changes next ID to insertion",
+      "passed": true
+    },
+    {
+      "name": "plan navigation and moving rows retain active timer identity/deadline",
+      "passed": true
+    },
+    {
+      "name": "new catalog exercise and its newly typed gear survive save/reload with completed work",
+      "passed": true
+    },
+    {
+      "name": "future-dated records cannot advance the working level",
+      "passed": true
+    },
+    {
+      "name": "reported successful work may progress despite a session interruption flag",
+      "passed": true
+    },
+    {
+      "name": "edited forecast updates fidelity while initial prediction remains immutable",
+      "passed": true
+    },
+    {
+      "name": "patch: normal duration choices only20/45/60, legacy session target untouched",
+      "passed": true
+    },
+    {
+      "name": "patch: readiness stays open after real choice handler without starting workout",
+      "passed": true
+    },
+    {
+      "name": "patch: plan has inline replace/remove, drag and insertion, no position popup",
+      "passed": true
+    },
+    {
+      "name": "patch: cabin weight-loss does not duplicate march across block boundary",
+      "passed": true
+    },
+    {
+      "name": "patch: duration history from version12 remains eligible after patch upgrade",
+      "passed": true
+    }
+  ]
+}

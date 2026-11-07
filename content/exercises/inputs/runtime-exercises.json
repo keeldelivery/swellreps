@@ -1,0 +1,5068 @@
+[
+  {
+    "id": "ex_row",
+    "name": "Machine or Multigym Row",
+    "equipmentRequired": [
+      "multigym"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "ex_db_bench",
+    "name": "Dumbbell Bench Press",
+    "equipmentRequired": [
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "push"
+  },
+  {
+    "id": "ex_machine_chest",
+    "name": "Machine Chest Press",
+    "equipmentRequired": [
+      "multigym"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "push"
+  },
+  {
+    "id": "ex_goblet_squat",
+    "name": "Goblet Squat",
+    "equipmentRequired": [
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "squat"
+  },
+  {
+    "id": "ex_bench_row",
+    "name": "Bench-Supported Dumbbell Row",
+    "equipmentRequired": [
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "ex_shoulder_press",
+    "name": "Seated Dumbbell Shoulder Press",
+    "equipmentRequired": [
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "push"
+  },
+  {
+    "id": "ex_rdl",
+    "name": "Romanian Deadlift",
+    "equipmentRequired": [
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hinge"
+  },
+  {
+    "id": "ex_incline_pushup",
+    "name": "Incline Push-Up",
+    "equipmentRequired": [
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 9,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "push"
+  },
+  {
+    "id": "ex_curl",
+    "name": "Dumbbell Bicep Curl",
+    "equipmentRequired": [
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "ex_cable_curl",
+    "name": "Cable Bicep Curl",
+    "equipmentRequired": [
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "ex_hammer_curl",
+    "name": "Cross Body Hammer Curl",
+    "equipmentRequired": [
+      "fixed_dumbbells"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "ex_cable_fly",
+    "name": "Cable Crossover Fly",
+    "equipmentRequired": [
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "push"
+  },
+  {
+    "id": "ex_superman",
+    "name": "Superman",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "extension"
+  },
+  {
+    "id": "ex_bicycle_crunch",
+    "name": "Bicycle Crunch",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 16,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "flexion"
+  },
+  {
+    "id": "ex_plank",
+    "name": "Plank",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 45,
+    "position": "floor",
+    "movementPattern": "isometric"
+  },
+  {
+    "id": "ex_dead_bug",
+    "name": "Dead Bug",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "anti-extension"
+  },
+  {
+    "id": "ex_bird_dog",
+    "name": "Bird Dog",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "anti-rotation"
+  },
+  {
+    "id": "ex_glute_bridge",
+    "name": "Glute Bridge",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hinge"
+  },
+  {
+    "id": "ex_side_plank",
+    "name": "Side Plank",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "isometric"
+  },
+  {
+    "id": "ex_cardio_bike",
+    "name": "Bike / Elliptical Easy Cardio",
+    "equipmentRequired": [
+      "bike_or_elliptical"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 600,
+    "position": "seated",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "ex_treadmill_walk",
+    "name": "Safe Treadmill Walk",
+    "equipmentRequired": [
+      "treadmill"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 600,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "ex_bw_squat",
+    "name": "Bodyweight Squat",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "squat"
+  },
+  {
+    "id": "ex_breathing",
+    "name": "Box Breathing",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "floor",
+    "movementPattern": "breathing"
+  },
+  {
+    "id": "ex_stretch_general",
+    "name": "Gentle Full-Body Stretch",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 180,
+    "position": "floor",
+    "movementPattern": "stretch"
+  },
+  {
+    "id": "ex_catcow",
+    "name": "Cat-Cow",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0001",
+    "name": "Bodyweight Squat",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "squat"
+  },
+  {
+    "id": "SG-0004",
+    "name": "Wall Sit",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 40,
+    "position": "supported",
+    "movementPattern": "squat"
+  },
+  {
+    "id": "SG-0007",
+    "name": "Wide-Stance / Sumo Squat",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "squat"
+  },
+  {
+    "id": "SG-0010",
+    "name": "Goblet Squat",
+    "equipmentRequired": [
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "squat"
+  },
+  {
+    "id": "SG-0016",
+    "name": "Supported Split Squat",
+    "equipmentRequired": [
+      "fixed_rail"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "supported",
+    "movementPattern": "squat"
+  },
+  {
+    "id": "SG-0019",
+    "name": "Supported Reverse Lunge",
+    "equipmentRequired": [
+      "fixed_rail"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "supported",
+    "movementPattern": "lunge"
+  },
+  {
+    "id": "SG-0025",
+    "name": "Supported Step-Up",
+    "equipmentRequired": [
+      "fixed_rail",
+      "fixed_step"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "supported",
+    "movementPattern": "step"
+  },
+  {
+    "id": "SG-0031",
+    "name": "Dumbbell Romanian Deadlift",
+    "equipmentRequired": [
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hinge"
+  },
+  {
+    "id": "SG-0040",
+    "name": "Single-Leg Glute Bridge",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hinge"
+  },
+  {
+    "id": "SG-0046",
+    "name": "Fire Hydrant",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "SG-0052",
+    "name": "Standing Calf Raise",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 15,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "squat"
+  },
+  {
+    "id": "SG-0055",
+    "name": "Wall Tibialis Raise",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "supported",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0058",
+    "name": "Incline Push-Up",
+    "equipmentRequired": [
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "inclined",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0061",
+    "name": "Tempo Push-Up",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0064",
+    "name": "Close-Grip Push-Up",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0067",
+    "name": "Hand-Release Push-Up",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0070",
+    "name": "Scapular Push-Up",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0073",
+    "name": "Dumbbell Floor Press",
+    "equipmentRequired": [
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0082",
+    "name": "Machine Chest Press",
+    "equipmentRequired": [
+      "multigym"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0091",
+    "name": "Seated Dumbbell Shoulder Press",
+    "equipmentRequired": [
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0103",
+    "name": "Band Pull-Apart",
+    "equipmentRequired": [
+      "resistance_bands",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0106",
+    "name": "Band External Rotation \u2013 Elbows by Sides",
+    "equipmentRequired": [
+      "resistance_bands",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0109",
+    "name": "Inverted Row / Australian Row",
+    "equipmentRequired": [
+      "low_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "inclined",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0112",
+    "name": "Pull-Up",
+    "equipmentRequired": [
+      "pull_up_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 6,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0121",
+    "name": "Incline Dumbbell Row",
+    "equipmentRequired": [
+      "fixed_dumbbells",
+      "adjustable_bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "supported",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0130",
+    "name": "Seated Cable Row",
+    "equipmentRequired": [
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0133",
+    "name": "Machine Row",
+    "equipmentRequired": [
+      "multigym"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0136",
+    "name": "Band Seated Row \u2013 Fixed Anchor",
+    "equipmentRequired": [
+      "resistance_bands",
+      "bench",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0139",
+    "name": "Lat Pulldown",
+    "equipmentRequired": [
+      "multigym"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0145",
+    "name": "Band Lat Pulldown \u2013 Seated",
+    "equipmentRequired": [
+      "resistance_bands",
+      "bench",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0151",
+    "name": "Alternating Dumbbell Curl \u2013 Seated",
+    "equipmentRequired": [
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "arms"
+  },
+  {
+    "id": "SG-0154",
+    "name": "Concentration Curl",
+    "equipmentRequired": [
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "arms"
+  },
+  {
+    "id": "SG-0157",
+    "name": "Band Biceps Curl \u2013 Seated",
+    "equipmentRequired": [
+      "resistance_bands",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "arms"
+  },
+  {
+    "id": "SG-0204",
+    "name": "Slow Mountain Climber",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "SG-0207",
+    "name": "Bear Plank Hold",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 20,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "r_floor_push",
+    "name": "Low Incline / Knee Push-Up",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "push"
+  },
+  {
+    "id": "r_deadbug",
+    "name": "Dead Bug",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "r_bridge",
+    "name": "Glute Bridge",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hinge"
+  },
+  {
+    "id": "r_plank",
+    "name": "Low Plank",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 25,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "r_crunch",
+    "name": "Controlled Crunch",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "r_catcow",
+    "name": "Cat-Cow Mobility",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "r_lowrow",
+    "name": "Low Fixed-Bar Incline Row",
+    "equipmentRequired": [
+      "low_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "inclined",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "r_wallpush",
+    "name": "Wall Push-Up",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "supported",
+    "movementPattern": "push"
+  },
+  {
+    "id": "v9_barbell_rdl",
+    "name": "Barbell Romanian Deadlift",
+    "equipmentRequired": [
+      "barbell",
+      "weight_plates"
+    ],
+    "perSide": null,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hinge"
+  },
+  {
+    "id": "SG-0030",
+    "name": "Bodyweight Hip Hinge",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hinge"
+  },
+  {
+    "id": "SG-0047",
+    "name": "Side-Lying Hip Abduction",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hinge"
+  },
+  {
+    "id": "SG-0048",
+    "name": "Clamshell",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hinge"
+  },
+  {
+    "id": "SG-0060",
+    "name": "Standard Push-Up",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0095",
+    "name": "Machine Shoulder Press",
+    "equipmentRequired": [
+      "machine_shoulder_press"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0098",
+    "name": "Dumbbell Lateral Raise \u2013 Seated",
+    "equipmentRequired": [
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "arms"
+  },
+  {
+    "id": "SG-0134",
+    "name": "Chest-Supported Machine Row",
+    "equipmentRequired": [
+      "chest_supported_row_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0161",
+    "name": "Cable Triceps Pushdown",
+    "equipmentRequired": [
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "arms"
+  },
+  {
+    "id": "SG-0168",
+    "name": "Close-Grip Dumbbell Floor Press",
+    "equipmentRequired": [
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "push"
+  },
+  {
+    "id": "SG-0174",
+    "name": "Knee Plank",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 20,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "SG-0175",
+    "name": "Side Plank \u2013 Knees Bent",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": null,
+    "defaultDurationSec": 15,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "SG-0179",
+    "name": "Dead Bug \u2013 Heel Taps",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 6,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "SG-0182",
+    "name": "Bird Dog \u2013 Arm Only",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 6,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "SG-0189",
+    "name": "Reverse Crunch",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "SG-0190",
+    "name": "Alternating Heel Touch",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 6,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "SG-0193",
+    "name": "Bent-Knee Leg Lowering",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "SG-0196",
+    "name": "Hollow Body Hold \u2013 Bent Knee",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 20,
+    "position": "floor",
+    "movementPattern": "core"
+  },
+  {
+    "id": "SG-0221",
+    "name": "Prone Y Raise",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "pull"
+  },
+  {
+    "id": "SG-0257",
+    "name": "Open Book Thoracic Rotation",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 5,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0260",
+    "name": "Child's Pose",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 20,
+    "position": "floor",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0268",
+    "name": "Bent-Knee Hamstring Stretch",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": null,
+    "defaultDurationSec": 20,
+    "position": "floor",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0272",
+    "name": "Adductor Rock-Back",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 6,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0281",
+    "name": "Arm Circles",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0320",
+    "name": "Leg Press Machine",
+    "equipmentRequired": [
+      "leg_press_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "squat"
+  },
+  {
+    "id": "SG-0323",
+    "name": "Seated Leg Curl Machine",
+    "equipmentRequired": [
+      "seated_leg_curl_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "hinge"
+  },
+  {
+    "id": "SG-0234",
+    "name": "Treadmill Walk",
+    "equipmentRequired": [
+      "treadmill"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 180,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0237",
+    "name": "Stationary Bike \u2013 Steady",
+    "equipmentRequired": [
+      "stationary_bike"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 180,
+    "position": "seated",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0241",
+    "name": "Elliptical \u2013 Steady",
+    "equipmentRequired": [
+      "elliptical_trainer"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 180,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "local_preacher_db",
+    "name": "Single-Arm Dumbbell Preacher Curl (Scott Bench)",
+    "equipmentRequired": [
+      "fixed_dumbbells",
+      "preacher_bench"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "arms"
+  },
+  {
+    "id": "SG-0160",
+    "name": "Barbell / EZ-Bar Curl",
+    "equipmentRequired": [
+      "ez_curl_bar",
+      "weight_plates"
+    ],
+    "perSide": null,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "arms"
+  },
+  {
+    "id": "SG-0247",
+    "name": "Jump Rope",
+    "equipmentRequired": [
+      "jump_rope"
+    ],
+    "perSide": null,
+    "defaultReps": null,
+    "defaultDurationSec": 60,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "deck_walk",
+    "name": "Deck Brisk Walk",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": null,
+    "defaultDurationSec": 60,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "deck_hinge",
+    "name": "Standing Hip Hinge",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "deck_calf",
+    "name": "Controlled Heel Raise",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "calf"
+  },
+  {
+    "id": "deck_jog",
+    "name": "Deck Jogging",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": null,
+    "defaultDurationSec": 60,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "deck_run",
+    "name": "Deck Running Intervals",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "deck_jump",
+    "name": "Low Jumps",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "deck_burpee",
+    "name": "Controlled Burpee",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": 6,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "deck_pushup",
+    "name": "Deck Push-Up",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "supported",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "deck_stairs",
+    "name": "Ship Stair Step-Up",
+    "equipmentRequired": [
+      "fixed_step",
+      "fixed_rail"
+    ],
+    "perSide": null,
+    "defaultReps": 8,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "step"
+  },
+  {
+    "id": "deck_core",
+    "name": "Standing Cross-Body Knee Raise",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": 12,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "anti_rotation"
+  },
+  {
+    "id": "cabin_march",
+    "name": "Quiet Cabin March",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": null,
+    "defaultDurationSec": 60,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0002",
+    "name": "Supported Squat",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0003",
+    "name": "Box / Bench Squat",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0005",
+    "name": "Tempo Squat",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0006",
+    "name": "Pause Squat",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0008",
+    "name": "Squat to Calf Raise",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0009",
+    "name": "Mini-Band Squat",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0011",
+    "name": "Dumbbell Front Squat",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0012",
+    "name": "Dumbbell Sumo Squat",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0013",
+    "name": "Barbell Back Squat",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0014",
+    "name": "Barbell Front Squat",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0015",
+    "name": "Split Squat",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0017",
+    "name": "Split Squat Isometric Hold",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0018",
+    "name": "Reverse Lunge",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0020",
+    "name": "Forward Lunge",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0021",
+    "name": "Lateral Lunge",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0022",
+    "name": "Supported Lateral Lunge",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0023",
+    "name": "Curtsy / Drop Lunge",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0024",
+    "name": "Low Step-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench",
+      "fixed_step"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "step"
+  },
+  {
+    "id": "SG-0026",
+    "name": "Step-Down",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_step"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "step"
+  },
+  {
+    "id": "SG-0027",
+    "name": "Sit-to-Stand",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0028",
+    "name": "Single-Leg Sit-to-Stand to Bench",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0029",
+    "name": "Assisted Pistol Squat to Bench",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0032",
+    "name": "Single-Dumbbell Romanian Deadlift",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0033",
+    "name": "Barbell Romanian Deadlift",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0034",
+    "name": "Conventional Deadlift",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0035",
+    "name": "Trap-Bar Deadlift",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_trap_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0036",
+    "name": "Supported Single-Leg RDL",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0037",
+    "name": "Single-Leg RDL",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0038",
+    "name": "Glute Bridge",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0039",
+    "name": "Glute Bridge Isometric Hold",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0041",
+    "name": "Bridge March",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0042",
+    "name": "Frog Pump",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0043",
+    "name": "Bench Hip Thrust",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0044",
+    "name": "Dumbbell Hip Thrust",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0045",
+    "name": "Donkey Kick",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0049",
+    "name": "Standing Hip Abduction \u2013 Supported",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_abduction"
+  },
+  {
+    "id": "SG-0050",
+    "name": "Mini-Band Lateral Walk",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0051",
+    "name": "Mini-Band Monster Walk",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0053",
+    "name": "Supported Single-Leg Calf Raise",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "calf"
+  },
+  {
+    "id": "SG-0054",
+    "name": "Seated Calf Raise",
+    "equipmentRequired": [
+      "bodyweight",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "calf"
+  },
+  {
+    "id": "SG-0056",
+    "name": "Band Ankle Dorsiflexion",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "ankle_dorsiflexion"
+  },
+  {
+    "id": "SG-0057",
+    "name": "Wall Push-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0059",
+    "name": "Knee Push-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0062",
+    "name": "Pause Push-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0063",
+    "name": "Wide Push-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0065",
+    "name": "Diamond Push-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0066",
+    "name": "Staggered Push-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0068",
+    "name": "Decline Push-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0069",
+    "name": "Pike Push-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "vertical_push"
+  },
+  {
+    "id": "SG-0071",
+    "name": "Bench/Chair Triceps Dip",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "elbow_extension"
+  },
+  {
+    "id": "SG-0072",
+    "name": "Parallel-Bar Dip",
+    "equipmentRequired": [
+      "bodyweight",
+      "dip_bars"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "vertical_push"
+  },
+  {
+    "id": "SG-0074",
+    "name": "Single-Arm Dumbbell Floor Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "exercise_mat"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0075",
+    "name": "Dumbbell Bench Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0076",
+    "name": "Neutral-Grip Dumbbell Bench Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0077",
+    "name": "Incline Dumbbell Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0078",
+    "name": "Dumbbell Squeeze Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0079",
+    "name": "Alternating Dumbbell Bench Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0080",
+    "name": "Barbell Bench Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0081",
+    "name": "Incline Barbell Bench Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0083",
+    "name": "Pec Deck / Machine Fly",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_pec_deck_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "horizontal_adduction"
+  },
+  {
+    "id": "SG-0084",
+    "name": "Cable Chest Press \u2013 Standing",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0085",
+    "name": "Cable Chest Press \u2013 Half-Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0086",
+    "name": "Cable Fly \u2013 Standing",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_adduction"
+  },
+  {
+    "id": "SG-0087",
+    "name": "Band Chest Press \u2013 Standing",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0088",
+    "name": "Band Chest Press \u2013 Half-Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0089",
+    "name": "Band Chest Press \u2013 Supine",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_push"
+  },
+  {
+    "id": "SG-0090",
+    "name": "Band Fly",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_adduction"
+  },
+  {
+    "id": "SG-0092",
+    "name": "Seated Neutral-Grip Dumbbell Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "vertical_push"
+  },
+  {
+    "id": "SG-0093",
+    "name": "Standing Dumbbell Shoulder Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "vertical_push"
+  },
+  {
+    "id": "SG-0094",
+    "name": "Arnold Press \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "vertical_push"
+  },
+  {
+    "id": "SG-0096",
+    "name": "Band Overhead Press \u2013 Half-Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "vertical_push"
+  },
+  {
+    "id": "SG-0097",
+    "name": "Band Overhead Press \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "vertical_push"
+  },
+  {
+    "id": "SG-0099",
+    "name": "Dumbbell Lateral Raise \u2013 Standing",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "shoulder_abduction"
+  },
+  {
+    "id": "SG-0100",
+    "name": "Dumbbell Front Raise \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "shoulder_flexion"
+  },
+  {
+    "id": "SG-0101",
+    "name": "Dumbbell Reverse Fly \u2013 Chest-Supported",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_abduction"
+  },
+  {
+    "id": "SG-0102",
+    "name": "Dumbbell Bent-Over Reverse Fly",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_abduction"
+  },
+  {
+    "id": "SG-0104",
+    "name": "Band Face Pull",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0105",
+    "name": "Cable Face Pull",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0107",
+    "name": "Cable External Rotation",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "external_rotation"
+  },
+  {
+    "id": "SG-0108",
+    "name": "Wall Slide",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "scapular_upward_rotation"
+  },
+  {
+    "id": "SG-0110",
+    "name": "Feet-Elevated Inverted Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0111",
+    "name": "Scapular Row / Inverted Row Shrug",
+    "equipmentRequired": [
+      "bodyweight",
+      "low_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "scapular_retraction"
+  },
+  {
+    "id": "SG-0113",
+    "name": "Chin-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "pull_up_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0114",
+    "name": "Neutral-Grip Pull-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "pull_up_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0115",
+    "name": "Assisted Pull-Up Machine",
+    "equipmentRequired": [
+      "bodyweight",
+      "pull_up_bar",
+      "catalog_assisted_pull_up_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0116",
+    "name": "Band-Assisted Pull-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "pull_up_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0117",
+    "name": "Dead Hang",
+    "equipmentRequired": [
+      "bodyweight",
+      "pull_up_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "grip_hang"
+  },
+  {
+    "id": "SG-0118",
+    "name": "Scapular Pull-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "pull_up_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "scapular_depression"
+  },
+  {
+    "id": "SG-0119",
+    "name": "One-Arm Supported Dumbbell Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0120",
+    "name": "Chest-Supported Dumbbell Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0122",
+    "name": "Dumbbell Bent-Over Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0123",
+    "name": "Alternating Dumbbell Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0124",
+    "name": "Dumbbell Pullover \u2013 Floor",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "shoulder_extension"
+  },
+  {
+    "id": "SG-0125",
+    "name": "Dumbbell Pullover \u2013 Bench",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "shoulder_extension"
+  },
+  {
+    "id": "SG-0126",
+    "name": "Barbell Bent-Over Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0127",
+    "name": "Pendlay Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0128",
+    "name": "Reverse-Grip Barbell Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0129",
+    "name": "Landmine Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0131",
+    "name": "Single-Arm Cable Row \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0132",
+    "name": "Cable High Row \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0135",
+    "name": "Band Seated Row \u2013 Feet Anchor",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0137",
+    "name": "Band Standing Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0138",
+    "name": "Band One-Arm Row \u2013 Half-Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0140",
+    "name": "Neutral-Grip / V-Bar Lat Pulldown",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_lat_pulldown_machine_neutral_handle"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0141",
+    "name": "Wide-Grip Lat Pulldown",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_lat_pulldown_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0142",
+    "name": "Reverse-Grip Lat Pulldown",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_lat_pulldown_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0143",
+    "name": "Single-Arm Lat Pulldown \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": true,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0144",
+    "name": "Band Lat Pulldown \u2013 Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0146",
+    "name": "Straight-Arm Cable Pulldown",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "shoulder_extension"
+  },
+  {
+    "id": "SG-0147",
+    "name": "Straight-Arm Band Pulldown \u2013 Half-Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "shoulder_extension"
+  },
+  {
+    "id": "SG-0148",
+    "name": "Dumbbell Shrug \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "scapular_elevation"
+  },
+  {
+    "id": "SG-0149",
+    "name": "Dumbbell Shrug \u2013 Standing",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "scapular_elevation"
+  },
+  {
+    "id": "SG-0150",
+    "name": "Biceps Curl \u2013 Dumbbells Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "elbow_flexion"
+  },
+  {
+    "id": "SG-0152",
+    "name": "Hammer Curl \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "elbow_flexion"
+  },
+  {
+    "id": "SG-0153",
+    "name": "Cross-Body Hammer Curl",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "elbow_flexion"
+  },
+  {
+    "id": "SG-0155",
+    "name": "Zottman Curl \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "elbow_flexion"
+  },
+  {
+    "id": "SG-0156",
+    "name": "Band Biceps Curl \u2013 Standing",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "elbow_flexion"
+  },
+  {
+    "id": "SG-0158",
+    "name": "Cable Biceps Curl",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "elbow_flexion"
+  },
+  {
+    "id": "SG-0159",
+    "name": "Cable Rope Hammer Curl",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "elbow_flexion"
+  },
+  {
+    "id": "SG-0162",
+    "name": "Cable Triceps Pushdown \u2013 Seated/Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "elbow_extension"
+  },
+  {
+    "id": "SG-0163",
+    "name": "Band Triceps Pushdown \u2013 Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "elbow_extension"
+  },
+  {
+    "id": "SG-0164",
+    "name": "Seated Dumbbell Overhead Triceps Extension",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "elbow_extension"
+  },
+  {
+    "id": "SG-0165",
+    "name": "Band Overhead Triceps Extension \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "elbow_extension"
+  },
+  {
+    "id": "SG-0166",
+    "name": "Dumbbell Triceps Kickback \u2013 Supported",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "elbow_extension"
+  },
+  {
+    "id": "SG-0167",
+    "name": "Dumbbell Skull Crusher \u2013 Floor",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "elbow_extension"
+  },
+  {
+    "id": "SG-0169",
+    "name": "Wrist Curl \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "wrist_flexion"
+  },
+  {
+    "id": "SG-0170",
+    "name": "Wrist Extension \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "wrist_extension"
+  },
+  {
+    "id": "SG-0171",
+    "name": "Dumbbell Pronation/Supination \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "forearm_rotation"
+  },
+  {
+    "id": "SG-0172",
+    "name": "Forearm Plank",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "anti_extension"
+  },
+  {
+    "id": "SG-0173",
+    "name": "High Plank",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "anti_extension"
+  },
+  {
+    "id": "SG-0176",
+    "name": "Side Plank \u2013 Full",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": true,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "lateral_stability"
+  },
+  {
+    "id": "SG-0177",
+    "name": "Side Plank with Reach-Through",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": true,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "lateral_stability"
+  },
+  {
+    "id": "SG-0178",
+    "name": "Dead Bug",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "anti_extension"
+  },
+  {
+    "id": "SG-0180",
+    "name": "Dead Bug \u2013 Straight Leg",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "anti_extension"
+  },
+  {
+    "id": "SG-0181",
+    "name": "Bird Dog",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "anti_rotation"
+  },
+  {
+    "id": "SG-0183",
+    "name": "Bird Dog \u2013 Leg Only",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "anti_rotation"
+  },
+  {
+    "id": "SG-0184",
+    "name": "Pallof Press \u2013 Standing",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "anti_rotation"
+  },
+  {
+    "id": "SG-0185",
+    "name": "Pallof Press \u2013 Half-Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "anti_rotation"
+  },
+  {
+    "id": "SG-0186",
+    "name": "Pallof Press \u2013 Tall-Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "anti_rotation"
+  },
+  {
+    "id": "SG-0187",
+    "name": "Pallof Press Hold",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "band_anchor",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "seated",
+    "movementPattern": "anti_rotation"
+  },
+  {
+    "id": "SG-0188",
+    "name": "Crunch",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "spinal_flexion"
+  },
+  {
+    "id": "SG-0191",
+    "name": "Supine Bicycle",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "trunk_flexion"
+  },
+  {
+    "id": "SG-0192",
+    "name": "Straight Leg Lowering \u2013 Alternating",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "anti_extension"
+  },
+  {
+    "id": "SG-0194",
+    "name": "Lying Leg Raise \u2013 Bent Knee",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_flexion"
+  },
+  {
+    "id": "SG-0195",
+    "name": "Lying Leg Raise \u2013 Straight",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_flexion"
+  },
+  {
+    "id": "SG-0197",
+    "name": "Hollow Body Hold \u2013 Full",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "anti_extension"
+  },
+  {
+    "id": "SG-0198",
+    "name": "Tuck V-Sit Hold",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "seated",
+    "movementPattern": "trunk_flexion"
+  },
+  {
+    "id": "SG-0199",
+    "name": "V-Sit / V-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "trunk_flexion"
+  },
+  {
+    "id": "SG-0200",
+    "name": "Russian Twist \u2013 Feet Down",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "rotation"
+  },
+  {
+    "id": "SG-0201",
+    "name": "Weighted Russian Twist",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "rotation"
+  },
+  {
+    "id": "SG-0202",
+    "name": "Plank with Arm Lift",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "anti_rotation"
+  },
+  {
+    "id": "SG-0203",
+    "name": "Plank Shoulder Tap",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "anti_rotation"
+  },
+  {
+    "id": "SG-0205",
+    "name": "Cross-Body Mountain Climber \u2013 Slow",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "floor",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0206",
+    "name": "Running Mountain Climber",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "floor",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0208",
+    "name": "Bear Crawl \u2013 Slow Forward/Backward",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "crawl"
+  },
+  {
+    "id": "SG-0209",
+    "name": "Bear Crawl \u2013 Lateral",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "crawl"
+  },
+  {
+    "id": "SG-0210",
+    "name": "Crab Walk",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "crawl"
+  },
+  {
+    "id": "SG-0211",
+    "name": "Crab Reach",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0212",
+    "name": "Quadruped Thoracic Rotation",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "thoracic_rotation"
+  },
+  {
+    "id": "SG-0213",
+    "name": "Kneeling Plank Walkout",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "standing",
+    "movementPattern": "anti_extension"
+  },
+  {
+    "id": "SG-0214",
+    "name": "Inchworm to High Plank",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "floor",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0215",
+    "name": "Squat Thrust \u2013 Step Back",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0216",
+    "name": "Squat Thrust \u2013 Jump Back",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0217",
+    "name": "Burpee \u2013 Step Back / No Jump",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "floor",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0218",
+    "name": "Burpee \u2013 Standard",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0219",
+    "name": "8-Count Push-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0220",
+    "name": "Swimmer / Prone Alternating Arm-Leg Lift",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "spinal_extension"
+  },
+  {
+    "id": "SG-0222",
+    "name": "Prone T Raise",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "scapular_control"
+  },
+  {
+    "id": "SG-0223",
+    "name": "Prone W Raise",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "scapular_control"
+  },
+  {
+    "id": "SG-0224",
+    "name": "March in Place",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0225",
+    "name": "High-Knee March",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0226",
+    "name": "Step Touch",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0227",
+    "name": "Low-Impact Jack / Step Jack",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0228",
+    "name": "Half Jack",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0229",
+    "name": "Jumping Jack",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0230",
+    "name": "Shadow Boxing \u2013 Light",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0231",
+    "name": "Shadow Boxing \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "upper_body_conditioning"
+  },
+  {
+    "id": "SG-0232",
+    "name": "Brisk Deck Walk",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0233",
+    "name": "Indoor Corridor Walk",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0235",
+    "name": "Treadmill Incline Walk",
+    "equipmentRequired": [
+      "bodyweight",
+      "treadmill"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0236",
+    "name": "Treadmill Run",
+    "equipmentRequired": [
+      "bodyweight",
+      "treadmill"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0238",
+    "name": "Stationary Bike \u2013 Intervals",
+    "equipmentRequired": [
+      "bodyweight",
+      "stationary_bike"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "seated",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0239",
+    "name": "Rower \u2013 Steady",
+    "equipmentRequired": [
+      "bodyweight",
+      "rowing_machine"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "seated",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0240",
+    "name": "Rower \u2013 Intervals",
+    "equipmentRequired": [
+      "bodyweight",
+      "rowing_machine"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "seated",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0242",
+    "name": "Elliptical \u2013 Intervals",
+    "equipmentRequired": [
+      "bodyweight",
+      "elliptical_trainer"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0243",
+    "name": "Low Step-Ups \u2013 Conditioning Pace",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_step"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "step"
+  },
+  {
+    "id": "SG-0244",
+    "name": "Squat to Reach",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0245",
+    "name": "Skater Step \u2013 No Jump",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0246",
+    "name": "Lateral Shuffle \u2013 Controlled",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0248",
+    "name": "Squat Jump",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0249",
+    "name": "Tuck Jump",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0250",
+    "name": "Box Jump",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_raised_platform"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0251",
+    "name": "Farmer Carry",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "standing",
+    "movementPattern": "carry"
+  },
+  {
+    "id": "SG-0252",
+    "name": "Suitcase Carry",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "standing",
+    "movementPattern": "carry"
+  },
+  {
+    "id": "SG-0253",
+    "name": "Farmer March in Place",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "standing",
+    "movementPattern": "carry"
+  },
+  {
+    "id": "SG-0254",
+    "name": "Suitcase Hold \u2013 Static",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "standing",
+    "movementPattern": "carry_isometric"
+  },
+  {
+    "id": "SG-0255",
+    "name": "Sandbag Bear-Hug Hold / Carry",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_purpose_built_sandbag"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "standing",
+    "movementPattern": "carry"
+  },
+  {
+    "id": "SG-0256",
+    "name": "90/90 Thoracic Stretch",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "thoracic_rotation"
+  },
+  {
+    "id": "SG-0258",
+    "name": "Thread the Needle",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "thoracic_rotation"
+  },
+  {
+    "id": "SG-0259",
+    "name": "Cat-Cow",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "spinal_flexion_extension"
+  },
+  {
+    "id": "SG-0261",
+    "name": "Cobra / Prone Press-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "spinal_extension"
+  },
+  {
+    "id": "SG-0262",
+    "name": "Supine Knee Hug",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_flexion"
+  },
+  {
+    "id": "SG-0263",
+    "name": "Supine Figure-4 / Leg Cradle",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_external_rotation"
+  },
+  {
+    "id": "SG-0264",
+    "name": "Half-Kneeling Hip Flexor Stretch",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0265",
+    "name": "Standing Quad Stretch \u2013 Supported",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_flexion"
+  },
+  {
+    "id": "SG-0266",
+    "name": "Prone Quad Stretch with Strap",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_stretch_strap"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "knee_flexion"
+  },
+  {
+    "id": "SG-0267",
+    "name": "Straight-Leg Hamstring Stretch with Strap",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_stretch_strap"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_flexion"
+  },
+  {
+    "id": "SG-0269",
+    "name": "Standing Hamstring Hinge Stretch \u2013 Supported",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0270",
+    "name": "Calf Stretch \u2013 Wall",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "ankle_dorsiflexion"
+  },
+  {
+    "id": "SG-0271",
+    "name": "Calf Stretch with Strap \u2013 Supine",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_stretch_strap"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "ankle_dorsiflexion"
+  },
+  {
+    "id": "SG-0273",
+    "name": "Adductor Stretch with Strap \u2013 Supine",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_stretch_strap"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_abduction"
+  },
+  {
+    "id": "SG-0274",
+    "name": "Hip Abductor Stretch with Strap \u2013 Supine",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_stretch_strap"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_adduction"
+  },
+  {
+    "id": "SG-0275",
+    "name": "90/90 Hip Switch \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "hip_rotation"
+  },
+  {
+    "id": "SG-0276",
+    "name": "Knee Hug \u2013 Standing Supported",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_flexion"
+  },
+  {
+    "id": "SG-0277",
+    "name": "Leg Cradle \u2013 Standing Supported",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_external_rotation"
+  },
+  {
+    "id": "SG-0278",
+    "name": "Reverse Lunge Elbow-to-Instep \u2013 Kneeling",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0279",
+    "name": "World's Greatest Stretch \u2013 Dynamic",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0280",
+    "name": "Ankle Rock / Knee-to-Wall",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "ankle_dorsiflexion"
+  },
+  {
+    "id": "SG-0282",
+    "name": "Shoulder Rolls",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "scapular_movement"
+  },
+  {
+    "id": "SG-0283",
+    "name": "Chest Expansion / Scapular Retraction",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "shoulder_extension"
+  },
+  {
+    "id": "SG-0284",
+    "name": "Torso Rotation \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "thoracic_rotation"
+  },
+  {
+    "id": "SG-0285",
+    "name": "Neck Rotation \u2013 Gentle",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0286",
+    "name": "Neck Side Tilt \u2013 Gentle",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0287",
+    "name": "Wrist Circles",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "mobility"
+  },
+  {
+    "id": "SG-0288",
+    "name": "Wrist Flexor Stretch",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "wrist_extension"
+  },
+  {
+    "id": "SG-0289",
+    "name": "Wrist Extensor Stretch",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "wrist_flexion"
+  },
+  {
+    "id": "SG-0290",
+    "name": "Bench T-Spine / Lat Stretch",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "shoulder_flexion"
+  },
+  {
+    "id": "SG-0291",
+    "name": "Doorway / Bulkhead Chest Stretch",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "shoulder_horizontal_abduction"
+  },
+  {
+    "id": "SG-0292",
+    "name": "Diaphragmatic Breathing \u2013 Supine",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 60,
+    "position": "floor",
+    "movementPattern": "breathing"
+  },
+  {
+    "id": "SG-0293",
+    "name": "Diaphragmatic Breathing \u2013 Side-Lying",
+    "equipmentRequired": [
+      "bodyweight",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 60,
+    "position": "floor",
+    "movementPattern": "breathing"
+  },
+  {
+    "id": "SG-0294",
+    "name": "Diaphragmatic Breathing \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 60,
+    "position": "seated",
+    "movementPattern": "breathing"
+  },
+  {
+    "id": "SG-0295",
+    "name": "Box Breathing \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "stable_chair"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 60,
+    "position": "seated",
+    "movementPattern": "breathing"
+  },
+  {
+    "id": "SG-0296",
+    "name": "Muscle-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "pull_up_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0297",
+    "name": "Bar Muscle-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "pull_up_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0298",
+    "name": "Butterfly / Kipping Pull-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "pull_up_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0299",
+    "name": "Archer Pull-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "pull_up_bar"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "hanging",
+    "movementPattern": "vertical_pull"
+  },
+  {
+    "id": "SG-0300",
+    "name": "Rope Climb",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_rope"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 120,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "SG-0301",
+    "name": "Handstand",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "inversion"
+  },
+  {
+    "id": "SG-0302",
+    "name": "Handstand Push-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "vertical_push"
+  },
+  {
+    "id": "SG-0303",
+    "name": "Freestanding Pistol Squat",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0304",
+    "name": "Shrimp Squat",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0305",
+    "name": "Nordic Hamstring Curl \u2013 Unsecured Feet",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_improvised_foot_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_flexion"
+  },
+  {
+    "id": "SG-0306",
+    "name": "Nordic Hamstring Curl \u2013 Proper Station",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_flexion"
+  },
+  {
+    "id": "SG-0307",
+    "name": "Sissy Squat",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0308",
+    "name": "Depth Jump",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_box_platform"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "jump_landing"
+  },
+  {
+    "id": "SG-0309",
+    "name": "Broad Jump",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "jump_landing"
+  },
+  {
+    "id": "SG-0310",
+    "name": "Lateral Bound",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "jump_landing"
+  },
+  {
+    "id": "SG-0311",
+    "name": "Overhead Dumbbell Walking Lunge",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": null,
+    "defaultDurationSec": 30,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0312",
+    "name": "Turkish Get-Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "ground_to_stand"
+  },
+  {
+    "id": "SG-0313",
+    "name": "Kettlebell Swing",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_kettlebell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0314",
+    "name": "Dumbbell Snatch",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_dumbbells"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "explosive_pull_overhead"
+  },
+  {
+    "id": "SG-0315",
+    "name": "Barbell Clean",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "explosive_pull_catch"
+  },
+  {
+    "id": "SG-0316",
+    "name": "Barbell Jerk / Push Jerk",
+    "equipmentRequired": [
+      "bodyweight",
+      "barbell"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "explosive_overhead_push"
+  },
+  {
+    "id": "SG-0317",
+    "name": "Battle Rope Waves",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_battle_ropes_secure_anchor"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "upper_body_conditioning"
+  },
+  {
+    "id": "SG-0318",
+    "name": "Medicine Ball Slam",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_medicine_ball"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "ballistic_slam"
+  },
+  {
+    "id": "SG-0319",
+    "name": "Wall Ball",
+    "equipmentRequired": [
+      "bodyweight",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0321",
+    "name": "Hack Squat Machine",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_hack_squat_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0322",
+    "name": "Leg Extension Machine",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_leg_extension_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "knee_extension"
+  },
+  {
+    "id": "SG-0324",
+    "name": "Lying Leg Curl Machine",
+    "equipmentRequired": [
+      "bodyweight",
+      "seated_leg_curl_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "knee_flexion"
+  },
+  {
+    "id": "SG-0325",
+    "name": "Hip Abduction Machine",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_hip_abduction_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "hip_abduction"
+  },
+  {
+    "id": "SG-0326",
+    "name": "Hip Adduction Machine",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_hip_adduction_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "hip_adduction"
+  },
+  {
+    "id": "SG-0327",
+    "name": "Cable Pull-Through",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0328",
+    "name": "Band Good Morning",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0329",
+    "name": "Band Romanian Deadlift",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_hinge"
+  },
+  {
+    "id": "SG-0330",
+    "name": "Band Squat",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0331",
+    "name": "Band Reverse Lunge \u2013 Supported",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "knee_dominant"
+  },
+  {
+    "id": "SG-0332",
+    "name": "Band Lateral Leg Raise \u2013 Standing Supported",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "fixed_rail"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_abduction"
+  },
+  {
+    "id": "SG-0333",
+    "name": "Mini-Band Clamshell",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_external_rotation"
+  },
+  {
+    "id": "SG-0334",
+    "name": "Mini-Band Glute Bridge",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands",
+      "exercise_mat"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "floor",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0335",
+    "name": "Cable Glute Kickback \u2013 Supported",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0336",
+    "name": "Cable Hip Abduction \u2013 Supported",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_abduction"
+  },
+  {
+    "id": "SG-0337",
+    "name": "Back Extension Machine",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_back_extension_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "spinal_extension"
+  },
+  {
+    "id": "SG-0338",
+    "name": "45-Degree Back Extension",
+    "equipmentRequired": [
+      "bodyweight",
+      "bench"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "hip_extension"
+  },
+  {
+    "id": "SG-0339",
+    "name": "Seated Cable Chest-Supported Row",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "horizontal_pull"
+  },
+  {
+    "id": "SG-0340",
+    "name": "Pullover Machine",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_pullover_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "shoulder_extension"
+  },
+  {
+    "id": "SG-0341",
+    "name": "Assisted Dip Machine",
+    "equipmentRequired": [
+      "bodyweight",
+      "catalog_assisted_dip_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "vertical_push"
+  },
+  {
+    "id": "SG-0342",
+    "name": "Seated Cable Shoulder Press",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "vertical_push"
+  },
+  {
+    "id": "SG-0343",
+    "name": "Cable Lateral Raise \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "shoulder_abduction"
+  },
+  {
+    "id": "SG-0344",
+    "name": "Cable Reverse Fly \u2013 Seated",
+    "equipmentRequired": [
+      "bodyweight",
+      "cable_machine"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "horizontal_abduction"
+  },
+  {
+    "id": "SG-0345",
+    "name": "Band Y Raise \u2013 Bent Over",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "scapular_upward_rotation"
+  },
+  {
+    "id": "SG-0346",
+    "name": "Band Horizontal Pull / Pull-Apart Palms Up",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "horizontal_abduction"
+  },
+  {
+    "id": "SG-0347",
+    "name": "Band Arm Pulldown \u2013 No Anchor",
+    "equipmentRequired": [
+      "bodyweight",
+      "resistance_bands"
+    ],
+    "perSide": false,
+    "defaultReps": 10,
+    "defaultDurationSec": null,
+    "position": "seated",
+    "movementPattern": "shoulder_adduction"
+  },
+  {
+    "id": "bike_easy",
+    "name": "Stationary Bike \u2014 Easy Cardio",
+    "equipmentRequired": [
+      "stationary_bike"
+    ],
+    "perSide": null,
+    "defaultReps": null,
+    "defaultDurationSec": 300,
+    "position": "seated",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "elliptical_easy",
+    "name": "Elliptical Trainer \u2014 Easy Cardio",
+    "equipmentRequired": [
+      "elliptical_trainer"
+    ],
+    "perSide": null,
+    "defaultReps": null,
+    "defaultDurationSec": 300,
+    "position": "standing",
+    "movementPattern": "cardio"
+  },
+  {
+    "id": "deck_jacks",
+    "name": "Jumping Jacks",
+    "equipmentRequired": [
+      "bodyweight"
+    ],
+    "perSide": null,
+    "defaultReps": 15,
+    "defaultDurationSec": null,
+    "position": "standing",
+    "movementPattern": "cardio"
+  }
+]

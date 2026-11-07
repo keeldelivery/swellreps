@@ -1,0 +1,24 @@
+{
+  "version": "0.0.14",
+  "environment": "Node VM simulated DOM/time/storage; not a rendering browser or physical Android",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "name": "timed target changes by five seconds and timer Start resumes a paused workout",
+      "passed": true
+    },
+    {
+      "name": "visible workout has only 20, 45 and 60 minute targets and no confirmation checklist",
+      "passed": true
+    },
+    {
+      "name": "manual equipment availability is advisory and does not silently change saved inventory",
+      "passed": true
+    },
+    {
+      "name": "offline language foundation and premium theme are present without external dependencies",
+      "passed": true
+    }
+  ]
+}

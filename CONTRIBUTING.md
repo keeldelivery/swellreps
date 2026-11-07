@@ -1,15 +1,10 @@
-# Shared development
+# Shared development — v0.0.15
 
-- Baseline: SeaGym0.0.13, build639b98bfbee041ff; preserve data schema4 and legacy IDs.
-- Start from current main and use separate branches, for example codex/<task> and perplexity/<task>.
-- Keep changes focused; submit a pull request describing the problem, resulting behavior, verification, and limits. Check the current head before updating to avoid overwriting the other contributor.
-- Do not merge concurrent work or change shared requirements without the owner's instruction. Do not force-push main.
-- Do not commit personal backups, real workout exports, browser storage, credentials, screenshots of personal profiles, or local fixture copies.
-- Do not claim simulated DOM/time/audio tests are physical Android tests. Preserve regression coverage and explicitly report missing private fixtures.
-- Do not combine or rename historical exercise IDs or silently discard fields. Import, recovery, timers and completed sets require explicit regression checks when affected.
-- No deployment, new cloud dependencies, rebadging, or permission changes are implied by a code-review task.
-- v0.0.14 UI changes are deferred. The owner requires CSS/presentation-only changes and optional existing theme-color, with all JS, data, behavior, settings, PWA and existing tests unchanged. Stop and report any conflict instead of expanding the scope.
-
-## Authorized dataset exception (2026-11-02)
-
-The owner explicitly requested uploading the available workout JSON for analysis to this private repository. The files listed in data/workouts/manifest.json are therefore authorized and retained in their original form. This exception does not authorize uploading unrelated or future personal records, changing repository visibility, or granting new access. Keep simulation results separate from performed workouts.
+- Current release0.0.15, build40c9a24f84aad100, schema4. Owner instructions for0.0.14/0.0.15 supersede the old CSS-only deferral. Continue existing modules.
+- Work sequentially. Read current head and pin audit SHA. Use a separate review branch; no force-push or overwriting another contributor.
+- Next Perplexity task: audit only, no automatic rewrite/fixes/deployment. Save findings as Markdown with exact lines/reproduction and tested/not-tested labels.
+- Preserve IDs, schema4 history, old scopes, completed work, atomic import/recovery and offline/active-workout update protection.
+- No cloud/CDN/telemetry/translation service. Node22/Python3/lxml are needed by existing tests; no npm package installation required.
+- Do not commit new personal exports/browser storage/secrets. The v15 fixture is explicitly anonymized; older specifically authorized data/workouts remains.
+- Node simulation, real desktop browser and physical Android are separate evidence. Never claim locked-screen audio guarantees from simulation.
+- Codex owns architecture/integration/packaging. Findings are proposals until reviewed with the owner. An audit implies no deploy or permission change.

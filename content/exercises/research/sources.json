@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-11-05",
+  "notes": "Original English copy; references are editorial provenance, not fetched at runtime. Direct and family-level support are distinguished in manifest.json.",
+  "sources": {
+    "navy": {
+      "title": "NOFFS Operational Series instructor guide",
+      "publisher": "US Navy Fitness",
+      "url": "https://www.navyfitness.org/modules/media/?do=download&id=6a1ab6c0-292d-4ba9-a6d8-449535d39836",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 45984,
+      "scopeNote": "Manual; coherent named technique tables only. Parser-inserted image/OCR gibberish was rejected."
+    },
+    "ace-squat": {
+      "title": "Back Squat",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/11/back-squat/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 4169,
+      "scopeNote": "Bar placement, squat setup and controlled return; other squat variants are editorial adaptations."
+    },
+    "ace-lunge": {
+      "title": "Forward Lunge",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5247,
+      "scopeNote": "Forward stepping, controlled lowering and push back; support and reverse variants identified separately."
+    },
+    "ace-lunge-variants": {
+      "title": "5 Lunge Variations You Need to Try",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/pros/expert-articles/5818/5-lunge-variations-you-need-to-try/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 13270,
+      "scopeNote": "Lunge variant principles; does not verify every catalogue label."
+    },
+    "ace-deadlift": {
+      "title": "4 Deadlift Variations You Need to Try",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/pros/expert-articles/5809/4-deadlift-variations-you-need-to-try/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 11136,
+      "scopeNote": "Deadlift and Romanian/single-leg hinge principles."
+    },
+    "ace-step": {
+      "title": "Step-Up",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 4877,
+      "scopeNote": "Whole-foot platform contact, controlled ascent/descent; ship-stair adaptation is editorial."
+    },
+    "ace-chest": {
+      "title": "Chest Press \u2014 Dumbbells",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/19/chest-press/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5511,
+      "scopeNote": "Bench contact, grip, lowering and pressing; floor/neutral variants are adaptations."
+    },
+    "ace-row": {
+      "title": "Bent-Over Row \u2014 Barbell",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 3903,
+      "scopeNote": "Hinge position and row path; seated/cable variants need their own apparatus setup."
+    },
+    "ace-machine-chest": {
+      "title": "Seated Chest Press",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/188/seated-chest-press/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5923,
+      "scopeNote": "Seat/handle alignment and supported pressing."
+    },
+    "ace-press": {
+      "title": "Seated Overhead Press",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5220,
+      "scopeNote": "Dumbbell shoulder starting position and overhead press mechanics."
+    },
+    "ace-lateral": {
+      "title": "Lateral Raise",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/26/lateral-raise/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5402,
+      "scopeNote": "Arm path to shoulder height; seated/cable variants editorial."
+    },
+    "ace-preacher-machine": {
+      "title": "Seated Biceps Curl \u2014 Machine",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/184/seated-biceps-curl/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5217,
+      "scopeNote": "This page is a machine/padded-arm curl, NOT a seated dumbbell curl; used only for supported-curl principles."
+    },
+    "ace-hammer": {
+      "title": "Hammer Curl",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5297,
+      "scopeNote": "Neutral grip and controlled elbow movement."
+    },
+    "ace-triceps": {
+      "title": "Triceps Extension",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/74/triceps-extension/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 4812,
+      "scopeNote": "Overhead elbow flexion/extension and stable upper arms."
+    },
+    "ace-deadbug": {
+      "title": "Supine Dead Bug",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/147/supine-dead-bug/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 6314,
+      "scopeNote": "Trunk control and progressive limb movement; exact diagonal/straight-leg versions labelled adaptations."
+    },
+    "ace-core": {
+      "title": "4 Core Movements for Beginners",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/blog/5250/4-core-movements-for-beginners/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 11052,
+      "scopeNote": "Modified plank, reverse crunch and beginner trunk-control movements."
+    },
+    "ace-calf": {
+      "title": "Standing Calf Raises \u2014 Wall",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/73/standing-calf-raises-wall/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5114,
+      "scopeNote": "Controlled ankle rise/lowering, including supported single-leg variation."
+    },
+    "ace-back-study": {
+      "title": "ACE Best Back Exercise Study",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/continuing-education/certified/special-dec-2018-issue/7146/ace-sponsored-research-what-is-the-best-back-exercise/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 38401,
+      "scopeNote": "Exercise-family context; not treated as a full setup manual for every pulling variant."
+    },
+    "nhs-strength": {
+      "title": "Strength exercises",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 6296,
+      "scopeNote": "Sit-to-stand, supported squat, calf and sideways leg-lift setup."
+    },
+    "nhs-flex": {
+      "title": "Flexibility exercises",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 2802,
+      "scopeNote": "Neck movement and supported calf stretch."
+    },
+    "nhs-seated": {
+      "title": "Sitting exercises",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/exercise/sitting-exercises/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 3869,
+      "scopeNote": "Stable seated position, chest opening, torso rotation and marching."
+    },
+    "aaos-hip": {
+      "title": "Hip Conditioning Program",
+      "publisher": "American Academy of Orthopaedic Surgeons",
+      "url": "https://www.orthoinfo.org/globalassets/pdfs/2017-rehab_hip.pdf",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 11223,
+      "scopeNote": "Hip stretch and side-lying abduction techniques; no clinical dosage or rehabilitation claims imported."
+    },
+    "cleveland-diaphragm": {
+      "title": "Diaphragmatic Breathing",
+      "publisher": "Cleveland Clinic",
+      "url": "https://my.clevelandclinic.org/health/articles/9445-diaphragmatic-breathing",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 10005,
+      "scopeNote": "Hand placement and relaxed breathing, lying and seated; side-lying is an adaptation."
+    },
+    "cleveland-box": {
+      "title": "Box Breathing",
+      "publisher": "Cleveland Clinic",
+      "url": "https://health.clevelandclinic.org/box-breathing-benefits",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 20231,
+      "scopeNote": "Four equal comfortable breathing/pause phases; no medical benefit claims imported."
+    },
+    "iswan-page": {
+      "title": "Fit on board \u2014 publication page",
+      "publisher": "ISWAN",
+      "url": "https://www.iswan.org.uk/resources/publications/fit-on-board-a-guide-for-seafarers/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 2000,
+      "scopeNote": "Original publication located here; technique evidence comes from the linked manual."
+    },
+    "iswan": {
+      "title": "Fit on board \u2014 manual",
+      "publisher": "ISWAN",
+      "url": "https://www.iswan.org.uk/wp-content/uploads/SHIP-FitOnBoard_A5_20151204-4.pdf",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 10442,
+      "scopeNote": "Named arm pulldown, palms-up pull-apart, chest press, feet-anchored row and standing curl; old medical/dose advice not imported."
+    },
+    "concept2": {
+      "title": "Indoor Rowing Technique",
+      "publisher": "Concept2",
+      "url": "https://www.concept2.com/training/rowing-technique",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 2661,
+      "scopeNote": "Drive legs/body/arms; recovery arms/body/legs; catch and finish positions."
+    },
+    "hammer": {
+      "title": "Hammer Select Owner's Manual Rev BC",
+      "publisher": "Life Fitness / Hammer Strength",
+      "url": "https://kb.cybexintl.com/Owners_Manuals/Strength/Hammer_Select_9510901.pdf",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 78281,
+      "scopeNote": "Named setup/execution sections for supported machines. Model-specific pads/levers must match actual machine; parser-generated image text rejected."
+    },
+    "cf-muscleup": {
+      "title": "The Strict Bar Muscle-Up",
+      "publisher": "CrossFit",
+      "url": "https://www.crossfit.com/essentials/the-strict-bar-muscle-up",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 1632,
+      "scopeNote": "Hang, pull-up-to-dip transition and supported finish; no video observation claimed."
+    },
+    "cf-clean": {
+      "title": "The Clean",
+      "publisher": "CrossFit",
+      "url": "https://www.crossfit.com/essentials/the-clean-2",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 800,
+      "scopeNote": "Ground-to-shoulder movement definition; article text alone does not establish full technique for novice instruction."
+    },
+    "cf-jerk": {
+      "title": "The Push Jerk",
+      "publisher": "CrossFit",
+      "url": "https://www.crossfit.com/essentials/the-push-jerk",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 17424,
+      "scopeNote": "Dip, leg drive, press-under and bent-knee catch, then stand."
+    },
+    "cf-rope": {
+      "title": "The Rope Climb (Wrapping)",
+      "publisher": "CrossFit",
+      "url": "https://www.crossfit.com/essentials/the-rope-climb-wrapping",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 986,
+      "scopeNote": "Movement family and linked skill demonstration; video-only details not independently observed."
+    },
+    "cf-handstand": {
+      "title": "The Strict Handstand Push-Up",
+      "publisher": "CrossFit",
+      "url": "https://www.crossfit.com/essentials/the-strict-handstand-push-up",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 734,
+      "scopeNote": "Movement identity and linked demonstration; written page is not a full entry/exit lesson."
+    },
+    "cf-swing": {
+      "title": "The Kettlebell Swing",
+      "publisher": "CrossFit",
+      "url": "https://www.crossfit.com/essentials/the-kettlebell-swing",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 1920,
+      "scopeNote": "Hip-driven swing principles; SeaGym draft chooses chest-height rather than overhead, flagged for confirmation."
+    },
+    "mayo-curl": {
+      "title": "Biceps Curl",
+      "publisher": "Mayo Clinic",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084675",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 4611,
+      "scopeNote": "Written transcript covers dumbbell elbow curl, standing/seated and alternating; no prescribed reps imported."
+    },
+    "ace-ankle": {
+      "title": "Ankle Flexion",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/23/ankle-flexion/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 4507,
+      "scopeNote": "Seated band dorsiflexion and isolated ankle movement."
+    },
+    "nsca-nordic": {
+      "title": "Nordic Hamstring Curl \u2014 NSCA manual excerpt",
+      "publisher": "Human Kinetics / NSCA",
+      "url": "https://us.humankinetics.com/blogs/excerpt/nordic-hamstring-curl",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 8359,
+      "scopeNote": "Essential secure ankles/lower legs, straight hip position, controlled forward lowering and hand-assisted return."
+    },
+    "strongfirst-getup": {
+      "title": "Something Old Is New Again: Refining Your Get-up",
+      "publisher": "StrongFirst",
+      "url": "https://www.strongfirst.com/something-old-is-new-again-refining-your-get-up/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 14269,
+      "scopeNote": "Get-up transition refinements; high-bridge draft is one permitted variant, not a universal sequence."
+    },
+    "army-eight": {
+      "title": "Conditioning Drill 2, Exercise 5: 8-Count Push-Up",
+      "publisher": "US Army H2F Academy",
+      "url": "https://www.youtube.com/watch?v=Qq8Xa3Ruc1o",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 1516,
+      "scopeNote": "Official written video description defines TWO push-ups, no straddle. Video itself was not watched."
+    },
+    "army-half": {
+      "title": "Conditioning Drill 2, Exercise 3: Half Jack",
+      "publisher": "US Army Holistic Health and Fitness",
+      "url": "https://www.youtube.com/watch?v=aZ5f351RRdg",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 510,
+      "scopeNote": "Official video found but description has no mechanical sequence; exact arm path remains flagged."
+    },
+    "ace-curl-variants": {
+      "title": "Build Your Biceps Workout",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/blog/5694/build-your-biceps-workout/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 10908,
+      "scopeNote": "Zottman rotation, concentration and cross-body curls."
+    },
+    "issa-pallof": {
+      "title": "Pallof Press: Core Anti-Rotation Training",
+      "publisher": "ISSA",
+      "url": "https://www.issaonline.com/blogs/training-tips/pallof-press",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 14173,
+      "scopeNote": "Side anchor at chest height and press-out while resisting rotation."
+    },
+    "ace-knee-push": {
+      "title": "Bent-Knee Push-Up",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/13/bent-knee-push-up/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5264,
+      "scopeNote": "Named starting position and movement sequence; only matching technique used."
+    },
+    "ace-bird": {
+      "title": "Bird-Dog",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5885,
+      "scopeNote": "Named starting position and movement sequence; only matching technique used."
+    },
+    "ace-child": {
+      "title": "Child's Pose",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/227/childs-pose/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 4505,
+      "scopeNote": "Named starting position and movement sequence; only matching technique used."
+    },
+    "ace-cobra": {
+      "title": "Cobra",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/16/cobra/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 4386,
+      "scopeNote": "Named starting position and movement sequence; only matching technique used."
+    },
+    "ace-crunch": {
+      "title": "Crunch",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/52/crunch/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5155,
+      "scopeNote": "Named starting position and movement sequence; only matching technique used."
+    },
+    "concept2-bike": {
+      "title": "Setting Up the BikeErg",
+      "publisher": "Concept2",
+      "url": "https://www.concept2.com/training/articles/setting-up-the-bikeerg",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 4840,
+      "scopeNote": "Saddle/handlebar positioning and slight knee bend at bottom of pedal stroke; other stationary bikes remain apparatus adaptations."
+    },
+    "3g-elliptical": {
+      "title": "How to Use an Elliptical Cross Trainer",
+      "publisher": "3G Cardio",
+      "url": "https://www.3gcardio.com/elliptical-cross-trainer-how-to-use/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 31293,
+      "scopeNote": "Manufacturer posture, pedal support and handle use; no assumption that all consoles share an interval program."
+    },
+    "ace-rope": {
+      "title": "Calorie-Burning Jump Rope Workout",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/blog/5408/calorie-burning-jump-rope-workout/",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 9471,
+      "scopeNote": "Close elbows, small soft jumps and rope adjustment; no workout dosage imported."
+    },
+    "aaos-forearm": {
+      "title": "Therapeutic Exercise Program for Epicondylitis",
+      "publisher": "American Academy of Orthopaedic Surgeons",
+      "url": "https://www.orthoinfo.org/globalassets/pdfs/a00790_therapeutic-exercise-program-for-epicondylitis_final.pdf",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 9486,
+      "scopeNote": "Only anatomical wrist/forearm movement and support positions used; rehabilitation dosages and progression are not used."
+    },
+    "nasm-face": {
+      "title": "Face Pull",
+      "publisher": "NASM",
+      "url": "https://www.nasm.org/resource-center/exercise-library/face-pull",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 22558,
+      "scopeNote": "Eye-height rope pull with controlled shoulder-blade and elbow action."
+    },
+    "aaos-shoulder": {
+      "title": "Rotator Cuff and Shoulder Conditioning Program",
+      "publisher": "American Academy of Orthopaedic Surgeons",
+      "url": "https://www.orthoinfo.org/globalassets/pdfs/rotator-cuff-and-shoulder-conditioning-program-2026.pdf",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 25826,
+      "scopeNote": "Elbow-at-side rotation and shoulder setup only; no medical treatment plan imported."
+    },
+    "horizon-treadmill": {
+      "title": "Treadmill Safety Warnings",
+      "publisher": "Horizon Fitness",
+      "url": "https://help.horizonfitness.com/hc/en-us/articles/47020122570388-Treadmill-Safety-Warnings",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 6672,
+      "scopeNote": "Manufacturer basic operating constraints and stopping before leaving; not an individualized running-technique manual."
+    },
+    "lifefitness-stop": {
+      "title": "Atmos Treadmill Emergency Stop",
+      "publisher": "Life Fitness",
+      "url": "https://support.lifefitness.com/hc/en-us/articles/42814055083031-Life-Fitness-Atmos-Treadmill-How-to-Use-the-Emergency-Stop-and-Prevent-Child-Use",
+      "accessedOn": "2026-11-05",
+      "httpStatus": 200,
+      "retrieval": "page_text_read",
+      "parsedTextLength": 5113,
+      "scopeNote": "Magnetic safety-clip attachment and emergency stopping; no provider settings changed."
+    }
+  }
+}

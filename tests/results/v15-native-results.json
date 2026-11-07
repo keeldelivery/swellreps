@@ -1,0 +1,100 @@
+{
+  "version": "0.0.15",
+  "environment": "Actual production native ES module graph; simulated DOM, storage, clock and audio. Not physical Android.",
+  "passed": 23,
+  "total": 23,
+  "results": [
+    {
+      "name": "production Replace with absent inventory opens, cancels and leaves workout usable",
+      "passed": true
+    },
+    {
+      "name": "production Add accepts manual equipment without mutating saved inventory",
+      "passed": true
+    },
+    {
+      "name": "running 8-minute timer +/-5 modifies remaining time, preserving elapsed and running state",
+      "passed": true
+    },
+    {
+      "name": "changing target during preparation does not lengthen preparation",
+      "passed": true
+    },
+    {
+      "name": "per-side timer starts with edited value, completes two sides, then rests",
+      "passed": true
+    },
+    {
+      "name": "running paused and shortened per-side targets retain measured work and zero stop",
+      "passed": true
+    },
+    {
+      "name": "manual target MM:SS commits without button tapping or resetting elapsed work",
+      "passed": true
+    },
+    {
+      "name": "logged time is editable and does not replay or lose prior sets",
+      "passed": true
+    },
+    {
+      "name": "reset timer followed by manual timed logging still opens rest between sets",
+      "passed": true
+    },
+    {
+      "name": "current disclosure always opens while previous and future sets remain compact",
+      "passed": true
+    },
+    {
+      "name": "daily reset clears stale soreness energy duration but preserves active workout",
+      "passed": true
+    },
+    {
+      "name": "progression uses successful reported reps even when old timing classified as interrupted",
+      "passed": true
+    },
+    {
+      "name": "incomplete prescription cannot auto-progress as a complete successful workout",
+      "passed": true
+    },
+    {
+      "name": "new unilateral reps are per side; legacy plan and logged totals are unchanged",
+      "passed": true
+    },
+    {
+      "name": "English/Russian switch is offline persistent, English instructions cover all IDs",
+      "passed": true
+    },
+    {
+      "name": "anonymized schema-4 history fixture validates without rewriting its input",
+      "passed": true
+    },
+    {
+      "name": "replacement commit preserves original logged work and stable identities",
+      "passed": true
+    },
+    {
+      "name": "timed replacement applies the MM:SS value the user entered",
+      "passed": true
+    },
+    {
+      "name": "shortened completed timer retains actual elapsed time and remains importable",
+      "passed": true
+    },
+    {
+      "name": "validated new per-side plans and edited targets survive schema-4 roundtrip",
+      "passed": true
+    },
+    {
+      "name": "changing later time targets does not rewrite original logged prescriptions on import",
+      "passed": true
+    },
+    {
+      "name": "atomic anonymized-history import retains every actual result and original count scope",
+      "passed": true
+    },
+    {
+      "name": "failed atomic import storage write retains the existing workout and history",
+      "passed": true
+    }
+  ]
+}

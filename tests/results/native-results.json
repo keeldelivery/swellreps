@@ -1,0 +1,35 @@
+{
+  "environment": "Actual compiled production native ES module graph and PWA client imported by Node, simulated DOM/registration/storage; not a browser",
+  "passed": 7,
+  "total": 7,
+  "results": [
+    {
+      "name": "production native ES modules initialize and preserve schema-4 data compatibility",
+      "passed": true
+    },
+    {
+      "name": "production catalog exposes environment metadata and actual Jumping Jacks",
+      "passed": true
+    },
+    {
+      "name": "actual PWA client refuses installation while a workout or unsaved review exists",
+      "passed": true
+    },
+    {
+      "name": "actual PWA client votes against activation when another tab requests an update during work",
+      "passed": true
+    },
+    {
+      "name": "actual PWA client allows an explicit update only after persistent data has been saved",
+      "passed": true
+    },
+    {
+      "name": "actual PWA client refuses reload or update on a storage write failure",
+      "passed": true
+    },
+    {
+      "name": "first service-worker activation does not reload or clear an in-progress onboarding draft",
+      "passed": true
+    }
+  ]
+}

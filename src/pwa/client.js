@@ -1,3 +1,4 @@
+import { translateText } from '../core/i18n.js';
 import { state } from '../core/index.js';
 import { persistAll, storageError, storageConflict } from '../storage/index.js';
 import { hasUnfinishedWork } from './policy.js';
@@ -13,6 +14,7 @@ function showStatus(message='') {
     const check=document.createElement('button');check.type='button';check.className='btn btn-ghost btn-sm';check.textContent='Check again';check.onclick=()=>showStatus();host.append(check);
   }
   if(installPrompt){const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent='Install SeaGym';button.onclick=async()=>{await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;showStatus()};host.append(button)}
+  for(const el of [label,...host.querySelectorAll?.('button')||[]])el.textContent=translateText(el.textContent);
   host.hidden=!host.textContent;
 }
 export function requestUpdate(){

@@ -1,0 +1,115 @@
+{
+  "contentVersion": "1.0.0-draft",
+  "basedOnAppVersion": "0.0.14",
+  "passed": 22,
+  "total": 22,
+  "masterEntries": 347,
+  "runtimeEntries": 396,
+  "sources": 55,
+  "sourceSupport": {
+    "family_adaptation": 300,
+    "same_movement_adaptation": 15,
+    "direct_reference": 80,
+    "source_located_detail_unconfirmed": 1
+  },
+  "editorialStatus": {
+    "reviewed_draft": 322,
+    "needs_review": 73,
+    "do_not_integrate": 1
+  },
+  "protectedFileCount": 53,
+  "physicalExerciseValidation": false,
+  "clinicalOrCoachCertification": false,
+  "appTestsRerun": false,
+  "appTestsReason": "No protected application/build file changed; content validation and checksum preservation are the relevant tests.",
+  "results": [
+    {
+      "name": "347 master IDs and all 396 runtime IDs have content",
+      "passed": true
+    },
+    {
+      "name": "49 additional legacy/runtime IDs remain independent",
+      "passed": true
+    },
+    {
+      "name": "locale and manifest IDs match exactly",
+      "passed": true
+    },
+    {
+      "name": "all English names preserve the original runtime names",
+      "passed": true
+    },
+    {
+      "name": "all entries have complete segmented translation fields",
+      "passed": true
+    },
+    {
+      "name": "only English locale is declared and created",
+      "passed": true
+    },
+    {
+      "name": "display copy has no source URLs or NOFFS/provenance jargon",
+      "passed": true
+    },
+    {
+      "name": "every entry has resolvable retrieved-source evidence",
+      "passed": true
+    },
+    {
+      "name": "all original side-count rules are preserved in metadata and copy",
+      "passed": true
+    },
+    {
+      "name": "Bridge March, Donkey Kick and Bicycle explicitly count both sides together",
+      "passed": true
+    },
+    {
+      "name": "Open Book and legacy Dead Bug retain per-side targets",
+      "passed": true
+    },
+    {
+      "name": "legacy/master Dead Bug dose difference is identified without merging IDs",
+      "passed": true
+    },
+    {
+      "name": "ship-stair unit is a full ascent and descent",
+      "passed": true
+    },
+    {
+      "name": "Army eight-count drill explicitly contains two push-ups",
+      "passed": true
+    },
+    {
+      "name": "unsecured-foot Nordic is blocked from content integration",
+      "passed": true
+    },
+    {
+      "name": "rep-based stretch measurement anomaly is reported without changing targets",
+      "passed": true
+    },
+    {
+      "name": "flat compatibility copy includes counting and matches all complete sentences",
+      "passed": true
+    },
+    {
+      "name": "flat instructions stay within 100 words per exercise",
+      "passed": true
+    },
+    {
+      "name": "original source CSV remains byte-identical",
+      "passed": true
+    },
+    {
+      "name": "all 53 protected app/build files remain byte-identical",
+      "passed": true
+    },
+    {
+      "name": "existing Netlify ZIP remains byte-identical to the prepared release",
+      "passed": true
+    },
+    {
+      "name": "content build is deterministic and has no application writes",
+      "passed": true
+    }
+  ]
+}

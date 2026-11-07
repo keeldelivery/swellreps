@@ -1,0 +1,100 @@
+{
+  "version": "0.0.13",
+  "environment": "Node VM / simulated DOM, clocks and storage; not Android or browser rendering",
+  "passed": 23,
+  "total": 23,
+  "results": [
+    {
+      "name": "manual picker keeps missing-inventory exercises selectable and clearly labels the gear gap",
+      "passed": true
+    },
+    {
+      "name": "manual Add permits a sailor-selected exercise without silently editing saved equipment",
+      "passed": true
+    },
+    {
+      "name": "manual Replace permits sailor-selected gear while retaining completed work",
+      "passed": true
+    },
+    {
+      "name": "safety acknowledgement checklists are absent; automatic suitability remains enforced by environment",
+      "passed": true
+    },
+    {
+      "name": "manual choice does not save fake setup verification",
+      "passed": true
+    },
+    {
+      "name": "legacy setup values are retained as data but no longer gate selection",
+      "passed": true
+    },
+    {
+      "name": "rope uses calm-sea, deck-zone and inventory rules without acknowledgement checklists",
+      "passed": true
+    },
+    {
+      "name": "Moderate/Rough Deck can choose an individually supported motion without blanket permission",
+      "passed": true
+    },
+    {
+      "name": "auto eligible candidates have no manual hard or missing conditions under the same context",
+      "passed": true
+    },
+    {
+      "name": "last Log keeps player/session open; Finish alone enters Review; save happens once",
+      "passed": true
+    },
+    {
+      "name": "Add after completing plan retains prior logs and permits further work before explicit Finish",
+      "passed": true
+    },
+    {
+      "name": "skipping final item does not end or save session",
+      "passed": true
+    },
+    {
+      "name": "all goals differ in dose or structure in Gym/Cabin/Deck without fake calorie promises",
+      "passed": true
+    },
+    {
+      "name": "strength preserves achieved repetitions; lower energy/recovery takes precedence over goal dose",
+      "passed": true
+    },
+    {
+      "name": "stored seed reproduces exercise selection; fresh seeds vary among suitable candidates",
+      "passed": true
+    },
+    {
+      "name": "Equipment tab shows catalog gear regardless of saved inventory",
+      "passed": true
+    },
+    {
+      "name": "tabs support arrows/Home/End and restore keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "Quick Start has no daily safety checklist; environmental rules still apply",
+      "passed": true
+    },
+    {
+      "name": "one manual session confirmation does not revive stale initial conditions",
+      "passed": true
+    },
+    {
+      "name": "completed-plan browsing still permits editing a logged result without replay",
+      "passed": true
+    },
+    {
+      "name": "goal duration matrix respects budget, applicability and Exclude metadata",
+      "passed": true
+    },
+    {
+      "name": "strength never reduces four previously achieved working sets to beginner default three",
+      "passed": true
+    },
+    {
+      "name": "secondary text tokens meet4.5 contrast against app surfaces",
+      "passed": true
+    }
+  ]
+}

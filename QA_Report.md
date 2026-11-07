@@ -1,38 +1,39 @@
-# SeaGym 0.0.13 — QA
+# SeaGym 0.0.15 QA — 2026-11-07
 
-Дата: 2026-11-02. Release fingerprint: `639b98bfbee041ff`.
+Release `40c9a24f84aad100`. Current release suites **139/139 passed**. Runnable locally: Node22+, `npm run build`, `npm test`; no npm install, downloads or network dependency required.
 
-Полный прогон: **289/289 PASS**.
+## Automated evidence
 
-| Набор | Результат | Среда |
-|---|---:|---|
-| legacy/regression-tests.cjs | 26/26 | Node VM with simulated DOM/time/storage |
-| legacy/engine-tests.cjs | 27/27 | Node VM with controlled time; synthetic history only |
-| legacy/retained-onboard-tests.cjs | 34/34 | Node VM + lxml DOM/event simulation, controlled clock, original onboard export retained separately; no real browser or hardware |
-| legacy/retained-release-tests.cjs | 35/35 | Node VM + actual DOM handlers parsed with lxml; controlled clock; not a rendering browser or Android device |
-| legacy/stability-tests.cjs | 37/37 | Node VM and lxml DOM/event simulation; controlled clock and mock audio. Not a rendering browser or physical Android. |
-| legacy/audit-tests.cjs | 16/16 | Node VM + lxml DOM handlers; isolated storage, quota/conflict injection; no physical browser |
-| legacy/v11-tests.cjs | 19/19 | Node VM + lxml simulated DOM and mock audio; not physical Android |
-| v12-tests.cjs | 31/31 | Node VM, simulated DOM/time/storage; not browser or physical Android |
-| v13-tests.cjs | 23/23 | Node VM / simulated DOM, clocks and storage; not Android or browser rendering |
-| web-flows.cjs | 12/12 | Node VM / lxml simulated DOM and clocks; not physical Android |
-| native-modules.test.mjs | 7/7 | Actual compiled production native ES module graph and PWA client imported by Node, simulated DOM/registration/storage; not a browser |
-| pwa.test.mjs | 22/22 | Service worker production code in Node VM with real Request/Response, simulated CacheStorage and clients; not a browser |
+- v12-tests.cjs: 31/31 — Node VM, simulated DOM/time/storage; not browser or physical Android
+- v13-tests.cjs: 23/23 — Node VM / simulated DOM, clocks and storage; not Android or browser rendering
+- v13-1-tests.cjs: 17/17 — Node VM simulated DOM/time/storage; not physical Android or real browser
+- v14-tests.cjs: 4/4 — Node VM simulated DOM/time/storage; not a rendering browser or physical Android
+- v15-native.test.mjs: 23/23 — Actual production native ES module graph; simulated DOM, storage, clock and audio. Not physical Android.
+- web-flows.cjs: 12/12 — Node VM / lxml simulated DOM and clocks; not physical Android
+- native-modules.test.mjs: 7/7 — Actual compiled production native ES module graph and PWA client imported by Node, simulated DOM/registration/storage; not a browser
+- pwa.test.mjs: 22/22 — Service worker production code in Node VM with real Request/Response, simulated CacheStorage and clients; not a browser
 
-Полный набор подтверждён двумя этапами на неизменном release639b98bfbee041ff: после полного прогона повторно запущены два набора с исправленными ожиданиями и фиксированным seed (engine/retained-release). Изначальные результаты сохранены как QA_before_targeted_reruns.json и *before-targeted.log. См. execution-note.json. Все старые наборы сохранены. Изменены ожидания, которые прямо противоречат новым требованиям: свободное подтверждение отсутствующего инвентаря, отсутствие текущих условий Deck, автоматический Review после последнего Log. Теперь проверяются явное изменение условий и отказ без изменения плана/оборудования. Последовательности Log→Add→Log→Finish→Save и восстановление по-прежнему проверяют конкретные журналы и таймеры.
+The new v15 suite imports the ACTUAL compiled native ES module graph, not the flattened legacy adapter. It covers Replace/Add with missing inventory, cancel and exit, replacement preserving original logged work, typed and running/paused/per-side target adjustments, preparation, countdown zero-stop, reset then timed logging/rest, actual-time corrections, current-set disclosure, daily reset preserving active workouts, explicit progression from12 to13, incomplete-work restraint, legacy count scope, language persistence, all396 instruction entries, per-set original prescription retention, six-history real export import, and atomic rollback on storage failure.
 
-Матрица замен продолжает проверять все исходные упражнения × зоны × состояния моря × причины. Шаблон сессии одинаковых исходных условий генерируется один раз для каждого контекста, затем копируется; отдельная матрица 864 сочетаний сохраняет проверку самого генератора. Это исключает повторную генерацию одного контекста для каждого источника, не убирая комбинации замен.
+Existing current suites remain; intentionally updated assertions cover new progression, per-side March, authored structured instructions and version15 export. Source-audit comparison now exempts ONLY intentionally changed instruction/count fields; original identities, equipment and other protected legacy fields remain compared. Original0.0.14 tests remain untouched in its rollback folder. Historical `test:legacy` contains superseded product expectations and is retained, not represented as all-green current coverage.
 
-Новые проверки v13: единая применимость и отказ прямого обхода, Equipment текущей зоны, явные/устаревшие условия, отсутствие возврата вчерашних разрешений, поддерживаемое движение при Moderate/Rough с опорой, конец плана без Review, редактирование завершённого подхода, продолжение и однократный Save, различия целей и бюджет 81 сочетания целей/зон/энергии/длительности, освоенный рабочий уровень, сохранение/воспроизводимость seed, клавиатурные вкладки и контраст вторичного текста.
+Source audit:347 master rows,396 unique runtime IDs; original CSV byte-identical; schema4; native local imports resolve; deterministic build; no runtime CDN or private test histories embedded in dist. Hash diff: Source_Protection_Verification.json. All static archive files are compared byte-for-byte after packaging.
 
-Standalone smoke PASS: inline-скрипт из итогового HTML запущен в Node VM. Проверены старт из подходящего Cabin-контекста, плеер,396 записей,schema4,идентификатор сборки и валидация snapshot. Это не Android content://.
+## Real browser smoke (separate evidence)
 
-Четыре реальных локальных backup проверены для чтения без изменения существующих полей History. Это не импорт в живой профиль и не физический UI round-trip. См. tests/results/user-backup-validation.json.
+Used the existing Codex in-app browser against127.0.0.1 with synthetic test data only. No browser/package download. Confirmed Russian onboarding, profile language switching/reload persistence, Generate, Replace open/cancel and usable controls afterwards, typed8:00, +5 target8:05 while remaining changes only5, timed log followed by rest, live +10 rest adjustment, three rest controls in one row, preserved Porthole, finish/review/save, and safe PWA update after saving. Checked320/360/390 CSS target widths for horizontal overflow; none observed. Captured inline views of active timer and rest panel. UI smoke uses desktop browser rendering, NOT Android hardware.
 
-Production/source audit PASS: локальный нативный граф модулей, детерминированная сборка, отсутствие runtime CDN,396 уникальных ID и все347 записей Master Library, первые100 старых записей упражнений сохранены по полям данных. Исходные HTML/ZIP0.0.12 и0.0.12.1 проверены по прежним SHA256 и сохранены.
+Browser smoke is not counted into139 simulated regression groups. Recheck final touch-target polish and release hash in tests/results/browser-smoke-v15.json. Full browser offline/network interception automation is not claimed; service-worker policy and precache coverage are covered by automated tests.
 
-Браузерный прогон заблокирован до загрузки приложения: preview server listen EPERM127.0.0.1:4173. Выполнено0 browser checks; физический Android не проверен. Внешний вид, реальный звук, TalkBack, блокировка телефона, установка PWA и Vivaldi content:// требуют Android_Test_Checklist.md. Результаты симуляций не выдаются за физические тесты.
+## Not tested physically
 
-Границы выпуска: без облачной синхронизации/ребрендинга; дубликаты названий не объединены, исторические ID сохранены; шаблонная техника части новых упражнений остаётся задачей. Автоматическое составление плана не является физиологически валидированной моделью тренера. Публикация на Cloudflare/Netlify не выполнялась.
+Android/Vivaldi installation, content://, hardware screen lock/background alarm timing, physical exercise technique and real Netlify deployment. Android_Test_Checklist.md is pending. Browser alarms cannot be guaranteed while the OS suspends audio.
 
-Полный Source_QA ZIP содержит исходники, сборку, тесты и доказательства. Папки docs/baseline-* содержат предыдущие материалы, которые не служат результатами текущего запуска.
+## Content evidence limits
+
+English pack contains396 entries,55 sources,74 editorial flags.300 entries adapt a movement family; not396 exact externally demonstrated variants. Existing research artifacts under content/exercises describe the original v14 authoring stage. App now overlays v15 per-side wording; historical units remain. Unsecured-foot Nordic presents only a do-not-perform warning. Static-stretch rep presets and ambiguous composite variants remain explicit catalog follow-up items rather than guessed historical conversions.
+
+All work/build/tests performed locally. Previous0.0.14 Netlify archive hash unchanged. No GitHub upload or hosting deployment.
+
+
+GitHub review copy: the new private fixture is replaced with a labelled anonymized six-session derivative; see tests/PRIVATE_FIXTURES.md. Source/build inputs are identical to the local release; only the new fixture path/descriptions differ. Repository tests rerun separately.

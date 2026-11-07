@@ -1,0 +1,82 @@
+{
+  "concept2-bike": {
+    "title": "Setting Up the BikeErg",
+    "publisher": "Concept2",
+    "url": "https://www.concept2.com/training/articles/setting-up-the-bikeerg",
+    "accessedOn": "2026-11-05",
+    "httpStatus": 200,
+    "retrieval": "page_text_read",
+    "parsedTextLength": 4840,
+    "scopeNote": "Saddle/handlebar positioning and slight knee bend at bottom of pedal stroke; other stationary bikes remain apparatus adaptations."
+  },
+  "3g-elliptical": {
+    "title": "How to Use an Elliptical Cross Trainer",
+    "publisher": "3G Cardio",
+    "url": "https://www.3gcardio.com/elliptical-cross-trainer-how-to-use/",
+    "accessedOn": "2026-11-05",
+    "httpStatus": 200,
+    "retrieval": "page_text_read",
+    "parsedTextLength": 31293,
+    "scopeNote": "Manufacturer posture, pedal support and handle use; no assumption that all consoles share an interval program."
+  },
+  "ace-rope": {
+    "title": "Calorie-Burning Jump Rope Workout",
+    "publisher": "American Council on Exercise",
+    "url": "https://www.acefitness.org/resources/everyone/blog/5408/calorie-burning-jump-rope-workout/",
+    "accessedOn": "2026-11-05",
+    "httpStatus": 200,
+    "retrieval": "page_text_read",
+    "parsedTextLength": 9471,
+    "scopeNote": "Close elbows, small soft jumps and rope adjustment; no workout dosage imported."
+  },
+  "aaos-forearm": {
+    "title": "Therapeutic Exercise Program for Epicondylitis",
+    "publisher": "American Academy of Orthopaedic Surgeons",
+    "url": "https://www.orthoinfo.org/globalassets/pdfs/a00790_therapeutic-exercise-program-for-epicondylitis_final.pdf",
+    "accessedOn": "2026-11-05",
+    "httpStatus": 200,
+    "retrieval": "page_text_read",
+    "parsedTextLength": 9486,
+    "scopeNote": "Only anatomical wrist/forearm movement and support positions used; rehabilitation dosages and progression are not used."
+  },
+  "nasm-face": {
+    "title": "Face Pull",
+    "publisher": "NASM",
+    "url": "https://www.nasm.org/resource-center/exercise-library/face-pull",
+    "accessedOn": "2026-11-05",
+    "httpStatus": 200,
+    "retrieval": "page_text_read",
+    "parsedTextLength": 22558,
+    "scopeNote": "Eye-height rope pull with controlled shoulder-blade and elbow action."
+  },
+  "aaos-shoulder": {
+    "title": "Rotator Cuff and Shoulder Conditioning Program",
+    "publisher": "American Academy of Orthopaedic Surgeons",
+    "url": "https://www.orthoinfo.org/globalassets/pdfs/rotator-cuff-and-shoulder-conditioning-program-2026.pdf",
+    "accessedOn": "2026-11-05",
+    "httpStatus": 200,
+    "retrieval": "page_text_read",
+    "parsedTextLength": 25826,
+    "scopeNote": "Elbow-at-side rotation and shoulder setup only; no medical treatment plan imported."
+  },
+  "horizon-treadmill": {
+    "title": "Treadmill Safety Warnings",
+    "publisher": "Horizon Fitness",
+    "url": "https://help.horizonfitness.com/hc/en-us/articles/47020122570388-Treadmill-Safety-Warnings",
+    "accessedOn": "2026-11-05",
+    "httpStatus": 200,
+    "retrieval": "page_text_read",
+    "parsedTextLength": 6672,
+    "scopeNote": "Manufacturer basic operating constraints and stopping before leaving; not an individualized running-technique manual."
+  },
+  "lifefitness-stop": {
+    "title": "Atmos Treadmill Emergency Stop",
+    "publisher": "Life Fitness",
+    "url": "https://support.lifefitness.com/hc/en-us/articles/42814055083031-Life-Fitness-Atmos-Treadmill-How-to-Use-the-Emergency-Stop-and-Prevent-Child-Use",
+    "accessedOn": "2026-11-05",
+    "httpStatus": 200,
+    "retrieval": "page_text_read",
+    "parsedTextLength": 5113,
+    "scopeNote": "Magnetic safety-clip attachment and emergency stopping; no provider settings changed."
+  }
+}

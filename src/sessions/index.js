@@ -1,16 +1,21 @@
+import { translateText } from '../core/i18n.js';
 /* SeaGym v0.0.11 — sessions; native ES module. */
 import { EQUIPMENT_LIST, EXERCISES, EXTRA_FIELDS, findExercise, replacementMeta } from '../exercises/index.js';
-import { DEFAULT_PROFILE, ZONES, activeGymProfile, normalizeGym, state, uid } from '../core/index.js';
+import { DEFAULT_PROFILE, ZONES, activeGymProfile, normalizeGym, resetDailyCheckin, state, uid } from '../core/index.js';
 import { load, persistAll, storageConflict } from '../storage/index.js';
-import { esc, formatTime, loggedSummary, offerUnknownWeight, partialHTML, render, visibleExtras } from '../ui/index.js';
+import { equipmentName, esc, formatTime, loggedSummary, offerUnknownWeight, partialHTML, render, visibleExtras } from '../ui/index.js';
 import { assessExercise, effectiveSetup, coreCovered, coreRepairOptions, createTimingContext, environmentPenalty, estimatedSeconds, exerciseAllowed, finalized, fromDisplay, generateWorkout, isAbdominal, localFatigue, makeExtraPlan, movementSimilarity, recoveryAssessment, refreshPrediction, replacementProblems, replacementTarget, ropeDose, suggestedLoad, timingForPlan, trainingAt, useHistoryTarget, usesWeightedEquipment } from '../engine/index.js';
 
 function flatSequence(s) {
   return s ? ['warmup', 'main', 'core', 'cooldown'].flatMap(block => (s.blocks?.[block] || []).map(we => ({
     block,
     we,
-    ex: findExercise(we.exerciseId)
+    ex: exerciseForPlan(we)
   }))) : [];
+}
+function exerciseForPlan(we) {
+  const ex=findExercise(we.exerciseId);
+  return ex ? {...ex,perSide:we.perSide ?? ex.legacyPerSide ?? ex.perSide} : ex;
 }
 function currentPlayerItem() {
   return flatSequence(state.session)[state.session?.playerIndex || 0];
@@ -19,7 +24,7 @@ function statusOf(we) {
   if (we.replacedBy) return 'replaced';
   if (we.skipped) return 'skipped';
   let n = we.actualSets.length;
-  const partialSide = !!we.targetDurationSec && findExercise(we.exerciseId)?.perSide && we.actualSets.some(l => l.sidesCompleted === 1);
+  const partialSide = !!we.targetDurationSec && exerciseForPlan(we)?.perSide && we.actualSets.some(l => l.sidesCompleted === 1);
   return n >= we.targetSets ? partialSide ? 'partial' : 'completed' : n ? 'partial' : 'pending';
 }
 function currentSet(we) {
@@ -134,6 +139,7 @@ function updateTimerDraft(info) {
   if (info?.timer) info.draft.seconds = String(Math.floor(timerElapsed(info.timer) / 1000));
 }
 function startRest(seconds, nextIndex = null, nextSet = null) {
+  state.planEditing=false;state.playerView='exercise';
   pauseWork();
   state.session.activeTimer = null;
   if (seconds <= 0) {
@@ -238,6 +244,11 @@ function startWorkout() {
  if(state.updateLocked){state.notice='Installing update. Please wait a moment before starting a workout.';render();return;}
   if (state.session) {
     state.notice = 'A workout is already saved. Resume it or finish and save it before generating another.';
+    render();
+    return;
+  }
+  if (!persistAll()) {
+    state.notice = 'Workout not started: this browser could not save your data. Export JSON below, free device storage, then try again.';
     render();
     return;
   }
@@ -600,6 +611,7 @@ function measuredTotals(s) {
   };
 }
 function heartbeat() {
+  if(state.route==='checkin'&&resetDailyCheckin()){persistAll();render();return;}
   const ti = activeTimerInfo()?.timer;
   if (ti?.running) {
     if (ti.lastObservedAt && Date.now() - ti.lastObservedAt > 15000) markTimerInterruption(ti.lastObservedAt);
@@ -613,8 +625,7 @@ function heartbeat() {
   if (!s) return;
   const clock = document.getElementById('session-time');
   if (clock) clock.textContent = formatTime(sessionSeconds(s));
-  const r = s.rest,
-    el = document.getElementById('rest-time');
+  const r = s.rest;
   if (r?.running) {
     const b = Math.ceil(remaining(r) / 1000),
       key = r.deadline + ':' + b;
@@ -623,8 +634,12 @@ function heartbeat() {
       countdownBeep(false);
     }
   }
-  if (r && el) {
-    el.textContent = formatTime(Math.ceil(remaining(r) / 1000));
+  if (r) {
+    const text = formatTime(Math.ceil(remaining(r) / 1000));
+    for (const id of ['rest-time', 'rest-plan-time']) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
     const ring = document.getElementById('rest-ring');
     if (ring) ring.style.strokeDashoffset = 2 * Math.PI * 88 * (1 - remaining(r) / Math.max(1, r.total * 1000));
   }
@@ -646,7 +661,7 @@ function heartbeat() {
       const v = document.querySelector(`[data-timer-value="${n}"]`),
         l = document.querySelector(`[data-timer-label="${n}"]`);
       if (v) v.textContent = timerDisplay(t);
-      if (l) l.textContent = timerText(t, item.ex);
+      if (l) l.textContent = translateText(timerText(t, item.ex));
       if (t.running && t.stage === 'work') {
         const input = document.getElementById('actual-' + n);
         if (input && item.we.targetDurationSec && document.activeElement !== input && !d.actualTimeEdited) input.value = formatTime(timerElapsed(t) / 1000);
@@ -691,9 +706,15 @@ function timerAction(n, action) {
     d = rowDraft(item.we, n);
   if (s.endedAt) return;
   if (s.clock.runningSince == null) {
-    state.notice = 'Resume the session before starting a set timer.';
-    render();
-    return;
+    if (s.timing?.pauseStartedWallAt != null) {
+      s.timing.pausedWallMs += Math.max(0, Date.now() - s.timing.pauseStartedWallAt);
+      delete s.timing.pauseStartedWallAt;
+    }
+    resumeClock();
+    if (s.rest && !s.rest.running) {
+      s.rest.running = true;
+      s.rest.deadline = Date.now() + s.rest.remainingMs;
+    }
   }
   settleTimers();
   unlockAudio();
@@ -702,6 +723,7 @@ function timerAction(n, action) {
     if (s.activeTimer?.exerciseIndex === s.playerIndex && s.activeTimer?.setNumber === n) s.activeTimer = null;
     delete d.timer;
     d.seconds = '';
+    delete d.timeText;d.actualTimeEdited=false;
     syncTiming(s);
     persistAll();
     render();
@@ -725,7 +747,7 @@ function timerAction(n, action) {
   if (!d.timer) {
     const timed = !!item.we.targetDurationSec,
       repsMode = !timed && item.ex.id !== 'SG-0061',
-      total = timed ? item.we.targetDurationSec * (item.ex.perSide ? 2 : 1) : repsMode ? 3600 : Number(d.reps || item.we.targetReps) * 6;
+      total = timed ? (d.targetDurationSec ?? item.we.targetDurationSec) * (item.ex.perSide ? 2 : 1) : repsMode ? 3600 : Number(d.reps || item.we.targetReps) * 6;
     d.timer = {
       mode: repsMode ? 'reps' : 'target',
       continuous: timed,
@@ -755,6 +777,49 @@ function timerAction(n, action) {
   syncTiming(s);
   persistAll();
   render();
+}
+// A target is seconds PER SIDE. Editing the target never erases elapsed work.
+function setSetTarget(n, seconds, redraw=true) {
+  const s=state.session,item=currentPlayerItem();
+  if(!s||!item?.we.targetDurationSec||s.endedAt||storageConflict||!Number.isInteger(seconds)||seconds<5||seconds>3600)return false;
+  settleTimers();
+  const we=item.we,d=rowDraft(we,n);
+  if(we.actualSets.some(l=>l.setNumber===n))return false;
+  const before=d.targetDurationSec ?? we.targetDurationSec,change=(seconds-before)*1000;
+  d.targetDurationSec=seconds;
+  // Future, untouched sets follow the new prescription; earlier work stays intact.
+  we.targetDurationSec=seconds;
+  for(const [key,other] of Object.entries(we.drafts||{}))if(+key>n&&!other.timer&&!other.targetEdited)other.targetDurationSec=seconds;
+  d.targetEdited=true;
+  const t=d.timer;
+  if(!t&&!d.actualTimeEdited)d.seconds=String(seconds*(item.ex.perSide?2:1));
+  if(t){
+    t.totalMs=seconds*1000*(t.parts||1);
+    if(t.stage==='work'){
+      const left=remaining(t),elapsed=Math.max(0,t.segmentMs-left);
+      t.segmentMs=Math.max(0,t.segmentMs+change);
+      t.remainingMs=Math.max(0,t.segmentMs-elapsed);
+      if(t.running)t.deadline=Date.now()+t.remainingMs;
+      if(t.remainingMs===0){
+        // Preserve work already done even when the new target is shorter.
+        t.completedMs+=elapsed;t.segmentMs=0;t.remainingMs=0;
+        t.running=false;t.stage='ready';t.milestoneReached=true;
+        signal();
+      }
+    }else if(t.stage==='ready'&&change>0){
+      // Extend the completed side without replaying its recorded time.
+      const completedSide=t.sideDurationsMs?.reduce((a,b)=>a+b,0)||0;
+      t.segmentMs=Math.max(0,seconds*1000-(t.completedMs-completedSide));
+      t.remainingMs=t.segmentMs;t.stage='work';t.milestoneReached=false;
+    }
+    t.targetAdjustedAt=Date.now();updateTimerDraft({timer:t,draft:d});
+  }
+  persistAll();refreshPrediction(s);if(redraw)render();return true;
+}
+function adjustSetTarget(n, delta) {
+  const we=currentPlayerItem()?.we;if(!we)return;
+  const d=rowDraft(we,n);
+  return setSetTarget(n,Math.max(5,Math.min(3600,(d.targetDurationSec??we.targetDurationSec)+delta)));
 }
 function nextTimerSide(n) {
   const s = state.session,
@@ -835,7 +900,7 @@ function rowDraft(we, n) {
     we.drafts[n] = {
       reps: String(seed?.actualReps ?? we.entryReps ?? we.targetReps ?? ''),
       weight: seed?.actualWeightKg != null ? String(seed.actualWeightKg) : we.entryWeightKg != null ? String(we.entryWeightKg) : we.suggestedWeightKg != null ? String(we.suggestedWeightKg) : '',
-      seconds: logged?.actualDurationSec != null ? String(logged.actualDurationSec) : '',
+      seconds: logged?.actualDurationSec != null ? String(logged.actualDurationSec) : we.targetDurationSec ? String(we.targetDurationSec*(exerciseForPlan(we)?.perSide?2:1)) : '',
       extras: {
         ...(we.lastResult?.extras || {}),
         ...(previous ? Object.fromEntries((EXTRA_FIELDS[we.exerciseId] || []).filter(f => previous[f.key] != null).map(f => [f.key, String(previous[f.key])])) : {})
@@ -1003,7 +1068,7 @@ function saveEditedSet(we, n) {
   const log = we.actualSets.find(x => x.setNumber === n);
   if (!log) return true;
   const d = rowDraft(we, n),
-    ex = findExercise(we.exerciseId),
+    ex = exerciseForPlan(we),
     sec = d.actualTimeEdited ? parseActualTime(d.timeText) : Number(d.seconds),
     reps = Number(d.reps),
     weight = d.weight === '' ? null : Number(d.weight);
@@ -1102,16 +1167,11 @@ function logSet(n) {
     }
     const existing = we.actualSets.find(x => x.setNumber === n);
     const isTimed = !!we.targetDurationSec;
-    if (we.targetDurationSec && d.timeText != null && parseActualTime(d.timeText) == null) {
-      state.notice = 'Enter Actual time as MM:SS, for example 0:45 or 9:05.';
-      render();
-      return;
-    }
-    if (d.timer?.continuous && d.timer.parts === 2 && d.timer.side === 0 && !d.actualTimeEdited && !confirm('Only one side was timed. Log this as a partial one-side result? Use Next side to time both.')) return;
+    if (d.timer?.continuous && d.timer.parts === 2 && d.timer.side === 0 && !d.actualTimeEdited) d.sidesCompleted=1;
     const a = activeTimerInfo();
     pauseWork();
     if (a?.exerciseIndex === s.playerIndex && a?.setNumber === n) updateTimerDraft(a);
-    let actual = isTimed ? Number(d.seconds) : Number(d.reps);
+    let actual = isTimed ? (d.actualTimeEdited ? parseActualTime(d.timeText) : Number(d.seconds)) : Number(d.reps);
     if (!Number.isFinite(actual) || actual < 1 || actual > 86400 || !Number.isInteger(actual) || !isTimed && actual > 1000) {
       state.notice = isTimed ? 'Enter the actual seconds held, or run the timer first.' : 'Enter the actual whole number of reps completed.';
       persistAll();
@@ -1126,12 +1186,12 @@ function logSet(n) {
       return;
     }
     const log = {
-      sidesCompleted: ex.perSide && isTimed ? d.actualTimeEdited ? 2 : d.timer?.continuous ? d.timer.side + 1 : undefined : undefined,
+      sidesCompleted: ex.perSide && isTimed ? d.actualTimeEdited ? 2 : d.sidesCompleted || (d.timer?.continuous ? d.timer.side + 1 : undefined) : undefined,
       setNumber: n,
       completed: true,
       timestamp: Date.now(),
       ...(isTimed ? {
-        targetDurationSec: we.targetDurationSec,
+        targetDurationSec: d.targetDurationSec ?? we.targetDurationSec,
         actualDurationSec: actual
       } : {
         targetReps: we.targetReps,
@@ -1167,7 +1227,7 @@ function logSet(n) {
       return;
     }
     if (next) {
-      startRest(we.restBetweenSetsSec, null, next);
+      startRest(Math.max(20, we.restBetweenSetsSec || 0), null, next);
     } else advanceAfterExercise(we.restBetweenExercisesSec);
   })(n);
   const we = currentPlayerItem()?.we,
@@ -1185,7 +1245,7 @@ function partialActivity(event) {
     setNumber: +n,
     status: 'interrupted',
     actualDurationSec: Number(d.seconds),
-    countScope: findExercise(w.exerciseId)?.perSide ? 'both_sides_total_seconds' : 'total',
+    countScope: exerciseForPlan(w)?.perSide ? 'both_sides_total_seconds' : 'total',
     sidesCompleted: d.timer?.parts === 2 ? d.timer.side + 1 : 1,
     provenance: {
       source: d.actualTimeEdited ? 'reported_draft' : 'archived_set_timer',
@@ -1244,7 +1304,9 @@ function replacementPlayerNotice(we) {
     const event = (s.replacements || []).find(e => e.id === we.replacesEventId);
     if (event) html += `<div class="notice">Replacing ${esc(findExercise(event.originalExerciseId)?.name)} · ${esc(REPLACEMENT_REASONS[event.reason])}. ${event.completedSetsBefore} original set(s) retained.</div>`;
     const unavailable = replacementConstraints(s).unavailableEquipment || [];
-    if (!we.replacedBy && (we.skipped || findExercise(we.exerciseId).generationDisabled || !exerciseAllowed(findExercise(we.exerciseId), replacementGym(s), s.dailyCheckIn) || findExercise(we.exerciseId).equipmentRequired.some(q => unavailable.includes(q)))) html += `<div class="notice error">Review this exercise against current equipment and conditions. Replace or skip if unsuitable; previous logs stay intact.</div>`;
+    const assessment = assessExercise(findExercise(we.exerciseId), replacementGym(s), {...s.dailyCheckIn, unavailableEquipment:unavailable}, 'preference', s);
+    const issues = [...assessment.hard, ...assessment.missing.map(key=>'Confirm '+REPLACEMENT_SETUP[key])];
+    if (!we.replacedBy && issues.length) html += `<div class="notice error">${esc(issues.join(' · '))}. Replace or skip if unsuitable; previous logs stay intact.</div>`;
     return html;
   }(we) + (state.session.replacements || []).filter(e => e.id === we.replacesEventId).map(partialHTML).join('');
 }
@@ -1495,6 +1557,7 @@ function replacementPlan(ex, original, reason, g, c, learning) {
       suggestedWeightText: load.text,
       loadPlan: load.plan || null,
       actualSets: [],
+      perSide: !!ex.perSide,
       drafts: {},
       skipped: false
     }, ex, g, c), ex, c, learning);
@@ -1566,6 +1629,9 @@ function openAddExercise(edit = false) {
       d.keepCurrentId = item.we.instanceId;
     } else d.beforeInstanceId = context.we.instanceId;
   }
+  d.hereBeforeInstanceId=d.beforeInstanceId||null;
+  d.hereAfterInstanceId=d.afterInstanceId||null;
+  d.position='here';
   if (edit) {
     d.selectedId = d.exerciseId;
     d.parameterReady = true;
@@ -1580,9 +1646,9 @@ function appendManual() {
  activeId=s.activeTimer?before[s.activeTimer.exerciseIndex]?.we.instanceId:null,
  restId=s.rest?.nextIndex!=null?before[s.rest.nextIndex]?.we.instanceId:null,
  wasEnded=!!s.endedAt,ex=findExercise(d.exerciseId),option=manualOptions().find(x=>x.ex.id===d.exerciseId),
- sets=+d.sets,target=+(ex?.defaultDurationSec?d.seconds:d.reps),kg=d.weight===''?null:+d.weight;
- if(!option||option.hard.length||option.missing.length||!Number.isInteger(sets)||sets<1||sets>20||!Number.isInteger(target)||target<1||target>(ex.defaultDurationSec?3600:1000)||kg!=null&&(!Number.isFinite(kg)||kg<0||kg>2000)){
-  d.error='Check target values and confirm the required setup.';render();return;
+ sets=+d.sets,target=ex?.defaultDurationSec?parseActualTime(d.seconds):+d.reps,kg=d.weight===''?null:+d.weight;
+ if(!option||option.hard.length||!Number.isInteger(sets)||sets<1||sets>20||!Number.isInteger(target)||target<1||target>(ex.defaultDurationSec?3600:1000)||kg!=null&&(!Number.isFinite(kg)||kg<0||kg>2000)){
+  d.error='Check target values and current sea/location restrictions.';render();return;
  }
  const old=d.editInstanceId?before.find(x=>x.we.instanceId===d.editInstanceId):null;
  if(d.editInstanceId&&(!old||!manualEditable(old.we)||old.we.exerciseId!==ex.id)){
@@ -1592,8 +1658,7 @@ function appendManual() {
  Object.assign(w,{targetSets:sets,targetReps:ex.defaultDurationSec?null:target,targetDurationSec:ex.defaultDurationSec?target:null,origin:'manual_addition',suggestedWeightKg:kg,entryWeightKg:kg,drafts:{}});
  w.addedAt??=Date.now();
  if(kg!=null)w.suggestedWeightText=`Editable manual load: ${kg} kg ${ex.equipmentRequired.includes('fixed_dumbbells')?'per dumbbell':ex.equipmentRequired.some(q=>['barbell','ez_curl_bar'].includes(q))||ex.catalog?.loadKind==='total'?'total':'stack setting'}.`;
- s.replacementConstraints||={};s.replacementConstraints[s.dailyCheckIn.zone]={...replacementConstraints(s),setup:{...d.setup}};
- if(!old){s.blocks.cooldown.push(w);insertAtContext(s,w,d.beforeInstanceId,d.afterInstanceId);}
+ if(!old){s.blocks.cooldown.push(w);const rows=flatSequence(s),afterId=d.atEnd?rows.at(-2)?.we.instanceId:d.afterInstanceId,beforeId=d.atEnd?null:d.beforeInstanceId;insertAtContext(s,w,beforeId,afterId);}
  delete s.endedAt;delete s.elapsedSec;if(wasEnded)resumeClock();
  const after=flatSequence(s);
  s.playerIndex=Math.max(0,after.findIndex(x=>x.we.instanceId===(activeId?currentId:d.keepCurrentId||w.instanceId)));
@@ -1755,10 +1820,11 @@ function libraryCandidates(mode) {
     source = mode === 'replace' ? replacementTarget(d) : null,
     assessment = recoveryAssessment(c),
     used = new Set(flatSequence(s).filter(x => !x.we.skipped && !x.we.replacedBy).map(x => replacementMeta(x.ex).variant));
-  return EXERCISES.map(ex => {
+  return EXERCISES.filter(ex=>!source||ex.id!==source.ex.id).map(ex => {
     const problems = replacementProblems(ex, g, c, d.reason || 'preference', s),
-      similarity = source ? movementSimilarity(source.ex, ex) : null;
-    let score = (similarity?.points || 0) * 10 - problems.hard.length * 90 - problems.missing.length * 2 - localFatigue(ex, assessment) * 3 - environmentPenalty(ex, c) * 5;
+      similarity = source ? movementSimilarity(source.ex, ex) : null,
+      manualHard = problems.hard.filter(reason=>!/^Equipment not enabled here:/.test(reason)&&!/^No known dumbbell weights/.test(reason)&&!/^Empty-bar weight unverified/.test(reason));
+    let score = (similarity?.points || 0) * 10 - manualHard.length * 90 - problems.missingEquipment.length*12 - localFatigue(ex, assessment) * 3 - environmentPenalty(ex, c) * 5;
     if(s.profileSnapshot.goal==='strength'&&['main','core'].includes(ex.category))score+=20;
     if(s.profileSnapshot.goal==='weight_loss'&&['cardio','step','knee_dominant','horizontal_push'].includes(replacementMeta(ex).pattern))score+=20;
     if (!source) {
@@ -1768,10 +1834,10 @@ function libraryCandidates(mode) {
     }
     return {
       ex,
-      hard: problems.hard,
-      missing: problems.missing,
+      hard: manualHard,
+      missing: [],
       missingEquipment: problems.missingEquipment,
-      cautions: [...problems.hard, ...(problems.missing.length ? ['Current conditions need confirmation: '+problems.missing.map(key=>REPLACEMENT_SETUP[key]||key).join(', ')] : [])],
+      cautions: [...manualHard, ...(problems.missingEquipment.length ? ['Equipment is not in the saved inventory: '+problems.missingEquipment.map(equipmentName).join(', ')] : [])],
       score,
       similarity
     };
@@ -1781,10 +1847,27 @@ function libraryVisible(mode) {
   const d = libraryState(mode),
     query = (d.search || '').trim().toLowerCase();
   let rows = libraryCandidates(mode);
-  if (query) rows = rows.filter(x => (x.ex.name + ' ' + x.ex.id).toLowerCase().includes(query));
-  if (d.libraryTab === 'muscles' && d.libraryFilter) rows = rows.filter(x => x.ex.muscleGroup === d.libraryFilter);
-  if (d.libraryTab === 'equipment' && d.libraryFilter) rows = rows.filter(x => x.ex.equipmentRequired.includes(d.libraryFilter));
+  if (query) {
+    const normalized=query.replace(/[^a-z0-9]+/g,' ').trim();
+    rows=rows.filter(x=>librarySearchMatches(x.ex,query)).sort((a,b)=>{
+      const score=ex=>{const name=ex.name.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();return name===normalized?1000:name.startsWith(normalized)?500:name.includes(normalized)?250:0;};
+      return score(b.ex)-score(a.ex)||b.score-a.score||a.ex.name.localeCompare(b.ex.name);
+    });
+  }
+  if (!query && d.libraryTab === 'muscles' && d.libraryFilter) rows = rows.filter(x => x.ex.muscleGroup === d.libraryFilter);
+  if (!query && d.libraryTab === 'equipment' && d.libraryFilter) rows = rows.filter(x => x.ex.equipmentRequired.includes(d.libraryFilter));
   return rows;
+}
+function librarySearchMatches(ex, query) {
+  const words = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  const aliases = ex.id === 'deck_core' ? 'standing knee to elbow standing elbow to knee cross body knee raise crunch' : '';
+  const haystack = words(ex.name + ' ' + ex.id + ' ' + aliases);
+  return words(query).every(word => haystack.some(token => token.includes(word)));
+}
+function libraryMuscleContext(mode) {
+  const d = libraryState(mode), rows = flatSequence(state.session);
+  const item = mode === 'replace' ? replacementTarget(d) : rows.find(x => x.we.instanceId === (d.beforeInstanceId || d.afterInstanceId)) || currentPlayerItem();
+  return item?.ex?.muscleGroup || null;
 }
 function openReplacement(instanceId = null) {
   (function (instanceId = null) {
@@ -1844,7 +1927,7 @@ function selectLibraryExercise(mode, id) {
   d.parameterReady = true;
   d.sets = String(w.targetSets);
   d.reps = String(w.targetReps || 10);
-  d.seconds = String(w.targetDurationSec || 30);
+  d.seconds = w.targetDurationSec ? `${Math.floor(w.targetDurationSec/60)}:${String(w.targetDurationSec%60).padStart(2,'0')}` : '0:30';
   d.weight = w.suggestedWeightKg == null ? '' : String(w.suggestedWeightKg);
   d.setup = {
     ...resolvedSetup(),
@@ -1919,7 +2002,7 @@ function getReplacementCandidates(d = state.replacementDialog) {
   const option = libraryCandidates('replace').find(x => x.ex.id === d.selectedId);
   if (!option||option.hard.length||option.missing.length) return base.filter(x => x.ex.id !== d.selectedId);
   const plan = candidatePlan('replace', option.ex.id);
-  const target = Number(option.ex.defaultDurationSec ? d.seconds : d.reps);
+  const target = option.ex.defaultDurationSec ? parseActualTime(d.seconds) : Number(d.reps);
   if (Number.isInteger(target) && target > 0 && target <= (option.ex.defaultDurationSec ? 3600 : 1000)) {
     plan.targetReps = option.ex.defaultDurationSec ? null : target;
     plan.targetDurationSec = option.ex.defaultDurationSec ? target : null;
@@ -1956,7 +2039,7 @@ function useLibrarySelection() {
       return;
     }
   }
-  const target = Number(option.ex.defaultDurationSec ? d.seconds : d.reps),
+  const target = option.ex.defaultDurationSec ? parseActualTime(d.seconds) : Number(d.reps),
     sets = Number(d.sets),
     kg = d.weight === '' ? null : Number(d.weight);
   if (!Number.isInteger(target) || target < 1 || target > (option.ex.defaultDurationSec ? 3600 : 1000) || !Number.isInteger(sets) || sets < 1 || sets > 20 || kg != null && (!Number.isFinite(kg) || kg < 0 || kg > 2000)) {
@@ -1965,12 +2048,6 @@ function useLibrarySelection() {
     return;
   }
   if(option.hard.length){d.error=option.hard.join(' · ');render();return;}
-  if (option.missing.length && !document.getElementById('library-safety')?.checked) {
-    d.error = 'Confirm the current space only if these conditions are true.';
-    render();
-    return;
-  }
-  if(option.missing.length)recordEffectiveSetup(d,option.missing);
   d.exerciseId = d.selectedId;
   if (mode === 'replace') {
     performReplacement(d.selectedId);
@@ -2076,4 +2153,4 @@ function editWorkoutPlan(id, action, destination = null) {
   render();
 }
 
-export { flatSequence, currentPlayerItem, statusOf, currentSet, sessionSeconds, pauseClock, resumeClock, audioCtx, _initializeSessions41, soundEnabled, _initializeSessions42, lastRestBeat, _initializeSessions43, lastPrepareBeat, _initializeSessions44, soundToggle, countdownBeep, unlockAudio, signal, activeTimerInfo, remaining, updateTimerDraft, startRest, pauseSession, moveTo, finishSession, skipExercise, startWorkout, stats, ensureWorkoutIds, REPLACEMENT_REASONS, _initializeSessions48, REPLACEMENT_SETUP, _initializeSessions49, REPLACEMENT_GROUPS, _initializeSessions50, REPLACEMENT_MUSCLES, _initializeSessions53, replacementGym, replacementConstraints, closeReplacement, commitReplacementConstraints, reestimateAfterReplacement, performReplacement, replacementFallback, workoutFullyPerformed, replacementPositionNote, replacementKeydown, TIMING_KINDS, _initializeSessions55, plausibleMeasuredWork, stableTimingConditions, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, heartbeat, recordTime, sessionLifecycle, timerElapsed, pauseWork, timerAction, nextTimerSide, markTimerInterruption, parseActualTime, actualTimeInput, validActualLog, lastActualResult, rowDraft, carryForward, addCoreOption, replacementEligibility, applyReplacement, confirmReplacementSetup, replacementEquipmentEditor, saveReplacementEquipment, _initializeSessions71, _initializeSessions72, _initializeSessions73, _initializeSessions74, _initializeSessions75, propagateWeight, saveEditedSet, changeSets, logSet, partialActivity, replacementEvent, extraReplacementSets, replacementPlayerNotice, replacementDiagnostics, manualEditable, addContext, manualOptions, closeAddExercise, needsWork, nextUnfinishedIndex, showPlanCompleted, advanceAfterExercise, appropriatePosition, resumeSession, restAction, settleTimers, replacementPlan, locateInstance, insertAtContext, openAddExercise, appendManual, reorderCurrent, manualControls, timerDisplay, timerText, upgradeActiveTimers, hydrateLoggedDraft, resolvedSetup, replacementContext, libraryState, libraryMode, libraryContext, libraryCandidates, libraryVisible, openReplacement, candidatePlan, selectLibraryExercise, recordEffectiveSetup, getReplacementCandidates, useLibrarySelection, normalizeSession, editWorkoutPlan };
+export { exerciseForPlan, setSetTarget, flatSequence, currentPlayerItem, statusOf, currentSet, sessionSeconds, pauseClock, resumeClock, audioCtx, _initializeSessions41, soundEnabled, _initializeSessions42, lastRestBeat, _initializeSessions43, lastPrepareBeat, _initializeSessions44, soundToggle, countdownBeep, unlockAudio, signal, activeTimerInfo, remaining, updateTimerDraft, startRest, pauseSession, moveTo, finishSession, skipExercise, startWorkout, stats, ensureWorkoutIds, REPLACEMENT_REASONS, _initializeSessions48, REPLACEMENT_SETUP, _initializeSessions49, REPLACEMENT_GROUPS, _initializeSessions50, REPLACEMENT_MUSCLES, _initializeSessions53, replacementGym, replacementConstraints, closeReplacement, commitReplacementConstraints, reestimateAfterReplacement, performReplacement, replacementFallback, workoutFullyPerformed, replacementPositionNote, replacementKeydown, TIMING_KINDS, _initializeSessions55, plausibleMeasuredWork, stableTimingConditions, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, heartbeat, recordTime, sessionLifecycle, timerElapsed, pauseWork, timerAction, adjustSetTarget, nextTimerSide, markTimerInterruption, parseActualTime, actualTimeInput, validActualLog, lastActualResult, rowDraft, carryForward, addCoreOption, replacementEligibility, applyReplacement, confirmReplacementSetup, replacementEquipmentEditor, saveReplacementEquipment, _initializeSessions71, _initializeSessions72, _initializeSessions73, _initializeSessions74, _initializeSessions75, propagateWeight, saveEditedSet, changeSets, logSet, partialActivity, replacementEvent, extraReplacementSets, replacementPlayerNotice, replacementDiagnostics, manualEditable, addContext, manualOptions, closeAddExercise, needsWork, nextUnfinishedIndex, showPlanCompleted, advanceAfterExercise, appropriatePosition, resumeSession, restAction, settleTimers, replacementPlan, locateInstance, insertAtContext, openAddExercise, appendManual, reorderCurrent, manualControls, timerDisplay, timerText, upgradeActiveTimers, hydrateLoggedDraft, resolvedSetup, replacementContext, libraryState, libraryMode, libraryContext, libraryCandidates, librarySearchMatches, libraryMuscleContext, libraryVisible, openReplacement, candidatePlan, selectLibraryExercise, recordEffectiveSetup, getReplacementCandidates, useLibrarySelection, normalizeSession, editWorkoutPlan };

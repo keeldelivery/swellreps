@@ -1,0 +1,95 @@
+{
+  "environment": "Service worker production code in Node VM with real Request/Response, simulated CacheStorage and clients; not a browser",
+  "passed": 22,
+  "total": 22,
+  "results": [
+    {
+      "name": "precache includes the production entry, every module, styles, manifest and icons",
+      "passed": true
+    },
+    {
+      "name": "offline refresh and nested navigation return the installed app shell",
+      "passed": true
+    },
+    {
+      "name": "all production modules and exercise content load offline without network",
+      "passed": true
+    },
+    {
+      "name": "failed install leaves the previous release cache untouched and never skips waiting",
+      "passed": true
+    },
+    {
+      "name": "active-workout vote blocks upgrade for all tabs",
+      "passed": true
+    },
+    {
+      "name": "upgrade requires every open tab to approve, then activates once",
+      "passed": true
+    },
+    {
+      "name": "update handshake holds the worker event lifetime until every response is processed",
+      "passed": true
+    },
+    {
+      "name": "simultaneous update requests share one handshake and settle every event lifetime",
+      "passed": true
+    },
+    {
+      "name": "missing tab response times out safely without activation",
+      "passed": true
+    },
+    {
+      "name": "foreign-window messages and invalid votes cannot force activation",
+      "passed": true
+    },
+    {
+      "name": "activation keeps old hashed assets available to still-open old pages",
+      "passed": true
+    },
+    {
+      "name": "obsolete SeaGym caches are cleaned with no open clients; unrelated caches survive",
+      "passed": true
+    },
+    {
+      "name": "older active worker cleanup preserves a newer waiting release cache",
+      "passed": true
+    },
+    {
+      "name": "older active worker cleanup preserves a newer installing release cache",
+      "passed": true
+    },
+    {
+      "name": "a stale old worker cannot delete a newer active cache after waiting state clears",
+      "passed": true
+    },
+    {
+      "name": "cache generation ordering does not depend on wall-clock dates",
+      "passed": true
+    },
+    {
+      "name": "missing current cache metadata makes obsolete-cache cleanup fail closed",
+      "passed": true
+    },
+    {
+      "name": "cache cleanup waits until all open clients report the new release",
+      "passed": true
+    },
+    {
+      "name": "worker ignores external and non-GET traffic and has no workout storage operations",
+      "passed": true
+    },
+    {
+      "name": "update policy protects unfinished, review and persistence-failed states",
+      "passed": true
+    },
+    {
+      "name": "manifest has stable identity, standalone display and actual PNG install icons",
+      "passed": true
+    },
+    {
+      "name": "Netlify deployment uses immutable assets, revalidated shell/worker and navigation fallback",
+      "passed": true
+    }
+  ]
+}

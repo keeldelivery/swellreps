@@ -430,3 +430,13 @@ function _initializeCore88() {
 }
 
 export { uid, LABELS, _initializeCore2, ZONES, _initializeCore3, DEFAULT_PROFILE, _initializeCore4, STANDARD_SHIP_GYM, _initializeCore5, _initializeCore9, _initializeCore13, _initializeCore14, _initializeCore17, _initializeCore22, _initializeCore23, _initializeCore24, _initializeCore25, _initializeCore26, _initializeCore27, _initializeCore28, _initializeCore29, _initializeCore30, normalizeGym, state, _initializeCore34, _initializeCore35, _initializeCore36, _initializeCore37, _initializeCore38, _initializeCore39, _initializeCore40, activeGymProfile, zoneEquipment, migrateMetricDrafts, _initializeCore52, bounded, _initializeCore57, _initializeCore58, _initializeCore59, _initializeCore60, _initializeCore61, _initializeCore62, _initializeCore63, _initializeCore64, _initializeCore65, _initializeCore76, _initializeCore77, _initializeCore78, _initializeCore79, _initializeCore80, _initializeCore81, _initializeCore82, _initializeCore83, _initializeCore84, _initializeCore85, _initializeCore88 };
+
+function localDayKey(now=new Date()) { return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`; }
+function resetDailyCheckin(force=false) {
+ const today=localDayKey();
+ if(!force&&state.checkinDraft?.checkinDay===today)return false;
+ const prior=state.checkinDraft||{};
+ state.checkinDraft={...prior,checkinDay:today,energy:'normal',soreness:'none',painToday:false,restQuality:'not_reported',duration:[20,45,60].includes(state.profile?.preferredDuration)?state.profile.preferredDuration:20};
+ state.readinessOpen=false;return true;
+}
+export { localDayKey, resetDailyCheckin };

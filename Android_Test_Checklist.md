@@ -1,17 +1,16 @@
-# SeaGym 0.0.13 — физическая Android-проверка
+# Physical Android checklist — 0.0.15
 
-Не выполнена в данной среде. Автоматические DOM/clock/storage/audio-симуляции не подтверждают внешний вид, работу заблокированного телефона и content://.
+Not executed by Codex. Record Android/Vivaldi versions and results.
 
-- Экспорт из старого сайта → импорт на новом: проверить history, профиль, веса, незавершённые подходы, таймер, старые цели 15/30, повторный экспорт. Не очищать старый сайт до проверки.
-- Обычный выбор 20/45/60, readiness остаётся открытым, Generate сразу открывает плеер. Проверить короткий Cabin Core отдельно.
-- Deck: актуальные условия сохранены в пределах дня; отрицательный ответ действительно исключает соответствующее движение; смена дня/качки требует только актуальных условий. Верёвка отсутствует в инвентаре → поиск её видит, Add/Replace объясняют отсутствие, сами инвентарь не меняют.
-- Deck Calm с rope/ступенями/опорой отличается от тихой Cabin. Moderate/Rough без подтверждённой опоры и контроля движения не дают неподходящих вариантов. Лежачие упражнения и plank автоматически не предлагаются; короткий ограниченный план обозначен явно.
-- Проверить различия General/Strength/Weight Loss при одинаковых профиле/среде; повторяющиеся освоенные 12 повторений не превращаются в исходные 9. Low energy/восстановление ограничивают цель.
-- Add/Replace без оборудования: понятное объяснение и переход в редактирование; после изменения вернуться в занятие. При разрешении условий подтвердить один раз, открыть picker снова: повторного опроса нет.
-- Последний Log и последний Skip оставляют плеер открытым. Добавить упражнение после последнего подхода → выполнить → Finish → Review → Save. Перезапустить на каждом этапе: данные не теряются и запись истории не дублируется.
-- Перетягивание завершённых и незавершённых упражнений, вставка во время отдыха, замена частично выполненного упражнения: журнал и работа таймеров сохраняются.
-- Equipment содержит инвентарь текущего судна/зоны. Весь каталог доступен поиском. Клавиатура: стрелки/Home/End на вкладках, видимый фокус; TalkBack/крупный шрифт/узкий экран без пересечений.
-- Таймер останавливается на нуле; сет требует Log. Проверить звук отдыха, mute, блокировку/возврат, паузу и восстановление.
-- PWA после первого открытия работает без сети и безопасно обновляется; автономный HTML запускается в Vivaldi через content:// без сети.
-
-Для каждого результата указать модель устройства, Android/браузер, способ запуска, фактические действия и скриншоты ошибок.
+1. Export JSON on the current site before updating; use the same site address. Verify all six historical records and equipment remain. A waiting PWA update must not interrupt an active/unsaved workout.
+2. Generate Cabin workout. Replace from plan/player/rest; search, choose, cancel/back, reopen, apply. Other controls and save-and-leave must work. Earlier logged work must remain.
+3. Enter8:00. Start, wait until6:xx, press+5: remaining increases only5s. Press-5: decreases5s. Test pause, resume, reset, target typing and zero-stop. No scroll jump or keyboard focus loss.
+4. Bent-knee Side Plank: type0:30 per side, complete first, Next side, complete second. One full set should record1:00 total. Change next target0:40 and verify both sides each use40s. Partial one-side work must remain partial.
+5. Log timed work after Reset/manual entry. Rest must appear between sets. Repeated±10s must not freeze digits; ring, digits and sound agree. Confirm pause is bigger than± controls and all three stay in one line.
+6. Lock display BEFORE the expected end, listen without unlocking, then unlock later. Record whether sound occurred on time or only on unlock. Mobile OS can suspend browser audio; deadline recalculation is separate from background sound. No guaranteed background alarm is claimed.
+7. After Log the next set opens; previous sets collapse. Open a previous timed set and correct its time; reload, export/import and verify correction. Check narrow widths320–390 and landscape for overlap, scrolling and keyboard access.
+8. Switch English/Русский in Profile; reload. UI choice persists; exercise instructions remain English. Test Add/Replace search by English name or ID.
+9. Next local day: soreness none, energy normal, preferred duration restored; equipment/profile/history and resumed active workout are unchanged. Same-day selections must not disappear on every click.
+10. After a normal full12+12 push-up workout, inspect the next matching exercise prescription (expected13 absent relevant fatigue/pain). Confirm low-energy sessions do not erase baseline.
+11. Check new unilateral reps are per side and old historical totals are still labelled total. Check drag reorder, insert, skip, replace and resume do not replay logged sets.
+12. Load once online, relaunch offline, generate/log/save and export JSON. Verify no runtime CDN or translation service is required.

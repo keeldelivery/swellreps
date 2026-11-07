@@ -1,6 +1,6 @@
 /* SeaGym v0.0.11 — storage; native ES module. */
 import { DEFAULT_PROFILE, LABELS, STANDARD_SHIP_GYM, ZONES, migrateMetricDrafts, normalizeGym, state, uid } from '../core/index.js';
-import { REPLACEMENT_REASONS, REPLACEMENT_SETUP, TIMING_KINDS, activeTimerInfo, elapsedMsAt, ensureWorkoutIds, flatSequence, initTiming, normalizeSession, pauseClock, pauseWork, recordTime, remaining, sessionLifecycle, settleTimers, updateTimerDraft, upgradeActiveTimers } from '../sessions/index.js';
+import { REPLACEMENT_REASONS, REPLACEMENT_SETUP, TIMING_KINDS, exerciseForPlan, activeTimerInfo, elapsedMsAt, ensureWorkoutIds, flatSequence, initTiming, normalizeSession, pauseClock, pauseWork, recordTime, remaining, sessionLifecycle, settleTimers, updateTimerDraft, upgradeActiveTimers } from '../sessions/index.js';
 import { render } from '../ui/index.js';
 import { EQUIPMENT_LIST, EXTRA_FIELDS, findExercise } from '../exercises/index.js';
 import { DURATION_MODEL } from '../engine/index.js';
@@ -55,7 +55,7 @@ function snapshot() {
     updatedAt: dataUpdatedAt,
     writerId: TAB_ID,
     app: 'SeaGym',
-    appVersion: '0.0.13', buildId: '__BUILD_ID__',
+    appVersion: '0.0.15', buildId: '__BUILD_ID__',
     exportedAt: new Date().toISOString(),
     data: {
       ...retainedData,
@@ -87,7 +87,7 @@ function exportJSON() {
     url = URL.createObjectURL(blob),
     a = document.createElement('a');
   a.href = url;
-  a.download = 'SeaGym_0.0.11_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'SeaGym_0.0.15_backup_' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.append(a);
   a.click();
   a.remove();
@@ -200,21 +200,22 @@ function validateBaselineImport(raw) {
         const seen = new Set(),
           logs = w.actualSets.map(x => {
             if (!obj(x) || !int(x.setNumber, 1, w.targetSets) || seen.has(x.setNumber) || x.completed !== true || !num(x.timestamp, 0, 8640000000000000) || !(x.actualWeightKg == null || num(x.actualWeightKg, 0, 2500)) || (w.targetDurationSec ? !num(x.actualDurationSec, .01, 86400) : !int(x.actualReps, 1, 1000))) fail('Invalid logged set.');
+            if(x.targetDurationSec!=null&&!num(x.targetDurationSec,1,86400)||x.targetReps!=null&&!int(x.targetReps,1,1000))fail('Invalid logged prescription.');
             seen.add(x.setNumber);
             const log = {
               setNumber: x.setNumber,
               completed: true,
               timestamp: x.timestamp,
               actualWeightKg: x.actualWeightKg ?? null,
-              countScope: x.countScope ?? (findExercise(w.exerciseId).perSide ? w.targetDurationSec ? 'both_sides_total_seconds' : 'reps_per_side' : 'total'),
-              perSide: typeof x.perSide === 'boolean' ? x.perSide : !!findExercise(w.exerciseId).perSide,
+              countScope: x.countScope ?? (exerciseForPlan(w).perSide ? w.targetDurationSec ? 'both_sides_total_seconds' : 'reps_per_side' : 'total'),
+              perSide: typeof x.perSide === 'boolean' ? x.perSide : !!exerciseForPlan(w).perSide,
               loadPlan: loadPlan(x.loadPlan)
             };
             if (w.targetDurationSec) Object.assign(log, {
-              targetDurationSec: w.targetDurationSec,
+              targetDurationSec: x.targetDurationSec ?? w.targetDurationSec,
               actualDurationSec: x.actualDurationSec
             });else Object.assign(log, {
-              targetReps: w.targetReps,
+              targetReps: x.targetReps ?? w.targetReps,
               actualReps: x.actualReps
             });
             for (const f of EXTRA_FIELDS[w.exerciseId] || []) if (x[f.key] != null) {
@@ -844,6 +845,8 @@ function validateImport(raw) {
       for (const {
         we
       } of entries) {
+        if(we.perSide!=null&&typeof we.perSide!=='boolean')bad('Invalid plan side scope.');
+        for(const draft of Object.values(we.drafts||{}))if(draft.targetDurationSec!=null&&(!Number.isInteger(draft.targetDurationSec)||draft.targetDurationSec<5||draft.targetDurationSec>3600))bad('Invalid set time target.');
         if (!str(we.instanceId, 200) || !we.instanceId || byId.has(we.instanceId)) bad('Invalid or duplicate exercise instance ID.');
         byId.set(we.instanceId, we);
         for (const log of we.actualSets) {
@@ -883,6 +886,8 @@ function validateImport(raw) {
       for (const {
         we
       } of entries) {
+        if(we.perSide!=null&&typeof we.perSide!=='boolean')bad('Invalid plan side scope.');
+        for(const draft of Object.values(we.drafts||{}))if(draft.targetDurationSec!=null&&(!Number.isInteger(draft.targetDurationSec)||draft.targetDurationSec<5||draft.targetDurationSec>3600))bad('Invalid set time target.');
         if (we.replacedBy) {
           const e = s.replacements.find(e => e.id === we.replacedBy.eventId);
           if (!e || e.outcome !== 'replaced' || e.originalInstanceId !== we.instanceId || e.replacementExerciseId !== we.replacedBy.exerciseId) bad('Unresolved replaced-exercise link.');
