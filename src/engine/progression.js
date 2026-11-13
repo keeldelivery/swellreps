@@ -1,25 +1,44 @@
+import { equivalentWorkingIds } from './adaptive.js';
 import { finalized, interruptionHeavy } from './index.js';
 import { state, zoneEquipment } from '../core/index.js';
-import { EXERCISES } from '../exercises/index.js';
-function progressRows(ex,g,c){
- const matching=state.history.filter(s=>finalized(s)&&s.feedback?.pain!=='yes'&&s.gymProfileSnapshot?.id===g.id&&s.dailyCheckIn?.zone===c.zone).sort((a,b)=>(b.completedAt||b.endedAt||Date.parse(b.date))-(a.completedAt||a.endedAt||Date.parse(a.date)));
- return matching.flatMap(s=>Object.values(s.blocks).flat().filter(w=>w.exerciseId===ex.id&&!w.replacedBy).map(w=>{
+import { EXERCISES, findExercise, replacementMeta } from '../exercises/index.js';
+function progressRows(ex,g,c,plan){
+ const matching=state.history.filter(s=>finalized(s)&&s.feedback?.pain!=='yes'&&s.gymProfileSnapshot?.id===g.id).sort((a,b)=>(b.completedAt||b.endedAt||Date.parse(b.date))-(a.completedAt||a.endedAt||Date.parse(a.date)));
+ return matching.flatMap(s=>Object.values(s.blocks).flat().filter(w=>equivalentWorkingIds(ex).includes(w.exerciseId)&&!!w.targetDurationSec===!!plan.targetDurationSec).map(w=>{
   const logs=w.actualSets.filter(a=>a.completed===true&&a.skipped!==true&&(w.targetDurationSec?a.actualDurationSec>0&&(!ex.perSide||a.countScope==='both_sides_total_seconds'&&a.sidesCompleted!==1):a.actualReps>0)).map(a=>{
-   if(ex.perSide&&!w.targetDurationSec&&a.countScope==='total'&&ex.legacyPerSide===false)return {...a,actualReps:a.actualReps/2,targetReps:(a.targetReps??w.targetReps)/2,countScope:'reps_per_side'};
+   if(ex.perSide&&!w.targetDurationSec&&a.countScope==='total'&&ex.legacyPerSide===false)return {...a,actualReps:Math.floor(a.actualReps/2),targetReps:Math.floor((a.targetReps??w.targetReps)/2),countScope:'reps_per_side'};
    return a;
   }).filter(a=>!a.countScope||a.countScope===(ex.perSide?(w.targetDurationSec?'both_sides_total_seconds':'reps_per_side'):'total'));
   return {s,w,logs};
  })).filter(x=>x.logs.length);
 }
+function cautiousVariantBaseline(w,ex,g,c){
+ if(c.energy==='low'||c.soreness&&c.soreness!=='none'||c.painToday)return w;
+ const meta=replacementMeta(ex);
+ if(!['horizontal_push','vertical_push','horizontal_pull','vertical_pull','knee_dominant'].includes(meta.pattern)||/knee.*push|push.*knee|supported|incline/i.test(ex.name))return w;
+ const candidates=state.history.filter(s=>finalized(s)&&s.gymProfileSnapshot?.id===g.id&&s.feedback?.pain!=='yes'&&s.feedback?.difficulty!=='too_hard').sort((a,b)=>(b.completedAt||b.endedAt)-(a.completedAt||a.endedAt)).slice(0,8).flatMap(s=>Object.values(s.blocks).flat().map(prior=>({s,prior,source:findExercise(prior.exerciseId)}))).filter(x=>x.source&&x.source.id!==ex.id&&replacementMeta(x.source).pattern===meta.pattern&&x.source.position===ex.position&&x.source.equipmentRequired.filter(id=>!['bodyweight','exercise_mat'].includes(id)).sort().join('|')===ex.equipmentRequired.filter(id=>!['bodyweight','exercise_mat'].includes(id)).sort().join('|')&&replacementMeta(x.source).difficulty===meta.difficulty&&!/knee.*push|push.*knee|supported|incline/i.test(x.source.name)&&!x.prior.targetDurationSec&&x.prior.actualSets.filter(a=>a.completed&&!a.skipped&&a.actualReps>0).length>=2);
+ const first=candidates[0];if(!first)return w;
+ const logs=first.prior.actualSets.filter(a=>a.completed&&!a.skipped&&a.actualReps>0);
+ if(ex.perSide!==!!first.prior.perSide)return w;
+ const kg=logs.at(-1).actualWeightKg;
+ // Transfer a conservative starting dose only, never merge identities or mark it performed.
+ if(ex.equipmentRequired.includes('fixed_dumbbells')&&kg>0){const next=g.dumbbellWeightsKg.filter(n=>n<=kg*.85).sort((a,b)=>b-a)[0];if(next>w.suggestedWeightKg){w.suggestedWeightKg=w.entryWeightKg=next;w.suggestedWeightText=next+' kg per dumbbell · cautious related-movement start';}}
+ else if(ex.equipmentRequired.every(id=>['bodyweight','exercise_mat'].includes(id))&&w.targetReps){const target=Math.ceil(Math.min(...logs.map(a=>a.actualReps))*.8);if(target>w.targetReps)w.targetReps=w.entryReps=target;}
+ w.startingEvidence={model:'related-movement-1',sourceExerciseId:first.source.id,sourceSessionId:first.s.id,confidence:'cautious',note:'Different variant: a starting estimate, not an equivalent performance record'};
+ return w;
+}
 export function applyProgression(w,ex,g,c){
- const observed=progressRows(ex,g,c);if(!observed.length)return w;
+ const observed=progressRows(ex,g,c,w);if(!observed.length)return cautiousVariantBaseline(w,ex,g,c);
  const ordinary=observed.filter(x=>x.s.dailyCheckIn?.energy!=='low'&&x.s.feedback?.difficulty!=='too_hard');
  const rows=ordinary.length?ordinary:observed;
  const {s,logs,w:prior}=rows[0],recent=rows.slice(0,3),last=logs.at(-1);
  const amount=a=>w.targetDurationSec?a.actualDurationSec/(ex.perSide?2:1):a.actualReps;
- const achieved=Math.min(...logs.map(amount));if(!Number.isFinite(achieved)||achieved<=0)return w;
+ const observedLevel=x=>Math.min(...x.logs.map(amount));
+ // A single low day must not erase a repeated working level (same equipment and load).
+ const repeated=recent.filter(x=>x.logs.length>=2&&x.logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg)).map(observedLevel).sort((a,b)=>b-a);
+ const achieved=repeated.length>=3?Math.max(observedLevel(rows[0]),repeated[1]):observedLevel(rows[0]);if(!Number.isFinite(achieved)||achieved<=0)return w;
  const sore=c.soreness&&c.soreness!=='none'&&(c.soreness==='full_body'||(c.soreness==='upper_body'?['chest','back','shoulders','arms','upper_back','biceps','triceps'].includes(ex.muscleGroup):c.soreness==='lower_body'?['legs','glutes','quads','hamstrings','calves'].includes(ex.muscleGroup):ex.muscleGroup===c.soreness));
- const tired=observed[0].s.feedback?.difficulty==='too_hard'||c.energy==='low'||c.painToday||sore;
+ const tired=observed.slice(0,2).length===2&&observed.slice(0,2).every(x=>x.s.feedback?.difficulty==='too_hard')||c.energy==='low'||c.painToday||sore;
  const sameLoad=logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg);
  const allPrescribed=logs.length>=Math.max(1,prior.targetSets)&&logs.every(l=>amount(l)>=(w.targetDurationSec?(l.targetDurationSec??prior.targetDurationSec??achieved):(l.targetReps??prior.targetReps??achieved)));
  const stable=recent.length>=2&&recent.slice(0,2).every(x=>x.logs.length>=Math.max(1,x.w.targetSets)&&x.s.feedback?.difficulty!=='too_hard'&&x.logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg)&&Math.min(...x.logs.map(amount))>=achieved);
@@ -31,6 +50,7 @@ export function applyProgression(w,ex,g,c){
   target+=step;reason='Progress from your recorded working level';
  }
  if(tired){target=Math.max(w.targetDurationSec?5:1,Math.floor(achieved*.8));reason='Lighter session; your working level is retained';}
+ if(ex.movementPattern==='mobility'||ex.category==='mobility'||ex.catalog?.pattern==='mobility'||/Open Book/i.test(ex.name)){target=Math.min(target,ex.perSide?10:12);reason='Controlled mobility range; no automatic strength rep progression';}
  if(w.targetReps){w.targetReps=Math.min(1000,Math.round(target));w.entryReps=w.targetReps;}else if(w.targetDurationSec)w.targetDurationSec=Math.min(3600,Math.round(target));
  let workingSets=Math.max(1,logs.length);
  // Add a set at a stable rep ceiling, rather than increasing reps without limit.
@@ -41,10 +61,10 @@ export function applyProgression(w,ex,g,c){
  }
  const rests=recent.flatMap(x=>(x.s.timing?.segments||[]).filter(t=>t.kind==='rest_sets'&&t.exerciseId===ex.id&&['completed','skipped'].includes(t.restEnd)).map(t=>(t.toMs-t.fromMs)/1000)).filter(n=>n>=20&&n<=180);
  if(!tired&&rests.length>=3){rests.sort((a,b)=>a-b);const mid=rests[Math.floor(rests.length/2)];if(rests.filter(n=>Math.abs(n-mid)<=10).length>=3)w.restBetweenSetsSec=Math.round(mid);}
- w.progression={model:'working-level-2',samples:recent.length,workingTarget:achieved,workingSets,reason,priorSession:s.id,fullPrescription:allPrescribed};return w;
+ w.progression={model:'working-level-3',samples:recent.length,workingTarget:achieved,workingSets,reason,priorSession:s.id,fullPrescription:allPrescribed};return w;
 }
 export function durationTrend(c,g){
- const rows=state.history.filter(s=>(s.finished||s.completed)&&['0.0.12','0.0.12.1','0.0.13','0.0.13.1','0.0.14','0.0.15'].includes(s.version)&&s.gymProfileSnapshot?.id===g.id&&s.dailyCheckIn?.zone===c.zone&&s.dailyCheckIn?.energy===c.energy&&s.profileSnapshot?.goal===state.profile.goal&&s.feedback?.pain==='no'&&!s.feedback?.interrupted&&s.elapsedSec>0&&s.initialPrediction?.totalSec>0&&Object.values(s.blocks).flat().every(w=>!w.skipped&&!w.replacedBy&&w.actualSets.length>=w.targetSets)).sort((a,b)=>(b.endedAt||0)-(a.endedAt||0)).slice(0,6);
+ const rows=state.history.filter(s=>(s.finished||s.completed)&&/^0\.0\.(1[2-9]|[2-9]\d)(\.\d+)?$/.test(s.version||'')&&s.gymProfileSnapshot?.id===g.id&&s.dailyCheckIn?.energy===c.energy&&s.profileSnapshot?.goal===state.profile.goal&&s.feedback?.pain==='no'&&!s.feedback?.interrupted&&s.elapsedSec>0&&s.initialPrediction?.totalSec>0&&Object.values(s.blocks).flat().every(w=>!w.skipped&&!w.replacedBy&&w.actualSets.length>=w.targetSets)).sort((a,b)=>(b.endedAt||0)-(a.endedAt||0)).slice(0,6);
  if(rows.length<5)return {factor:1,samples:rows.length};const ratios=rows.map(s=>s.elapsedSec/s.initialPrediction.totalSec).sort((a,b)=>a-b),mid=ratios[Math.floor(ratios.length/2)];
  if(ratios.every(n=>n>1.12)||ratios.every(n=>n<.88))return {factor:Math.max(.9,Math.min(1.1,1/mid)),samples:rows.length};return {factor:1,samples:rows.length};
 }

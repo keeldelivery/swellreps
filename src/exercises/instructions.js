@@ -7,7 +7,7 @@ function applyExerciseInstructions(exercises) {
  }
 }
 function instructionContent(ex){
- const content=EXERCISE_INSTRUCTIONS_EN[ex.id];if(!content)return null;
- return {...content,counting:ex.perSide ? (ex.defaultDurationSec?'The displayed target is for each side. Complete both sides to finish one set.':'The displayed number is for EACH side. Count each complete movement on that side as one rep; complete both sides to finish one set.') : content.counting};
+ const content=EXERCISE_INSTRUCTIONS_EN[ex.id]||ex.instructions;if(!content)return null;
+ return {...content,counting:ex.continuousWarmup?'Keep alternating sides through the displayed time. This is one continuous interval, not a separate timer for each side.':ex.perSide ? (ex.defaultDurationSec?'The displayed target is for each side. Complete both sides to finish one set.':'The displayed number is for EACH side. Count each complete movement on that side as one rep; complete both sides to finish one set.') : content.counting};
 }
 export { applyExerciseInstructions, instructionContent };

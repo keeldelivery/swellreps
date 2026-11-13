@@ -1,0 +1,51 @@
+{
+  "version": "0.0.16",
+  "build": "5a0d5748a349fe38",
+  "date": "2026-11-13",
+  "environment": "Real desktop in-app browser, manual UI actions, synthetic profile; no injected application state",
+  "physicalAndroid": false,
+  "status": "passed_with_cosmetic_followups",
+  "requestedWidths": [
+    320,
+    390
+  ],
+  "observedCSSWidths": [
+    320,
+    391
+  ],
+  "overflow": false,
+  "consoleErrors": [],
+  "verified": [
+    "Onboarding and daily choices",
+    "Generate immediately opens Player",
+    "Single editable countdown and 64x50 touch buttons at320px",
+    "Countdown stops at zero; delayed Log still records5 seconds",
+    "Rest porthole and controls",
+    "Replace next exercise during rest, then Add, no frozen controls",
+    "Under-Knee Clap search and per-side replacement",
+    "Finish immediately saves partial results; replacement counts one slot",
+    "Reload retains saved History",
+    "Optional height/weight, backdated record, graph and EN/RU",
+    "PWA waiting-worker update installed only without active workout",
+    "Profile and Equipment layouts"
+  ],
+  "screenshots": [
+    "v16-replace-320.jpg",
+    "v16-history-320.jpg",
+    "v16-home-320.jpg",
+    "v16-rest-320.jpg",
+    "v16-player-320.jpg",
+    "v16-profile-390.jpg",
+    "v16-add-320.jpg",
+    "v16-equipment-390.jpg"
+  ],
+  "cosmeticFollowups": [
+    "After replacing an upcoming exercise during transition rest, its label can read between sets although the preserved interval began between exercises; duration and next target remain correct.",
+    "The static target summary above a newly edited countdown refreshes on the next render (e.g. Start); the editable time and recorded target are correct."
+  ],
+  "notRun": [
+    "Physical Android lock-screen audio/vibration",
+    "Physical touch and software keyboard",
+    "Real-browser network-disconnected relaunch; service-worker offline behavior is covered by simulation"
+  ]
+}

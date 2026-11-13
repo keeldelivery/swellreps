@@ -1,0 +1,4407 @@
+{
+  "version": "0.0.16",
+  "environment": "Node VM, production runtime; real backups as read-only inputs; generated plans are SIMULATIONS",
+  "physicalAndroid": false,
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "file": "2026-11-05/SeaGym_0.0.13.1_backup_2026-11-05.json",
+      "sha256": "1c004fa7c739cf2ad84278a17674df53339617aa2cc6e15035253af778550e35",
+      "passed": true,
+      "history": 5,
+      "activeSession": false,
+      "plans": [
+        {
+          "zone": "cabin",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0211",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_superman",
+              "reps": 12,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2329
+        },
+        {
+          "zone": "cabin",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0211",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2283
+        },
+        {
+          "zone": "cabin",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0224",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0230",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0211",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 485,
+              "sets": 1
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2320
+        },
+        {
+          "zone": "gym",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0044",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0092",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            }
+          ],
+          "estimate": 2365
+        },
+        {
+          "zone": "gym",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0044",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0092",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2300
+        },
+        {
+          "zone": "gym",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0044",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0214",
+              "reps": null,
+              "seconds": 120,
+              "sets": 2
+            },
+            {
+              "id": "SG-0092",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            }
+          ],
+          "estimate": 2419
+        },
+        {
+          "zone": "deck",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2326
+        },
+        {
+          "zone": "deck",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2371
+        },
+        {
+          "zone": "deck",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2326
+        }
+      ]
+    },
+    {
+      "file": "2026-11-07/SeaGym_0.0.14_backup_2026-11-07.json",
+      "sha256": "0887fc4fd5cd0992ab54c0bc07dc68fe4c8a7177eeed7287fa254ad55cfc11f0",
+      "passed": true,
+      "history": 6,
+      "activeSession": false,
+      "plans": [
+        {
+          "zone": "cabin",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0211",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 4
+            },
+            {
+              "id": "SG-0052",
+              "reps": 16,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2320
+        },
+        {
+          "zone": "cabin",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0211",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 4
+            },
+            {
+              "id": "SG-0052",
+              "reps": 16,
+              "seconds": null,
+              "sets": 1
+            }
+          ],
+          "estimate": 2311
+        },
+        {
+          "zone": "cabin",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0224",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0230",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0211",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 328,
+              "sets": 1
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 3
+            }
+          ],
+          "estimate": 2319
+        },
+        {
+          "zone": "gym",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0044",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0072",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 4
+            }
+          ],
+          "estimate": 2329
+        },
+        {
+          "zone": "gym",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0044",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0072",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "ex_bicycle_crunch",
+              "reps": 11,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2283
+        },
+        {
+          "zone": "gym",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0044",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0214",
+              "reps": null,
+              "seconds": 120,
+              "sets": 2
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0072",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 2
+            }
+          ],
+          "estimate": 2353
+        },
+        {
+          "zone": "deck",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2363
+        },
+        {
+          "zone": "deck",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2341
+        },
+        {
+          "zone": "deck",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2363
+        }
+      ]
+    },
+    {
+      "file": "2026-11-09/SeaGym_0.0.15_backup_2026-11-09.json",
+      "sha256": "0da0e6f280394c14737f8815f2ead28fb460a7312a41eb332644d0118a6328a3",
+      "passed": true,
+      "history": 7,
+      "activeSession": false,
+      "plans": [
+        {
+          "zone": "cabin",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0052",
+              "reps": 16,
+              "seconds": null,
+              "sets": 1
+            }
+          ],
+          "estimate": 2414
+        },
+        {
+          "zone": "cabin",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2431
+        },
+        {
+          "zone": "cabin",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0224",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0230",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 328,
+              "sets": 1
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2351
+        },
+        {
+          "zone": "gym",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0072",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2315
+        },
+        {
+          "zone": "gym",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0072",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "ex_bicycle_crunch",
+              "reps": 11,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2335
+        },
+        {
+          "zone": "gym",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0214",
+              "reps": null,
+              "seconds": 120,
+              "sets": 2
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0072",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2510
+        },
+        {
+          "zone": "deck",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2363
+        },
+        {
+          "zone": "deck",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2341
+        },
+        {
+          "zone": "deck",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2363
+        }
+      ]
+    },
+    {
+      "file": "2026-11-10/SeaGym_0.0.15.1_backup_2026-11-10.json",
+      "sha256": "12ee487665c35723bdeede72351f6efcf2914d0c10b1d32472879a9445d71052",
+      "passed": true,
+      "history": 8,
+      "activeSession": false,
+      "plans": [
+        {
+          "zone": "cabin",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0062",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 4
+            },
+            {
+              "id": "SG-0052",
+              "reps": 16,
+              "seconds": null,
+              "sets": 1
+            }
+          ],
+          "estimate": 2353
+        },
+        {
+          "zone": "cabin",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0062",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 4
+            }
+          ],
+          "estimate": 2370
+        },
+        {
+          "zone": "cabin",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0224",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0230",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 185,
+              "sets": 1
+            },
+            {
+              "id": "SG-0062",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 3
+            }
+          ],
+          "estimate": 2332
+        },
+        {
+          "zone": "gym",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0072",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 3
+            }
+          ],
+          "estimate": 2393
+        },
+        {
+          "zone": "gym",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0072",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "ex_bicycle_crunch",
+              "reps": 11,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2335
+        },
+        {
+          "zone": "gym",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0214",
+              "reps": null,
+              "seconds": 120,
+              "sets": 2
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0072",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 2
+            }
+          ],
+          "estimate": 2475
+        },
+        {
+          "zone": "deck",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2363
+        },
+        {
+          "zone": "deck",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            }
+          ],
+          "estimate": 2311
+        },
+        {
+          "zone": "deck",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2363
+        }
+      ]
+    },
+    {
+      "file": "2026-11-11/SeaGym_0.0.15.1_backup_2026-11-11.json",
+      "sha256": "8f1a73d93c01ba1d7393e84f024efd1b34a471ff01b20dd23720ca1bd265cb04",
+      "passed": true,
+      "history": 8,
+      "activeSession": true,
+      "plans": [
+        {
+          "zone": "cabin",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0062",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 4
+            },
+            {
+              "id": "SG-0052",
+              "reps": 16,
+              "seconds": null,
+              "sets": 1
+            }
+          ],
+          "estimate": 2353
+        },
+        {
+          "zone": "cabin",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0062",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 4
+            }
+          ],
+          "estimate": 2370
+        },
+        {
+          "zone": "cabin",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0224",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0230",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 185,
+              "sets": 1
+            },
+            {
+              "id": "SG-0062",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 3
+            }
+          ],
+          "estimate": 2332
+        },
+        {
+          "zone": "gym",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0072",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 3
+            }
+          ],
+          "estimate": 2393
+        },
+        {
+          "zone": "gym",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0072",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "ex_bicycle_crunch",
+              "reps": 11,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2335
+        },
+        {
+          "zone": "gym",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0040",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0214",
+              "reps": null,
+              "seconds": 120,
+              "sets": 2
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0072",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0196",
+              "reps": null,
+              "seconds": 20,
+              "sets": 2
+            }
+          ],
+          "estimate": 2475
+        },
+        {
+          "zone": "deck",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2363
+        },
+        {
+          "zone": "deck",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            }
+          ],
+          "estimate": 2311
+        },
+        {
+          "zone": "deck",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 35,
+              "sets": 3
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2363
+        }
+      ]
+    },
+    {
+      "file": "SeaGym_0.0.10.5_backup_2026-10-29.json",
+      "sha256": "8ae333165179f461c52a72b2930f396d4146e96c44c7555ca91f2a9786a578e4",
+      "passed": true,
+      "history": 5,
+      "activeSession": false,
+      "plans": [
+        {
+          "zone": "cabin",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "ex_glute_bridge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_superman",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2314
+        },
+        {
+          "zone": "cabin",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "ex_glute_bridge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_superman",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2340
+        },
+        {
+          "zone": "cabin",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0224",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0230",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "ex_glute_bridge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "sg16_step_touch",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2307
+        },
+        {
+          "zone": "gym",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0105",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0092",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2339
+        },
+        {
+          "zone": "gym",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0105",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2302
+        },
+        {
+          "zone": "gym",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0214",
+              "reps": null,
+              "seconds": 120,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0105",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0092",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2339
+        },
+        {
+          "zone": "deck",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jacks",
+              "reps": 15,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jump",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "deck_core",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2368
+        },
+        {
+          "zone": "deck",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "deck_core",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jump",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jacks",
+              "reps": 15,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2375
+        },
+        {
+          "zone": "deck",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jacks",
+              "reps": 15,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jump",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "deck_core",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2368
+        }
+      ]
+    },
+    {
+      "file": "SeaGym_0.0.10.6_backup_2026-10-30.json",
+      "sha256": "f7abe366e0c725b2125116b7ef27b145626d9ba51bd452d94d7f1fea111028a1",
+      "passed": true,
+      "history": 6,
+      "activeSession": false,
+      "plans": [
+        {
+          "zone": "cabin",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "ex_glute_bridge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_superman",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2314
+        },
+        {
+          "zone": "cabin",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "ex_glute_bridge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_superman",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2340
+        },
+        {
+          "zone": "cabin",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0224",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0230",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "ex_glute_bridge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "sg16_step_touch",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2307
+        },
+        {
+          "zone": "gym",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0105",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0092",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            }
+          ],
+          "estimate": 2339
+        },
+        {
+          "zone": "gym",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0105",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0092",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2282
+        },
+        {
+          "zone": "gym",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0214",
+              "reps": null,
+              "seconds": 120,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0105",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0092",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            }
+          ],
+          "estimate": 2339
+        },
+        {
+          "zone": "deck",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 12,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 523,
+              "sets": 1
+            },
+            {
+              "id": "deck_core",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jump",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2374
+        },
+        {
+          "zone": "deck",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "deck_core",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jump",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 523,
+              "sets": 1
+            }
+          ],
+          "estimate": 2337
+        },
+        {
+          "zone": "deck",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 12,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 523,
+              "sets": 1
+            },
+            {
+              "id": "deck_core",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jump",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2374
+        }
+      ]
+    },
+    {
+      "file": "SeaGym_0.0.11_backup_2026-11-02.json",
+      "sha256": "1d8f6a5e48a5bffdaf3ea25945745581a9a847d0381d4cb8cc61e25b9d5f808d",
+      "passed": true,
+      "history": 2,
+      "activeSession": false,
+      "plans": [
+        {
+          "zone": "cabin",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_superman",
+              "reps": 12,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2329
+        },
+        {
+          "zone": "cabin",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0005",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2283
+        },
+        {
+          "zone": "cabin",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0224",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0230",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 305,
+              "sets": 1
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2303
+        },
+        {
+          "zone": "gym",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 3
+            },
+            {
+              "id": "SG-0157",
+              "reps": 12,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0113",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2322
+        },
+        {
+          "zone": "gym",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 3
+            },
+            {
+              "id": "SG-0157",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0113",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0174",
+              "reps": null,
+              "seconds": 20,
+              "sets": 4
+            }
+          ],
+          "estimate": 2335
+        },
+        {
+          "zone": "gym",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0214",
+              "reps": null,
+              "seconds": 120,
+              "sets": 2
+            },
+            {
+              "id": "SG-0157",
+              "reps": 12,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0113",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2328
+        },
+        {
+          "zone": "deck",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 30,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 4,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 60,
+              "sets": 1
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_calf",
+              "reps": 12,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2348
+        },
+        {
+          "zone": "deck",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 30,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 60,
+              "sets": 1
+            },
+            {
+              "id": "deck_calf",
+              "reps": 12,
+              "seconds": null,
+              "sets": 1
+            }
+          ],
+          "estimate": 2400
+        },
+        {
+          "zone": "deck",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 30,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 4,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 60,
+              "sets": 1
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_calf",
+              "reps": 12,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2348
+        }
+      ]
+    },
+    {
+      "file": "SeaGym_0.0.11_backup_2026-11-03.json",
+      "sha256": "0bd5e861e080fba550e138d38fbe5449dcb6deae1af1dc88afeaa0cb51808bee",
+      "passed": true,
+      "history": 3,
+      "activeSession": false,
+      "plans": [
+        {
+          "zone": "cabin",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_superman",
+              "reps": 12,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2329
+        },
+        {
+          "zone": "cabin",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2307
+        },
+        {
+          "zone": "cabin",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0224",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0230",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 305,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0060",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2303
+        },
+        {
+          "zone": "gym",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0092",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2303
+        },
+        {
+          "zone": "gym",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2414
+        },
+        {
+          "zone": "gym",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0214",
+              "reps": null,
+              "seconds": 120,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0045",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0179",
+              "reps": 6,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0092",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2409
+        },
+        {
+          "zone": "deck",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 30,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 4,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 60,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_calf",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2319
+        },
+        {
+          "zone": "deck",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 30,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 60,
+              "sets": 1
+            }
+          ],
+          "estimate": 2286
+        },
+        {
+          "zone": "deck",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 30,
+              "sets": 3
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 4,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 60,
+              "sets": 1
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 12,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_core",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_pushup",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_calf",
+              "reps": 12,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2319
+        }
+      ]
+    },
+    {
+      "file": "SeaGym_0.0.15.1_backup_2026-11-12.json",
+      "sha256": "65d1cf8fa4a0cf5b1343d8886959aca5b672942b5b9feea393574ef518902aee",
+      "passed": true,
+      "history": 10,
+      "activeSession": false,
+      "plans": [
+        {
+          "zone": "cabin",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 11,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0062",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0052",
+              "reps": 16,
+              "seconds": null,
+              "sets": 1
+            }
+          ],
+          "estimate": 2318
+        },
+        {
+          "zone": "cabin",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 11,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0062",
+              "reps": 10,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2335
+        },
+        {
+          "zone": "cabin",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0224",
+              "reps": null,
+              "seconds": 120,
+              "sets": 1
+            },
+            {
+              "id": "SG-0230",
+              "reps": null,
+              "seconds": 180,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 11,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "cabin_march",
+              "reps": null,
+              "seconds": 185,
+              "sets": 1
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0005",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0062",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            }
+          ],
+          "estimate": 2332
+        },
+        {
+          "zone": "gym",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 11,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0072",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2338
+        },
+        {
+          "zone": "gym",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 11,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 8,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 8,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            }
+          ],
+          "estimate": 2320
+        },
+        {
+          "zone": "gym",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "sg16_step_touch",
+              "reps": null,
+              "seconds": 300,
+              "sets": 1
+            },
+            {
+              "id": "SG-0045",
+              "reps": 11,
+              "seconds": null,
+              "sets": 1
+            },
+            {
+              "id": "SG-0214",
+              "reps": null,
+              "seconds": 120,
+              "sets": 2
+            },
+            {
+              "id": "ex_hammer_curl",
+              "reps": 10,
+              "seconds": null,
+              "sets": 3
+            },
+            {
+              "id": "SG-0191",
+              "reps": 5,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "ex_bench_row",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "SG-0217",
+              "reps": null,
+              "seconds": 30,
+              "sets": 2
+            },
+            {
+              "id": "SG-0072",
+              "reps": 10,
+              "seconds": null,
+              "sets": 2
+            }
+          ],
+          "estimate": 2331
+        },
+        {
+          "zone": "deck",
+          "goal": "general_fitness",
+          "exercises": [
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 45,
+              "sets": 3
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 60,
+              "sets": 1
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2363
+        },
+        {
+          "zone": "deck",
+          "goal": "strength",
+          "exercises": [
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 45,
+              "sets": 3
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 2
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 60,
+              "sets": 1
+            }
+          ],
+          "estimate": 2333
+        },
+        {
+          "zone": "deck",
+          "goal": "weight_loss",
+          "exercises": [
+            {
+              "id": "SG-0247",
+              "reps": null,
+              "seconds": 45,
+              "sets": 3
+            },
+            {
+              "id": "deck_hinge",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_jog",
+              "reps": null,
+              "seconds": 60,
+              "sets": 1
+            },
+            {
+              "id": "deck_core",
+              "reps": 13,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_stairs",
+              "reps": 9,
+              "seconds": null,
+              "sets": 4
+            },
+            {
+              "id": "deck_burpee",
+              "reps": 6,
+              "seconds": null,
+              "sets": 4
+            }
+          ],
+          "estimate": 2363
+        }
+      ]
+    }
+  ]
+}

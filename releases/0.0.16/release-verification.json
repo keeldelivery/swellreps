@@ -1,0 +1,19 @@
+{
+  "version": "0.0.16",
+  "release": "5a0d5748a349fe38",
+  "sha256": "5d34353e43778a51f6708f2ee85693df5255dac02fbc798cf3f4093ae15fa7de",
+  "bytes": 233516,
+  "productionFiles": 32,
+  "rootIndex": true,
+  "archiveBytesMatchDist": true,
+  "runtimeIds": 406,
+  "schemaVersion": 4,
+  "tests": {
+    "passed": 178,
+    "total": 178
+  },
+  "backupImports": 10,
+  "simulatedPlans": 90,
+  "physicalAndroid": false,
+  "rollbackZipUnchanged": true
+}

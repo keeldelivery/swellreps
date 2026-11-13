@@ -1,20 +1,19 @@
-# 0.0.15 requirement coverage
+# Current release coverage — 0.0.16
 
-| Feedback | Implementation / evidence |
+| Requirement | Implementation / evidence |
 |---|---|
-| Replace freezes all controls | sessions imports equipmentName; actual production graph Replace/Add/cancel/commit/exit tests |
-| 1,2: target resets countdown, no manual entry | setSetTarget preserves elapsed; input+change MM:SS handler; running8-minute regression |
-| 3:9 push-ups never grows | dated readiness reset plus working-level-2 from logged12 to13; known-weight progression, incomplete work/pain restraint |
-| 4: Rest today | button and handler removed |
-| 5: daily readiness | localDayKey/checkinDay; normal/none/preferred duration on next day, saved workout untouched |
-| 6,11,13: disclosure/frame | explicit stable detail IDs; current set opens, prior/future collapse; compact inset border |
-| 7: per side | reviewed explicit side ID policy for new plans; combined defaults split; old scopes retained; read-only progression conversion |
-| 8: Next side | kept; native two30-second sides log60total |
-| 9: doubled/displayed target not timer target | per-draft seconds, actual preparation uses edited total/parts; per-side target shown once |
-| 10: no timed rest after Reset | minimum20s at repeated-set logging; zero catalog rest diagnosed; regression for reset/manual log |
-| 12: time result cannot edit, past rows huge | one compact recorded result disclosure with editableMM:SS; autosave and roundtrip |
-| 14: compact UI | compact summary/fields/actions; current actual-time correction collapsed;44px targets and small±/larger pause |
-| Language | English/Русский offline, device preference;396 authored segmented English instructions |
-| Prior unclosed reports | duration20/45/60, quiet Cabin vs Deck ranking, balanced legs/plank families, optional cooldown, drag ordering, manual inventory advisory, shared picker with context/return andMM:SS,90/120s transitions retained and covered by current suites |
+| Incremental modular app, offline Netlify ZIP | Existing core/engine/exercises/sessions/storage/ui/tests retained; build and source audit |
+| History-based composition and alternating regions | engine/adaptive.js; native v16 and90 history-plan simulations |
+| Progression from confirmed dose, cross-zone consistency, cautious variant start | engine/progression.js; native working-level/outlier/long-break/variant tests |
+| Varied shared warm-up repertoire, gym cardio rotation | Conditioning roles, recent-use ranking, short Cabin/Bridge combinations; Native tests |
+| Appropriate core difficulty, no accidental double plank | Core suitability, family constraints; Node and real browser |
+| Optional height/weight/BMI, graph, reminders, backup | core/body-metrics.js and ui/body-metrics.js; formula/import/independence tests and browser |
+| Immediate Finish→History, atomic failure recovery, no invented feedback | sessions.finishSession; native and browser checks |
+| Next side primary action and actual-time editing | Native timers/side scope tests; existing regressions retained |
+| UI removal/compaction requests | Current UI/CSS;320/390 requested widths; screenshots and manual browser report |
+| Schema4, existing IDs, all347 Master rows, old backups | Source checksums,406 unique IDs including all396 previous;10 imports |
+| English/Russian interface, English instructions | Existing localization plus new controls; native/browser checks |
+| Android screen-off sounds and real touch | NOT RUN; Android checklist; no desktop guarantees |
+| Ambiguous choreography and spare mooring ropes | Explicitly unresolved; no silent ID merge or automatic availability |
 
-Source research flags and physical locked-screen audio remain documented follow-up/QA, not silently declared solved. No source data or known actual workout history was rewritten.
+See QA_Report.md and docs/evidence/v0.0.16 for exact runtime hashes and limits. Historical version-named audit documents remain historical evidence, not a claim that protected modules are unchanged in this functional release.

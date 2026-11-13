@@ -4,7 +4,7 @@ import { EQUIPMENT_LIST, EXERCISES, EXTRA_FIELDS, findExercise, replacementMeta 
 import { DEFAULT_PROFILE, ZONES, activeGymProfile, normalizeGym, resetDailyCheckin, state, uid } from '../core/index.js';
 import { load, persistAll, storageConflict } from '../storage/index.js';
 import { equipmentName, esc, formatTime, loggedSummary, offerUnknownWeight, partialHTML, render, visibleExtras } from '../ui/index.js';
-import { assessExercise, effectiveSetup, coreCovered, coreRepairOptions, createTimingContext, environmentPenalty, estimatedSeconds, exerciseAllowed, finalized, fromDisplay, generateWorkout, isAbdominal, localFatigue, makeExtraPlan, movementSimilarity, recoveryAssessment, refreshPrediction, replacementProblems, replacementTarget, ropeDose, suggestedLoad, timingForPlan, trainingAt, useHistoryTarget, usesWeightedEquipment } from '../engine/index.js';
+import { assessExercise, exerciseRestPolicy, effectiveSetup, coreCovered, coreRepairOptions, createTimingContext, environmentPenalty, estimatedSeconds, exerciseAllowed, finalized, fromDisplay, generateWorkout, isAbdominal, localFatigue, makeExtraPlan, movementSimilarity, recoveryAssessment, refreshPrediction, replacementProblems, replacementTarget, ropeDose, suggestedLoad, timingForPlan, trainingAt, useHistoryTarget, usesWeightedEquipment } from '../engine/index.js';
 
 function flatSequence(s) {
   return s ? ['warmup', 'main', 'core', 'cooldown'].flatMap(block => (s.blocks?.[block] || []).map(we => ({
@@ -15,8 +15,15 @@ function flatSequence(s) {
 }
 function exerciseForPlan(we) {
   const ex=findExercise(we.exerciseId);
-  return ex ? {...ex,perSide:we.perSide ?? ex.legacyPerSide ?? ex.perSide} : ex;
+  return ex ? {...ex,continuousWarmup:we.doseMode==='warmup_continuous',perSide:we.perSide ?? ex.legacyPerSide ?? ex.perSide,defaultDurationSec:we.doseMode==='dynamic_timed'?we.targetDurationSec:ex.defaultDurationSec} : ex;
 }
+export function switchBridgeMode(mode){
+ const item=currentPlayerItem();if(!item?.ex.supportsTimedMovement||!['reps','time'].includes(mode))return;
+ const w=item.we;if(w.actualSets.length||Object.values(w.drafts||{}).some(d=>d.timer))return;
+ if(mode==='time'){w.doseMode='dynamic_timed';w.targetDurationSec=30;w.targetReps=null;}else{delete w.doseMode;w.targetReps=12;w.targetDurationSec=null;}
+ w.drafts={};refreshPrediction(state.session);persistAll();render();
+}
+
 function currentPlayerItem() {
   return flatSequence(state.session)[state.session?.playerIndex || 0];
 }
@@ -210,23 +217,33 @@ function moveTo(i) {
   window.scrollTo(0, 0);
 }
 function finishSession() {
+  if (!state.session) return;
+  const before = JSON.parse(JSON.stringify(state.session)), historyBefore = state.history;
   settleTimers();
-  refreshPrediction(state.session);
-  pauseSession();
-  trackPhase(state.session, null, {}, elapsedMsAt(state.session), {
-    restEnd: 'abandoned'
-  });
   const s = state.session;
+  refreshPrediction(s);
+  pauseClock();
+  trackPhase(s, null, {}, elapsedMsAt(s), {restEnd:'abandoned'});
   s.endedAt ||= Date.now();
   s.elapsedSec = Math.round(sessionSeconds(s));
-  s.rest = null;
-  s.activeTimer = null;
+  s.rest = null; s.activeTimer = null;
   if (s.timing) delete s.timing.pauseStartedWallAt;
+  s.completed = workoutFullyPerformed(s);
+  s.completedAt = s.endedAt; s.finished = true;
+  // Unanswered feedback is unknown, never an invented "Just Right" or "No pain".
+  s.feedback = {...s.feedbackDraft};
+  state.history = [s, ...state.history.filter(x=>x.id!==s.id)];
+  state.session = null;
+  if (!persistAll()) {
+    state.history = historyBefore; state.session = before;
+    state.session.notice = 'Workout could not be saved. Your workout is retained; free storage or export a backup, then try again.';
+    render(); return;
+  }
+  state.lastFinishedId = s.id; state.weightDraft = null;
   state.route = 'summary';
-  persistAll();
-  render();
-  window.scrollTo(0, 0);
+  render(); window.scrollTo(0,0);
 }
+
 function skipExercise() {
   if (currentPlayerItem()?.we.replacedBy) return;
   const s = state.session;
@@ -273,7 +290,7 @@ function stats(s) {
   const seq = flatSequence(s),
     logs = seq.flatMap(x => x.we.actualSets);
   return {
-    total: seq.length + (s.replacements || []).filter(e => e.outcome === 'replaced' && e.completedSetsBefore === 0).length,
+    total: seq.filter(x => !x.we.replacedBy).length,
     completed: seq.filter(x => statusOf(x.we) === 'completed').length,
     skipped: seq.filter(x => statusOf(x.we) === 'skipped').length,
     partial: seq.filter(x => statusOf(x.we) === 'partial').length,
@@ -432,7 +449,7 @@ function performReplacement(id) {
   }
   reestimateAfterReplacement(s);
   event.estimatedSecAfter = s.estimatedSec;
-  s.notice = `${item.ex.name} replaced with ${candidate.ex.name}. ${event.completedSetsBefore} original set(s) retained. ${next.targetSets} set(s) planned next.`;
+  s.notice = 'Exercise replaced.';
   state.replacementDialog = null;
   persistAll();
   render();
@@ -660,7 +677,7 @@ function heartbeat() {
       }
       const v = document.querySelector(`[data-timer-value="${n}"]`),
         l = document.querySelector(`[data-timer-label="${n}"]`);
-      if (v) v.textContent = timerDisplay(t);
+      if (v) {if(typeof v.value!=='undefined'){if(document.activeElement!==v)v.value=timerDisplay(t);}else v.textContent=timerDisplay(t);}
       if (l) l.textContent = translateText(timerText(t, item.ex));
       if (t.running && t.stage === 'work') {
         const input = document.getElementById('actual-' + n);
@@ -815,6 +832,17 @@ function setSetTarget(n, seconds, redraw=true) {
     t.targetAdjustedAt=Date.now();updateTimerDraft({timer:t,draft:d});
   }
   persistAll();refreshPrediction(s);if(redraw)render();return true;
+}
+function setTimerValue(n, seconds, redraw=true) {
+  if(!Number.isInteger(seconds)||seconds<0||seconds>3600)return false;
+  const item=currentPlayerItem();if(!item)return false;
+  const timer=rowDraft(item.we,n).timer;
+  if(timer&&['work','ready'].includes(timer.stage)){
+    const priorSides=(timer.sideDurationsMs||[]).reduce((a,b)=>a+b,0);
+    const elapsed=Math.max(0,timerElapsed(timer)-priorSides);
+    return setSetTarget(n,Math.max(5,Math.ceil(elapsed/1000)+seconds),redraw);
+  }
+  return setSetTarget(n,seconds,redraw);
 }
 function adjustSetTarget(n, delta) {
   const we=currentPlayerItem()?.we;if(!we)return;
@@ -1188,6 +1216,7 @@ function logSet(n) {
     const log = {
       sidesCompleted: ex.perSide && isTimed ? d.actualTimeEdited ? 2 : d.sidesCompleted || (d.timer?.continuous ? d.timer.side + 1 : undefined) : undefined,
       setNumber: n,
+      ...(we.doseMode?{doseMode:we.doseMode}:{}),
       completed: true,
       timestamp: Date.now(),
       ...(isTimed ? {
@@ -1343,7 +1372,7 @@ function addContext() {
   };
 }
 function manualOptions() {
-  return libraryCandidates('add').filter(x => !state.addDialog.search || (x.ex.name + ' ' + x.ex.id).toLowerCase().includes(state.addDialog.search.toLowerCase()));
+  return libraryCandidates('add');
 }
 function closeAddExercise() {
   state.addDialog = null;
@@ -1437,6 +1466,11 @@ function restAction(action) {
           r.remainingMs = remaining(r);
           r.running = false;
         } else {
+          const session=state.session;
+          if(session.clock.runningSince==null){
+            if(session.timing?.pauseStartedWallAt!=null){session.timing.pausedWallMs+=Math.max(0,Date.now()-session.timing.pauseStartedWallAt);delete session.timing.pauseStartedWallAt;}
+            resumeClock();
+          }
           r.running = true;
           r.deadline = Date.now() + r.remainingMs;
         }
@@ -1567,7 +1601,7 @@ function replacementPlan(ex, original, reason, g, c, learning) {
     w.targetDurationSec = ropeDose(state.session).seconds;
     w.restBetweenSetsSec = w.baseRestBetweenSetsSec = 45;
   }
-  return w;
+  return exerciseRestPolicy(w,ex,c,state.session.profileSnapshot);
 }
 function locateInstance(s, id) {
   for (const [block, rows] of Object.entries(s.blocks)) {
@@ -1824,7 +1858,7 @@ function libraryCandidates(mode) {
     const problems = replacementProblems(ex, g, c, d.reason || 'preference', s),
       similarity = source ? movementSimilarity(source.ex, ex) : null,
       manualHard = problems.hard.filter(reason=>!/^Equipment not enabled here:/.test(reason)&&!/^No known dumbbell weights/.test(reason)&&!/^Empty-bar weight unverified/.test(reason));
-    let score = (similarity?.points || 0) * 10 - manualHard.length * 90 - problems.missingEquipment.length*12 - localFatigue(ex, assessment) * 3 - environmentPenalty(ex, c) * 5;
+    let score = (similarity?.points || 0) * 10 - manualHard.length * 90 - problems.missingEquipment.length*12 - localFatigue(ex, assessment) * 3 - environmentPenalty(ex, c) * 5 - (problems.headroomCaution?160:0);
     if(s.profileSnapshot.goal==='strength'&&['main','core'].includes(ex.category))score+=20;
     if(s.profileSnapshot.goal==='weight_loss'&&['cardio','step','knee_dominant','horizontal_push'].includes(replacementMeta(ex).pattern))score+=20;
     if (!source) {
@@ -1837,7 +1871,7 @@ function libraryCandidates(mode) {
       hard: manualHard,
       missing: [],
       missingEquipment: problems.missingEquipment,
-      cautions: [...manualHard, ...(problems.missingEquipment.length ? ['Equipment is not in the saved inventory: '+problems.missingEquipment.map(equipmentName).join(', ')] : [])],
+      cautions: [...(problems.headroomCaution?[problems.headroomCaution]:[]),...manualHard, ...(problems.missingEquipment.length ? ['Equipment is not in the saved inventory: '+problems.missingEquipment.map(equipmentName).join(', ')] : [])],
       score,
       similarity
     };
@@ -1856,12 +1890,13 @@ function libraryVisible(mode) {
   }
   if (!query && d.libraryTab === 'muscles' && d.libraryFilter) rows = rows.filter(x => x.ex.muscleGroup === d.libraryFilter);
   if (!query && d.libraryTab === 'equipment' && d.libraryFilter) rows = rows.filter(x => x.ex.equipmentRequired.includes(d.libraryFilter));
-  return rows;
+  const seen=new Set();
+  return rows.filter(x=>{const key=x.ex.name.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
 }
 function librarySearchMatches(ex, query) {
-  const words = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  const words = text => text.toLowerCase().replace(/[^a-zа-яё0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
   const aliases = ex.id === 'deck_core' ? 'standing knee to elbow standing elbow to knee cross body knee raise crunch' : '';
-  const haystack = words(ex.name + ' ' + ex.id + ' ' + aliases);
+  const haystack = words(ex.name + ' ' + ex.id + ' ' + aliases+' '+(ex.searchAliases||''));
   return words(query).every(word => haystack.some(token => token.includes(word)));
 }
 function libraryMuscleContext(mode) {
@@ -2153,4 +2188,4 @@ function editWorkoutPlan(id, action, destination = null) {
   render();
 }
 
-export { exerciseForPlan, setSetTarget, flatSequence, currentPlayerItem, statusOf, currentSet, sessionSeconds, pauseClock, resumeClock, audioCtx, _initializeSessions41, soundEnabled, _initializeSessions42, lastRestBeat, _initializeSessions43, lastPrepareBeat, _initializeSessions44, soundToggle, countdownBeep, unlockAudio, signal, activeTimerInfo, remaining, updateTimerDraft, startRest, pauseSession, moveTo, finishSession, skipExercise, startWorkout, stats, ensureWorkoutIds, REPLACEMENT_REASONS, _initializeSessions48, REPLACEMENT_SETUP, _initializeSessions49, REPLACEMENT_GROUPS, _initializeSessions50, REPLACEMENT_MUSCLES, _initializeSessions53, replacementGym, replacementConstraints, closeReplacement, commitReplacementConstraints, reestimateAfterReplacement, performReplacement, replacementFallback, workoutFullyPerformed, replacementPositionNote, replacementKeydown, TIMING_KINDS, _initializeSessions55, plausibleMeasuredWork, stableTimingConditions, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, heartbeat, recordTime, sessionLifecycle, timerElapsed, pauseWork, timerAction, adjustSetTarget, nextTimerSide, markTimerInterruption, parseActualTime, actualTimeInput, validActualLog, lastActualResult, rowDraft, carryForward, addCoreOption, replacementEligibility, applyReplacement, confirmReplacementSetup, replacementEquipmentEditor, saveReplacementEquipment, _initializeSessions71, _initializeSessions72, _initializeSessions73, _initializeSessions74, _initializeSessions75, propagateWeight, saveEditedSet, changeSets, logSet, partialActivity, replacementEvent, extraReplacementSets, replacementPlayerNotice, replacementDiagnostics, manualEditable, addContext, manualOptions, closeAddExercise, needsWork, nextUnfinishedIndex, showPlanCompleted, advanceAfterExercise, appropriatePosition, resumeSession, restAction, settleTimers, replacementPlan, locateInstance, insertAtContext, openAddExercise, appendManual, reorderCurrent, manualControls, timerDisplay, timerText, upgradeActiveTimers, hydrateLoggedDraft, resolvedSetup, replacementContext, libraryState, libraryMode, libraryContext, libraryCandidates, librarySearchMatches, libraryMuscleContext, libraryVisible, openReplacement, candidatePlan, selectLibraryExercise, recordEffectiveSetup, getReplacementCandidates, useLibrarySelection, normalizeSession, editWorkoutPlan };
+export { exerciseForPlan, setTimerValue, setSetTarget, flatSequence, currentPlayerItem, statusOf, currentSet, sessionSeconds, pauseClock, resumeClock, audioCtx, _initializeSessions41, soundEnabled, _initializeSessions42, lastRestBeat, _initializeSessions43, lastPrepareBeat, _initializeSessions44, soundToggle, countdownBeep, unlockAudio, signal, activeTimerInfo, remaining, updateTimerDraft, startRest, pauseSession, moveTo, finishSession, skipExercise, startWorkout, stats, ensureWorkoutIds, REPLACEMENT_REASONS, _initializeSessions48, REPLACEMENT_SETUP, _initializeSessions49, REPLACEMENT_GROUPS, _initializeSessions50, REPLACEMENT_MUSCLES, _initializeSessions53, replacementGym, replacementConstraints, closeReplacement, commitReplacementConstraints, reestimateAfterReplacement, performReplacement, replacementFallback, workoutFullyPerformed, replacementPositionNote, replacementKeydown, TIMING_KINDS, _initializeSessions55, plausibleMeasuredWork, stableTimingConditions, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, heartbeat, recordTime, sessionLifecycle, timerElapsed, pauseWork, timerAction, adjustSetTarget, nextTimerSide, markTimerInterruption, parseActualTime, actualTimeInput, validActualLog, lastActualResult, rowDraft, carryForward, addCoreOption, replacementEligibility, applyReplacement, confirmReplacementSetup, replacementEquipmentEditor, saveReplacementEquipment, _initializeSessions71, _initializeSessions72, _initializeSessions73, _initializeSessions74, _initializeSessions75, propagateWeight, saveEditedSet, changeSets, logSet, partialActivity, replacementEvent, extraReplacementSets, replacementPlayerNotice, replacementDiagnostics, manualEditable, addContext, manualOptions, closeAddExercise, needsWork, nextUnfinishedIndex, showPlanCompleted, advanceAfterExercise, appropriatePosition, resumeSession, restAction, settleTimers, replacementPlan, locateInstance, insertAtContext, openAddExercise, appendManual, reorderCurrent, manualControls, timerDisplay, timerText, upgradeActiveTimers, hydrateLoggedDraft, resolvedSetup, replacementContext, libraryState, libraryMode, libraryContext, libraryCandidates, librarySearchMatches, libraryMuscleContext, libraryVisible, openReplacement, candidatePlan, selectLibraryExercise, recordEffectiveSetup, getReplacementCandidates, useLibrarySelection, normalizeSession, editWorkoutPlan };

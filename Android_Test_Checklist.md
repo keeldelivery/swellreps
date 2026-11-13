@@ -1,16 +1,19 @@
-# Physical Android checklist — 0.0.15
+# 0.0.16 — physical Android acceptance (NOT RUN)
 
-Not executed by Codex. Record Android/Vivaldi versions and results.
+Use a backup before installing. Keep the same Netlify site address. Record device, Android/Vivaldi versions, viewport, energy-saving settings and installed-PWA/browser mode.
 
-1. Export JSON on the current site before updating; use the same site address. Verify all six historical records and equipment remain. A waiting PWA update must not interrupt an active/unsaved workout.
-2. Generate Cabin workout. Replace from plan/player/rest; search, choose, cancel/back, reopen, apply. Other controls and save-and-leave must work. Earlier logged work must remain.
-3. Enter8:00. Start, wait until6:xx, press+5: remaining increases only5s. Press-5: decreases5s. Test pause, resume, reset, target typing and zero-stop. No scroll jump or keyboard focus loss.
-4. Bent-knee Side Plank: type0:30 per side, complete first, Next side, complete second. One full set should record1:00 total. Change next target0:40 and verify both sides each use40s. Partial one-side work must remain partial.
-5. Log timed work after Reset/manual entry. Rest must appear between sets. Repeated±10s must not freeze digits; ring, digits and sound agree. Confirm pause is bigger than± controls and all three stay in one line.
-6. Lock display BEFORE the expected end, listen without unlocking, then unlock later. Record whether sound occurred on time or only on unlock. Mobile OS can suspend browser audio; deadline recalculation is separate from background sound. No guaranteed background alarm is claimed.
-7. After Log the next set opens; previous sets collapse. Open a previous timed set and correct its time; reload, export/import and verify correction. Check narrow widths320–390 and landscape for overlap, scrolling and keyboard access.
-8. Switch English/Русский in Profile; reload. UI choice persists; exercise instructions remain English. Test Add/Replace search by English name or ID.
-9. Next local day: soreness none, energy normal, preferred duration restored; equipment/profile/history and resumed active workout are unchanged. Same-day selections must not disappear on every click.
-10. After a normal full12+12 push-up workout, inspect the next matching exercise prescription (expected13 absent relevant fatigue/pain). Confirm low-energy sessions do not erase baseline.
-11. Check new unilateral reps are per side and old historical totals are still labelled total. Check drag reorder, insert, skip, replace and resume do not replay logged sets.
-12. Load once online, relaunch offline, generate/log/save and export JSON. Verify no runtime CDN or translation service is required.
+- [ ] Import the existing schemaVersion 4 backup; check History, current session, drafts, equipment and known weights. Export and re-import without losing any records.
+- [ ] Update from 0.0.15.1 with a current workout: update waits; Save & Leave remains resumable. After Finish the update may install.
+- [ ] Generate enters Player immediately; only 20/45/60 are offered. Readiness opens without collapsing when a chip changes; a new local day resets temporary readiness.
+- [ ] Work through Add, Replace, Back, Search, drag order, per-side exercise and interrupted replacement. Logged work is retained and buttons stay responsive.
+- [ ] ±5 seconds before/during/after countdown and manual MM:SS edit affect remaining time without resetting elapsed work. Controls remain finger-sized without excessive height.
+- [ ] For a timed side, primary Next side appears at the first zero; second side uses the chosen duration. Log retains both sides; edit recorded actual time without replay.
+- [ ] Timer stops at zero; delayed Log does not add idle time. Reset and Log still lead to the correct set/exercise rest.
+- [ ] Use independent clock/audio recording with display OFF: preparation cues, last-three-second cues, final cue and rest final signal separately. Test battery-saving enabled/disabled. Browser simulation is insufficient.
+- [ ] Finish once immediately saves History; reload and check one entry. A partially performed workout stays partial; unfinished timer work is not silently logged. Optional feedback is not preselected.
+- [ ] Glute Bridge: 0 kg additional load, positive TOTAL kg, dynamic timed mode, previous reps/timed logs and mode locking after logging.
+- [ ] Optional height/weight: record/backdate/edit/delete measurements, graph, BMI, weekly reminder Later/off; backup roundtrip.
+- [ ] EN/RU on 320–390 px: no horizontal overflow, bottom-nav overlap, clipped modal controls, keyboard obstruction or missing focus indicators. Exercise instructions remain English.
+- [ ] Airplane mode: relaunch installed app, resume, log, finish, read History and export JSON. No cloud account or network asset is required.
+
+Results must name actual device tests separately from Node/DOM simulations and desktop browser viewport checks.

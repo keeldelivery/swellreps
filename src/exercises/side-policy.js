@@ -6,6 +6,7 @@ function applySidePolicy(exercises) {
   if(PER_SIDE_IDS.has(ex.id)){
    ex.perSide=true;
    if(!ex.legacyPerSide&&ex.defaultReps)ex.defaultReps=Math.max(1,Math.ceil(ex.defaultReps/2));
+   if(!ex.legacyPerSide&&ex.defaultDurationSec)ex.defaultDurationSec=Math.max(5,Math.floor(ex.defaultDurationSec/2));
   }
  }
 }

@@ -1,10 +1,11 @@
-# Shared development — v0.0.15
+# Shared development — 0.0.16
 
-- Current release0.0.15, build40c9a24f84aad100, schema4. Owner instructions for0.0.14/0.0.15 supersede the old CSS-only deferral. Continue existing modules.
-- Work sequentially. Read current head and pin audit SHA. Use a separate review branch; no force-push or overwriting another contributor.
-- Next Perplexity task: audit only, no automatic rewrite/fixes/deployment. Save findings as Markdown with exact lines/reproduction and tested/not-tested labels.
-- Preserve IDs, schema4 history, old scopes, completed work, atomic import/recovery and offline/active-workout update protection.
-- No cloud/CDN/telemetry/translation service. Node22/Python3/lxml are needed by existing tests; no npm package installation required.
-- Do not commit new personal exports/browser storage/secrets. The v15 fixture is explicitly anonymized; older specifically authorized data/workouts remains.
-- Node simulation, real desktop browser and physical Android are separate evidence. Never claim locked-screen audio guarantees from simulation.
-- Codex owns architecture/integration/packaging. Findings are proposals until reviewed with the owner. An audit implies no deploy or permission change.
+- Current audit candidate0.0.16, build5a0d5748a349fe38, schema4. Continue existing modules; this release is not a rewrite or the old UI-only scope.
+- Work sequentially. Read/pin the published commit SHA and use a separate audit branch. No force-push or overwriting another contributor.
+- Perplexity: independent audit/analytics only. Do not automatically fix, rewrite, deploy or change access. Report exact reproductions and what was actually read/run; use NOT RUN when necessary. Use bounded line ranges for large files.
+- Preserve all IDs, schema4 history, old scope semantics, completed work, atomic import/recovery and active-workout update protection. New unanswered feedback is null, not an invented positive response.
+- Do not use chat clarifications as hidden training data. No external-activity diary, cloud backend, CDN, telemetry or remote translation service.
+- Node22/Python3/lxml are used by the existing suite; no npm dependency/browser download is required. `npm run build` then `npm test`. Current evidence:178/178 groups,10 read-only backup imports and90 simulated plans.
+- New personal exports/browser storage/secrets must not be committed. Preserve previously specifically authorized assets and anonymized fixtures.
+- Node simulation, real desktop browser and physical Android are distinct. No screen-off audio guarantees from simulated tests. Read QA_Report.md for remaining cosmetic findings and on-device limits.
+- Codex owns architecture/integration/packaging. Audit findings are proposals until reviewed with the owner.

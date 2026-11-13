@@ -1,3 +1,4 @@
+import { validateBodyMetrics } from '../core/body-metrics.js';
 /* SeaGym v0.0.11 — storage; native ES module. */
 import { DEFAULT_PROFILE, LABELS, STANDARD_SHIP_GYM, ZONES, migrateMetricDrafts, normalizeGym, state, uid } from '../core/index.js';
 import { REPLACEMENT_REASONS, REPLACEMENT_SETUP, TIMING_KINDS, exerciseForPlan, activeTimerInfo, elapsedMsAt, ensureWorkoutIds, flatSequence, initTiming, normalizeSession, pauseClock, pauseWork, recordTime, remaining, sessionLifecycle, settleTimers, updateTimerDraft, upgradeActiveTimers } from '../sessions/index.js';
@@ -55,7 +56,7 @@ function snapshot() {
     updatedAt: dataUpdatedAt,
     writerId: TAB_ID,
     app: 'SeaGym',
-    appVersion: '0.0.15', buildId: '__BUILD_ID__',
+    appVersion: '0.0.16', buildId: '__BUILD_ID__',
     exportedAt: new Date().toISOString(),
     data: {
       ...retainedData,
@@ -87,7 +88,7 @@ function exportJSON() {
     url = URL.createObjectURL(blob),
     a = document.createElement('a');
   a.href = url;
-  a.download = 'SeaGym_0.0.15_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'SeaGym_0.0.16_backup_' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.append(a);
   a.click();
   a.remove();
@@ -158,7 +159,7 @@ function validateBaselineImport(raw) {
     };
   }
   function feedback(f) {
-    if (!obj(f) || !enums(f.difficulty, ['too_easy', 'good', 'too_hard']) || !enums(f.seaChange, ['same', 'improved', 'worse']) || !enums(f.pain, ['yes', 'no']) || !str(f.notes, 10000)) fail('Invalid workout feedback.');
+    if (!obj(f) || !enums(f.difficulty, [null, 'too_easy', 'good', 'too_hard']) || !enums(f.seaChange, ['same', 'improved', 'worse']) || !enums(f.pain, [null, 'yes', 'no']) || !str(f.notes, 10000)) fail('Invalid workout feedback.');
     return {
       difficulty: f.difficulty,
       seaChange: f.seaChange,
@@ -748,6 +749,7 @@ function validateV5Data(raw, data) {
         throw Error('Invalid v0.0.11 extension data.');
       };
     function gym(g) {
+      if(g.zoneCeilingHeightM!=null&&(!obj(g.zoneCeilingHeightM)||Object.entries(g.zoneCeilingHeightM).some(([zone,height])=>!Object.hasOwn(ZONES,zone)||!validNumber(height,10)||height<1.5)))fail();
       if (g.ezBarWeightsKg != null && (!Array.isArray(g.ezBarWeightsKg) || g.ezBarWeightsKg.length > 40 || g.ezBarWeightsKg.some(x => !validNumber(x, 500) || x === 0))) fail();
       if (g.ezPlates != null && (!Array.isArray(g.ezPlates) || g.ezPlates.length > 30 || g.ezPlates.some(p => !obj(p) || !validNumber(p.kg, 100) || p.kg === 0 || !Number.isInteger(p.count) || p.count < 1 || p.count > 100))) fail();
     }
@@ -774,7 +776,7 @@ function validateV5Data(raw, data) {
       for (const {
         we
       } of flatSequence(s)) {
-        if (we.origin != null && !['manual_addition', 'duration_balance'].includes(we.origin)) fail();
+        if (we.origin != null && !['manual_addition', 'duration_balance', 'conditioning'].includes(we.origin)) fail();
         if (we.addedAt != null && !validNumber(we.addedAt)) fail();
         if (we.setChanges != null && (!Array.isArray(we.setChanges) || we.setChanges.length > 1000 || we.setChanges.some(x => !obj(x) || x.action !== 'manual_add_set' || !Number.isInteger(x.setNumber) || x.setNumber < 1 || x.setNumber > 20 || !validNumber(x.timestamp)))) fail();
         for (const l of we.actualSets) if (l.editedAt != null && !validNumber(l.editedAt)) fail();
@@ -792,6 +794,7 @@ function validateV5Data(raw, data) {
   return data;
 }
 function validateImport(raw) {
+  validateBodyMetrics(raw?.data?.profile?.bodyMetrics);
   const data = function (raw) {
     const copy = migrateBackup(raw),
       base = validateBaselineImport({

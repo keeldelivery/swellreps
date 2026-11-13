@@ -1,5 +1,6 @@
+import { adaptivePatterns, adaptiveRole, coreSuitability, orderMainMovements } from './adaptive.js';
 import { applyProgression, durationTrend } from './progression.js';
-/* SeaGym v0.0.15 — engine; native ES module. */
+/* SeaGym v0.0.16 — engine; native ES module. */
 import { ZONES, bounded, state, uid, zoneEquipment } from '../core/index.js';
 import { flatSequence, initTiming, lastActualResult, partialActivity, plausibleMeasuredWork, replacementGym, stableTimingConditions, statusOf, workoutFullyPerformed } from '../sessions/index.js';
 import { equipmentName, formatTime } from '../ui/index.js';
@@ -304,6 +305,9 @@ function muscleWeights(ex) {
       back: .6,
       glutes: .3
     },
+    anti_extension: {core:1,shoulders:.3,arms:.2},
+    lateral_stability: {core:1,shoulders:.3},
+    anti_rotation: {core:1},
     mobility: {},
     breathing: {},
     cardio: {
@@ -366,6 +370,7 @@ function recentLoad(c) {
 function recoveryAssessment(c) {
   const load = recentLoad(c),
     sore = {
+      full_body: [...new Set(EXERCISES.flatMap(ex=>Object.keys(muscleWeights(ex))))],
       upper_body: ['chest', 'back', 'arms', 'shoulders'],
       lower_body: ['legs', 'glutes', 'calves'],
       back: ['back'],
@@ -470,7 +475,7 @@ function coreFamily(ex) {
 }
 function ensureInitialCore(s, pool) {
   if (flatSequence(s).some(x => isAbdominal(x.ex))) return;
-  const ex = pool.filter(isAbdominal).sort((a, b) => replacementMeta(a).difficulty - replacementMeta(b).difficulty)[0];
+  const ex = pool.filter(isAbdominal).sort((a, b) => coreSuitability(a,s.profileSnapshot,recoveryAssessment(s.dailyCheckIn)) - coreSuitability(b,s.profileSnapshot,recoveryAssessment(s.dailyCheckIn)))[0];
   if (ex) s.blocks.core.push(makeExtraPlan(ex, s, 1));else s.coreException = 'No eligible abdominal exercise for the current pain, sea state or equipment.';
 }
 function coreCovered(s) {
@@ -562,6 +567,11 @@ function effectiveSetup(g,c){
  }
  return setup;
 }
+function lowStandingHeadroom(ex,g,c){
+ const standing=ex.position==='standing'&&!/seated|kneel|lying/i.test(ex.name)&&(replacementMeta(ex).pattern==='vertical_push'||/overhead/i.test(ex.name));
+ const height=g.zoneCeilingHeightM?.[c.zone]??(c.zone==='gym'?2.1:['cabin','bridge'].includes(c.zone)?2.5:null);
+ return standing&&height!=null&&height<2.6;
+}
 function assessExercise(ex,g,c,reason='preference',s=state.session){
  const setup=effectiveSetup(g,c), unavailable=c.unavailableEquipment||[], equipment=zoneEquipment(g,c.zone).filter(q=>!unavailable.includes(q)), missingEquipment=ex.equipmentRequired.filter(q=>!equipment.includes(q));
  const hard=[];
@@ -572,13 +582,15 @@ function assessExercise(ex,g,c,reason='preference',s=state.session){
  if(!movementAllowed(ex,gym,context,true))hard.push('Movement is not suitable for the current sea state or location');
  if(ex.equipmentRequired.includes('fixed_dumbbells')&&!g.dumbbellWeightsKg.length)hard.push('No known dumbbell weights');
  if(ex.equipmentRequired.includes('barbell')&&!barLoad(g,20))hard.push('Empty-bar weight unverified');
+ if(ex.equipmentRequired.includes('ez_curl_bar')&&!(g.ezBarWeightsKg||[]).length)hard.push('Empty-bar weight unverified');
  // Space and ship-operation checks are communicated as concise guidance; they
  // are never an acknowledgement gate or persisted “verified” state.
  const missing=[];
- return {hard:[...new Set(hard)],missing,missingEquipment,setup};
+ return {hard:[...new Set(hard)],missing,missingEquipment,setup,headroomCaution:lowStandingHeadroom(ex,g,c)?'Standing overhead lift needs more clearance than the saved room height. Prefer a seated or kneeling variant.':null};
 }
 function replacementProblems(ex,g,c,reason,s=state.session){return assessExercise(ex,g,c,reason,s)}
 function usesWeightedEquipment(e) {
+  if(e.optionalExternalLoad)return true;
   return function (e) {
     return e.equipmentRequired.some(x => ['fixed_dumbbells', 'barbell', 'weight_plates', 'multigym', 'cable_machine', 'smith_machine', 'machine_shoulder_press', 'chest_supported_row_machine', 'leg_press_machine', 'seated_leg_curl_machine'].includes(x));
   }(e) || e.equipmentRequired.includes('ez_curl_bar') || !!e.catalog?.loadKind;
@@ -598,6 +610,7 @@ function requiredSetup(ex, c) {
   }(ex, c), ...(c.zone === 'deck' && ex.position === 'floor' ? ['deckSurface'] : []), ...(c.zone === 'bridge' ? ['operationalClear'] : []), ...(c.zone==='deck'?['operationalClear']:[]), ...(c.zone==='deck'&&['moderate','rough'].includes(c.seaState)?['motionControlled']:[]), ...(ex.id === 'SG-0247' ? ['jumpClearance',...(c.zone==='deck'?['deckSurface','motionStable']:[])] : []), ...(c.zone==='deck'&&ex.environment?.impact==='high'?['deckSurface','motionStable','jumpClearance']:[]), ...(c.zone==='deck'&&ex.environment?.locomotion==='route'?['deckSurface','motionStable']:[])])];
 }
 function movementAllowed(ex, g, c, forReplacement = false) {
+  if(!forReplacement&&lowStandingHeadroom(ex,g,c))return false;
   if(!forReplacement&&ex.catalog){if(!ex.catalog.setting.toLowerCase().includes(c.zone==='bridge'?'cabin':c.zone))return false;if(['cabin','bridge'].includes(c.zone)&&ex.catalog.impact>0)return false;}
 
   const setup = {
@@ -609,7 +622,7 @@ function movementAllowed(ex, g, c, forReplacement = false) {
   if (!forReplacement && c.zone === 'deck' && (ex.position === 'floor' || /plank/i.test(ex.name))) return false;
   if (!forReplacement && c.zone !== 'deck' && ex.id.startsWith('deck_')) return false;
   if (ex.id === 'SG-0247' && (!['gym', 'deck'].includes(c.zone) || c.seaState !== 'calm')) return false;
-  if (ex.equipmentRequired.includes('ez_curl_bar') && !(g.ezBarWeightsKg || []).length) return false;
+  if (!forReplacement && ex.equipmentRequired.includes('ez_curl_bar') && !(g.ezBarWeightsKg || []).length) return false;
   return function (e, g, c, forReplacement = false) {
     if (e.id === 'ex_treadmill_walk' && c.seaState !== 'calm') return false;
     if (c.painToday && !['ex_breathing', 'ex_catcow', 'ex_dead_bug', 'r_catcow', 'r_deadbug'].includes(e.id)) return false;
@@ -619,7 +632,7 @@ function movementAllowed(ex, g, c, forReplacement = false) {
     if (e.id.startsWith('r_') && !(e.replacementInQuieterSeas&&(forReplacement||c.zone==='deck'&&e.position==='supported'))) return false;
     if (!e.seaStateAllowed.includes(c.seaState) && !(c.seaState === 'slight' && e.seaStateAllowed.includes('calm'))) return false;
     if (c.seaState === 'moderate' && (e.position === 'standing' || e.position === 'hanging')) return false;
-    if (e.equipmentRequired.includes('barbell') && !g.barbellWeightsKg.length) return false;
+    if (!forReplacement && e.equipmentRequired.includes('barbell') && !g.barbellWeightsKg.length) return false;
     if (c.painToday && !['ex_breathing', 'ex_catcow', 'ex_dead_bug', 'r_catcow', 'r_deadbug'].includes(e.id)) return false;
     return true;
   }(ex, g, c, forReplacement);
@@ -630,6 +643,7 @@ function exerciseAllowed(ex,g,c,forReplacement=false){
  return !result.hard.length&&!result.missing.length&&(forReplacement||movementAllowed(ex,g,{...c,setup:result.setup},false));
 }
 function suggestedLoad(ex, p, g) {
+  if(ex.optionalExternalLoad){const kg=lastLoggedWeightKg(ex.id)||0;return {kg,text:kg+' kg additional TOTAL · bodyweight if 0'};}
   if (ex.equipmentRequired.includes('ez_curl_bar')) {
     const last = state.session ? lastActualResult(ex, g, state.session.dailyCheckIn) : null,
       plan = barLoad({
@@ -825,7 +839,7 @@ function fitDuration(s) {
       }
       if (grew) continue;
       if (s.blocks.main.length + s.blocks.core.length >= (s.durationTargetMin >= 45 ? 14 : 10)) break;
-      const ex = pool.filter(e => !seen.has(replacementMeta(e).variant) && flatSequence(s).filter(x => replacementMeta(x.ex).pattern === replacementMeta(e).pattern).length < 2 && !(lowerBodyOverloaded() && region(e)==='lower')).sort((a,b)=>regionLoad(region(a))-regionLoad(region(b)) || localFatigue(a,assessment)-localFatigue(b,assessment) || EXERCISES.indexOf(a)-EXERCISES.indexOf(b))[0];
+      const ex = pool.filter(e => !(isAbdominal(e)&&flatSequence(s).filter(x=>isAbdominal(x.ex)).length>=2) && !(coreFamily(e)==='plank'&&flatSequence(s).some(x=>coreFamily(x.ex)==='plank')) && !seen.has(replacementMeta(e).variant) && flatSequence(s).filter(x => replacementMeta(x.ex).pattern === replacementMeta(e).pattern).length < 2 && !(lowerBodyOverloaded() && region(e)==='lower')).sort((a,b)=>regionLoad(region(a))-regionLoad(region(b)) || localFatigue(a,assessment)-localFatigue(b,assessment) || EXERCISES.indexOf(a)-EXERCISES.indexOf(b))[0];
       if (!ex) break;
       seen.add(replacementMeta(ex).variant);
       const w = goalDose(makeExtraPlan(ex, s, 1),ex,s.profileSnapshot,c,assessment.level);
@@ -871,7 +885,7 @@ function goalDose(plan,ex,p,c,recoveryLevel){
  if(c.workoutMode==='cabin_core'||recoveryLevel!=='standard'||c.energy==='low'||!['main','core'].includes(ex.category))return plan;
  const pattern=replacementMeta(ex).pattern, strength=['horizontal_push','vertical_push','horizontal_pull','vertical_pull','knee_dominant','hip_hinge','hip_extension','step','elbow_flexion'].includes(pattern);
  if(p.goal==='strength'&&strength){
-  if(!plan.progression?.workingTarget&&plan.targetReps)plan.targetReps=Math.max(5,Math.min(plan.targetReps,8));
+  if(!plan.progression?.workingTarget&&!plan.startingEvidence&&plan.targetReps)plan.targetReps=Math.max(5,Math.min(plan.targetReps,8));
   plan.targetSets=Math.min(Math.max(p.fitnessLevel==='beginner'?3:4,plan.progression?.workingSets||0),Math.max(2,plan.targetSets));
   plan.restBetweenSetsSec=Math.max(plan.restBetweenSetsSec,75);
   plan.restBetweenExercisesSec=Math.max(plan.restBetweenExercisesSec,60);
@@ -934,18 +948,21 @@ function generateWorkout(p, g, c, duration) {
         'anti-extension': ['anti_extension']
       };
       const represented = new Set(pool.filter(e => used.has(replacementMeta(e).variant)).map(e => replacementMeta(e).pattern));
-      const score = e => rank(e) + (!pattern && represented.has(replacementMeta(e).pattern) ? 100 : 0);
-      const choices = pool.filter(e => !used.has(replacementMeta(e).variant) && (!pattern || (matches[pattern] || [pattern]).includes(replacementMeta(e).pattern)));
+      const score = e => rank(e) + (pattern==='core'?coreSuitability(e,p,recovery)*3:0) + (!pattern && represented.has(replacementMeta(e).pattern) ? 100 : 0);
+      const choices = pool.filter(e => !(pattern==='core'&&p.fitnessLevel!=='beginner'&&recovery.level==='standard'&&/knee.*plank|plank.*knee/i.test(e.name)) && !used.has(replacementMeta(e).variant) && (!pattern || (matches[pattern] || [pattern]).includes(replacementMeta(e).pattern)));
       choices.sort((a, b) => score(a) - score(b) + tie(a)-tie(b) || EXERCISES.indexOf(a) - EXERCISES.indexOf(b));
       const e = choices[0];
       if (e) used.add(replacementMeta(e).variant);
       return e;
     }
     const count = recovery.level === 'high' ? 3 : p.goal==='strength' ? (duration<=20?3:duration<=30?4:5) : duration <= 20 ? 4 : duration <= 30 ? 5 : 7;
-    const cardio = pool.filter(e => e.category === 'warmup_cardio' && e.defaultDurationSec && !used.has(replacementMeta(e).variant)).sort((a, b) => environmentPenalty(a, c) - environmentPenalty(b, c) || (a.id === 'SG-0237' ? -1 : 0) - (b.id === 'SG-0237' ? -1 : 0) || replacementMeta(a).difficulty - replacementMeta(b).difficulty)[0];
-    const warmup = [cardio || pick('mobility') || pool.find(e => e.id === 'ex_bw_squat' && !used.has(replacementMeta(e).variant))].filter(Boolean);
-    if (warmup[0]) used.add(replacementMeta(warmup[0]).variant);
-    const main = (recovery.level === 'high' ? ['mobility', 'core', 'hinge'] : c.zone === 'deck' ? (p.goal==='weight_loss'?['cardio','step','push','standing_core','knee_dominant','pull','hip_hinge']:p.goal==='strength'?['push','pull','step','hip_hinge','standing_core','cardio','knee_dominant']:['push','step','cardio','standing_core','pull','hip_hinge','knee_dominant']) : c.zone === 'gym' ? (p.goal==='weight_loss'?['cardio','pull','push','squat','hinge','core','push']:['pull','push','squat','hinge','core','arms','push']) : (p.goal==='weight_loss'?['cardio','push','squat','hinge','core','pull','mobility']:p.goal==='strength'?['push','pull','squat','hinge','core','push','mobility']:['push','squat','pull','hinge','core','mobility','push'])).slice(0, count).map(pat => pick(pat)).filter(Boolean);
+    const cardio = pool.filter(e => (e.category === 'warmup_cardio'||e.sessionRoles?.includes('warmup')) && (e.defaultDurationSec||e.warmupTimed) && !used.has(replacementMeta(e).variant)).sort((a,b)=> (environmentPenalty(a,c)+(recent.get(replacementMeta(a).variant)||0)*12+localFatigue(a,recovery)*4+(a.position==='floor'?15:0)+tie(a))-(environmentPenalty(b,c)+(recent.get(replacementMeta(b).variant)||0)*12+localFatigue(b,recovery)*4+(b.position==='floor'?15:0)+tie(b)))[0];
+    const warmup = [cardio || pick('mobility')].filter(Boolean);
+    if(warmup[0])used.add(replacementMeta(warmup[0]).variant);
+    const roles=recovery.level==='high'?['mobility','core','hinge']:adaptivePatterns(pool,c,recovery,p.goal,selectionSeed);
+    const main=roles.slice(0,count).map(pat=>pick(pat)).filter(Boolean);
+    // Fill unavailable patterns with distinct available roles, not a repeated fixed template.
+    for(const pat of roles.slice(count)){if(main.length>=count)break;const ex=pick(pat);if(ex)main.push(ex);}
     const cooldown = [];
     function make(e) {
       const load = suggestedLoad(e, p, g),
@@ -974,12 +991,13 @@ function generateWorkout(p, g, c, duration) {
       if (gentle || recovery.level === 'moderate') reducedLoad(e, we, g);
       const plan=timingForPlan(useHistoryTarget(we,e,g,c),e,c,learning);
       if(plan.progression?.workingSets)plan.targetSets=Math.min(4,gentle?Math.min(2,plan.progression.workingSets):c.energy==='low'?Math.max(1,plan.progression.workingSets-1):plan.progression.workingSets);
+      if(e.supportsTimedMovement&&p.goal==='weight_loss'&&!plan.progression?.samples){plan.doseMode='dynamic_timed';plan.targetReps=null;plan.targetDurationSec=30;}
       return exerciseRestPolicy(goalDose(plan,e,p,c,recovery.level),e,c,p);
     }
     const s = {
       buildId: '__BUILD_ID__',
       id: uid(),
-      version: '0.0.15',
+      version: '0.0.16',
       selectionSeed,
       title: `${duration}-Minute ${ZONES[c.zone]} Workout`,
       date: new Date().toISOString(),
@@ -1011,9 +1029,9 @@ function generateWorkout(p, g, c, duration) {
       rest: null,
       activeTimer: null,
       feedbackDraft: {
-        difficulty: 'good',
+        difficulty: null,
         seaChange: 'same',
-        pain: 'no',
+        pain: null,
         notes: ''
       },
       completed: false,
@@ -1025,19 +1043,28 @@ function generateWorkout(p, g, c, duration) {
       replacements: [],
       replacementConstraints: {}
     };
-    if(p.goal==='weight_loss'&&c.workoutMode!=='cabin_core'&&['cabin','bridge'].includes(c.zone)&&!c.painToday&&recovery.level==='standard'){const march=pool.find(e=>e.id==='cabin_march');if(march&&!warmup.some(e=>replacementMeta(e).variant===replacementMeta(march).variant)&&!main.some(e=>replacementMeta(e).variant===replacementMeta(march).variant)){const interval=make(march);interval.targetSets=1;interval.targetDurationSec=c.energy==='low'?120:180;interval.targetReps=null;interval.origin='conditioning';s.blocks.main.unshift(interval);}}
+    if(p.goal==='weight_loss'&&c.workoutMode!=='cabin_core'&&['cabin','bridge'].includes(c.zone)&&!c.painToday&&recovery.level==='standard'){const march=pool.filter(e=>e.sessionRoles?.includes('conditioning')&&!warmup.some(w=>replacementMeta(w).variant===replacementMeta(e).variant)&&!main.some(w=>replacementMeta(w).variant===replacementMeta(e).variant)).sort((a,b)=>rank(a)-rank(b)+tie(a)-tie(b))[0];if(march&&!warmup.some(e=>replacementMeta(e).variant===replacementMeta(march).variant)&&!main.some(e=>replacementMeta(e).variant===replacementMeta(march).variant)){const interval=make(march);interval.targetSets=1;interval.targetDurationSec=c.energy==='low'?120:180;interval.targetReps=null;interval.perSide=false;interval.doseMode='warmup_continuous';interval.origin='conditioning';s.blocks.main.unshift(interval);}}
     if (c.workoutMode === 'cabin_core') configureCabinCore(s, pool, duration, make);else ensureInitialCore(s, pool);
     if(c.workoutMode!=='cabin_core'){
-      const planks=flatSequence(s).filter(x=>isAbdominal(x.ex)&&coreFamily(x.ex)==='plank').sort((a,b)=>replacementMeta(a.ex).difficulty-replacementMeta(b.ex).difficulty);
+      const planks=flatSequence(s).filter(x=>isAbdominal(x.ex)&&coreFamily(x.ex)==='plank').sort((a,b)=>coreSuitability(a.ex,p,recovery)-coreSuitability(b.ex,p,recovery));
       for(const duplicate of planks.slice(1))if(!duplicate.we.actualSets.length){for(const block of Object.keys(s.blocks))s.blocks[block]=s.blocks[block].filter(w=>w!==duplicate.we);}
     }
-    if (c.workoutMode !== 'cabin_core' && warmup[0]?.category === 'warmup_cardio' && warmup[0]?.defaultDurationSec && !warmup[0]?.defaultReps) s.blocks.warmup[0].targetDurationSec = recovery.level === 'high' ? 180 : duration <= 20 ? 180 : duration <= 30 ? 300 : 480;
+    if(c.workoutMode!=='cabin_core'&&s.blocks.warmup[0]&&cardio){
+      const total=recovery.level==='high'?120:duration<=20?180:300;
+      const w=s.blocks.warmup[0];w.targetSets=1;w.targetReps=null;w.targetDurationSec=cardio.position==='floor'?45:total;w.perSide=false;w.doseMode='warmup_continuous';
+      if(duration>=45&&['cabin','bridge'].includes(c.zone)&&recovery.level==='standard'){
+        const second=pool.filter(e=>e.sessionRoles?.includes('warmup')&&e.id!==cardio.id&&!flatSequence(s).some(x=>replacementMeta(x.ex).variant===replacementMeta(e).variant)).sort((a,b)=>rank(a)-rank(b)+tie(a)-tie(b))[0];
+        if(second){const next=make(second);next.targetSets=1;next.targetReps=null;next.perSide=false;next.doseMode='warmup_continuous';next.targetDurationSec=second.position==='floor'?45:120;s.blocks.warmup.push(next);w.targetDurationSec=Math.max(45,total-next.targetDurationSec);}
+      }
+    }
     prepareWarmup(s, pool, make);
     for(const {we,ex} of flatSequence(s))exerciseRestPolicy(we,ex,c,p);
     const trend=durationTrend(c,g);s.durationTrend=trend;
-    if(trend.factor<1)for(const w of s.blocks.main)if(w.targetSets>1)w.targetSets=Math.max(1,w.targetSets-1);
+    if(c.durationMode==='strict'&&trend.factor<1)for(const w of s.blocks.main)if(w.targetSets>1)w.targetSets=Math.max(1,w.targetSets-1);
     fitDuration(s);
-    if(trend.factor>1&&predictedDuration(s).totalSec<duration*60){const w=s.blocks.main.find(w=>w.targetSets<4);if(w){w.targetSets++;if(predictedDuration(s).totalSec>duration*60)w.targetSets--;}}
+    if(c.durationMode==='strict'&&trend.factor>1&&predictedDuration(s).totalSec<duration*60){const w=s.blocks.main.find(w=>w.targetSets<4);if(w){w.targetSets++;if(predictedDuration(s).totalSec>duration*60)w.targetSets--;}}
+    s.blocks.main=orderMainMovements(s.blocks.main);
+    s.composition={model:'history-balanced-1',roles:roles,selectionSeed};
     // Duration balancing may append extra rows after the initial rest pass.
     // Reapply the exercise-transition policy so cardio and between-exercise
     // recovery never inherit the shorter within-exercise rest by accident.
@@ -1134,7 +1161,7 @@ function prepareWarmup(s, pool, make) {
     we,
     ex
   } of flatSequence(s)) {
-    if (ex.defaultReps && !ex.defaultDurationSec) {
+    if (ex.defaultReps && !ex.defaultDurationSec && we.doseMode!=='warmup_continuous' && we.doseMode!=='dynamic_timed') {
       we.targetDurationSec = null;
       we.targetReps ??= ex.defaultReps;
     }

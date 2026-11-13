@@ -1,0 +1,72 @@
+{
+  "version": "0.0.16",
+  "date": "2026-11-13",
+  "success": true,
+  "passed": 178,
+  "total": 178,
+  "suites": [
+    {
+      "suite": "v12-tests.cjs",
+      "passed": 31,
+      "total": 31,
+      "environment": "Node VM, simulated DOM/time/storage; not browser or physical Android"
+    },
+    {
+      "suite": "v13-tests.cjs",
+      "passed": 23,
+      "total": 23,
+      "environment": "Node VM / simulated DOM, clocks and storage; not Android or browser rendering"
+    },
+    {
+      "suite": "v13-1-tests.cjs",
+      "passed": 17,
+      "total": 17,
+      "environment": "Node VM simulated DOM/time/storage; not physical Android or real browser"
+    },
+    {
+      "suite": "v14-tests.cjs",
+      "passed": 4,
+      "total": 4,
+      "environment": "Node VM simulated DOM/time/storage; not a rendering browser or physical Android"
+    },
+    {
+      "suite": "v15-native.test.mjs",
+      "passed": 23,
+      "total": 23,
+      "environment": "Actual production native ES module graph; simulated DOM, storage, clock and audio. Not physical Android."
+    },
+    {
+      "suite": "v15-1-native.test.mjs",
+      "passed": 15,
+      "total": 15,
+      "environment": "Actual production native ES modules; simulated DOM/time/storage/audio; not physical Android"
+    },
+    {
+      "suite": "v16-native.test.mjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Production native modules; simulated DOM/time/storage/audio, NOT physical Android"
+    },
+    {
+      "suite": "web-flows.cjs",
+      "passed": 12,
+      "total": 12,
+      "environment": "Node VM / lxml simulated DOM and clocks; not physical Android"
+    },
+    {
+      "suite": "native-modules.test.mjs",
+      "passed": 7,
+      "total": 7,
+      "environment": "Actual compiled production native ES module graph and PWA client imported by Node, simulated DOM/registration/storage; not a browser"
+    },
+    {
+      "suite": "pwa.test.mjs",
+      "passed": 22,
+      "total": 22,
+      "environment": "Service worker production code in Node VM with real Request/Response, simulated CacheStorage and clients; not a browser"
+    }
+  ],
+  "realBrowser": false,
+  "physicalAndroid": false,
+  "scopeNote": "Current release suite covers active product requirements. The historical tests/run-all.cjs is retained unchanged as test:legacy; several cases assert superseded UI behavior (visible actual-time input, inventory-gated manual selection, checklist confirmations, and old duration options) and are not counted as current release checks."
+}
