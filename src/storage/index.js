@@ -1,3 +1,4 @@
+import { validatePerformanceExtensions } from '../core/watchkeeping.js';
 import { validateBodyMetrics } from '../core/body-metrics.js';
 /* SeaGym v0.0.11 — storage; native ES module. */
 import { DEFAULT_PROFILE, LABELS, STANDARD_SHIP_GYM, ZONES, migrateMetricDrafts, normalizeGym, state, uid } from '../core/index.js';
@@ -56,7 +57,7 @@ function snapshot() {
     updatedAt: dataUpdatedAt,
     writerId: TAB_ID,
     app: 'SeaGym',
-    appVersion: '0.0.16', buildId: '__BUILD_ID__',
+    appVersion: '0.0.17', buildId: '__BUILD_ID__',
     exportedAt: new Date().toISOString(),
     data: {
       ...retainedData,
@@ -88,7 +89,7 @@ function exportJSON() {
     url = URL.createObjectURL(blob),
     a = document.createElement('a');
   a.href = url;
-  a.download = 'SeaGym_0.0.16_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'SeaGym_0.0.17_backup_' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.append(a);
   a.click();
   a.remove();
@@ -794,6 +795,7 @@ function validateV5Data(raw, data) {
   return data;
 }
 function validateImport(raw) {
+  validatePerformanceExtensions(raw);
   validateBodyMetrics(raw?.data?.profile?.bodyMetrics);
   const data = function (raw) {
     const copy = migrateBackup(raw),

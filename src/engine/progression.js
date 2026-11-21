@@ -1,3 +1,4 @@
+import { exerciseTimingInsight } from './performance.js';
 import { equivalentWorkingIds } from './adaptive.js';
 import { finalized, interruptionHeavy } from './index.js';
 import { state, zoneEquipment } from '../core/index.js';
@@ -12,11 +13,18 @@ function progressRows(ex,g,c,plan){
   return {s,w,logs};
  })).filter(x=>x.logs.length);
 }
+function relatedEquipmentCompatible(a,b){
+ const normalize=ex=>ex.equipmentRequired.filter(id=>!['bodyweight','exercise_mat'].includes(id));
+ const press=ex=>replacementMeta(ex).pattern==='horizontal_push'&&ex.equipmentRequired.includes('fixed_dumbbells')&&/press/i.test(ex.name)&&!/alternating|single.arm|one.arm/i.test(ex.name);
+ const strip=ex=>normalize(ex).filter(id=>!(press(a)&&press(b)&&['bench','adjustable_bench'].includes(id))).sort().join('|');
+ return strip(a)===strip(b);
+}
+function relatedDifficultyCompatible(a,b){return replacementMeta(a).difficulty===replacementMeta(b).difficulty||replacementMeta(a).pattern==='horizontal_push'&&replacementMeta(b).pattern==='horizontal_push'&&/press/i.test(a.name)&&/press/i.test(b.name)&&Math.abs(replacementMeta(a).difficulty-replacementMeta(b).difficulty)<=1;}
 function cautiousVariantBaseline(w,ex,g,c){
  if(c.energy==='low'||c.soreness&&c.soreness!=='none'||c.painToday)return w;
  const meta=replacementMeta(ex);
  if(!['horizontal_push','vertical_push','horizontal_pull','vertical_pull','knee_dominant'].includes(meta.pattern)||/knee.*push|push.*knee|supported|incline/i.test(ex.name))return w;
- const candidates=state.history.filter(s=>finalized(s)&&s.gymProfileSnapshot?.id===g.id&&s.feedback?.pain!=='yes'&&s.feedback?.difficulty!=='too_hard').sort((a,b)=>(b.completedAt||b.endedAt)-(a.completedAt||a.endedAt)).slice(0,8).flatMap(s=>Object.values(s.blocks).flat().map(prior=>({s,prior,source:findExercise(prior.exerciseId)}))).filter(x=>x.source&&x.source.id!==ex.id&&replacementMeta(x.source).pattern===meta.pattern&&x.source.position===ex.position&&x.source.equipmentRequired.filter(id=>!['bodyweight','exercise_mat'].includes(id)).sort().join('|')===ex.equipmentRequired.filter(id=>!['bodyweight','exercise_mat'].includes(id)).sort().join('|')&&replacementMeta(x.source).difficulty===meta.difficulty&&!/knee.*push|push.*knee|supported|incline/i.test(x.source.name)&&!x.prior.targetDurationSec&&x.prior.actualSets.filter(a=>a.completed&&!a.skipped&&a.actualReps>0).length>=2);
+ const candidates=state.history.filter(s=>finalized(s)&&s.gymProfileSnapshot?.id===g.id&&s.feedback?.pain!=='yes'&&s.feedback?.difficulty!=='too_hard').sort((a,b)=>(b.completedAt||b.endedAt)-(a.completedAt||a.endedAt)).filter(s=>Date.now()-(s.completedAt||s.endedAt)<90*86400000).slice(0,40).flatMap(s=>Object.values(s.blocks).flat().map(prior=>({s,prior,source:findExercise(prior.exerciseId)}))).filter(x=>x.source&&x.source.id!==ex.id&&replacementMeta(x.source).pattern===meta.pattern&&x.source.position===ex.position&&relatedEquipmentCompatible(x.source,ex)&&relatedDifficultyCompatible(x.source,ex)&&!/knee.*push|push.*knee|supported|incline/i.test(x.source.name)&&!x.prior.targetDurationSec&&x.prior.actualSets.filter(a=>a.completed&&!a.skipped&&a.actualReps>0).length>=2);
  const first=candidates[0];if(!first)return w;
  const logs=first.prior.actualSets.filter(a=>a.completed&&!a.skipped&&a.actualReps>0);
  if(ex.perSide!==!!first.prior.perSide)return w;
@@ -27,7 +35,7 @@ function cautiousVariantBaseline(w,ex,g,c){
  w.startingEvidence={model:'related-movement-1',sourceExerciseId:first.source.id,sourceSessionId:first.s.id,confidence:'cautious',note:'Different variant: a starting estimate, not an equivalent performance record'};
  return w;
 }
-export function applyProgression(w,ex,g,c){
+function applyWorkingProgression(w,ex,g,c){
  const observed=progressRows(ex,g,c,w);if(!observed.length)return cautiousVariantBaseline(w,ex,g,c);
  const ordinary=observed.filter(x=>x.s.dailyCheckIn?.energy!=='low'&&x.s.feedback?.difficulty!=='too_hard');
  const rows=ordinary.length?ordinary:observed;
@@ -67,4 +75,19 @@ export function durationTrend(c,g){
  const rows=state.history.filter(s=>(s.finished||s.completed)&&/^0\.0\.(1[2-9]|[2-9]\d)(\.\d+)?$/.test(s.version||'')&&s.gymProfileSnapshot?.id===g.id&&s.dailyCheckIn?.energy===c.energy&&s.profileSnapshot?.goal===state.profile.goal&&s.feedback?.pain==='no'&&!s.feedback?.interrupted&&s.elapsedSec>0&&s.initialPrediction?.totalSec>0&&Object.values(s.blocks).flat().every(w=>!w.skipped&&!w.replacedBy&&w.actualSets.length>=w.targetSets)).sort((a,b)=>(b.endedAt||0)-(a.endedAt||0)).slice(0,6);
  if(rows.length<5)return {factor:1,samples:rows.length};const ratios=rows.map(s=>s.elapsedSec/s.initialPrediction.totalSec).sort((a,b)=>a-b),mid=ratios[Math.floor(ratios.length/2)];
  if(ratios.every(n=>n>1.12)||ratios.every(n=>n<.88))return {factor:Math.max(.9,Math.min(1.1,1/mid)),samples:rows.length};return {factor:1,samples:rows.length};
+}
+
+export function applyProgression(w,ex,g,c){
+ const result=applyWorkingProgression(w,ex,g,c);
+ if(state.profile?.performanceSettings?.adaptiveEnabled===false){delete result.performanceInsight;return result;}
+ if(result.targetDurationSec)return result;
+ const insight=exerciseTimingInsight(state.history,ex.id,{gymId:g.id});result.performanceInsight=insight;
+ if(insight.canHoldProgression&&result.progression){
+  result.performanceHold=true;
+  result.targetReps=result.entryReps=Math.min(result.targetReps,result.progression.workingTarget);
+  const last=result.lastResult?.actualWeightKg;
+  if(last>0&&result.suggestedWeightKg>last){result.suggestedWeightKg=result.entryWeightKg=last;result.suggestedWeightText=last+' kg per dumbbell · retain recorded working load';}
+  result.progression.reason=insight.reason;
+ }
+ return result;
 }

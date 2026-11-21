@@ -1,0 +1,109 @@
+{
+  "baseline": "0.0.16",
+  "candidate": "0.0.17",
+  "files": [
+    {
+      "path": "src/core/i18n.js",
+      "status": "changed"
+    },
+    {
+      "path": "src/core/language-registry.js",
+      "status": "added"
+    },
+    {
+      "path": "src/core/watchkeeping.js",
+      "status": "added"
+    },
+    {
+      "path": "src/engine/index.js",
+      "status": "changed"
+    },
+    {
+      "path": "src/engine/performance.js",
+      "status": "added"
+    },
+    {
+      "path": "src/engine/progression.js",
+      "status": "changed"
+    },
+    {
+      "path": "src/styles/app.css",
+      "status": "changed"
+    },
+    {
+      "path": "src/locales/en.json",
+      "status": "added"
+    },
+    {
+      "path": "src/locales/ru.json",
+      "status": "added"
+    },
+    {
+      "path": "src/sessions/performance-observation.js",
+      "status": "added"
+    },
+    {
+      "path": "src/sessions/index.js",
+      "status": "changed"
+    },
+    {
+      "path": "src/storage/index.js",
+      "status": "changed"
+    },
+    {
+      "path": "src/ui/index.js",
+      "status": "changed"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "status": "changed"
+    },
+    {
+      "path": "tests/v17-native.test.mjs",
+      "status": "added"
+    },
+    {
+      "path": "tests/run-current.cjs",
+      "status": "changed"
+    },
+    {
+      "path": "tests/v15-native.test.mjs",
+      "status": "changed"
+    },
+    {
+      "path": "tests/v13-tests.cjs",
+      "status": "changed"
+    },
+    {
+      "path": "tests/language-packs.test.mjs",
+      "status": "added"
+    },
+    {
+      "path": "tests/v13-1-tests.cjs",
+      "status": "changed"
+    },
+    {
+      "path": "index.html",
+      "status": "changed"
+    },
+    {
+      "path": "package.json",
+      "status": "changed"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "changed"
+    }
+  ],
+  "documentation": [
+    "README.md",
+    "Release_Notes.md",
+    "QA_Report.md",
+    "Android_Checklist_RU.md",
+    "docs/NEXT_VERSION.md",
+    "docs/development/",
+    "docs/audits/v0.0.17-implementation-audit.md",
+    "docs/evidence/v0.0.17-*"
+  ],
+  "exerciseSourceUnchanged": true
+}

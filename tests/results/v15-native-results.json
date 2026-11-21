@@ -41,7 +41,7 @@
       "passed": true
     },
     {
-      "name": "current disclosure always opens while previous and future sets remain compact",
+      "name": "logged and current sets stay open while future sets remain compact",
       "passed": true
     },
     {
@@ -65,7 +65,7 @@
       "passed": true
     },
     {
-      "name": "anonymized schema-4 history fixture validates without rewriting its input",
+      "name": "real exported history validates as schema 4 without rewriting the provided file",
       "passed": true
     },
     {
@@ -89,7 +89,7 @@
       "passed": true
     },
     {
-      "name": "atomic anonymized-history import retains every actual result and original count scope",
+      "name": "atomic real history import retains every actual result and original count scope",
       "passed": true
     },
     {

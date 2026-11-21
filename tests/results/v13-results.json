@@ -41,7 +41,7 @@
       "passed": true
     },
     {
-      "name": "last Log keeps player/session open; Finish alone enters Review; save happens once",
+      "name": "last Log keeps player/session open; Finish immediately saves once; refresh retains history",
       "passed": true
     },
     {

@@ -1,6 +1,7 @@
+import { captureLocalContext, watchContext } from '../core/watchkeeping.js';
 import { adaptivePatterns, adaptiveRole, coreSuitability, orderMainMovements } from './adaptive.js';
 import { applyProgression, durationTrend } from './progression.js';
-/* SeaGym v0.0.16 — engine; native ES module. */
+/* SeaGym v0.0.17 — engine; native ES module. */
 import { ZONES, bounded, state, uid, zoneEquipment } from '../core/index.js';
 import { flatSequence, initTiming, lastActualResult, partialActivity, plausibleMeasuredWork, replacementGym, stableTimingConditions, statusOf, workoutFullyPerformed } from '../sessions/index.js';
 import { equipmentName, formatTime } from '../ui/index.js';
@@ -545,7 +546,7 @@ function configureCabinCore(s, pool, duration, make) {
     while (predictedDuration(s).totalSec < duration * 54 && guard++ < 20) {
       let grew = false;
       for (const w of s.blocks.core.slice().sort((a, b) => a.targetSets - b.targetSets)) {
-        if (w.targetSets >= cap) continue;
+        if (w.targetSets >= cap || w.performanceHold) continue;
         w.targetSets++;
         if (predictedDuration(s).totalSec <= duration * 60) {
           grew = true;
@@ -611,7 +612,7 @@ function requiredSetup(ex, c) {
 }
 function movementAllowed(ex, g, c, forReplacement = false) {
   if(!forReplacement&&lowStandingHeadroom(ex,g,c))return false;
-  if(!forReplacement&&ex.catalog){if(!ex.catalog.setting.toLowerCase().includes(c.zone==='bridge'?'cabin':c.zone))return false;if(['cabin','bridge'].includes(c.zone)&&ex.catalog.impact>0)return false;}
+  if(!forReplacement&&ex.catalog){if(!ex.catalog.setting.toLowerCase().includes(c.zone==='bridge'?'cabin':c.zone))return false;if(['cabin','bridge'].includes(c.zone)&&ex.catalog.impact>0&&!['SG-0204','SG-0205','SG-0227'].includes(ex.id))return false;}
 
   const setup = {
     ...(g.verifiedSetup?.[c.zone] || {}),
@@ -826,9 +827,9 @@ function fitDuration(s) {
     let guard = 0;
     while (predictedDuration(s).totalSec < lo && guard++ < 60) {
       let grew = false;
-      const rows = [...s.blocks.main, ...s.blocks.core].filter(w => !w.actualSets.length && pool.some(e => replacementMeta(e).variant === replacementMeta(findExercise(w.exerciseId)).variant) && !(lowerBodyOverloaded() && region(findExercise(w.exerciseId))==='lower')).sort((a, b) => regionLoad(region(findExercise(a.exerciseId)))-regionLoad(region(findExercise(b.exerciseId))) || a.targetSets - b.targetSets);
+      const rows = [...s.blocks.main, ...s.blocks.core].filter(w => !w.performanceHold && !w.actualSets.length && pool.some(e => replacementMeta(e).variant === replacementMeta(findExercise(w.exerciseId)).variant) && !(lowerBodyOverloaded() && region(findExercise(w.exerciseId))==='lower')).sort((a, b) => regionLoad(region(findExercise(a.exerciseId)))-regionLoad(region(findExercise(b.exerciseId))) || a.targetSets - b.targetSets);
       for (const w of rows) {
-        if (w.targetSets >= cap) continue;
+        if (w.targetSets >= cap || w.performanceHold) continue;
         w.targetSets++;
         if (predictedDuration(s).totalSec <= hi) {
           changes.push('useful set');
@@ -882,7 +883,7 @@ function averageSpeed(log) {
   return Number.isFinite(log.distanceKm) && log.distanceKm > 0 && Number.isFinite(log.actualDurationSec) && log.actualDurationSec > 0 ? roundKg(log.distanceKm * 3600 / log.actualDurationSec) : null;
 }
 function goalDose(plan,ex,p,c,recoveryLevel){
- if(c.workoutMode==='cabin_core'||recoveryLevel!=='standard'||c.energy==='low'||!['main','core'].includes(ex.category))return plan;
+ if(c.workoutMode==='cabin_core'||recoveryLevel!=='standard'||c.energy==='low'||plan.doseMode==='warmup_continuous'||!['main','core'].includes(ex.category)&&replacementMeta(ex).pattern!=='knee_dominant')return plan;
  const pattern=replacementMeta(ex).pattern, strength=['horizontal_push','vertical_push','horizontal_pull','vertical_pull','knee_dominant','hip_hinge','hip_extension','step','elbow_flexion'].includes(pattern);
  if(p.goal==='strength'&&strength){
   if(!plan.progression?.workingTarget&&!plan.startingEvidence&&plan.targetReps)plan.targetReps=Math.max(5,Math.min(plan.targetReps,8));
@@ -997,7 +998,7 @@ function generateWorkout(p, g, c, duration) {
     const s = {
       buildId: '__BUILD_ID__',
       id: uid(),
-      version: '0.0.16',
+      version: '0.0.17',
       selectionSeed,
       title: `${duration}-Minute ${ZONES[c.zone]} Workout`,
       date: new Date().toISOString(),
@@ -1062,18 +1063,21 @@ function generateWorkout(p, g, c, duration) {
     const trend=durationTrend(c,g);s.durationTrend=trend;
     if(c.durationMode==='strict'&&trend.factor<1)for(const w of s.blocks.main)if(w.targetSets>1)w.targetSets=Math.max(1,w.targetSets-1);
     fitDuration(s);
-    if(c.durationMode==='strict'&&trend.factor>1&&predictedDuration(s).totalSec<duration*60){const w=s.blocks.main.find(w=>w.targetSets<4);if(w){w.targetSets++;if(predictedDuration(s).totalSec>duration*60)w.targetSets--;}}
+    if(c.durationMode==='strict'&&trend.factor>1&&predictedDuration(s).totalSec<duration*60){const w=s.blocks.main.find(w=>w.targetSets<4&&!w.performanceHold);if(w){w.targetSets++;if(predictedDuration(s).totalSec>duration*60)w.targetSets--;}}
     s.blocks.main=orderMainMovements(s.blocks.main);
     s.composition={model:'history-balanced-1',roles:roles,selectionSeed};
     // Duration balancing may append extra rows after the initial rest pass.
     // Reapply the exercise-transition policy so cardio and between-exercise
     // recovery never inherit the shorter within-exercise rest by accident.
     for(const {we,ex} of flatSequence(s))exerciseRestPolicy(we,ex,c,p);
+    for(const w of s.blocks.warmup)if(w.progression)w.progression={...w.progression,reason:'Warm-up dose for today: '+w.targetSets+' × '+targetText(w,findExercise(w.exerciseId))+'. Prior working results are retained.'};
     refreshPrediction(s);
     if(s.durationFit)s.durationFit.fits=s.prediction.totalSec<=s.durationFit.limitSec;
     if(s.durationFidelity){s.durationFidelity.plannedSec=s.prediction.totalSec;s.durationFidelity.met=s.prediction.totalSec>=s.durationFidelity.preferredMinSec&&s.prediction.totalSec<=s.durationFidelity.preferredMaxSec;}
     s.initialPrediction = JSON.parse(JSON.stringify(s.prediction));
     s.calibration = 'Component estimate; no total-session multiplier. Measured observations require finalized comparable workouts.';
+    s.localContext=captureLocalContext(s.startedAt);
+    s.watchContext=watchContext(p.performanceSettings,s.localContext);
     initTiming(s);
     return s;
   }(p, g, {

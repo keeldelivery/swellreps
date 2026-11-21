@@ -1,38 +1,16 @@
-# SeaGym 0.0.16 — QA report
+# SeaGym 0.0.17 — local verification, 2026-11-21
 
-2026-11-13 · build `5a0d5748a349fe38` · incremental baseline 0.0.15.1 (`caddc632b0429de7`).
+Build `e4a427c2c246a368`. Netlify ZIP:241728bytes, SHA256 `e59fb651b56784a4479d7237927d115f2ed038f1d4370cd070ffef058ff09f42`. All36 ZIP files byte-match dist; generated build-info hashes verified. GitHub publication authorized after owner archive review; no Netlify deploy performed.
 
-## Executed checks
+- `npm run build`: PASS.
+- `npm test`:207/207 current regression groups PASS, including29 new0.0.17 groups. Production ES modules run with simulated DOM/time/storage; PWA uses simulated CacheStorage/clients. Not physical training evidence.
+- `node tests/language-packs.test.mjs`:3/3 PASS in an isolated copied build. Adding a JSON-only locale registers automatically; missing text/instructions fall back; duplicate codes fail.
+- Exercise source: every file under src/exercises is byte-identical to0.0.16;347 Master rows,406 unique runtime IDs. New catalog records:0.
+- Schema4 roundtrips, old fixture imports, atomic rejection, logged-work preservation, clock discontinuity, opt-out and conditional progression gate covered. All bundled test fixtures remain unchanged. No original assets changed.
+- Four superseded assertion sites updated: backup filename/appVersion to0.0.17; two expectations of collapsed logged sets now require visible logged sets; obsolete completion notice now requires its absence plus Finish availability. All assertions about actual values, identities, schema and persistence remain. Historical test:legacy retained separately and not claimed current PASS.
+- Browser acceptance: NOT COMPLETED. CUA creation returned browser-session mismatch. Installed Vivaldi isolated headless test failed (SIGSEGV/timeout); no browser was downloaded. Older v16 screenshot evidence is retained under its original names and does not validate v17 layout.
+- Physical Android/Vivaldi: NOT RUN. Screen-off audio, warning countdown, keyboard, narrow layout and real PWA update need owner checks. See Android_Checklist_RU.md.
 
-| Evidence | Result | Environment |
-|---|---|---|
-| Unchanged 0.0.15.1 baseline suite | 154/154 groups | Node, simulated DOM/time/storage |
-| Current regression suite | **178/178 groups** | Includes 24 new checks against actual production ES modules |
-| Existing backup imports | **10/10** | Read-only real JSON inputs; originals unchanged |
-| Generated plans from backups | **90 simulations** | 3 zones × 3 goals per backup; no performed-work claim |
-| Reproducible build, module graph, offline service-worker tests | PASS | Dependency-free Node; simulated network/cache |
-| Desktop browser UI | PASS, cosmetic notes below | Requested 320/390 px, observed CSS widths320/391; synthetic profile |
-| Physical Android/Vivaldi | **NOT RUN** | Screen-off signals/vibration, physical touch and keyboard remain pending |
+No new network dependency or cloud analytics. Current build is a test candidate, not a claim of complete physical acceptance.
 
-Browser checks included Generate→Player, time edit and zero-stop, delayed Log retaining5 seconds, rest controls, Replace during transition rest, subsequent Add, Under-Knee Clap search, one-action saved History, reload persistence, EN/RU and optional weight graph. No console errors were observed. No horizontal page overflow was found at the tested widths. Screenshots are in `tests/results/v16-*.jpg` locally; viewport evidence is recorded separately from simulated tests.
-
-The existing tests were retained and their current expectations were adapted for approved changes: 406 IDs, immediate Finish/save, dedicated plan view, removal of insertion pluses/pending actual-time editor and one rest display per view. Historical superseded tests remain under `test:legacy`. No failing suite is omitted from the current runner's total.
-
-## Data/source checks
-
-- schemaVersion 4 retained. All396 former runtime IDs and347 Master rows remain; ten clearly defined conditioning variants bring the runtime catalog to406 unique IDs.
-- Original exercise source, Master data, English instruction catalog and side-policy source files have unchanged checksums. Added runtime roles/capabilities do not rewrite old IDs/results.
-- Backup import validates optional body measurements before mutation. Finish failure retains its session/history for retry. Actual work is not fabricated by a completed timer, replacement or Finish.
-- Netlify ZIP contains32 production files with root `index.html`, byte-identical to `dist`, no source/fixtures/backups. SHA256: `5d34353e43778a51f6708f2ee85693df5255dac02fbc798cf3f4093ae15fa7de` (233516 bytes).
-- Old local0.0.15.1 ZIP checksum remains unchanged. GitHub update preserves commit history and existing audit/data material.
-
-## Known limits and follow-up findings
-
-- P3: after replacing an upcoming exercise while transition rest is open, the heading can say “Rest between sets”. The interval and next exercise are preserved; its label should retain the original transition meaning in a later UI correction.
-- P3: the static target summary above the editable timer refreshes at the next render, such as Start. The edited countdown target and logged prescription are correct. A future UI cleanup can remove/update that redundant summary without reintroducing scroll jumps.
-- Screen-off Android cues remain unverified; do not infer them from desktop or simulated audio.
-- New progression/recovery composition and related-variant transfer are heuristics requiring longitudinal training audit, not physiological measurements. Exact equivalence is intentionally narrow.
-- “Table pose leg swings” and exact lateral heel-touch choreography remain undefined; no silent mapping to another exercise was introduced.
-- New backups preserve unanswered feedback as null. Older app versions may reject those newer optional values despite schema4; rollback should use a pre-update backup in a separate test origin, not assume an old binary can read every new field.
-
-See `docs/evidence/v0.0.16/` for machine-readable reports and `Android_Test_Checklist.md` for pending real-device acceptance. This release is an audit candidate, not a claim that all environments have passed.
+Detailed evidence: tests/results/QA_results.json, v17-native-results.json, language-pack-results.json, docs/evidence/v0.0.17-release-verification.json. Full application code delta: docs/evidence/v0.0.17-file-diff.json.

@@ -1,40 +1,16 @@
-# SeaGym 0.0.16 — 2026-11-13
+# SeaGym 0.0.17 — release candidate, 2026-11-21
 
-Incremental release from 0.0.15.1. Native ES modules and the offline Netlify PWA are retained. This release is ready for independent audit; physical Android acceptance remains pending.
+Owner authorized GitHub publication on2026-11-21 after archive review. The reviewed Netlify build is unchanged; physical testing and hosting deployment remain separate.
 
-## Workout planning
+- Automatic rest-end → Log Set observations; estimated, interrupted, measured and unknown evidence remain distinct. Skip Rest uses the actual skip moment. Preparation and logging delays are not invented as precise durations.
+- Offline exercise-specific median/MAD timing trends, recency limits and conservative confidence gating. Faster timing never automatically increases weight. Estimated intervals cannot veto normal completed-work progression. Explicit measured repetition timing can hold a proposed increase when deterioration persists.
+- Optional planned watches, split/overnight custom schedules, UTC/local clock and timezone snapshots. History shows qualified associations, not sleep, fatigue diagnoses or forced scheduling.
+- Pause → Log Set resumes and records in one action. Previous logged sets remain directly editable and open in compact rows. Existing timer/countdown/rest and completed-work preservation remain covered by regression tests.
+- Replace/Skip share one row; plan Replace/Delete use stacked accessible icons. Rest Replace/Save-and-leave use equal-width icon buttons; How to opens instructions. Redundant completion text and normal rep stopwatch entry are hidden/removed; legacy timed drafts remain supported.
+- Bicycle search includes cycling cardio; equivalent Supine Bicycle/Bicycle Crunch entries collapse only in visible picker, without deleting IDs/history. Suitable quiet variants become Cabin candidates. Related confirmed dumbbell press history informs cautious floor-press starting loads across recent90days; records are never merged.
+- Warm-up progression explanation now describes the final dose; main squat dosing applies the strength role even for legacy warm-up-category metadata.
+- Language packs are discovered from local JSON at build, with English fallback. Existing EN/RU UI retained; new translations and new exercises are deferred.
 
-- Select the available movement roles using recent actual work across zones, then order the selected movements to separate repeated lower-body work when alternatives exist. Arms can receive a real slot rather than sitting beyond a fixed template's cutoff.
-- Keep the existing decaying recovery estimate, with shoulder/arm contributions from supporting core work. Its coefficients are heuristics, not measurements of physiological recovery. No occupational activity diary or hidden chat-derived fitness data.
-- Working-level progression uses confirmed results across zones, including performed portions of replaced exercises. Two repeated prior levels can resist a single lower observation. A long break alone does not cause a deload.
-- Exact-equivalence whitelist is limited to the original/canonical bodyweight squat, bridge and forearm plank. A new related variant may receive a conservative starting estimate with provenance when pattern, posture, difficulty and load equipment match; identities and historical results are never merged. Mats do not count as different load equipment. Knee/support/incline push-ups cannot become an anchor for an unsupported harder push-up.
-- Mobility has bounded dosing, separate from automatic strength rep increases. Approximate Target mode no longer removes work based on elapsed-time trend alone; Strict limit remains distinct.
-- Intermediate core selection ranks suitable working difficulty instead of automatically taking the easiest option. Knee Plank remains in the manual library and in appropriate easier contexts. Similar planks are not used to fill the plan twice.
-- Warm-up roles include quiet conditioning and suitable saved cardio equipment, including treadmill. Recent use affects ranking; Bike and Cabin March have no mandatory first-place slot. Longer Cabin/Bridge sessions can combine two short movements. Floor conditioning receives shorter warm-up dosing and a relevance penalty before supporting strength work.
-- Ten clearly defined conditioning variants added (406 unique runtime IDs total; all 396 previous IDs and all 347 Master Library rows retained). Includes Under-Knee Clap and English/Russian search aliases. Existing Mountain Climber, Step Jack, no-jump Burpee and machine IDs are reused rather than duplicated.
-- Glute Bridge supports explicit additional TOTAL kg (0 = bodyweight) and dynamic timed movement. Reps/timed mode can be selected before logging; the generator can use timed movement for conditioning. An isometric hold remains a separate exercise. Existing recorded modes are not converted.
+Compatibility: schema4, all347 Master Library rows and406 runtime IDs, original actual sets and rollback0.0.16 preserved. No new network dependencies. Metered connection: no packages or browsers downloaded.
 
-## Player and usability
-
-- Finish workout immediately saves one History entry. The result is already saved before optional feedback; no second Save is required. Unanswered difficulty/pain remain unknown. Failed persistence retains the workout for retry; unlogged timer work is never invented.
-- Primary action after the first timed side is Next side. Recorded actual time can still be edited, while the separate pending Edit completed time block is removed.
-- ±5-second buttons retain wide touch areas with reduced height. The single editable countdown is preserved.
-- Remove duplicate plan presentation, duplicate Technique button, insertion plus lines, technical replacement notices and disabled edit controls on completed plan rows. Replacement before logging counts one planned exercise, not an extra failed exercise.
-- Remove the rest sound switch from Rest (sound setting remains in Profile), and equipment editing from daily readiness (Profile retains it).
-- English/Russian interface retained; exercise instructions remain English. No cloud or network-dependent assets added.
-
-## Body measurements
-
-Optional height, dated weight records with edit/delete, a local weight graph, BMI reference and an opt-in weekly in-app reminder with Later. Measurements are an optional `profile.bodyMetrics` extension of schemaVersion 4 and roundtrip in backups. Strict validation rejects malformed measurements before import changes state. BMI never affects generation or progression.
-
-BMI is an adult screening reference, not a diagnosis or body-composition measurement. Formula verified against [CDC](https://www.cdc.gov/bmi/about/). Warm-up principles reviewed against [NHS](https://www.nhs.uk/Livewell/fitness/Pages/how-to-warm-up.aspx). New choreography is original text; the [user-supplied movement examples](https://goodlooker.ru/kardio-bez-bega-i-pryzhkov.html) were used for movement comparison, not copied.
-
-## Boundaries and rollback
-
-- No universal equivalence between push-up widths, barbells/dumbbells or different machines. Related-movement transfer is an uncertain starting estimate; actual results take precedence.
-- No claim of accurate background audio on physical Android. Screen-off preparation, last-three-second cues and final signal require separate real-device testing.
-- “Leg swings in table pose” and the exact lateral heel-touch variation remain unmerged pending an unambiguous definition. Existing Donkey Kick/other variants stay available; no silent alias to a different movement.
-- Suitable spare mooring ropes are not assumed available underway; that equipment decision remains on the roadmap.
-- Production deliverable is the Netlify ZIP only. No new standalone HTML or Cloudflare build. Previous local releases and Git history remain available for rollback.
-
-Rollback note: older app validators may reject new unanswered-feedback nulls; use a pre-update backup for rollback in a separate browser storage context. Existing old backups remain readable by0.0.16.
+Limits: passive elapsed intervals cannot distinguish exercise from setup/delayed Log. Normal new rep sets collect estimates; precise rep timing is available only where an explicit compatible timed draft exists. The new model will initially report insufficient evidence. Watch schedules describe planned work, not sleep or attendance. Thresholds are testable engineering heuristics, not a validated physiological model.

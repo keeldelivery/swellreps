@@ -1,3 +1,4 @@
+import { beginPerformanceWindow, interruptPerformanceWindow, performanceObservation } from './performance-observation.js';
 import { translateText } from '../core/i18n.js';
 /* SeaGym v0.0.11 — sessions; native ES module. */
 import { EQUIPMENT_LIST, EXERCISES, EXTRA_FIELDS, findExercise, replacementMeta } from '../exercises/index.js';
@@ -151,6 +152,7 @@ function startRest(seconds, nextIndex = null, nextSet = null) {
   state.session.activeTimer = null;
   if (seconds <= 0) {
     if (nextIndex != null) state.session.playerIndex = nextIndex;
+    const item=currentPlayerItem();if(item)beginPerformanceWindow(state.session,item.we,nextSet||currentSet(item.we),Date.now(),elapsedMsAt(state.session));
     persistAll();
     render();
     return;
@@ -188,6 +190,7 @@ function startRest(seconds, nextIndex = null, nextSet = null) {
 }
 function pauseSession() {
   settleTimers();
+  interruptPerformanceWindow(state.session);
   if (state.session?.timing && state.session.clock.runningSince != null) state.session.timing.pauseStartedWallAt = Date.now();
   pauseWork();
   const r = state.session?.rest;
@@ -211,6 +214,7 @@ function moveTo(i) {
   s.activeTimer = null;
   s.rest = null;
   s.playerIndex = i;
+  const opened=currentPlayerItem();if(opened)beginPerformanceWindow(s,opened.we,currentSet(opened.we),Date.now(),elapsedMsAt(s),'exercise_open_to_log');
   s.notice = '';
   persistAll();
   render();
@@ -1058,6 +1062,7 @@ function _initializeSessions71() {
 }
 function _initializeSessions72() {
   document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState==='hidden')interruptPerformanceWindow(state.session);
     if (document.visibilityState === 'visible') {
       settleTimers();
       render();
@@ -1189,9 +1194,9 @@ function logSet(n) {
       } = currentPlayerItem(),
       d = rowDraft(we, n);
     if (s.clock.runningSince == null) {
-      state.notice = 'Resume the session before logging a set.';
-      render();
-      return;
+      interruptPerformanceWindow(s);
+      if(s.timing?.pauseStartedWallAt!=null){s.timing.pausedWallMs+=Math.max(0,Date.now()-s.timing.pauseStartedWallAt);delete s.timing.pauseStartedWallAt;}
+      resumeClock();
     }
     const existing = we.actualSets.find(x => x.setNumber === n);
     const isTimed = !!we.targetDurationSec;
@@ -1240,6 +1245,8 @@ function logSet(n) {
       const v = Number(d.extras?.[f.key] ?? f.default ?? '');
       if (d.extras?.[f.key] !== '' && d.extras?.[f.key] != null && Number.isFinite(v) && v >= 0 && v <= 1000) log[f.key] = v;
     }
+    log.performance=performanceObservation(s,we,n,log,elapsedMsAt(s));
+    delete s.performanceWindow;
     if (existing) we.actualSets[we.actualSets.indexOf(existing)] = log;else we.actualSets.push(log);
     we.actualSets.sort((a, b) => a.setNumber - b.setNumber);
     we.skipped = false;
@@ -1460,6 +1467,7 @@ function restAction(action) {
         });
         if (r.nextIndex != null) state.session.playerIndex = r.nextIndex;
         state.session.rest = null;
+        const ready=currentPlayerItem();if(ready)beginPerformanceWindow(state.session,ready.we,r.nextSet||currentSet(ready.we),Date.now(),elapsedMsAt(state.session));
         state.session.notice = 'Rest skipped. Start the next set when ready.';
       } else if (action === 'pause') {
         if (r.running) {
@@ -1519,7 +1527,7 @@ function settleTimers() {
             t.overrunMs = 0;
             t.overrunSince = null;
             t.remainingMs = 0;
-            s.notice = 'Time complete. Confirm your actual work with Log set.';
+            s.notice = '';
             signal();
             changed = true;
             break;
@@ -1560,6 +1568,7 @@ function settleTimers() {
         const item = flatSequence(s)[s.playerIndex];
         if (item) item.we.selectedSet = r.nextSet;
       }
+      const ready=currentPlayerItem();if(ready)beginPerformanceWindow(s,ready.we,r.nextSet||currentSet(ready.we),r.deadline,elapsedMsAt(s,r.deadline));
       s.notice = 'Rest complete · ready for the next ' + (r.nextIndex != null ? 'exercise' : 'set') + '. Start when ready.';
       signal();
       changed = true;
@@ -1601,6 +1610,7 @@ function replacementPlan(ex, original, reason, g, c, learning) {
     w.targetDurationSec = ropeDose(state.session).seconds;
     w.restBetweenSetsSec = w.baseRestBetweenSetsSec = 45;
   }
+  if(original.doseMode==='warmup_continuous'&&ex.sessionRoles?.includes('warmup')){w.doseMode='warmup_continuous';w.targetReps=null;w.perSide=false;w.targetDurationSec=original.targetDurationSec;w.targetSets=1;if(w.progression)w.progression={...w.progression,reason:'Warm-up slot duration retained; working history stays unchanged'};}
   return exerciseRestPolicy(w,ex,c,state.session.profileSnapshot);
 }
 function locateInstance(s, id) {
@@ -1625,6 +1635,7 @@ function insertAtContext(s, we, beforeId, afterId) {
   target.rows.splice(at + (afterId ? 1 : 0), 0, we);
 }
 function openAddExercise(edit = false) {
+  interruptPerformanceWindow(state.session);
   const s = state.session,
     item = currentPlayerItem(),
     timer = activeTimerInfo(),
@@ -1734,11 +1745,11 @@ function timerDisplay(t) {
   }(t);
 }
 function timerText(t, ex) {
-  return t?.continuous ? t.stage === 'ready' ? t.parts === 2 && t.side === 0 ? 'Side 1 complete · Next side, or log a partial result' : 'Time complete · Log actual work' : t.stage === 'prepare' ? t.side ? 'Switch sides · get ready' : 'Get into position' : 'Work with control' + (t.parts === 2 ? ' · side ' + (t.side + 1) + ' of 2' : '') : function (t, ex) {
+  return t?.continuous ? t.stage === 'ready' ? t.parts === 2 && t.side === 0 ? 'Side 1 complete · Next side, or log a partial result' : '' : t.stage === 'prepare' ? t.side ? 'Switch sides · get ready' : 'Get into position' : 'Work with control' + (t.parts === 2 ? ' · side ' + (t.side + 1) + ' of 2' : '') : function (t, ex) {
     return ['SG-0234', 'ex_treadmill_walk'].includes(ex.id) && t?.stage === 'work' ? 'Walk at a comfortable pace; stop if footing is uncertain.' : function (t, ex) {
       if (!t) return '3-second preparation before starting';
       if (t.stage === 'prepare') return t.side ? 'Switch sides · get ready' : 'Get into position';
-      if (t.stage === 'ready') return 'Target reached · log actual completed work';
+      if (t.stage === 'ready') return '';
       if (t.continuous) return `${t.parts === 2 ? 'Side ' + (t.side + 1) + ' of 2 · ' : ''}${t.milestoneReached ? 'Target reached · continuing · ' + formatTime(timerElapsed(t) / 1000) + ' total' : 'Work toward target'}${t.interrupted ? ' · confirm time after interruption' : ''}`;
       if (t.mode === 'reps') return 'Count reps with control · Log to confirm';
       if (ex.id === 'SG-0061') {
@@ -1891,11 +1902,11 @@ function libraryVisible(mode) {
   if (!query && d.libraryTab === 'muscles' && d.libraryFilter) rows = rows.filter(x => x.ex.muscleGroup === d.libraryFilter);
   if (!query && d.libraryTab === 'equipment' && d.libraryFilter) rows = rows.filter(x => x.ex.equipmentRequired.includes(d.libraryFilter));
   const seen=new Set();
-  return rows.filter(x=>{const key=x.ex.name.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+  return rows.filter(x=>{const key=['SG-0191','ex_bicycle_crunch'].includes(x.ex.id)?'bicycle crunch':x.ex.name.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
 }
 function librarySearchMatches(ex, query) {
   const words = text => text.toLowerCase().replace(/[^a-zа-яё0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
-  const aliases = ex.id === 'deck_core' ? 'standing knee to elbow standing elbow to knee cross body knee raise crunch' : '';
+  const aliases = ex.id === 'deck_core' ? 'standing knee to elbow standing elbow to knee cross body knee raise crunch' : ex.equipmentRequired.includes('stationary_bike')||/bike/i.test(ex.name)&&!/bicycle/i.test(ex.name) ? 'bicycle cycling cycle stationary exercise bike велосипед велотренажер велотренажёр' : '';
   const haystack = words(ex.name + ' ' + ex.id + ' ' + aliases+' '+(ex.searchAliases||''));
   return words(query).every(word => haystack.some(token => token.includes(word)));
 }
@@ -1905,6 +1916,7 @@ function libraryMuscleContext(mode) {
   return item?.ex?.muscleGroup || null;
 }
 function openReplacement(instanceId = null) {
+  interruptPerformanceWindow(state.session);
   (function (instanceId = null) {
     settleTimers();
     const s = state.session;

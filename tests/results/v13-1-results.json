@@ -5,15 +5,15 @@
   "total": 17,
   "results": [
     {
-      "name": "both rest displays tick without interaction, IDs unique, ring follows same deadline",
+      "name": "one rest display per view ticks without interaction, IDs unique, ring follows same deadline",
       "passed": true
     },
     {
-      "name": "three and four rapid minus presses never freeze either text or log work",
+      "name": "three and four rapid minus presses never freeze text or log work",
       "passed": true
     },
     {
-      "name": "pause and resume preserve remainder; both displays continue afterwards",
+      "name": "pause and resume preserve remainder; display continues afterwards",
       "passed": true
     },
     {
@@ -69,7 +69,7 @@
       "passed": true
     },
     {
-      "name": "catalog retains 347 master and 396 unique runtime IDs",
+      "name": "catalog retains 347 master and 406 unique runtime IDs",
       "passed": true
     }
   ]

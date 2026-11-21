@@ -1,258 +1,41 @@
 {
-  "baseline": "0.0.15.1",
-  "version": "0.0.16",
+  "version": "0.0.17",
+  "build": "e4a427c2c246a368",
   "schemaVersion": 4,
   "masterRows": 347,
-  "runtimeBefore": 396,
-  "runtimeAfter": 406,
-  "protected": {
-    "src/exercises/index.js": {
-      "before": "2ace3649073fa5a215491fec1e5a4cacfa61f5985a4b9ff0e374de86db1c58cd",
-      "after": "2ace3649073fa5a215491fec1e5a4cacfa61f5985a4b9ff0e374de86db1c58cd"
-    },
-    "src/exercises/master-data.js": {
-      "before": "8abd6f3d08335143af476d48b569bde666cf396689c446c99c22536279553780",
-      "after": "8abd6f3d08335143af476d48b569bde666cf396689c446c99c22536279553780"
-    },
-    "src/exercises/instructions.en.js": {
-      "before": "36a86c9b7c11a8b94a0e74c34684a99934a4cfa0e7d6a87e50265d9c77fd17fd",
-      "after": "36a86c9b7c11a8b94a0e74c34684a99934a4cfa0e7d6a87e50265d9c77fd17fd"
-    },
-    "src/exercises/side-policy.js": {
-      "before": "b15e023175de184b8c0bbc0256f28389c4a6ba6e848d26dba52a2d7a442c2673",
-      "after": "b15e023175de184b8c0bbc0256f28389c4a6ba6e848d26dba52a2d7a442c2673"
-    }
-  },
-  "changedFiles": [
+  "runtimeUniqueIds": 406,
+  "exerciseFilesUnchanged": [
     {
-      "path": "index.html",
-      "status": "modified",
-      "beforeSha256": "d39b55c7b311963a96cb3caf8c535967b76faa321dc59c90b034ba3124bb944b",
-      "afterSha256": "7808024a871fba089ebe0ccbcd49242dfb7f8117695d64c23e92c6d9ca9f5f2b"
-    },
-    {
-      "path": "package-lock.json",
-      "status": "modified",
-      "beforeSha256": "66a1926dcc145cefd7393c9e8e1aa3928dd9702e8c2745ae78509718b029ebbd",
-      "afterSha256": "33172ad07b5dbd65179d88e9204c8ce62ee1cdf9c6852b3d75023f01e68b96c0"
-    },
-    {
-      "path": "package.json",
-      "status": "modified",
-      "beforeSha256": "4a667270effe45ab39e66943538f60a62ce17e4b0e3872e5bc7c6ec8b025bc98",
-      "afterSha256": "c772e7fbae8ebfe73f9851114e7594a302d4e5df52342943f0ef4706f29095b7"
-    },
-    {
-      "path": "public/manifest.webmanifest",
-      "status": "modified",
-      "beforeSha256": "8ce19fd4fa0c6d5efba8cc4e23de5350ba5649cfe5f9d34f508617885ea58222",
-      "afterSha256": "2b1322f3af9b779989e932a953efacd213f1317b6e2f119b8f99fe7ece861083"
-    },
-    {
-      "path": "scripts/build.mjs",
-      "status": "modified",
-      "beforeSha256": "53b3196ce547d28ff806ccd3efbe21228232f40864366bec3d3b92f49aa61b35",
-      "afterSha256": "b4d3801f7b9577f1b8019306ff00464df082111983de53c8ddcb17aabb4c8d1b"
-    },
-    {
-      "path": "src/core/body-metrics.js",
-      "status": "added",
-      "beforeSha256": null,
-      "afterSha256": "cfe3e5fc7abe24c871bde2d911b6bdd6d768c528e8e5ff4f830d3f599e147134"
-    },
-    {
-      "path": "src/core/i18n.js",
-      "status": "modified",
-      "beforeSha256": "7ab582a1e4d09be17d88d1f25d27595d830b07c9d9db6368dcc9ef894af1deed",
-      "afterSha256": "ff07872b742c4d6e43ff5ccbdf75c98eb22ff806cf2526ab3caeb4b92e7802b5"
-    },
-    {
-      "path": "src/engine/adaptive.js",
-      "status": "added",
-      "beforeSha256": null,
-      "afterSha256": "f184ab45c139c98fb0f6ff73cf0f3c9dc721a3743f73a47d61621b9bcdd29c75"
-    },
-    {
-      "path": "src/engine/index.js",
-      "status": "modified",
-      "beforeSha256": "620017fdedf2aa562d1007bd060b9c722d8cc3a00fa92386bc72e2c4303e44cb",
-      "afterSha256": "608fac2155f5d1f3b690c657afa3bb67cf63ed657648d76a93ec53a763062e3c"
-    },
-    {
-      "path": "src/engine/progression.js",
-      "status": "modified",
-      "beforeSha256": "af1542809a9387b0f2435a7f154cd7eba0a2fd0c74676f0ae785fe9e4418b470",
-      "afterSha256": "cbbfe33cedc56b43defcf18c821ab8b05805b7ae2d15bacd7f33eeacaf5d118c"
-    },
-    {
-      "path": "src/exercises/conditioning.js",
-      "status": "added",
-      "beforeSha256": null,
-      "afterSha256": "58ca63407a0c75205d02dcd45a53757ee5d57f0a634443acbfc80afcb492247b"
+      "path": "src/exercises/index.js",
+      "sha256": "2ace3649073fa5a215491fec1e5a4cacfa61f5985a4b9ff0e374de86db1c58cd"
     },
     {
       "path": "src/exercises/environment.js",
-      "status": "modified",
-      "beforeSha256": "f5db3920c005b04ff5eef3a1de9341117aba5a039d29bec07676aae8f8d89075",
-      "afterSha256": "cd33ca7c43576d31ed2f956c077eefe329abfa4337f63b26db9777b02b77d038"
+      "sha256": "cd33ca7c43576d31ed2f956c077eefe329abfa4337f63b26db9777b02b77d038"
+    },
+    {
+      "path": "src/exercises/conditioning.js",
+      "sha256": "58ca63407a0c75205d02dcd45a53757ee5d57f0a634443acbfc80afcb492247b"
+    },
+    {
+      "path": "src/exercises/side-policy.js",
+      "sha256": "b15e023175de184b8c0bbc0256f28389c4a6ba6e848d26dba52a2d7a442c2673"
+    },
+    {
+      "path": "src/exercises/instructions.en.js",
+      "sha256": "36a86c9b7c11a8b94a0e74c34684a99934a4cfa0e7d6a87e50265d9c77fd17fd"
+    },
+    {
+      "path": "src/exercises/catalog.js",
+      "sha256": "f75fc9ac7f035e9584fe4db060c3ee413b6e65c57a03fb0f854af010e14663ea"
     },
     {
       "path": "src/exercises/instructions.js",
-      "status": "modified",
-      "beforeSha256": "0cb77cf8a58ea8edf45404b8beabef8db81db247fafdb026023168381cb2ccbc",
-      "afterSha256": "6fcc7f7b78a6e37722a42d449c87d15bad98187afbb3eb71013ae28731f6c090"
+      "sha256": "6fcc7f7b78a6e37722a42d449c87d15bad98187afbb3eb71013ae28731f6c090"
     },
     {
-      "path": "src/sessions/index.js",
-      "status": "modified",
-      "beforeSha256": "5b9ef82148e672057ec4b2c549bdd6443323464191233652ea1255f78167fa8a",
-      "afterSha256": "5851e9a6e2afd28a6b1162bb73290ee51ddefd8a560a616f8f1603f820385ac9"
-    },
-    {
-      "path": "src/storage/index.js",
-      "status": "modified",
-      "beforeSha256": "c57d631566276b554fa230534e9732f2b3a4bb64ca8702fcd47cecd017cc56de",
-      "afterSha256": "f134898e7913dfe0ea4de0ae9d1f94516899e7bd210d56fc9fc4436ad9bf2e77"
-    },
-    {
-      "path": "src/styles/app.css",
-      "status": "modified",
-      "beforeSha256": "556bdd377c7896edc61b2bbed6f75e7201285f7a6e065a2234cdf1f200edf53e",
-      "afterSha256": "2430f434b6f79b04aadcd19d9df0ebff38d75d21debb52436018869337f65476"
-    },
-    {
-      "path": "src/ui/body-metrics.js",
-      "status": "added",
-      "beforeSha256": null,
-      "afterSha256": "158047000ed69cf7a5ad7b41728911369550c1b233a74c192d8bf97c95fab6aa"
-    },
-    {
-      "path": "src/ui/index.js",
-      "status": "modified",
-      "beforeSha256": "3771d9c5d9289c534687d2c3810cd5dfd70f0183aa1724507e1cfda80582bcab",
-      "afterSha256": "7ed5e6e35e080360e65797abe1d5c0930107f99552c14c49c5639e59a4d50201"
-    },
-    {
-      "path": "tests/native-modules.test.mjs",
-      "status": "modified",
-      "beforeSha256": "42b4775fa0e6ad5ace0c913abfe38126b71b0bd66091296d712c55da1be5aa17",
-      "afterSha256": "f18f7af738e55b1e1bace909cb955deca36ab6aa6a0d37c7824c6d3853f33f69"
-    },
-    {
-      "path": "tests/run-current.cjs",
-      "status": "modified",
-      "beforeSha256": "320aac9b9efbcf853860a0fce769222cd761869dfbd3d3a97546f7a0f5bea9eb",
-      "afterSha256": "41b7c01e60c4d3c6ab1d30cf4230778a3f9dd0aff502e5684edc1b0ec995ac1b"
-    },
-    {
-      "path": "tests/source-audit.cjs",
-      "status": "modified",
-      "beforeSha256": "b748e78141a1411d551863b3a065961068c17dca9ce598efec3baec1edb4bb4f",
-      "afterSha256": "a9d1904869934f660a702582464002913b692de3f815bef389bafdc7cec7d59c"
-    },
-    {
-      "path": "tests/v12-tests.cjs",
-      "status": "modified",
-      "beforeSha256": "c4e727c0d9a551b85998362f527e3c3f5573d1ceeaae9ffd53375246027541a6",
-      "afterSha256": "0e493f3324805ae1a3b613e51d8a3b8ce26ea6a291bfff8c092ff7f5a74ae046"
-    },
-    {
-      "path": "tests/v13-1-tests.cjs",
-      "status": "modified",
-      "beforeSha256": "4819b7c4166c7a468cb9f3b7728076a8ceab016b119d1971370600524766ee37",
-      "afterSha256": "f969f3a2e018979044addf8a651670271ce604c135719e61163e421a12889637"
-    },
-    {
-      "path": "tests/v13-tests.cjs",
-      "status": "modified",
-      "beforeSha256": "7816669355eb7e0f8596a56211ea835402729e4f7adb7994266fef77cd5b5e06",
-      "afterSha256": "70a7add873c6fd635879bc2ba68de1862549edc86f093852dd5b3cda3da3c4a8"
-    },
-    {
-      "path": "tests/v15-1-native.test.mjs",
-      "status": "modified",
-      "beforeSha256": "006aa8ce9109b67f131f56fd5e64c1fefc4afa813168d215177ff98ff601de3b",
-      "afterSha256": "d1f3890946ea7691e01f0f231d0a67827d1387e6d94e43c123d2ba0738605aa0"
-    },
-    {
-      "path": "tests/v15-native.test.mjs",
-      "status": "modified",
-      "beforeSha256": "fa551e593e20a4c98e1fbfc31b18cbfcb4e0310eca75f0f54f75262db8ad64d6",
-      "afterSha256": "7f2577292b06f6a45075d11b8d06fe9a7ad191d8c5ab4f0e57fcae81a2c78214"
-    },
-    {
-      "path": "tests/v16-history-audit.cjs",
-      "status": "added",
-      "beforeSha256": null,
-      "afterSha256": "88053e2a0299e7621c19fad7707319c2635cc8c071f6c8015d3c64f211a59549"
-    },
-    {
-      "path": "tests/v16-native.test.mjs",
-      "status": "added",
-      "beforeSha256": null,
-      "afterSha256": "44805995272352aa416e374032d3129c0c7fecd1de0060935b256a66a022b349"
-    },
-    {
-      "path": "tests/web-flows.cjs",
-      "status": "modified",
-      "beforeSha256": "39c12740b1a681300ca9aa60f71b3ecbd05d1e3fed3a4d42a4066ba9b019d522",
-      "afterSha256": "4736e0689db8d7b7d1edf78c0bcf5e5727419166b59d223a6e7ff9c831482aed"
+      "path": "src/exercises/master-data.js",
+      "sha256": "8abd6f3d08335143af476d48b569bde666cf396689c446c99c22536279553780"
     }
-  ],
-  "unchangedFiles": [
-    "netlify.toml",
-    "public/_headers",
-    "public/_redirects",
-    "public/icons/icon-192.png",
-    "public/icons/icon-512.png",
-    "public/icons/maskable-512.png",
-    "scripts/serve.mjs",
-    "scripts/standalone.mjs",
-    "src/bootstrap.js",
-    "src/core/index.js",
-    "src/exercises/catalog.js",
-    "src/exercises/index.js",
-    "src/exercises/instructions.en.js",
-    "src/exercises/master-data.js",
-    "src/exercises/side-policy.js",
-    "src/initialization.json",
-    "src/main.js",
-    "src/pwa/client.js",
-    "src/pwa/policy.js",
-    "src/pwa/worker.js",
-    "tests/browser-requirements.json",
-    "tests/browser.mjs",
-    "tests/check-backup.cjs",
-    "tests/fixtures/SeaGym_0.0.10.5_backup_2026-10-29.json",
-    "tests/fixtures/SeaGym_0.0.10.6_backup_2026-10-30.json",
-    "tests/fixtures/SeaGym_0.0.14_backup_2026-11-07.json",
-    "tests/fixtures/SeaGym_v0.0.10.2.input.html",
-    "tests/fixtures/SeaGym_v0.0.10.3.html",
-    "tests/fixtures/SeaGym_v0.0.10.6.html",
-    "tests/fixtures/SeaGym_v0.0.10.7-fix1.html",
-    "tests/legacy/audit-results.json",
-    "tests/legacy/audit-tests.cjs",
-    "tests/legacy/dom-harness.cjs",
-    "tests/legacy/dom-parse.py",
-    "tests/legacy/engine-results.json",
-    "tests/legacy/engine-tests.cjs",
-    "tests/legacy/onboard-2026-10-25.original.json",
-    "tests/legacy/onboard-2026-10-29.original.json",
-    "tests/legacy/onboard-2026-10-30.original.json",
-    "tests/legacy/regression-tests.cjs",
-    "tests/legacy/reports/logic-results.json",
-    "tests/legacy/retained-onboard-results.json",
-    "tests/legacy/retained-onboard-tests.cjs",
-    "tests/legacy/retained-release-results.json",
-    "tests/legacy/retained-release-tests.cjs",
-    "tests/legacy/stability-results.json",
-    "tests/legacy/stability-tests.cjs",
-    "tests/legacy/v11-results.json",
-    "tests/legacy/v11-tests.cjs",
-    "tests/pwa.test.mjs",
-    "tests/real-browser-v13-1.mjs",
-    "tests/run-all.cjs",
-    "tests/standalone.cjs",
-    "tests/v14-tests.cjs"
   ]
 }

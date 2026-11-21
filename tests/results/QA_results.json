@@ -1,9 +1,9 @@
 {
-  "version": "0.0.15",
-  "date": "2026-11-07",
+  "version": "0.0.17",
+  "date": "2026-11-21",
   "success": true,
-  "passed": 139,
-  "total": 139,
+  "passed": 207,
+  "total": 207,
   "suites": [
     {
       "suite": "v12-tests.cjs",
@@ -34,6 +34,24 @@
       "passed": 23,
       "total": 23,
       "environment": "Actual production native ES module graph; simulated DOM, storage, clock and audio. Not physical Android."
+    },
+    {
+      "suite": "v15-1-native.test.mjs",
+      "passed": 15,
+      "total": 15,
+      "environment": "Actual production native ES modules; simulated DOM/time/storage/audio; not physical Android"
+    },
+    {
+      "suite": "v16-native.test.mjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Production native modules; simulated DOM/time/storage/audio, NOT physical Android"
+    },
+    {
+      "suite": "v17-native.test.mjs",
+      "passed": 29,
+      "total": 29,
+      "environment": "Pure statistics plus production native modules in simulated DOM/time/storage; NOT physical Android"
     },
     {
       "suite": "web-flows.cjs",

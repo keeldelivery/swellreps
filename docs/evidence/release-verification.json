@@ -1,22 +1,150 @@
 {
-  "version": "0.0.15",
-  "release": "40c9a24f84aad100",
-  "automatedPassed": 139,
-  "automatedTotal": 139,
-  "physicalAndroid": false,
-  "realBrowserSmoke": "tests/results/browser-smoke-v15.json",
+  "version": "0.0.17",
+  "build": "e4a427c2c246a368",
+  "netlifyZip": "/home/tj/\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b/ChatGPT/SeaApps/SeaGym_v0.0.17_Netlify.zip",
+  "bytes": 241728,
+  "sha256": "e59fb651b56784a4479d7237927d115f2ed038f1d4370cd070ffef058ff09f42",
+  "zipFileCount": 36,
+  "zipMatchesDist": true,
+  "distHashesValid": true,
   "schemaVersion": 4,
-  "masterCount": 347,
-  "uniqueRuntimeIds": 396,
-  "baselineNetlifyUnchanged": true,
-  "netlifyArchive": {
-    "name": "SeaGym_v0.0.15_Netlify.zip",
-    "bytes": 218478,
-    "sha256": "5b0a58f37642221003a58ca8db2e9c9e55026555a02830a219a2cbe5fe3ed448",
-    "files": 28,
-    "rootIndex": true,
-    "crc": "passed",
-    "allEntriesByteMatchDist": true
+  "masterRows": 347,
+  "runtimeUniqueIds": 406,
+  "exerciseFilesUnchanged": [
+    {
+      "path": "src/exercises/index.js",
+      "sha256": "2ace3649073fa5a215491fec1e5a4cacfa61f5985a4b9ff0e374de86db1c58cd"
+    },
+    {
+      "path": "src/exercises/environment.js",
+      "sha256": "cd33ca7c43576d31ed2f956c077eefe329abfa4337f63b26db9777b02b77d038"
+    },
+    {
+      "path": "src/exercises/conditioning.js",
+      "sha256": "58ca63407a0c75205d02dcd45a53757ee5d57f0a634443acbfc80afcb492247b"
+    },
+    {
+      "path": "src/exercises/side-policy.js",
+      "sha256": "b15e023175de184b8c0bbc0256f28389c4a6ba6e848d26dba52a2d7a442c2673"
+    },
+    {
+      "path": "src/exercises/instructions.en.js",
+      "sha256": "36a86c9b7c11a8b94a0e74c34684a99934a4cfa0e7d6a87e50265d9c77fd17fd"
+    },
+    {
+      "path": "src/exercises/catalog.js",
+      "sha256": "f75fc9ac7f035e9584fe4db060c3ee413b6e65c57a03fb0f854af010e14663ea"
+    },
+    {
+      "path": "src/exercises/instructions.js",
+      "sha256": "6fcc7f7b78a6e37722a42d449c87d15bad98187afbb3eb71013ae28731f6c090"
+    },
+    {
+      "path": "src/exercises/master-data.js",
+      "sha256": "8abd6f3d08335143af476d48b569bde666cf396689c446c99c22536279553780"
+    }
+  ],
+  "regression": {
+    "version": "0.0.17",
+    "date": "2026-11-21",
+    "success": true,
+    "passed": 207,
+    "total": 207,
+    "suites": [
+      {
+        "suite": "v12-tests.cjs",
+        "passed": 31,
+        "total": 31,
+        "environment": "Node VM, simulated DOM/time/storage; not browser or physical Android"
+      },
+      {
+        "suite": "v13-tests.cjs",
+        "passed": 23,
+        "total": 23,
+        "environment": "Node VM / simulated DOM, clocks and storage; not Android or browser rendering"
+      },
+      {
+        "suite": "v13-1-tests.cjs",
+        "passed": 17,
+        "total": 17,
+        "environment": "Node VM simulated DOM/time/storage; not physical Android or real browser"
+      },
+      {
+        "suite": "v14-tests.cjs",
+        "passed": 4,
+        "total": 4,
+        "environment": "Node VM simulated DOM/time/storage; not a rendering browser or physical Android"
+      },
+      {
+        "suite": "v15-native.test.mjs",
+        "passed": 23,
+        "total": 23,
+        "environment": "Actual production native ES module graph; simulated DOM, storage, clock and audio. Not physical Android."
+      },
+      {
+        "suite": "v15-1-native.test.mjs",
+        "passed": 15,
+        "total": 15,
+        "environment": "Actual production native ES modules; simulated DOM/time/storage/audio; not physical Android"
+      },
+      {
+        "suite": "v16-native.test.mjs",
+        "passed": 24,
+        "total": 24,
+        "environment": "Production native modules; simulated DOM/time/storage/audio, NOT physical Android"
+      },
+      {
+        "suite": "v17-native.test.mjs",
+        "passed": 29,
+        "total": 29,
+        "environment": "Pure statistics plus production native modules in simulated DOM/time/storage; NOT physical Android"
+      },
+      {
+        "suite": "web-flows.cjs",
+        "passed": 12,
+        "total": 12,
+        "environment": "Node VM / lxml simulated DOM and clocks; not physical Android"
+      },
+      {
+        "suite": "native-modules.test.mjs",
+        "passed": 7,
+        "total": 7,
+        "environment": "Actual compiled production native ES module graph and PWA client imported by Node, simulated DOM/registration/storage; not a browser"
+      },
+      {
+        "suite": "pwa.test.mjs",
+        "passed": 22,
+        "total": 22,
+        "environment": "Service worker production code in Node VM with real Request/Response, simulated CacheStorage and clients; not a browser"
+      }
+    ],
+    "realBrowser": false,
+    "physicalAndroid": false,
+    "scopeNote": "Current release suite covers active product requirements. The historical tests/run-all.cjs is retained unchanged as test:legacy; several cases assert superseded UI behavior (visible actual-time input, inventory-gated manual selection, checklist confirmations, and old duration options) and are not counted as current release checks."
   },
-  "noDownloadsOrCloudUpload": true
+  "languageBuildChecks": {
+    "version": "0.0.17",
+    "environment": "Isolated real Node build and imported locale module; no browser",
+    "passed": 3,
+    "total": 3,
+    "results": [
+      {
+        "name": "New JSON pack is discovered without editing JavaScript registration",
+        "passed": true
+      },
+      {
+        "name": "Discovered locale translates messages and falls back for missing instructions",
+        "passed": true
+      },
+      {
+        "name": "Duplicate language codes fail the build",
+        "passed": true
+      }
+    ]
+  },
+  "realBrowser": "NOT COMPLETED: CUA tab session error; installed Vivaldi SIGSEGV in isolated headless profile",
+  "physicalAndroid": "NOT RUN",
+  "github": "Publication commit is the commit containing this release file; Netlify hosting deployment is separate.",
+  "deployment": "not deployed",
+  "publicationNote": "Approved for GitHub publication; reviewed Netlify bytes unchanged. Tests now use existing sanitized fixture."
 }

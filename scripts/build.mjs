@@ -1,6 +1,15 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import { fileURLToPath } from 'node:url';import vm from 'node:vm';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)])}
+const languagePacks={};
+for(const file of files(root+'/src/locales').filter(p=>p.endsWith('.json')).sort()){
+ const pack=JSON.parse(fs.readFileSync(file,'utf8'));
+ if(!/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(pack.code)||languagePacks[pack.code]||typeof pack.nativeName!=='string'||pack.nativeName.length>80||!pack.messages||typeof pack.messages!=='object'||Array.isArray(pack.messages)||Object.values(pack.messages).some(x=>typeof x!=='string')||!pack.exercises||typeof pack.exercises!=='object'||Array.isArray(pack.exercises))throw Error('Invalid language pack '+file);
+ for(const entry of Object.values(pack.exercises))if(!entry||typeof entry.setup!=='string'||!Array.isArray(entry.steps)||entry.steps.some(x=>typeof x!=='string')||!Array.isArray(entry.cues)||entry.cues.some(x=>typeof x!=='string')||typeof entry.counting!=='string')throw Error('Invalid exercise translation '+file);
+ languagePacks[pack.code]=pack;
+}
+if(!languagePacks.en)throw Error('English fallback missing');
+fs.writeFileSync(root+'/src/core/language-registry.js','/* Generated from src/locales; do not hand edit. */\nconst LANGUAGE_PACKS='+JSON.stringify(languagePacks)+';\nexport { LANGUAGE_PACKS };\n');
 const sources=files(path.join(root,'src')).filter(p=>/\.(js|css|json)$/.test(p)).sort();
 const id=crypto.createHash('sha256').update(sources.map(p=>path.relative(root,p)+'\0'+fs.readFileSync(p)).join('\0')+fs.readFileSync(root+'/index.html')+fs.readFileSync(root+'/package-lock.json')+files(root+'/public').sort().map(p=>path.relative(root,p)+'\0'+fs.readFileSync(p)).join('\0')+fs.readFileSync(root+'/scripts/build.mjs')).digest('hex').slice(0,16);
 const out=root+'/dist';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out+'/assets',{recursive:true});
@@ -13,8 +22,8 @@ let html=fs.readFileSync(root+'/index.html','utf8').replace('./src/main.js','./a
 fs.writeFileSync(out+'/index.html',html);
 const shell=['./','./index.html',...files(out).filter(p=>!p.endsWith('/_headers')&&!p.endsWith('/_redirects')&&!p.endsWith('/index.html')).map(p=>'./'+path.relative(out,p).replaceAll('\\','/'))];
 const worker=fs.readFileSync(root+'/src/pwa/worker.js','utf8').replaceAll('__BUILD_ID__',id).replace('__PRECACHE__',JSON.stringify(shell));new vm.Script(worker);fs.writeFileSync(out+'/sw.js',worker);
-fs.writeFileSync(out+'/build-info.json',JSON.stringify({app:'SeaGym',version:'0.0.16',release:id,assets:shell,sha256:Object.fromEntries(files(out).map(p=>[path.relative(out,p),crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')]))},null,2));
+fs.writeFileSync(out+'/build-info.json',JSON.stringify({app:'SeaGym',version:'0.0.17',release:id,assets:shell,sha256:Object.fromEntries(files(out).map(p=>[path.relative(out,p),crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')]))},null,2));
 // VM compatibility adapter generated from the same native modules; never deployed.
-fs.mkdirSync(root+'/.qa',{recursive:true});const flat=modules.filter(p=>!p.includes('/pwa/')&&!p.endsWith('/main.js')&&!p.endsWith('/bootstrap.js')).map(p=>fs.readFileSync(p,'utf8').replace(/^import .*?;\n/gm,'').replace(/^export \{[^}]+\};?\s*$/gm,'').replace(/^export (?=function |const |let )/gm,'')).join('\n');
+fs.mkdirSync(root+'/.qa',{recursive:true});const flat=[...modules].sort((a,b)=>Number(b.endsWith('/language-registry.js'))-Number(a.endsWith('/language-registry.js'))).filter(p=>!p.includes('/pwa/')&&!p.endsWith('/main.js')&&!p.endsWith('/bootstrap.js')).map(p=>fs.readFileSync(p,'utf8').replace(/^import .*?;\n/gm,'').replace(/^export \{[^}]+\};?\s*$/gm,'').replace(/^export (?=function |const |let )/gm,'')).join('\n');
 const initialization=JSON.parse(fs.readFileSync(root+'/src/initialization.json'));const runtime=flat+'\n'+initialization.map(x=>x.name+'();').join('\n')+'\ninitializeEnvironmentMetadata();applySidePolicy(EXERCISES);applyExerciseInstructions(EXERCISES);\nrecoverStorage();initTiming(state.session);persistAll();settleTimers();render();setInterval(heartbeat,200);';new vm.Script(runtime);fs.writeFileSync(root+'/.qa/runtime.js',runtime);fs.writeFileSync(root+'/.qa/runtime.html','<style>'+fs.readFileSync(root+'/src/styles/app.css','utf8')+'</style><script>'+runtime+'</script>');
-console.log('SeaGym v0.0.16 release '+id+' → dist ('+files(out).length+' files)');
+console.log('SeaGym v0.0.17 release '+id+' → dist ('+files(out).length+' files)');

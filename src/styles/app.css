@@ -571,3 +571,18 @@ input,select,textarea{background:#0E141B;border-color:var(--line-hi);border-radi
 .weight-reminder>span {flex:1 0 100%}
 .body-metrics .btn {margin-bottom:8px}
 @media(max-width:350px){.timed-target-controls{grid-template-columns:64px minmax(0,1fr) 64px;gap:5px}.timed-target-controls .btn{min-width:64px}.timed-target-controls .timer-target-input{font-size:26px}}
+
+/* v17 compact mobile controls; icon buttons retain accessible names. */
+.plan-entry{gap:10px;margin-block:6px}.plan-inline-actions{display:grid;gap:6px;align-content:center}.plan-inline-actions button{min-width:46px;min-height:46px;padding:8px}.plan-inline-actions button[data-action="plan-replace"]{color:var(--accent,#3ECFB2)}
+.rest-controls{display:grid!important;grid-template-columns:1fr 1.2fr 1fr;gap:8px}.rest-controls button{min-height:48px!important;padding:8px!important}.rest-controls button[data-rest="pause"]{min-height:52px!important}
+.logged-set{margin-block:6px!important;padding:8px!important}.logged-set>.set-row-head{min-height:40px!important;padding:4px!important}.logged-set .set-row-fields{gap:8px}.logged-set input{min-height:44px!important;padding:8px!important}
+.rep-stopwatch:not(.legacy-timer-active){display:none}.performance-history{margin-top:12px}.performance-history p{text-align:left}
+@media(max-width:390px){.plan-entry{grid-template-columns:30px minmax(0,1fr) 46px}.plan-open{min-width:0;overflow-wrap:anywhere}.timed-target-controls{grid-template-columns:minmax(44px,1fr) minmax(0,2fr) minmax(44px,1fr)!important;gap:6px}.timer-target-input{width:100%;max-width:100%}}
+
+/* v0.0.17: equal-width secondary actions, with full touch targets. */
+.exercise-actions,.rest-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.exercise-actions>.btn,.rest-actions>.btn{width:100%;min-width:0;min-height:46px;margin:0}
+
+/* Final timer-row sizing also overrides the older 70px minimum. */
+.timed-target-controls .timer-target-input{min-height:50px;height:50px}
+.timed-target-controls>.btn{min-width:44px!important}

@@ -1,0 +1,124 @@
+{
+  "version": "0.0.17",
+  "environment": "Pure statistics plus production native modules in simulated DOM/time/storage; NOT physical Android",
+  "passed": 29,
+  "total": 29,
+  "results": [
+    {
+      "name": "Normal variability yields stable evidence",
+      "passed": true
+    },
+    {
+      "name": "Sustained slowing can hold progression only with measured evidence",
+      "passed": true
+    },
+    {
+      "name": "Sustained faster timing supports review but cannot authorize weight increase",
+      "passed": true
+    },
+    {
+      "name": "Delayed Log Set outlier does not create deterioration",
+      "passed": true
+    },
+    {
+      "name": "One long interruption and contradictory variance cannot build reliable baseline",
+      "passed": true
+    },
+    {
+      "name": "Different reps, weights, set positions and variations do not mix",
+      "passed": true
+    },
+    {
+      "name": "Aged baseline does not influence a fresh exercise",
+      "passed": true
+    },
+    {
+      "name": "Missing timing is unavailable, never zero; prescribed holds are not rep velocity",
+      "passed": true
+    },
+    {
+      "name": "Split and overnight watches calculate nearest planned edges",
+      "passed": true
+    },
+    {
+      "name": "Watch presets, irregular schedules and overlap validation",
+      "passed": true
+    },
+    {
+      "name": "Timezone/offset context preserves absolute time; no watch inference when disabled",
+      "passed": true
+    },
+    {
+      "name": "Watch association needs matched conditions and never claims causation",
+      "passed": true
+    },
+    {
+      "name": "Rest deadline -> Log Set is captured automatically without Start",
+      "passed": true
+    },
+    {
+      "name": "Skip Rest anchors at the actual skip, not original deadline",
+      "passed": true
+    },
+    {
+      "name": "First set without observed opening has unknown timing; navigation can anchor an estimate",
+      "passed": true
+    },
+    {
+      "name": "Pause -> Log Set resumes once and flags interrupted estimate",
+      "passed": true
+    },
+    {
+      "name": "Clock discontinuity produces interruption rather than speed evidence",
+      "passed": true
+    },
+    {
+      "name": "Replacement selection interrupts pending performance observation",
+      "passed": true
+    },
+    {
+      "name": "Schema4 roundtrip preserves optional settings, clock context and observations",
+      "passed": true
+    },
+    {
+      "name": "Malformed new fields fail atomically without changing local state",
+      "passed": true
+    },
+    {
+      "name": "Opt-out preserves history and follows existing progression",
+      "passed": true
+    },
+    {
+      "name": "Sustained measured deterioration holds actual progression; estimated delays do not",
+      "passed": true
+    },
+    {
+      "name": "Bicycle query includes cardio and equivalent core choices collapse visually",
+      "passed": true
+    },
+    {
+      "name": "Related bench-press history informs floor press without merging records",
+      "passed": true
+    },
+    {
+      "name": "Language files expose automatic registry and preserve current EN/RU",
+      "passed": true
+    },
+    {
+      "name": "A restored browser clock cannot be mistaken for uninterrupted work",
+      "passed": true
+    },
+    {
+      "name": "Forged measured observations with missing active time fail atomically",
+      "passed": true
+    },
+    {
+      "name": "Player actions share a row; rest icons preserve accessible names",
+      "passed": true
+    },
+    {
+      "name": "Catalog and IDs remain intact; no new exercise records",
+      "passed": true
+    }
+  ]
+}
