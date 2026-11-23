@@ -1,0 +1,668 @@
+Cabin/Bridge|Каюта/мостик
+Pool|Бассейн
+Deck|Палуба
+More workouts|Ещё тренировки
+Recent muscle load|Недавняя нагрузка мышц
+Recent load · fades with time|Нагрузка с учётом времени восстановления
+Back muscle load|Нагрузка мышц со спины
+Front muscle load|Нагрузка мышц спереди
+Performance & watchkeeping (optional)|Результативность и вахты (необязательно)
+Adaptive performance recommendations|Рекомендации по динамике результатов
+Use planned watch context|Учитывать плановые вахты
+Watch pattern|График вахт
+Custom daily periods (HH:MM-HH:MM; ...)|Свои интервалы за сутки (ЧЧ:ММ-ЧЧ:ММ; ...)
+Planned watches are optional context, not proof of sleep or fatigue. Turning recommendations off preserves History.|Плановые вахты — дополнительный контекст, а не доказательство сна или усталости. Отключение рекомендаций сохраняет историю.
+Not set|Не задано
+Day work|Дневная работа
+Irregular / variable|Нерегулярные
+Custom / split watches|Свои / разделённые вахты
+Not reported|Не указано
+Rested|Выспался
+Interrupted|С перерывами
+Poor|Плохой
+Performance observations|Наблюдения за выполнением
+Not enough comparable timing evidence. Progression uses recorded repetitions and loads.|Недостаточно сопоставимых измерений времени. Прогрессия основана на записанных повторениях и весах.
+Timing evidence is sparse or incomparable; completed work remains the basis for progression.|Измерений времени мало или они несопоставимы; прогрессия основана на выполненной работе.
+Comparable timing is too variable to influence progression.|Сопоставимое время слишком нестабильно для изменения прогрессии.
+Recent comparable timed sets were consistently slower. Maintain your working level for now.|Последние сопоставимые подходы с таймером устойчиво замедлились. Пока сохраняйте рабочий уровень.
+Recent rest-to-log intervals were longer; preparation or logging delay may explain this.|Интервалы от отдыха до записи стали длиннее; это может быть связано с подготовкой или задержкой записи.
+Comparable intervals shortened; this supports review, not an automatic load increase.|Сопоставимые интервалы сократились; это повод оценить результаты, а не автоматически повышать нагрузку.
+Recent comparable intervals are consistent; existing progression remains appropriate.|Сопоставимые интервалы стабильны; текущая прогрессия сохраняется.
+Association with planned watch timing; sleep, attendance and technique are not measured.|Связь с плановым временем вахт; сон, присутствие и техника не измерялись.
+Repeat your recorded working level|Повторите записанный рабочий уровень
+Progress from your recorded working level|Повышение от записанного рабочего уровня
+Lighter session; your working level is retained|Облегчённая тренировка; рабочий уровень сохранён
+Controlled mobility range; no automatic strength rep progression|Подвижность под контролем; автоматического увеличения силовых повторений нет
+Add a set at your recorded working level|Добавлен подход на записанном рабочем уровне
+Next confirmed weight; keep your recorded reps|Следующий известный вес; повторения сохранены
+Small additional-load step after repeated completed work|Небольшой шаг дополнительного веса после повторного выполнения плана
+retain recorded working load|сохранён записанный рабочий вес
+cautious related-movement start|осторожная оценка по похожему движению
+next confirmed size|следующий известный вес
+Different variant: a starting estimate, not an equivalent performance record|Другой вариант: начальная оценка, а не равнозначный результат
+A set timer ran while away or without regular updates. Confirm actual work before Log; this interval will not teach exercise speed.|Таймер работал без регулярных наблюдений. Подтвердите выполненное время; этот интервал не используется для оценки скорости упражнения.
+A workout is already saved. Resume it or finish and save it before generating another.|Уже есть текущая тренировка. Продолжите или завершите её перед созданием новой.
+Backup imported and saved.|Резервная копия импортирована и сохранена.
+All SeaGym data was reset.|Все данные SeaGym сброшены.
+Another tab|Другая вкладка
+Another tab changed the saved data. Import was not applied.|Другая вкладка изменила сохранённые данные. Импорт не выполнен.
+Another tab changed the saved data. Review the current data before importing again.|Другая вкладка изменила данные. Проверьте текущие данные перед повторным импортом.
+Another tab saved newer data. Export this tab or reload saved data before continuing.|В другой вкладке сохранены более новые данные. Экспортируйте эту вкладку или загрузите сохранённые данные.
+Another tab saved newer data. This tab is preserved separately. Export it or reload the current saved data before continuing.|В другой вкладке сохранены более новые данные. Эта вкладка сохранена отдельно. Экспортируйте её или загрузите текущие данные.
+These are separate copies. Review and export each one before moving to another browser; a backup contains the selected current workout.|Это отдельные копии. Проверьте и экспортируйте каждую перед переходом в другой браузер; копия содержит выбранную текущую тренировку.
+This tab has a separate recovery copy.|У этой вкладки есть отдельная восстановительная копия.
+This tab is paused and its work is preserved as a separate recovery copy. Export it before switching if you want a portable backup. Workouts are not merged automatically.|Эта вкладка приостановлена, работа сохранена отдельно. Экспортируйте её перед переключением. Тренировки не объединяются автоматически.
+Done|Готово
+Later|Позже
+← Back to Workout|← К тренировке
+ⓘ How to|ⓘ Как выполнять
+＋ Add|＋ Добавить
+Add after|Добавить после
+Add at end|Добавить в конец
+Add here · after|Добавить здесь · после
+Add here · before|Добавить здесь · перед
+Current exercise|Текущее упражнение
+Time|Время
+Time per side (MM:SS)|Время на сторону (ММ:СС)
+Time (MM:SS)|Время (ММ:СС)
+Reduce target by five seconds|Уменьшить время на пять секунд
+Add five seconds to target|Добавить пять секунд
+Shorten rest by 10 seconds|Сократить отдых на 10 секунд
+Extend rest by 10 seconds|Продлить отдых на 10 секунд
+Pause rest|Приостановить отдых
+Resume rest|Продолжить отдых
+Replace next exercise|Заменить следующее упражнение
+Remove unlogged sets|Удалить незаписанные подходы
+Save and leave workout|Сохранить и выйти из тренировки
+Open profile and settings|Открыть профиль и настройки
+Workout exercises|Упражнения тренировки
+Side 1 complete · Next side, or log a partial result|Первая сторона выполнена · Перейдите ко второй или запишите частичное выполнение
+Get into position|Примите исходное положение
+Switch sides · get ready|Смените сторону · приготовьтесь
+Work with control|Выполняйте подконтрольно
+3-second preparation before starting|3 секунды на подготовку
+Hold / move with control|Удерживайте положение / двигайтесь подконтрольно
+Count reps with control · Log to confirm|Считайте повторы · Запишите выполненное
+Complete the displayed time on each side; use Next side before logging both sides.|Выполните указанное время на каждой стороне; нажмите «Следующая сторона» перед записью обеих сторон.
+Complete the displayed repetitions on each side. One movement on one side counts once for that side.|Выполните указанное число повторений на каждой стороне. Полное движение одной стороны — один повтор этой стороны.
+Keep alternating sides through the displayed time. This is one continuous interval, not a separate timer for each side.|Чередуйте стороны до окончания указанного времени. Это один общий интервал, без отдельного таймера на каждую сторону.
+The displayed target is for each side. Complete both sides to finish one set.|Указанная цель — на каждую сторону. Один подход включает обе стороны.
+The displayed number is for EACH side. Count each complete movement on that side as one rep; complete both sides to finish one set.|Указанное число — на КАЖДУЮ сторону. Полное движение одной стороны — один повтор этой стороны; подход включает обе стороны.
+Count one complete movement out and back as one rep.|Полное движение и возвращение — один повтор.
+Complete the stated target on each side; both sides make one set.|Выполните указанную цель на каждой стороне; обе стороны — один подход.
+The timer gives 3 seconds to get into position. The countdown stops at zero. Log confirms actual work; edit Actual Time if needed. Use Next side for a two-sided hold.|Таймер даёт 3 секунды на подготовку и останавливается на нуле. Запись подтверждает выполненную работу. При необходимости измените время; для второй стороны нажмите «Следующая сторона».
+Mobile browsers may mute sound while locked. On return timers recalculate deadlines. Save & Leave pauses your workout; Log records only work you confirm.|Браузер может приглушать звук при блокировке экрана. При возвращении таймер пересчитывается по времени окончания. «Сохранить и выйти» приостанавливает тренировку; запись сохраняет подтверждённую работу.
+Minutes:seconds, e.g. 0:45 or 9:05.|Минуты:секунды, например 00:45 или 09:05.
+Enter the actual measured load|Введите фактический вес
+enter the actual measured load|введите фактический вес
+kg additional TOTAL · 0 = bodyweight|кг дополнительно ВСЕГО · 0 = без дополнительного веса
+kg additional TOTAL · bodyweight if 0|кг дополнительно ВСЕГО · 0 = без дополнительного веса
+per dumbbell|на гантель
+/dumbbell|/гантель
+/ dumbbell|/ гантель
+both sides total|всего за обе стороны
+stack setting|ступень нагрузки
+stack|ступень
+Additional|Дополнительно
+Actual|Фактически
+Planned|План
+Workout|Тренировка
+Between-set rest|Отдых между подходами
+Between-exercise rest|Отдых между упражнениями
+Set timer|Таймер подхода
+measured|измерено
+estimated|оценка
+interrupted|с прерыванием
+unknown|неизвестно
+insufficient|недостаточно данных
+stable|стабильно
+slower|медленнее
+faster|быстрее
+before_watch|до вахты
+after_watch|после вахты
+during_watch|на вахте
+irregular|нерегулярно
+clock|часы
+Source|Источник
+Body Position|Положение тела
+Best Setting|Подходящие условия
+Primary muscles|Основные мышцы
+Secondary muscles|Дополнительные мышцы
+standing|стоя
+seated|сидя
+floor|на полу
+supine|лёжа на спине
+prone|лёжа на животе
+kneeling|на коленях
+half_kneeling|на одном колене
+upper back|верх спины
+upper_back|верх спины
+chest|грудь
+back|спина
+shoulders|плечи
+arms|руки
+biceps|бицепсы
+triceps|трицепсы
+legs|ноги
+quads|передняя поверхность бедра
+hamstrings|задняя поверхность бедра
+glutes|ягодицы
+core|корпус
+calves|икры
+forearms|предплечья
+All exercises are available for manual choice. Best ranks current inventory, conditions and recent work. Equipment outside your saved inventory is not verified.|Все упражнения доступны для ручного выбора. Лучшие варианты ранжируются по оборудованию, условиям и недавним тренировкам. Отсутствующее в профиле оборудование не проверено.
+Confirm equipment|Подтвердить оборудование
+Confirm this dumbbell size|Подтвердить этот вес гантели
+Description / known function|Описание / известное назначение
+Name (for other equipment)|Название другого оборудования
+Other, unreviewed equipment|Другое оборудование, ожидающее проверки
+A Scott bench requires a known dumbbell and verified arm support. New unknown equipment is recorded for review; no exercise mechanics are invented.|Для скамьи Скотта нужны известный вес гантели и надёжная опора плеча. Незнакомое оборудование сохраняется для проверки; движения для него не выдумываются.
+Edit added exercise|Изменить добавленное упражнение
+Remove added exercise|Удалить добавленное упражнение
+Go to replacement →|Перейти к замене →
+Speed (km/h)|Скорость (км/ч)
+Distance (km)|Дистанция (км)
+Incline (%)|Наклон (%)
+Resistance|Сопротивление
+Bodyweight|Собственный вес
+Exercise Mat|Коврик
+Fixed Rail|Неподвижный поручень
+Fixed Handrail|Неподвижный поручень
+Pull-Up Bar|Перекладина
+Dip Bars|Брусья
+Fixed Dumbbells|Гантели фиксированного веса
+Adjustable Dumbbells|Разборные гантели
+Homemade Dumbbells|Самодельные гантели
+Weight Plates|Диски
+Barbell|Штанга
+Bench|Скамья
+Adjustable Bench|Регулируемая скамья
+Multigym|Силовая станция
+Cable Machine|Блочный тренажёр
+Smith Machine|Тренажёр Смита
+Treadmill|Беговая дорожка
+Stationary Bike|Велотренажёр
+Elliptical Trainer|Эллиптический тренажёр
+Rowing Machine|Гребной тренажёр
+Resistance Bands|Резинки
+Fixed Band Anchor|Неподвижное крепление резинки
+Ship stairs / fixed low step|Судовой трап / неподвижная низкая ступенька
+Bodyweight & support|Собственный вес и опоры
+Free weights|Свободные веса
+Machines & cardio|Тренажёры и кардио
+recorded for review; no automatic exercise assigned.|сохранено для проверки; автоматического упражнения нет.
+Allowing for poor or interrupted rest onboard.|С учётом плохого или прерывистого отдыха на судне.
+Rest complete · ready for the next set. Start when ready.|Отдых завершён. Начинайте следующий подход, когда готовы.
+Rest complete · ready for the next exercise. Start when ready.|Отдых завершён. Начинайте следующее упражнение, когда готовы.
+Tempo target reached. Log only completed reps.|Заданный темп завершён. Запишите только выполненные повторения.
+Saved to History. Feedback is optional.|Сохранено в историю. Оценка необязательна.
+Import SeaGym JSON|Импорт JSON SeaGym
+Export JSON now|Экспортировать JSON сейчас
+Changes save automatically.|Изменения сохраняются автоматически.
+Logged sets|Записанные подходы
+Completed exercises|Выполненные упражнения
+fully performed|выполнено полностью
+not fully performed|выполнено не полностью
+not started|не начато
+replaced|заменено
+Saved|Сохранено
+Actual session|Фактическое время
+Remaining|Осталось
+individual plates|отдельные диски
+English|English
+Fixed Steel Handrail|Неподвижный стальной поручень
+Fixed Low Bar|Низкая неподвижная перекладина
+Welded / Homemade Gear|Сварное / самодельное оборудование
+EZ Curl Bar|Изогнутый гриф
+Leg extension machine|Тренажёр разгибания ног
+Hack squat machine|Гакк-тренажёр
+Hip abduction machine|Тренажёр разведения ног
+Hip adduction machine|Тренажёр сведения ног
+Assisted dip machine|Брусья с противовесом
+Assisted pull-up machine|Тренажёр подтягиваний с противовесом
+Back extension machine|Тренажёр разгибания спины
+Chest-Supported Row Machine|Тяговый тренажёр с опорой грудью
+Lat pulldown machine|Верхний блок
+Lat pulldown machine + neutral handle|Верхний блок с нейтральной рукояткой
+Leg Press Machine|Тренажёр жима ногами
+Seated Leg Curl Machine|Тренажёр сгибания ног сидя
+Shoulder Press Machine|Тренажёр жима плечами
+Pec deck machine|Тренажёр сведения рук
+Pullover machine|Тренажёр пуловера
+Preacher / Scott Bench|Скамья Скотта
+Battle ropes + secure anchor|Тренировочные канаты с надёжным креплением
+Box/platform|Устойчивая тумба / платформа
+Improvised foot anchor|Дополнительная фиксация стоп
+Jump Rope|Скакалка
+Kettlebell|Гиря
+Medicine ball|Медицинский мяч
+Purpose-built sandbag|Тренировочный мешок
+Raised platform|Возвышенная платформа
+Rope|Канат
+Stretch strap|Ремень для растяжки
+Trap bar|Трэп-гриф
+stable chair|Устойчивый стул
+Standard Ship Gym|Стандартный судовой спортзал
+Not set yet|Пока не задано
+Plan details|Параметры плана
+Warm-up work|Работа в разминке
+Main / core work|Основная работа / корпус
+Cooldown work|Заминка
+Measured between-exercise rest|Измеренный отдых между упражнениями
+Measured between-set rest|Измеренный отдых между подходами
+Measured preparation|Измеренная подготовка
+Set preparation|Подготовка к подходу
+Setup / transition allowance|Оценка подготовки и переходов
+Observed set-timer time|Наблюдаемое время таймера подхода
+Unclassified time (may include untimed work)|Неразмеченное время (может включать работу без таймера)
+Insufficient measured coverage to attribute the whole prediction difference to individual components.|Измерений недостаточно, чтобы распределить всю разницу с прогнозом по отдельным частям.
+Actual minus prediction|Факт минус прогноз
+Predicted at start|Прогноз в начале
+month|месяц
+months|месяца
+Height / BMI|Рост / ИМТ
+Height, cm|Рост, см
+Measurement date|Дата измерения
+Quiet weekly reminder inside the app|Еженедельное напоминание
+Record weight|Записать вес
+Save height|Сохранить рост
+Weight trend in kilograms|Динамика веса в килограммах
+Weight records|Записи веса
+Weight, kg|Вес, кг
+Always|Всегда
+Off|Выключено
+Enabled|Включено
+Additional equipment|Дополнительное оборудование
+Additional library equipment|Дополнительное оборудование каталога
+Specific machines & supports|Отдельные тренажёры и опоры
+Equipment marked here becomes eligible for workout generation in this zone only.|Отмеченное оборудование используется генератором только в этой зоне.
+Unknown bar weights are never assumed automatically.|Неизвестный вес грифа автоматически не предполагается.
+Barbell totals always mean:|Общий вес штанги всегда означает:
+selected empty bar + equal plates on both sides|выбранный пустой гриф + одинаковые диски с обеих сторон
+Bars|Грифы
+Compatible individual plates only · kg x count|Только совместимые отдельные диски · кг × количество
+Empty EZ bar weights kg (comma separated)|Вес пустых изогнутых грифов, кг (через запятую)
+Enter actual empty-bar weights|Введите фактический вес пустых грифов
+Save EZ catalogue|Сохранить каталог изогнутых грифов
+Save weight catalogue|Сохранить каталог весов
+Saved for this zone. Standing overhead lifts need sufficient clearance; seated alternatives rank ahead in low rooms.|Сохранено для этой зоны. Для жима стоя нужна достаточная высота; в низких помещениях выше ранжируются варианты сидя.
+Shared catalogue for this vessel. Use actual measured sizes only, so suggested loads match the ship gym.|Общий каталог судна. Указывайте только известные фактические веса, чтобы рекомендации соответствовали оборудованию.
+Straight bar changes belong in Bars → Edit. Historical actual loads are never changed by catalogue edits.|Прямые грифы меняются в разделе «Грифы → Изменить». Изменение каталога не меняет фактические веса в истории.
+Zone active now:|Текущая зона:
+Only equipment confirmed for the selected zone is used when workouts are generated. Cabin starts from a conservative base.|Генератор использует оборудование выбранной зоны. В каюте начальный набор минимален.
+Deck at sea: clear authorized route, dry footing and stable motion. Stop if conditions change. Use ship stairs and rails only when available; use only available, suitable equipment.|Палуба в море: свободный разрешённый маршрут, сухая поверхность и устойчивая опора. При изменении условий остановитесь. Используйте только доступные подходящие трапы, поручни и оборудование.
+General fitness: a balance of strength, movement and conditioning.|Общая подготовка: сочетание силы, подвижности и кардио.
+Strength: controlled main lifts and enough recovery; cardio is kept secondary.|Сила: контролируемая силовая работа и достаточный отдых; кардио имеет вспомогательную роль.
+Vessel profile|Профиль судна
+Continue active exercise|К текущему упражнению
+Calm sea|Штиль
+Slight sea|Небольшое волнение
+Moderate sea|Умеренное волнение
+Rough sea|Сильное волнение
+Current set|Текущий подход
+Next set|Следующий подход
+Complete|Завершена
+Review|Обзор
+Rest|Отдых
+Technique|Техника
+Dumbbells|Гантели
+Machine|Тренажёр
+additional TOTAL|дополнительно ВСЕГО
+TOTAL|ВСЕГО
+MM:SS|ММ:СС
+HH:MM|ЧЧ:ММ
+One movement|Одно движение
+Not in saved inventory|Нет в сохранённом оборудовании
+Check suitability|Проверьте пригодность
+Workout ready to save|Тренировка готова к сохранению
+Review & Save|Просмотреть и сохранить
+a clean, dry, non-slip surface|чистая сухая нескользкая поверхность
+clear floor space|свободное место на полу
+clear standing space|свободное место стоя
+clearance around and above the rope|свободное место вокруг и над скакалкой
+stable vessel motion|устойчивое движение судна
+an authorized area away from operations|разрешённое место вдали от операций
+a stable bench|устойчивая скамья
+the fixed support|неподвижная опора
+the fixed bulkhead|неподвижная переборка
+overhead clearance|свободное место над головой
+a secured machine|закреплённый тренажёр
+controlled movement|подконтрольное движение
+No available exercises match. Check your search or rest.|Нет подходящих результатов. Измените поиск или отдохните.
+Start when ready.|Начинайте, когда готовы.
+Prior working results are retained.|Прежние рабочие результаты сохранены.
+retained from earlier version|сохранено из прежней версии
+Please resume the workout before logging.|Продолжите тренировку перед записью.
+JSON exported. It includes the active session and all logged workouts.|JSON экспортирован. Он содержит текущую тренировку и всю историю.
+Expected a SeaGym JSON backup with schemaVersion 1.|Ожидается JSON-копия SeaGym с версией схемы 1.
+Expected a SeaGym JSON backup with schemaVersion 1, 2, 3 or 4.|Ожидается JSON-копия SeaGym с версией схемы 1, 2, 3 или 4.
+Invalid profile.|Некорректный профиль.
+Invalid equipment list.|Некорректный список оборудования.
+Invalid weight catalogue.|Некорректный каталог весов.
+Invalid vessel inventory.|Некорректное оборудование судна.
+Invalid plate quantities.|Некорректное количество дисков.
+Invalid daily check-in.|Некорректное самочувствие перед тренировкой.
+Invalid workout feedback.|Некорректная оценка тренировки.
+Invalid set timer.|Некорректный таймер подхода.
+Invalid barbell load.|Некорректный вес штанги.
+Invalid workout.|Некорректная тренировка.
+Invalid workout blocks.|Некорректные блоки тренировки.
+Invalid exercise or set targets.|Некорректные цели упражнения или подхода.
+Invalid logged set.|Некорректный записанный подход.
+Invalid logged prescription.|Некорректная записанная цель подхода.
+Invalid cardio data.|Некорректные данные кардио.
+Invalid draft sets.|Некорректные черновики подходов.
+Invalid set entry.|Некорректная запись подхода.
+Invalid cardio entry.|Некорректная запись кардио.
+Invalid workout position.|Некорректная позиция в тренировке.
+Invalid session time.|Некорректное время тренировки.
+Invalid rest timer.|Некорректный таймер отдыха.
+Invalid active timer.|Некорректный активный таймер.
+Invalid backup contents.|Некорректное содержимое резервной копии.
+Invalid active vessel profile.|Некорректный текущий профиль судна.
+Workout data requires a user profile.|Для данных тренировки нужен профиль пользователя.
+Duplicate workout IDs.|Повторяющиеся идентификаторы тренировок.
+Backup nesting is too deep.|Слишком глубокая вложенность резервной копии.
+Unsafe backup field.|Небезопасное поле резервной копии.
+Invalid duration, recovery or measured-timing data.|Некорректные данные длительности, восстановления или измерений времени.
+Browser storage is unavailable or full. Keep this page open and export JSON to preserve the workout.|Хранилище браузера недоступно или заполнено. Не закрывайте страницу; экспортируйте JSON, чтобы сохранить тренировку.
+Restore this separate unfinished workout? Current work is preserved in a local recovery branch. Export first if you want a portable copy.|Восстановить отдельную незавершённую тренировку? Текущая работа сохранена в локальной восстановительной копии. Для переноса сначала экспортируйте её.
+Some local snapshots could not be validated. Import your latest JSON backup to recover missing data.|Некоторые локальные копии не прошли проверку. Для восстановления недостающих данных импортируйте последнюю JSON-копию.
+Invalid session recovery, time or equipment data.|Некорректные данные восстановления тренировки, времени или оборудования.
+Invalid v0.0.11 extension data.|Некорректные дополнительные данные версии 0.0.11.
+Invalid current setup context.|Некорректный контекст текущих условий.
+Invalid replacement setup.|Некорректные условия замены.
+Invalid setup confirmation.|Некорректное подтверждение условий.
+Invalid replacement conditions.|Некорректные ограничения замены.
+Workout profile is missing.|Отсутствует профиль тренировки.
+Invalid source version.|Некорректная исходная версия.
+Invalid plan side scope.|Некорректный счёт сторон в плане.
+Invalid set time target.|Некорректная временная цель подхода.
+Invalid or duplicate exercise instance ID.|Некорректный или повторяющийся идентификатор экземпляра упражнения.
+Invalid set count scope.|Некорректный способ счёта подхода.
+Invalid replacement source.|Некорректное исходное упражнение замены.
+Invalid skip reason.|Некорректная причина пропуска.
+Invalid skip notes.|Некорректные заметки о пропуске.
+Invalid replacement history.|Некорректная история замен.
+Invalid pain restriction.|Некорректное ограничение из-за боли.
+Invalid zone replacement constraints.|Некорректные условия замены в зоне.
+Invalid replacement event.|Некорректное событие замены.
+Original replacement record is inconsistent.|Исходная запись замены противоречива.
+Invalid replacement destination.|Некорректное целевое упражнение замены.
+Replacement relationship is broken.|Нарушена связь замены.
+Retained original sets are inconsistent.|Сохранённые исходные подходы противоречивы.
+Unexpected replacement destination.|Неожиданное целевое упражнение замены.
+Unresolved replaced-exercise link.|Не найдена связь заменённого упражнения.
+Unresolved replacement source link.|Не найдена связь исходного упражнения замены.
+Invalid duration estimate factor.|Некорректный коэффициент прогноза длительности.
+one active session|одна текущая тренировка
+no active session|нет текущей тренировки
+The current unfinished workout will also be replaced.|Текущая незавершённая тренировка тоже будет заменена.
+Export the current data first if you want to keep a separate copy.|Сначала экспортируйте текущие данные, если хотите оставить отдельную копию.
+Import was not saved; your previous data remain active.|Импорт не сохранён; прежние данные остаются активными.
+Browser storage may be unavailable or full. Export your current data before retrying.|Хранилище браузера может быть недоступно или заполнено. Перед повтором экспортируйте текущие данные.
+Imported data are saved, but an additional recovery copy could not be stored. Export JSON.|Импортированные данные сохранены, но дополнительную восстановительную копию сохранить не удалось. Экспортируйте JSON.
+Invalid performance/watch settings.|Некорректные настройки результатов или вахт.
+Invalid watch period.|Некорректный интервал вахты.
+Overlapping watch periods.|Интервалы вахт пересекаются.
+Use watch periods such as 00:00-04:00; 12:00-16:00.|Введите интервалы, например 00:00-04:00; 12:00-16:00.
+Invalid watch time.|Некорректное время вахты.
+Invalid local clock context.|Некорректный контекст местного времени.
+Invalid watch context.|Некорректный контекст вахт.
+Invalid performance window.|Некорректный интервал наблюдения за подходом.
+Invalid performance observation.|Некорректное наблюдение за подходом.
+Invalid body measurements. No data was imported.|Некорректные параметры тела. Данные не импортированы.
+Check target values and current sea/location restrictions.|Проверьте цели, волнение моря и место тренировки.
+Check the sets, target and load.|Проверьте подходы, цель и вес.
+Choose a confirmed machine type in Equipment.|Выберите известный тип тренажёра в оборудовании.
+Choose a different exercise with remaining work, or save this workout.|Выберите другое упражнение с оставшимися подходами или сохраните тренировку.
+Choose a known equipment type or record it as unreviewed.|Выберите известный тип оборудования или сохраните его для проверки.
+Combine duplicate plate sizes into one line.|Объедините одинаковые диски в одну строку.
+Count individual weight plates, not pairs.|Указывайте отдельные диски, а не пары.
+Custom equipment list is full.|Список дополнительного оборудования заполнен.
+Describe the equipment and its known function before recording it for review.|Перед сохранением опишите оборудование и его известное назначение.
+Different training purpose, chosen by you.|Другая тренировочная задача, выбранная вами.
+Discard ONLY the current workout? Logged sets in this unfinished session will be lost. Your profile, equipment and saved history stay.|Удалить только текущую тренировку? Записанные подходы этой незавершённой тренировки будут потеряны. Профиль, оборудование и история сохранятся.
+Distance not recorded|Дистанция не записана
+Incline not recorded|Наклон не записан
+EZ catalogue saved.|Каталог изогнутых грифов сохранён.
+Edit Equipment|Изменить оборудование
+Enter a valid non-negative weight.|Введите корректный неотрицательный вес.
+Enter a valid weight in kg (maximum two decimals).|Введите корректный вес в кг, не более двух знаков после запятой.
+Enter the actual seconds held, or run the timer first.|Введите фактически выполненное время или сначала запустите таймер.
+Enter the actual whole number of reps completed.|Введите фактическое целое число выполненных повторений.
+Equipment is not in the saved inventory:|Оборудования нет в сохранённом списке:
+Equipment unavailable|Нет оборудования
+Erase ALL SeaGym data on this device, including saved workouts and equipment? Export JSON first to keep a copy.|Удалить все данные SeaGym на этом устройстве, включая историю и оборудование? Сначала экспортируйте JSON для сохранения копии.
+Exercise added at your selected position. Recorded work is unchanged.|Упражнение добавлено в выбранное место. Записанная работа сохранена.
+Exercise targets updated.|Цели упражнения обновлены.
+Explicitly confirm the equipment and zone first.|Сначала подтвердите оборудование и зону.
+Gentle session details|Подробности облегчённой тренировки
+Import failed:|Импорт не выполнен:
+Installing update. Please wait a moment before starting a workout.|Устанавливается обновление. Подождите перед началом тренировки.
+JSON file is larger than 5 MB.|Размер JSON превышает 5 МБ.
+Just Right|В самый раз
+Too Easy|Слишком легко
+Too Hard|Слишком тяжело
+No suitable core option is available under current conditions. Rest or skip; safety takes priority.|В текущих условиях нет подходящего упражнения на корпус. Отдохните или пропустите его.
+No suitable deck plan for these conditions. Choose Cabin or rest until vessel motion settles.|Нет подходящего плана для палубы в этих условиях. Выберите каюту или отдохните до уменьшения качки.
+No suitable workout for the saved equipment and conditions. Rest or update the setup.|Нет подходящей тренировки для указанного оборудования и условий. Отдохните или измените условия.
+Not suitable for the current conditions.|Не подходит для текущих условий.
+Offline in this page only — reopen online to finish offline setup.|Автономно доступна только эта страница; откройте её с интернетом для завершения установки.
+Offline setup did not finish. Reopen online or check browser storage.|Автономная установка не завершена. Откройте с интернетом или проверьте хранилище браузера.
+Offline setup is unavailable. Keep using this page and export JSON as a backup.|Автономная установка недоступна. Продолжайте на этой странице и экспортируйте JSON для резервной копии.
+Only measured empty-bar weights.|Только фактический вес пустых грифов.
+Only unperformed manual additions can be edited.|Изменять можно только добавленные вручную упражнения без выполненных подходов.
+Pain or discomfort|Боль или дискомфорт
+Pain reported: rest today. Do not train through acute pain; seek professional assessment when needed.|Указана боль: сегодня отдохните. Не тренируйтесь через острую боль; при необходимости обратитесь за оценкой специалиста.
+Plates use kg x individual count.|Диски: кг × количество отдельных дисков.
+Plates: enter one size per line, e.g. 2.5 x 4. Count individual plates (1–100).|Диски: один вес на строку, например 2.5 x 4. Количество отдельных дисков — от 1 до 100.
+Prefer another exercise|Хочу другое упражнение
+Recent measured rest times inform the rest allowance.|Отдых учитывает последние записанные интервалы.
+Reduced effort today. Current readiness and conditions take priority over your usual goal.|Сегодня сниженная нагрузка. Самочувствие и условия важнее обычной цели.
+Reduced volume details|Подробности сниженного объёма
+Remaining work removed in Workout Plan; existing results retained.|Оставшиеся подходы удалены из плана; записанные результаты сохранены.
+Remove this logged set and its recorded result?|Удалить этот подход и записанный результат?
+Rest is recommended after reported pain or a health restriction.|При указанной боли или ограничении здоровья рекомендуется отдых.
+Rest paused|Отдых приостановлен
+Rest requested. No substitute selected and no sets were logged.|Выбран отдых. Замена не назначена, подходы не записаны.
+Rest skipped. Start the next set when ready.|Отдых пропущен. Начинайте следующий подход, когда готовы.
+Save this workout before adding more replacement events.|Сохраните тренировку перед добавлением новых замен.
+SeaGym installed. Open it once online before relying on offline use.|SeaGym установлен. Откройте его один раз с интернетом перед автономным использованием.
+Select Bars|Выбрать грифы
+Select Dumbbells|Выбрать гантели
+Select Weight Plates|Выбрать диски
+Short core session. Current conditions and readiness take priority.|Короткая тренировка корпуса. Условия и самочувствие имеют приоритет.
+That exercise is no longer available.|Это упражнение больше недоступно.
+That option is no longer suitable. Check current equipment and conditions.|Вариант больше не подходит. Проверьте оборудование и условия.
+That option no longer matches the setup. Review the alternatives.|Вариант больше не соответствует условиям. Посмотрите альтернативы.
+The balanced minimum plan exceeds this strict limit. Choose a longer duration or Target mode; warm-up and rest were retained.|Минимальный сбалансированный план превышает строгий лимит. Выберите больше времени или приблизительную цель; разминка и отдых сохранены.
+This browser does not support offline installation.|Этот браузер не поддерживает автономную установку.
+This movement is not suitable for the current sea state or location.|Движение не подходит для текущего волнения моря или места.
+This tab has a recovery copy. Export it or reload saved data.|У этой вкладки есть восстановительная копия. Экспортируйте её или загрузите сохранённые данные.
+Timed movement|Движение на время
+Timer stopped. Confirm the recorded Actual Time before logging.|Таймер остановлен. Проверьте выполненное время перед записью.
+Too difficult|Слишком сложно
+Unclassified time vs setup allowance|Неразмеченное время и оценка подготовки
+Undo this logged set? Its recorded result will be removed.|Отменить запись подхода? Его результат будет удалён.
+Unfinished workout discarded. Your saved history and equipment are unchanged.|Незавершённая тренировка удалена. История и оборудование сохранены.
+Update installed. Keep this page open and export JSON before reopening.|Обновление установлено. Не закрывайте страницу; экспортируйте JSON перед повторным открытием.
+Update paused: export JSON or resolve the storage warning first.|Обновление приостановлено: экспортируйте JSON или устраните проблему хранилища.
+Update ready. Your current workout continues; reopen after saving.|Обновление готово. Текущая тренировка продолжается; откройте заново после сохранения.
+Update waiting: another SeaGym tab has unfinished work or did not respond.|Обновление ожидает: в другой вкладке незавершённая работа или она не ответила.
+Use actual empty EZ bar weights from 0.01 to 500 kg.|Укажите фактический вес пустого изогнутого грифа от 0,01 до 500 кг.
+Use at most 30 plate sizes.|Укажите не более 30 разных весов дисков.
+Use comma-separated sizes and a dot for decimals.|Разделяйте веса запятыми; дробную часть отделяйте точкой.
+Use unique plate sizes.|Не повторяйте одинаковые веса дисков.
+Walk at a comfortable pace; stop if footing is uncertain.|Идите в комфортном темпе; при неуверенной опоре остановитесь.
+Warm-up slot duration retained; working history stays unchanged|Длительность разминки сохранена; рабочая история не меняется
+Weight catalogue saved.|Каталог весов сохранён.
+Weight of ONE dumbbell, not a pair.|Вес одной гантели, не пары.
+Weights must be between 0.01 and 500 kg, with at most 2 decimal places.|Вес должен быть от 0,01 до 500 кг, не более двух знаков после запятой.
+Work toward target|Выполняйте до цели
+Workout could not be saved. Your workout is retained; free storage or export a backup, then try again.|Не удалось сохранить тренировку. Она сохранена в текущей странице; освободите место или экспортируйте копию, затем повторите.
+Workout not started: this browser could not save your data. Export JSON below, free device storage, then try again.|Тренировка не начата: браузер не смог сохранить данные. Экспортируйте JSON ниже, освободите место и повторите.
+You can add a suitable core option, or keep your decision to skip. Adding work may exceed a strict target.|Можно добавить подходящее упражнение на корпус или оставить пропуск. Дополнительная работа может превысить строгий лимит.
+Clear floor space|Свободное место на полу
+Clear overhead space|Свободное место над головой
+Stable bench / seat|Устойчивая скамья / сиденье
+Stable contact in this motion|Устойчивая опора при текущей качке
+Standing room|Место стоя
+Verified fixed bulkhead|Неподвижная надёжная переборка
+Verified fixed rail / bar|Надёжный неподвижный поручень / перекладина
+Vessel movement / sea state|Качка / волнение моря
+Breathing control|Контроль дыхания
+Cardiovascular system|Сердечно-сосудистая система
+Lats, upper back|Широчайшие, верх спины
+Abdominals, deep core|Пресс, глубокие мышцы корпуса
+Core, trunk stabilizers|Корпус, стабилизаторы
+Obliques, lateral core|Косые мышцы живота, боковые стабилизаторы
+Rotator-cuff muscles|Мышцы вращательной манжеты плеча
+Shoulder-blade stabilizers|Стабилизаторы лопаток
+Side glutes|Боковые мышцы ягодиц
+Spinal extensors, glutes|Разгибатели спины, ягодицы
+Upper back, lats, arms|Верх спины, широчайшие, руки
+Upper back, rear shoulders|Верх спины, задняя поверхность плеч
+Front of lower legs|Передняя поверхность голеней
+Preserves your abdominal/core slot.|Сохраняет работу на пресс и корпус.
+confirm time after interruption|подтвердите время после прерывания
+one side|одна сторона
+only one side recorded|записана только одна сторона
+total, both sides|всего за обе стороны
+actual time|фактическое время
+before tracking began.|до начала наблюдения.
+km/h (compare similar duration and incline)|км/ч (сравнивайте похожую длительность и наклон)
+Treadmill Walk|Ходьба на дорожке
+Session time|Время тренировки
+set observations|наблюдений подходов
+sets logged|подходов записано
+logged sets|записанных подходов
+set(s)|подходов
+actual|фактически
+planned|по плану
+both sides|обе стороны
+per side|на сторону
+per set|на подход
+per dumbbell|на гантель
+current exercise|текущее упражнение
+between sets|между подходами
+before next exercise|перед следующим упражнением
+Enter valid values. The previous logged result is retained.|Введите корректные значения. Прежний записанный результат сохранён.
+Saved automatically.|Сохранено автоматически.
+Stand upright with feet hip-width apart and arms relaxed below shoulder height.|Встаньте прямо, стопы на ширине таза, руки свободно ниже плеч.
+Lift one foot in a small march and place it down softly.|Немного поднимите одну стопу, как при ходьбе, и мягко поставьте её на пол.
+Change legs and continue at a steady pace.|Чередуйте ноги в ровном темпе.
+Keep steps within your floor space and avoid stamping or jumping.|Шагайте в пределах свободного места, без топота и прыжков.
+LOWER|ОПУСКАНИЕ
+PRESS|ЖИМ
+STAND|ПОДЪЁМ
+PRESS UP|ПОДЪЁМ
+Target reached · continuing|Цель достигнута · выполнение продолжается
+(legacy)|(прежний вариант)
+Recovered|Восстановлена
+Check the session before resuming.|Проверьте тренировку перед продолжением.
+paused workout|приостановленная тренировка
+finished workout|завершённая тренировка
+session time|время тренировки
+All planned exercises|Все упражнения плана
+Bike / Elliptical · legacy type unconfirmed|Велотренажёр / эллипс · прежняя запись, тип не уточнён
+This is not a sleep or fatigue measurement.|Это не измерение сна или усталости.
+Edited|Изменено
+reps per side|повторений на сторону
+additional set(s)|дополнительных подходов
+working level|рабочий уровень
+Paused|Пауза
+Today:|Сегодня:
+using confirmed sizes.|из известных весов.
+Last actual:|Последний выполненный вес:
+Import this backup?|Импортировать эту копию?
+Replace current data?|Заменить текущие данные?
+workouts|тренировок
+Workout history|История тренировок
+History records|Записей истории
+Profile and equipment|Профиль и оборудование
+each leg|каждая нога
+alternate legs|чередуя ноги
+movements total|движений всего
+total per set|всего на подход
+no limitations|без ограничений
+Posterior-chain work; changes the hip hinge to a different loading position.|Работа задней поверхности тела; другой способ нагружения наклона от таза.
+Reduced volume because you reported low energy.|Объём снижен из-за указанной низкой энергии.
+Reduced volume for the sore areas you reported.|Объём снижен для отмеченных уставших областей.
+Recent saved feedback mentioned pain; keep effort gentle and stop if it returns.|В недавней оценке указана боль; работайте легко и остановитесь при её возвращении.
+Reduced recent load on|Снижена недавняя нагрузка на
+Pain reported: rest today; no automatic strength prescription. Seek assessment for persistent or acute pain.|Указана боль: сегодня отдых, силовой план автоматически не назначается. При стойкой или острой боли нужна оценка специалиста.
+Standard plan. Recovery data are limited; watchkeeping and physical work may still affect readiness.|Стандартный план. Данных о восстановлении мало; вахты и физическая работа тоже могут влиять на готовность.
+no plates|без дисков
+Recovery suggestion: choose a lighter verified machine setting.|Рекомендация для восстановления: выберите меньшую известную нагрузку тренажёра.
+accessory set|подход вспомогательного упражнения
+optional accessory|необязательное вспомогательное упражнение
+extra set|дополнительный подход
+optional movement|необязательное движение
+Duration target|Целевая длительность
+optional exercise(s) / extra set(s); warm-up and rest retained.|необязательных упражнений / дополнительных подходов; разминка и отдых сохранены.
+No eligible abdominal exercise for the current pain, sea state or equipment.|Нет подходящего упражнения на пресс с учётом боли, волнения моря и оборудования.
+Short bodyweight core session: distinct movement families, controlled effort and deliberate brief recovery intervals.|Короткая тренировка корпуса с собственным весом: разные семейства движений, контролируемое усилие и короткие интервалы отдыха.
+pain or health restriction: rest or skip|боль или ограничение здоровья: отдых или пропуск
+legacy machine type is unspecified; choose a confirmed machine|тип тренажёра в прежней записи не уточнён; выберите известный тренажёр
+Equipment not enabled here:|Оборудование не включено в этой зоне:
+Movement is not suitable for the current sea state or location|Движение не подходит для текущего волнения моря или места
+No known dumbbell weights|Не указаны известные веса гантелей
+Empty-bar weight unverified|Вес пустого грифа неизвестен
+Standing overhead lift needs more clearance than the saved room height. Prefer a seated or kneeling variant.|Для подъёма над головой стоя нужно больше высоты, чем указано для помещения. Предпочтите вариант сидя или с колен.
+Enter the actual EZ bar weight and compatible plate quantities in Equipment.|Укажите фактический вес изогнутого грифа и совместимые диски в оборудовании.
+Enter the actual bar weight and plate quantities in Equipment before using a barbell.|Перед работой со штангой укажите фактический вес грифа и диски в оборудовании.
+Dumbbell weight unverified: enter the measured weight.|Вес гантели неизвестен: введите измеренное значение.
+Machine load: enter the stack setting actually used; no unverified load assumed.|Нагрузка тренажёра: укажите фактическую ступень; неизвестная нагрузка не предполагается.
+Choose a lighter setting if needed; stack increments are not assumed.|При необходимости выберите меньшую нагрузку; шаги весового стека не предполагаются.
+Reuse only on the same confirmed machine.|Повторять только на том же известном тренажёре.
+Recovery suggestion|Рекомендация для восстановления
+Repeat prior working load|Повторить прежний рабочий вес
+lighter starting suggestion|облегчённый начальный вес
+repeat prior setting|повторить прежнюю ступень
+useful set|рабочий подход
+suitable movement|подходящее движение
+gentle walking interval|лёгкий интервал ходьбы
+Shorter plan: current pain, recovery or vessel-motion limits take priority.|План короче: ограничения по боли, восстановлению и качке имеют приоритет.
+Shorter plan: suitable movement variety and comfortable working volume are limited. Add safe work only if you feel ready.|План короче: подходящее разнообразие и комфортный объём ограничены. Добавляйте безопасную работу только при готовности.
+Useful movement and normal recovery intervals balance this duration.|Длительность рассчитана на полезную работу и обычные интервалы восстановления.
+Warm-up dose for today:|Сегодняшняя разминка:
+Component estimate; no total-session multiplier. Measured observations require finalized comparable workouts.|Прогноз по частям, без общего множителя тренировки. Для измерений нужны завершённые сопоставимые занятия.
+active|активная
+retained|сохранено
+Source version|Исходная версия
+Schema version|Версия схемы
+finished|завершена
+completed|выполнено
+workout|тренировка
+Import failed|Импорт не выполнен
+Workout in progress|Тренировка продолжается
+Warm-up|Разминка
+Main work|Основная работа
+Core work|Работа на корпус
+No notes|Без заметок
+Workout title|Название тренировки
+Date|Дата
+Continue|Продолжить
+Session|Тренировка
+Invalid JSON|Некорректный JSON
+Open|Открыть
+Remove|Удалить
+Show|Показать
+Recovery|Восстановление
+No data was imported.|Данные не импортированы.
+Not a physiological fatigue measurement.|Это не физиологическое измерение усталости.
+Use the displayed total time; no repetition count is required.|Выполняйте в течение указанного общего времени; повторения считать не нужно.
+bodyweight if 0|0 = без дополнительного веса
+Earlier-version estimate retained; no historical component split inferred.|Сохранён прогноз прежней версии; разделение старого времени по частям не выдумывается.
+Timed holds use prescribed seconds. Estimates are approximate; pauses are excluded.|Для удержаний используется заданное время. Прогноз приблизительный, паузы исключены.
+Manual logs do not measure rep tempo. Countdown completion never confirms a performed set.|Запись вручную не измеряет темп повторений. Окончание таймера не подтверждает выполнение подхода.
+No measured timing split exists for this earlier session.|Для этой старой тренировки нет измеренного распределения времени.
+Largest observed differences:|Наибольшие наблюдаемые отклонения:
+Unclassified time is not a measured physical transition.|Неразмеченное время не является измеренным физическим переходом.
+Work|Работа
+Preparation|Подготовка
+Unavailable|Недоступно
+Different training purpose from|Другая тренировочная задача по сравнению с
+active workout|текущая тренировка
+This can include untimed work. Only valid measured components are used for timing calibration.|Здесь может быть работа без таймера. Для настройки прогноза используются только подходящие измеренные части.

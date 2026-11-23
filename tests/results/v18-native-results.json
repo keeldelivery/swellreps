@@ -1,0 +1,104 @@
+{
+  "version": "0.0.18",
+  "environment": "Production native modules with simulated DOM/time/storage/audio; NOT physical Android",
+  "passed": 24,
+  "total": 24,
+  "results": [
+    {
+      "name": "All 406 runtime IDs have complete Cyrillic names, setup, movement, cues, breathing and counting",
+      "passed": true
+    },
+    {
+      "name": "RU names preserve wide/close grip distinction and the 272–347 name alignment",
+      "passed": true
+    },
+    {
+      "name": "Switch locale leaves workout actuals, inventory, IDs, schema and generator targets unchanged",
+      "passed": true
+    },
+    {
+      "name": "RU localization translates text and accessibility attributes without touching input values or excluded user notes",
+      "passed": true
+    },
+    {
+      "name": "RU dynamic set, rest, recovery, loading and diagnostics have no accidental English fragments",
+      "passed": true
+    },
+    {
+      "name": "Every visible equipment label is localized independently of stored equipment IDs",
+      "passed": true
+    },
+    {
+      "name": "Russian exercise search finds both names and original aliases; English lookup remains available",
+      "passed": true
+    },
+    {
+      "name": "MM:SS edit is transactional: clearing/type sequence cannot stop or reset the running timer",
+      "passed": true
+    },
+    {
+      "name": "10:00 completion then 12:02 actual preserves target 600, records 722 and cardio details",
+      "passed": true
+    },
+    {
+      "name": "Completed actual adjustment +/-5 never restarts countdown or rewrites target",
+      "passed": true
+    },
+    {
+      "name": "First-side manual actual never fabricates second-side completion",
+      "passed": true
+    },
+    {
+      "name": "Manual first side plus measured second side sums actuals while preserving measured timer work",
+      "passed": true
+    },
+    {
+      "name": "Reported side edits survive schema4 roundtrip, and malformed new optional timer values fail atomically",
+      "passed": true
+    },
+    {
+      "name": "Treadmill manual picker is one visible family and all legacy IDs retain distance, speed and incline fields",
+      "passed": true
+    },
+    {
+      "name": "Tempo Squat uses visible 3s lowering and 1s standing, preserves rep tracking",
+      "passed": true
+    },
+    {
+      "name": "History opens with five cards and Export at top; More exposes all without truncating backups",
+      "passed": true
+    },
+    {
+      "name": "Cabin/Bridge and disabled Pool do not rewrite legacy zone equipment or histories",
+      "passed": true
+    },
+    {
+      "name": "Weight chart has grid/dots, real date scale and 1/2/3 month filters; old entries stay in export",
+      "passed": true
+    },
+    {
+      "name": "Load map uses existing history decay, no new subjective form, no click detail or recovery percentage",
+      "passed": true
+    },
+    {
+      "name": "Back extension starts with editable 0 additional kg and no inferred bodyweight",
+      "passed": true
+    },
+    {
+      "name": "Back-extension load step requires repeated full work and a small available known weight",
+      "passed": true
+    },
+    {
+      "name": "Measured hold also cancels 2 to 3 set progression at stable ceiling; estimated data never holds",
+      "passed": true
+    },
+    {
+      "name": "Thirty-day evidence half-life retains half weight, rather than exp(-1)",
+      "passed": true
+    },
+    {
+      "name": "Earlier source and runtime IDs remain a rollback baseline; no private assets embedded",
+      "passed": true
+    }
+  ]
+}

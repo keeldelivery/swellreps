@@ -1,5 +1,5 @@
 {
-  "version": "0.0.17",
+  "version": "0.0.18",
   "environment": "Isolated real Node build and imported locale module; no browser",
   "passed": 3,
   "total": 3,

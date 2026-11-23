@@ -1,9 +1,22 @@
-# SeaGym / SwellReps0.0.17
+# SeaGym / SwellReps 0.0.18
 
-Офлайн-приложение тренировок для моряков. Исходники модульные; готовая сборка Netlify в releases/0.0.17/. Текущий build:e4a427c2c246a368. Предыдущая0.0.16 сохранена в историиGit и локально для отката.
+Модульное офлайн-приложение тренировок для моряков. Build `a0fce852e31f9576`. Готовый пакет сайта: [SeaGym_v0.0.18_Netlify.zip](releases/0.0.18/SeaGym_v0.0.18_Netlify.zip). Старый пакет0.0.17 удалён из текущей папки releases; исходники и артефакт доступны в истории Git, локальная rollback-копия сохранена.
 
-Сборка: `npm run build`. Проверки: `npm test`, отдельно `node tests/language-packs.test.mjs`. Node22+; тесты используютPython3/lxml. Новые зависимости/облачныйbackend не добавлены. Используется существующий обезличенныйfixture; личный backup для запуска тестов не нужен.
+Русский интерфейс и инструкции406ID; Cabin/Bridge+disabledPool, исправления actualtime/сторон/дорожки, явный TempoSquat, история5+Ещё/exportсверху, график веса и карта недавней мышечной нагрузки. Каталог347Master/406runtimeIDs, schemaVersion4. Никаких новых cloud-зависимостей.
 
-Схема4,347Master/406runtimeIDs. Аналитикаestimated собирает наблюдения, но не блокирует прогрессию. Настройки вахт: Profile → Edit Profile → Performance & watchkeeping (optional). Новые упражнения и переводы отложены.
+## Сборка и проверки
 
-QA_Report.md, Release_Notes.md, Android_Checklist_RU.md — результаты, изменения и проверкаAndroid. ФизическийAndroid покаNOTRUN; симуляции не доказывают работу звука с выключенным экраном. Перед обновлением сайта экспортируйтеJSON; сохраняйте прежний адрес для доступа кlocalStorage.
+Node22+, Python3/lxml для сохранённого DOM-harness. Npm-зависимостей нет; установка пакетов не требуется.
+
+```sh
+npm run build
+npm test
+node tests/language-packs.test.mjs
+npm run preview
+```
+
+Сборка вdist; ZIP для Netlify содержит index.html в корне. Проверены231/231регрессионныхгрупп+3/3языковыхbuildпроверки. Source/QA архив дополнительно распакован и проверен отдельно. Это production native модули с симуляциями DOM/time/storage/audio/PWA; реальный IAB проверен частично. **Физический Android NOT RUN.** В частности, звук при погашенном экране ещё не подтверждён.
+
+[Изменения](Release_Notes.md), [QA](QA_Report.md), [Android-чеклист](Android_Checklist_RU.md), [аудит реализации](docs/audits/v0.0.18-implementation-audit.md), [доказательства](docs/evidence/v0.0.18-release-verification.json). Скриншоты относятся к явно указанным промежуточным build; см.browser-qa.json.
+
+GitHub-публикация не означает Netlify-деплой. Перед обновлением экспортируйте JSON, сохраняйте прежний адрес сайта для доступа к localStorage. Идентификаторы, исходные backup и пользовательские заметки не переводятся и не переписываются. Estimated timing не блокирует прогрессию; карта не измеряет боль/готовность.

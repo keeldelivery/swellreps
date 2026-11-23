@@ -1,0 +1,68 @@
+{
+  "version": "0.0.15.1",
+  "environment": "Actual production native ES modules; simulated DOM/time/storage/audio; not physical Android",
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "name": "audit01 alias/hyphen search results commit selected ID",
+      "passed": true
+    },
+    {
+      "name": "audit02 Add at end can change to Here",
+      "passed": true
+    },
+    {
+      "name": "audit02 insertion gap Here anchor follows chosen gap including legacy instance IDs",
+      "passed": true
+    },
+    {
+      "name": "audit03 replacement cardio retains longer transition rest",
+      "passed": true
+    },
+    {
+      "name": "audit04 Resume rest resumes session clock and closes whole-session pause",
+      "passed": true
+    },
+    {
+      "name": "audit05 full-body soreness maps muscles and moderates clean-history plan",
+      "passed": true
+    },
+    {
+      "name": "audit06 new timed per-side retains old total; legacy plans and Side Plank unchanged",
+      "passed": true
+    },
+    {
+      "name": "audit07 odd legacy total25 progresses13 and never rewrites actual25",
+      "passed": true
+    },
+    {
+      "name": "audit08 manual barbell and EZ accept explicit total without inventing inventory",
+      "passed": true
+    },
+    {
+      "name": "Nov09 one time field is live countdown and editable remaining without reset",
+      "passed": true
+    },
+    {
+      "name": "Nov09 Rest has no workout-plan edit control",
+      "passed": true
+    },
+    {
+      "name": "Nov09 optional stopwatch stays open across preparation render, current set stays open",
+      "passed": true
+    },
+    {
+      "name": "Nov09 picker groups equal names but preserves selectable equipment IDs",
+      "passed": true
+    },
+    {
+      "name": "Nov09 low indoor ceiling avoids standing overhead generation, manual remains available",
+      "passed": true
+    },
+    {
+      "name": "Nov09 dumbbell and barbell identities and weight units are explicit",
+      "passed": true
+    }
+  ]
+}

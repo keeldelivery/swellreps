@@ -16,14 +16,15 @@ function progressRows(ex,g,c,plan){
 function relatedEquipmentCompatible(a,b){
  const normalize=ex=>ex.equipmentRequired.filter(id=>!['bodyweight','exercise_mat'].includes(id));
  const press=ex=>replacementMeta(ex).pattern==='horizontal_push'&&ex.equipmentRequired.includes('fixed_dumbbells')&&/press/i.test(ex.name)&&!/alternating|single.arm|one.arm/i.test(ex.name);
- const strip=ex=>normalize(ex).filter(id=>!(press(a)&&press(b)&&['bench','adjustable_bench'].includes(id))).sort().join('|');
+ const curls=[a,b].every(e=>replacementMeta(e).pattern==='elbow_flexion'&&e.equipmentRequired.includes('fixed_dumbbells'));
+ const strip=ex=>normalize(ex).filter(id=>!(press(a)&&press(b)&&['bench','adjustable_bench'].includes(id))&&!(curls&&id==='preacher_bench')).sort().join('|');
  return strip(a)===strip(b);
 }
 function relatedDifficultyCompatible(a,b){return replacementMeta(a).difficulty===replacementMeta(b).difficulty||replacementMeta(a).pattern==='horizontal_push'&&replacementMeta(b).pattern==='horizontal_push'&&/press/i.test(a.name)&&/press/i.test(b.name)&&Math.abs(replacementMeta(a).difficulty-replacementMeta(b).difficulty)<=1;}
 function cautiousVariantBaseline(w,ex,g,c){
  if(c.energy==='low'||c.soreness&&c.soreness!=='none'||c.painToday)return w;
  const meta=replacementMeta(ex);
- if(!['horizontal_push','vertical_push','horizontal_pull','vertical_pull','knee_dominant'].includes(meta.pattern)||/knee.*push|push.*knee|supported|incline/i.test(ex.name))return w;
+ if(!['horizontal_push','vertical_push','horizontal_pull','vertical_pull','knee_dominant','elbow_flexion'].includes(meta.pattern)||/knee.*push|push.*knee|supported|incline/i.test(ex.name))return w;
  const candidates=state.history.filter(s=>finalized(s)&&s.gymProfileSnapshot?.id===g.id&&s.feedback?.pain!=='yes'&&s.feedback?.difficulty!=='too_hard').sort((a,b)=>(b.completedAt||b.endedAt)-(a.completedAt||a.endedAt)).filter(s=>Date.now()-(s.completedAt||s.endedAt)<90*86400000).slice(0,40).flatMap(s=>Object.values(s.blocks).flat().map(prior=>({s,prior,source:findExercise(prior.exerciseId)}))).filter(x=>x.source&&x.source.id!==ex.id&&replacementMeta(x.source).pattern===meta.pattern&&x.source.position===ex.position&&relatedEquipmentCompatible(x.source,ex)&&relatedDifficultyCompatible(x.source,ex)&&!/knee.*push|push.*knee|supported|incline/i.test(x.source.name)&&!x.prior.targetDurationSec&&x.prior.actualSets.filter(a=>a.completed&&!a.skipped&&a.actualReps>0).length>=2);
  const first=candidates[0];if(!first)return w;
  const logs=first.prior.actualSets.filter(a=>a.completed&&!a.skipped&&a.actualReps>0);
@@ -67,6 +68,11 @@ function applyWorkingProgression(w,ex,g,c){
   const next=g.dumbbellWeightsKg.filter(n=>n>last.actualWeightKg&&n<=last.actualWeightKg*1.15).sort((a,b)=>a-b)[0];
   if(next){w.suggestedWeightKg=w.entryWeightKg=next;w.suggestedWeightText=`${next} kg per dumbbell · next confirmed size`;w.targetReps=w.entryReps=Math.max(4,Math.round(achieved));reason='Next confirmed weight; keep your recorded reps';}
  }
+ if(ex.id==='SG-0338'&&ready&&stable&&allPrescribed&&Number.isFinite(last.actualWeightKg)&&last.actualWeightKg>=0&&achieved>=12){
+  const cap=last.actualWeightKg===0?2.5:last.actualWeightKg+Math.max(1.25,last.actualWeightKg*.15);
+  const next=[...(g.dumbbellWeightsKg||[]),...(g.plates||[]).filter(p=>p.count>0).map(p=>p.kg)].filter(kg=>kg>last.actualWeightKg&&kg<=cap).sort((a,b)=>a-b)[0];
+  if(next!=null){w.suggestedWeightKg=w.entryWeightKg=next;w.suggestedWeightText=next+' kg additional TOTAL';w.targetReps=w.entryReps=achieved;reason='Small additional-load step after repeated completed work';}
+ }
  const rests=recent.flatMap(x=>(x.s.timing?.segments||[]).filter(t=>t.kind==='rest_sets'&&t.exerciseId===ex.id&&['completed','skipped'].includes(t.restEnd)).map(t=>(t.toMs-t.fromMs)/1000)).filter(n=>n>=20&&n<=180);
  if(!tired&&rests.length>=3){rests.sort((a,b)=>a-b);const mid=rests[Math.floor(rests.length/2)];if(rests.filter(n=>Math.abs(n-mid)<=10).length>=3)w.restBetweenSetsSec=Math.round(mid);}
  w.progression={model:'working-level-3',samples:recent.length,workingTarget:achieved,workingSets,reason,priorSession:s.id,fullPrescription:allPrescribed};return w;
@@ -84,6 +90,9 @@ export function applyProgression(w,ex,g,c){
  const insight=exerciseTimingInsight(state.history,ex.id,{gymId:g.id});result.performanceInsight=insight;
  if(insight.canHoldProgression&&result.progression){
   result.performanceHold=true;
+  const prior=state.history.find(s=>s.id===result.progression.priorSession);
+  const priorWork=Object.values(prior?.blocks||{}).flat().find(w=>w.exerciseId===ex.id);
+  if(priorWork)result.progression.workingSets=Math.min(result.progression.workingSets,Math.max(1,priorWork.actualSets.filter(a=>a.completed&&!a.skipped).length));
   result.targetReps=result.entryReps=Math.min(result.targetReps,result.progression.workingTarget);
   const last=result.lastResult?.actualWeightKg;
   if(last>0&&result.suggestedWeightKg>last){result.suggestedWeightKg=result.entryWeightKg=last;result.suggestedWeightText=last+' kg per dumbbell · retain recorded working load';}

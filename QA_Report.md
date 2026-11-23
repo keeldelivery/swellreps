@@ -1,16 +1,32 @@
-# SeaGym 0.0.17 — local verification, 2026-11-21
+# SeaGym 0.0.18 — QA
 
-Build `e4a427c2c246a368`. Netlify ZIP:241728bytes, SHA256 `e59fb651b56784a4479d7237927d115f2ed038f1d4370cd070ffef058ff09f42`. All36 ZIP files byte-match dist; generated build-info hashes verified. GitHub publication authorized after owner archive review; no Netlify deploy performed.
+Build `a0fce852e31f9576`. 23 ноября 2026.
 
-- `npm run build`: PASS.
-- `npm test`:207/207 current regression groups PASS, including29 new0.0.17 groups. Production ES modules run with simulated DOM/time/storage; PWA uses simulated CacheStorage/clients. Not physical training evidence.
-- `node tests/language-packs.test.mjs`:3/3 PASS in an isolated copied build. Adding a JSON-only locale registers automatically; missing text/instructions fall back; duplicate codes fail.
-- Exercise source: every file under src/exercises is byte-identical to0.0.16;347 Master rows,406 unique runtime IDs. New catalog records:0.
-- Schema4 roundtrips, old fixture imports, atomic rejection, logged-work preservation, clock discontinuity, opt-out and conditional progression gate covered. All bundled test fixtures remain unchanged. No original assets changed.
-- Four superseded assertion sites updated: backup filename/appVersion to0.0.17; two expectations of collapsed logged sets now require visible logged sets; obsolete completion notice now requires its absence plus Finish availability. All assertions about actual values, identities, schema and persistence remain. Historical test:legacy retained separately and not claimed current PASS.
-- Browser acceptance: NOT COMPLETED. CUA creation returned browser-session mismatch. Installed Vivaldi isolated headless test failed (SIGSEGV/timeout); no browser was downloaded. Older v16 screenshot evidence is retained under its original names and does not validate v17 layout.
-- Physical Android/Vivaldi: NOT RUN. Screen-off audio, warning countdown, keyboard, narrow layout and real PWA update need owner checks. See Android_Checklist_RU.md.
+## Выполнено
 
-No new network dependency or cloud analytics. Current build is a test candidate, not a claim of complete physical acceptance.
+- `npm run build`: dependency-free сборка 37 файлов, 28 JS-модулей; воспроизводимость проверена source-audit.
+- `npm test`: **231/231 PASS**, включая 24 новых сценария 0.0.18.
+- `node tests/language-packs.test.mjs`: **3/3 PASS** отдельно, автоматическое обнаружение языковых JSON.
+- Native production graph + симуляции DOM/времени/storage/audio/PWA. Проверены ручное время и стороны, ±5 без сброса elapsed, schema4 roundtrip/атомарное отклонение некорректного импорта, длительности/прогрессия/удержание подходов, история/экспорт/дорожка/темп/вес/карта/локализация.
+- 406/406 русских записей содержат название, исходное положение, шаги, подсказки, дыхание и счёт. 944 UI message entries. Проверка полноты текста не равна независимой экспертной проверке каждой инструкции.
+- Все 159 файлов исходной baseline-копии 0.0.17 совпадают с сохранённым SHA256-манифестом. Master-data, каталог/ID, существующие policy-модули PWA, manifest и private workout originals не редактировались.
 
-Detailed evidence: tests/results/QA_results.json, v17-native-results.json, language-pack-results.json, docs/evidence/v0.0.17-release-verification.json. Full application code delta: docs/evidence/v0.0.17-file-diff.json.
+## Реальный браузер — частичный охват
+
+Локальный IAB, тестовый искусственный профиль без импорта личных тренировок. До сбоя проверены onboarding, генерация→Player, Add/Replace/RU поиск/инструкции, отдых, ручной actual, Finish→History, восстановление, equipment, chart/map и обновление PWA. Ширины 320/390, без горизонтального overflow страницы и обрезанных кнопок в проверенных диалогах. Это отдельные ручные проверки, не полный E2E Android.
+
+После восстановления прочитан script URL сборки a0f613b4be4ff4f0, проверены Home, Resume, Player, Replace и русская инструкция timed March. При 390 запрошенных px фактическая innerWidth391, scrollWidth375; при320 scrollWidth305, dialogWidth304.64. Последняя сборка `a0fce852e31f9576` отличается от неё только отображением начального значения времени в Add/Replace с ведущим нулём; её покрывает финальный полный native-прогон. Скриншоты с префиксом final относятся к a0f613b4be4ff4f0, остальные — к промежуточным сборкам; не выдавать их за полный снимок последнего артефакта.
+
+Перезагрузка восстановленной тренировки отклонена автоматической проверкой безопасности; состояние оставлено нетронутым, вместо reload использовано чтение DOM. Один capture screenshot при320 не удался; размеры получены чтением DOM.
+
+## NOT RUN
+
+Физический Android/Vivaldi, погашенный дисплей/фоновые звуки, реальный полный офлайн-цикл после обновления и реальные тренировки на море. Нет утверждения, что браузер гарантирует звук при выключенном экране. Ничего не скачивалось/не устанавливалось для QA.
+
+## Изменения тестов
+
+Полный состав регрессионных групп сохранён, добавлены24. Старые ожидания обновлены для новой версии, формата MM:SS, постоянно видимых подходов и commit времени по change. Тестовый поиск hashed module исправлен на точное имя: прежний prefix иногда выбирал instructions.en вместо instructions при hash на f. Числовые проверки сохранности actuals и времени не ослаблены. Source-audit допускает явно добавленную tempoPhases metadata.
+
+Доказательства: tests/results/QA_results.json, v18-native-results.json, source-audit.json, language-pack-results.json; final-regression.log; docs/evidence/v0.0.18-file-diff.json. Старые файлы results с v13–v17 в названии являются исторической диагностикой, не доказательством физической проверки 0.0.18.
+
+Проверка переносимости Source_QA выявила зависимость нового rollback-теста от внешнего соседнего ZIP. Тест исправлен на проверку неизменных master-data/catalog по вложенному baseline SHA256; фактическое наличие rollback ZIP отдельно подтверждено в исходном workspace. Это изменение только теста, Netlify-байты прежние.

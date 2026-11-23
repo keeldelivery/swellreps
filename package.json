@@ -1,6 +1,6 @@
 {
   "name": "seagym-web",
-  "version": "0.0.17",
+  "version": "0.0.18",
   "private": true,
   "type": "module",
   "description": "SeaGym modular offline PWA for Netlify; native ES modules, dependency-free Node build",

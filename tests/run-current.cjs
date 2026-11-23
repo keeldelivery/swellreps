@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),{spawnSync}=require('child_process');
 const root=path.resolve(__dirname,'..'),out=path.join(__dirname,'results');
-const suites=['v12-tests.cjs','v13-tests.cjs','v13-1-tests.cjs','v14-tests.cjs','v15-native.test.mjs','v15-1-native.test.mjs','v16-native.test.mjs','v17-native.test.mjs','web-flows.cjs','native-modules.test.mjs','pwa.test.mjs','source-audit.cjs'];
+const suites=['v12-tests.cjs','v13-tests.cjs','v13-1-tests.cjs','v14-tests.cjs','v15-native.test.mjs','v15-1-native.test.mjs','v16-native.test.mjs','v17-native.test.mjs','v18-native.test.mjs','web-flows.cjs','native-modules.test.mjs','pwa.test.mjs','source-audit.cjs'];
 (async()=>{
  const reports=[];let failed=false;
  for(const file of suites){
@@ -9,7 +9,7 @@ const suites=['v12-tests.cjs','v13-tests.cjs','v13-1-tests.cjs','v14-tests.cjs',
   fs.writeFileSync(path.join(out,file+'.current.log'),(r.stdout||'')+(r.stderr||''));
   if(r.status!==0){failed=true;console.error(`${file}: FAIL`);}
   const name=file.replace(/\.cjs$|\.test\.mjs$/,'');
-  const reportName={'v12-tests':'v12-results.json','v13-tests':'v13-results.json','v13-1-tests':'v13-1-results.json','v14-tests':'v14-results.json','v15-native':'v15-native-results.json','v15-1-native':'v15-1-native-results.json','v16-native':'v16-native-results.json','v17-native':'v17-native-results.json','web-flows':'web-results.json','native-modules':'native-results.json','pwa':'pwa-results.json','source-audit':'source-audit.json'}[name];
+  const reportName={'v12-tests':'v12-results.json','v13-tests':'v13-results.json','v13-1-tests':'v13-1-results.json','v14-tests':'v14-results.json','v15-native':'v15-native-results.json','v15-1-native':'v15-1-native-results.json','v16-native':'v16-native-results.json','v17-native':'v17-native-results.json','v18-native':'v18-native-results.json','web-flows':'web-results.json','native-modules':'native-results.json','pwa':'pwa-results.json','source-audit':'source-audit.json'}[name];
   const reportPath=path.join(out,reportName||`${name}.json`);
   let report;
   if(fs.existsSync(reportPath)&&fs.statSync(reportPath).mtimeMs>=startedAt-1000)try{report=JSON.parse(fs.readFileSync(reportPath,'utf8'))}catch{}
@@ -17,7 +17,7 @@ const suites=['v12-tests.cjs','v13-tests.cjs','v13-1-tests.cjs','v14-tests.cjs',
   if(r.status===0)console.log(`${file}: PASS`);
   else if(report?.total==null)reports.push({suite:file,passed:0,total:1,environment:'Suite could not produce a current report; see its log'});
  }
- const result={version:'0.0.17',date:'2026-11-21',success:!failed,passed:reports.reduce((n,r)=>n+r.passed,0),total:reports.reduce((n,r)=>n+r.total,0),suites:reports,realBrowser:false,physicalAndroid:false,scopeNote:'Current release suite covers active product requirements. The historical tests/run-all.cjs is retained unchanged as test:legacy; several cases assert superseded UI behavior (visible actual-time input, inventory-gated manual selection, checklist confirmations, and old duration options) and are not counted as current release checks.'};
+ const result={version:'0.0.18',date:'2026-11-23',success:!failed,passed:reports.reduce((n,r)=>n+r.passed,0),total:reports.reduce((n,r)=>n+r.total,0),suites:reports,realBrowser:false,physicalAndroid:false,scopeNote:'Current release suite covers active product requirements. The historical tests/run-all.cjs is retained unchanged as test:legacy; several cases assert superseded UI behavior (visible actual-time input, inventory-gated manual selection, checklist confirmations, and old duration options) and are not counted as current release checks.'};
  fs.writeFileSync(path.join(out,'QA_results.json'),JSON.stringify(result,null,2));
  console.log(`${result.passed}/${result.total} current regression groups; ${failed?'FAIL':'PASS'}. Browser viewport evidence is separate; physical Android remains pending.`);
  if(failed)process.exitCode=1;

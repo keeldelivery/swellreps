@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-23",
+  "environment": "Real local IAB, synthetic profile; not Android",
+  "observedBuild": "a0f613b4be4ff4f0",
+  "finalBuild": "a0fce852e31f9576",
+  "finalDifference": "Picker initial time now padded to MM:SS; native regression rerun",
+  "widths": [
+    {
+      "requested": 390,
+      "actual": 391,
+      "scrollWidth": 375
+    },
+    {
+      "requested": 320,
+      "actual": 320,
+      "scrollWidth": 305,
+      "dialogWidth": 304.64
+    }
+  ],
+  "status": "PARTIAL",
+  "physicalAndroid": "NOT RUN",
+  "reload": "Auto-review rejected reload of recovered session; no bypass, read-only build URL used",
+  "screenshots": "Older filenames include intermediate builds; final-* observedBuild only; 320 screenshot capture failed after DOM measurement"
+}

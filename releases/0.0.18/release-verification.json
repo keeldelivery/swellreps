@@ -1,0 +1,51 @@
+{
+  "version": "0.0.18",
+  "date": "2026-11-23",
+  "build": "a0fce852e31f9576",
+  "schemaVersion": 4,
+  "masterRows": 347,
+  "runtimeUniqueIds": 406,
+  "russianExerciseEntries": 406,
+  "russianMessageKeys": 944,
+  "regressions": {
+    "passed": 231,
+    "total": 231
+  },
+  "languageBuild": {
+    "passed": 3,
+    "total": 3
+  },
+  "baselineV17FilesUnchanged": 159,
+  "protectedModuleHashes": {
+    "src/exercises/master-data.js": "8abd6f3d08335143af476d48b569bde666cf396689c446c99c22536279553780",
+    "src/exercises/catalog.js": "f75fc9ac7f035e9584fe4db060c3ee413b6e65c57a03fb0f854af010e14663ea",
+    "src/exercises/index.js": "2ace3649073fa5a215491fec1e5a4cacfa61f5985a4b9ff0e374de86db1c58cd",
+    "src/exercises/environment.js": "cd33ca7c43576d31ed2f956c077eefe329abfa4337f63b26db9777b02b77d038",
+    "src/exercises/conditioning.js": "58ca63407a0c75205d02dcd45a53757ee5d57f0a634443acbfc80afcb492247b",
+    "src/exercises/side-policy.js": "b15e023175de184b8c0bbc0256f28389c4a6ba6e848d26dba52a2d7a442c2673",
+    "src/sessions/performance-observation.js": "4acd768c30d0b2129b3f8394f7f386b3896c20a618dfe5129095000fdfe04e9a",
+    "src/core/body-metrics.js": "cfe3e5fc7abe24c871bde2d911b6bdd6d768c528e8e5ff4f830d3f599e147134",
+    "src/core/watchkeeping.js": "2249fb1c4cede37e53603d2f356f8715cc7a3c1a294ebedf596c2ade8754a755",
+    "src/pwa/policy.js": "3420666f259de4f7f97491130a1d2b818bb11ebf7d2d2e2f94c2332a36103371",
+    "src/pwa/client.js": "57e0c6fb005764aa02c72ca1dc5630c7af2a6816ab996d55c9acf856af2c24e7",
+    "src/pwa/worker.js": "045da135d6ad942f9354f85cde56e7de2b727a495dd9bf4a4fc843b29b9e71e5",
+    "public/manifest.webmanifest": "2b1322f3af9b779989e932a953efacd213f1317b6e2f119b8f99fe7ece861083",
+    "public/_headers": "3301b55d6bd1e7888c3f9fab2c075ec124894f9445db382fd2021f3ce28ceba1",
+    "public/_redirects": "6036983e5fc00f0169c9e939b1816ed771eee00e27f2fcc517b819041460b9ef"
+  },
+  "physicalAndroid": "NOT RUN",
+  "browser": "PARTIAL; see browser-qa.json",
+  "deployment": {
+    "github": "Publication authorized2026-11-23; exact commit recorded in publication receipt after push",
+    "netlify": "NOT DEPLOYED by Codex"
+  },
+  "sourceDiff": "v0.0.18-file-diff.json",
+  "netlifyZip": {
+    "path": "/home/tj/Документы/ChatGPT/SeaApps/SeaGym_v0.0.18_Netlify.zip",
+    "bytes": 300516,
+    "sha256": "9ff300d46fe2b343c8abfba77f9ae832dce75c1126259b19368fae390885dcdf",
+    "crc": "PASS",
+    "distByteEquality": true,
+    "files": 37
+  }
+}

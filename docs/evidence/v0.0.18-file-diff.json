@@ -1,0 +1,142 @@
+[
+  {
+    "path": "src/core/i18n.js",
+    "status": "modified",
+    "sha256": "b3911cbb38aba585aff85dc029330d04b2f00db8b074c914b2c1027b5333adb1"
+  },
+  {
+    "path": "src/core/language-registry.js",
+    "status": "modified",
+    "sha256": "94c4590aa10709344a5246ac8cabd03c3cfd530660c1a3096f880c1492fbbd86"
+  },
+  {
+    "path": "src/engine/index.js",
+    "status": "modified",
+    "sha256": "717d512f164e65f4e8d5af589a1d447f8977e681bce4e6bb7bf6d84f21982c8b"
+  },
+  {
+    "path": "src/engine/performance.js",
+    "status": "modified",
+    "sha256": "72d40f74dd066368555c3c2a37e6cb8018e5b95cef763c5eeebc8c4390c10caa"
+  },
+  {
+    "path": "src/engine/progression.js",
+    "status": "modified",
+    "sha256": "c99ab2d80ea7d106199bfc2880e0dcf2c2b2f08e780534429d13968546746848"
+  },
+  {
+    "path": "src/exercises/instructions.en.js",
+    "status": "modified",
+    "sha256": "ea96cad694c768f3dace55f9ec28ed10a3f155537819fd05fa7d333cf7f7c696"
+  },
+  {
+    "path": "src/exercises/instructions.js",
+    "status": "modified",
+    "sha256": "e4b649e98b04e5e4947a65974a48d1a2d4ac9fef4830a1e71c2c2ab45c1769fe"
+  },
+  {
+    "path": "src/locales/ru.json",
+    "status": "modified",
+    "sha256": "1a55e3b2f4bdcdb5e88a41d2910c77b242b6dc92dfd88ebaad90750db6e7dd1e"
+  },
+  {
+    "path": "src/sessions/index.js",
+    "status": "modified",
+    "sha256": "6d9067d9f58ada4366ea506ff2627bdee3f7d1948be6ca4e4b76942cab072f92"
+  },
+  {
+    "path": "src/storage/index.js",
+    "status": "modified",
+    "sha256": "66703654a0eb1709bd2bd9eb940cf2baa3ce6f259031953ab062d747a736e8fa"
+  },
+  {
+    "path": "src/styles/app.css",
+    "status": "modified",
+    "sha256": "b07f826606099e4e5c55905e96bde83bebc1b8041a48df358eb57e2ccdd1f0a3"
+  },
+  {
+    "path": "src/ui/body-metrics.js",
+    "status": "modified",
+    "sha256": "f2e2a143d628deb79bd7fe0f7e6c2e2ef20825877dd9598c13d61cce035de72c"
+  },
+  {
+    "path": "src/ui/index.js",
+    "status": "modified",
+    "sha256": "c7843e324aed9baddc53431b418d6a655fa6ee8db0c96b5e0147c6946e6a5927"
+  },
+  {
+    "path": "src/ui/muscle-map.js",
+    "status": "added",
+    "sha256": "7d257b68140e6f23f5abfe41529099fae72414efa805778ff20f11b7129129ae"
+  },
+  {
+    "path": "scripts/build.mjs",
+    "status": "modified",
+    "sha256": "eb3c04ba08e9a4569060a3191797cfb7c80a613dfce8779edda4c1fa7f2955b1"
+  },
+  {
+    "path": "tests/language-packs.test.mjs",
+    "status": "modified",
+    "sha256": "b4aa5978a069e72d8e72740fd4a0635f067689788485b2d2c452675af0fc5dcc"
+  },
+  {
+    "path": "tests/run-current.cjs",
+    "status": "modified",
+    "sha256": "9393f0a051f81fed4ee53be59220025c09c85b5772c7b35adeda220eec713ebc"
+  },
+  {
+    "path": "tests/source-audit.cjs",
+    "status": "modified",
+    "sha256": "a4dcff61aed695f0a99a22734c979c01b0b1706d5632c93b6d9124d8bc1ddc85"
+  },
+  {
+    "path": "tests/v13-1-tests.cjs",
+    "status": "modified",
+    "sha256": "65cbc1de60436652f6253d4b8cb4b4c1e3ecd5f8d198f26d1aef9cd5b85ee4c5"
+  },
+  {
+    "path": "tests/v15-1-native.test.mjs",
+    "status": "modified",
+    "sha256": "ef5f14520558ea9960a51f74ff98b546adba4930d7dfea53cbb13aea3b6fb202"
+  },
+  {
+    "path": "tests/v15-native.test.mjs",
+    "status": "modified",
+    "sha256": "45998bee4df48d137235831b050845bee146565e4916fa89a48717fdf122dccc"
+  },
+  {
+    "path": "tests/v16-native.test.mjs",
+    "status": "modified",
+    "sha256": "3785cbe5c3b8fe421ce05e8e48d95d5d0979782b3b3071192ff855ac980936b8"
+  },
+  {
+    "path": "tests/v17-native.test.mjs",
+    "status": "modified",
+    "sha256": "d35945e2901a1589414f0c3e32f1115e10b137a954200d32fd899681653a415c"
+  },
+  {
+    "path": "tests/v18-native.test.mjs",
+    "status": "added",
+    "sha256": "3367802dde2c44a1abf3c03fcf937e211eff69d3d7c15e607a4bb00502d732fb"
+  },
+  {
+    "path": "content/localization/author-ru.py",
+    "status": "added",
+    "sha256": "0746b4e26b8800eb7d4b389b883e327fc48ec0c10173562669e5e1db0a4bce84"
+  },
+  {
+    "path": "content/localization/names.ru.txt",
+    "status": "added",
+    "sha256": "5f2f03eb73e702e405adea145045ee05d8ed9853e955282e72b2b43c95814289"
+  },
+  {
+    "path": "content/localization/ru-authoring-coverage.json",
+    "status": "added",
+    "sha256": "303ed53d40b1c0a71f1795e20781be72fac85d0286119eed84d49d20acf58c42"
+  },
+  {
+    "path": "content/localization/ui-extra.ru.txt",
+    "status": "added",
+    "sha256": "633883917c2f5cc52c10e0b0569935f8e24117d3b14a4afcd4d42ad82f1a8dc8"
+  }
+]

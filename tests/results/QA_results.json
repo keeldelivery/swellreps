@@ -1,9 +1,9 @@
 {
-  "version": "0.0.17",
-  "date": "2026-11-21",
+  "version": "0.0.18",
+  "date": "2026-11-23",
   "success": true,
-  "passed": 207,
-  "total": 207,
+  "passed": 231,
+  "total": 231,
   "suites": [
     {
       "suite": "v12-tests.cjs",
@@ -52,6 +52,12 @@
       "passed": 29,
       "total": 29,
       "environment": "Pure statistics plus production native modules in simulated DOM/time/storage; NOT physical Android"
+    },
+    {
+      "suite": "v18-native.test.mjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Production native modules with simulated DOM/time/storage/audio; NOT physical Android"
     },
     {
       "suite": "web-flows.cjs",

@@ -1,7 +1,7 @@
 import { captureLocalContext, watchContext } from '../core/watchkeeping.js';
 import { adaptivePatterns, adaptiveRole, coreSuitability, orderMainMovements } from './adaptive.js';
 import { applyProgression, durationTrend } from './progression.js';
-/* SeaGym v0.0.17 — engine; native ES module. */
+/* SeaGym v0.0.18 — engine; native ES module. */
 import { ZONES, bounded, state, uid, zoneEquipment } from '../core/index.js';
 import { flatSequence, initTiming, lastActualResult, partialActivity, plausibleMeasuredWork, replacementGym, stableTimingConditions, statusOf, workoutFullyPerformed } from '../sessions/index.js';
 import { equipmentName, formatTime } from '../ui/index.js';
@@ -135,7 +135,7 @@ function robustBlend(values, baseline, lo = .7, hi = 1.4) {
 }
 function baseTempo(ex) {
   const m = replacementMeta(ex);
-  if (ex.id === 'SG-0061') return 6;
+  if(ex.tempoPhases)return ex.tempoPhases.reduce((a,p)=>a+p.seconds,0);
   const variants = {
     heel_tap_deadbug: 4,
     arm_birddog: 4,
@@ -167,7 +167,7 @@ function baseTempo(ex) {
 }
 function tempoObservation(ex, c, history = reliableHistory(c)) {
   const baseline = baseTempo(ex);
-  if (ex.id === 'SG-0061' || ex.defaultDurationSec) return {
+  if (ex.tempoPhases || ex.defaultDurationSec) return {
     value: baseline,
     samples: 0,
     confidence: 'prescribed'
@@ -487,7 +487,7 @@ function coreCovered(s) {
 }
 function coreRepairOptions(s) {
   if (!s || coreCovered(s) || s.dailyCheckIn.painToday || s.replacementPainReported) return [];
-  return EXERCISES.filter(ex => isAbdominal(ex) && exerciseAllowed(ex, replacementGym(s), s.dailyCheckIn) && !ex.generationDisabled).sort((a, b) => replacementMeta(a).difficulty - replacementMeta(b).difficulty).slice(0, 3);
+  return EXERCISES.filter(ex => isAbdominal(ex) && exerciseAllowed(ex, replacementGym(s), s.dailyCheckIn) && !ex.generationDisabled&&ex.id!=='SG-0235').sort((a, b) => replacementMeta(a).difficulty - replacementMeta(b).difficulty).slice(0, 3);
 }
 function configureCabinCore(s, pool, duration, make) {
   s.workoutMode = 'cabin_core';
@@ -577,7 +577,7 @@ function assessExercise(ex,g,c,reason='preference',s=state.session){
  const setup=effectiveSetup(g,c), unavailable=c.unavailableEquipment||[], equipment=zoneEquipment(g,c.zone).filter(q=>!unavailable.includes(q)), missingEquipment=ex.equipmentRequired.filter(q=>!equipment.includes(q));
  const hard=[];
  if(reason==='pain'||c.painToday||c.painReported||healthRestrictionPresent(s))hard.push('pain or health restriction: rest or skip');
- if(ex.generationDisabled)hard.push('legacy machine type is unspecified; choose a confirmed machine');
+ if(ex.generationDisabled&&ex.id!=='ex_treadmill_walk')hard.push('legacy machine type is unspecified; choose a confirmed machine');
  if(missingEquipment.length)hard.push('Equipment not enabled here: '+missingEquipment.map(equipmentName).join(', '));
  const context={...c,setup}, gym={...g,zoneEquipment:{...g.zoneEquipment,[c.zone]:[...new Set([...equipment,...ex.equipmentRequired.filter(q=>!unavailable.includes(q))])]}};
  if(!movementAllowed(ex,gym,context,true))hard.push('Movement is not suitable for the current sea state or location');
@@ -625,7 +625,6 @@ function movementAllowed(ex, g, c, forReplacement = false) {
   if (ex.id === 'SG-0247' && (!['gym', 'deck'].includes(c.zone) || c.seaState !== 'calm')) return false;
   if (!forReplacement && ex.equipmentRequired.includes('ez_curl_bar') && !(g.ezBarWeightsKg || []).length) return false;
   return function (e, g, c, forReplacement = false) {
-    if (e.id === 'ex_treadmill_walk' && c.seaState !== 'calm') return false;
     if (c.painToday && !['ex_breathing', 'ex_catcow', 'ex_dead_bug', 'r_catcow', 'r_deadbug'].includes(e.id)) return false;
     const eq = zoneEquipment(g, c.zone);
     if (!e.equipmentRequired.every(x => eq.includes(x))) return false;
@@ -639,7 +638,7 @@ function movementAllowed(ex, g, c, forReplacement = false) {
   }(ex, g, c, forReplacement);
 }
 function exerciseAllowed(ex,g,c,forReplacement=false){
- if(!forReplacement&&(ex.generationDisabled||ex.catalog?.status==='Exclude'))return false;
+ if(!forReplacement&&(ex.generationDisabled||ex.id==='SG-0235'||ex.catalog?.status==='Exclude'))return false;
  const result=assessExercise(ex,g,c,'preference',null);
  return !result.hard.length&&!result.missing.length&&(forReplacement||movementAllowed(ex,g,{...c,setup:result.setup},false));
 }
@@ -803,7 +802,7 @@ function fitDuration(s) {
     changes = [];
   if (!blocked) {
     const seen = new Set(flatSequence(s).map(x => replacementMeta(x.ex).variant)),
-      pool = EXERCISES.filter(ex => !ex.generationDisabled && ['main', 'core'].includes(ex.category) && exerciseAllowed(ex, g, c) && replacementMeta(ex).difficulty <= (low ? 3 : s.profileSnapshot.fitnessLevel === 'beginner' ? 3 : 4) && !assessment.sore.some(m => muscleWeights(ex)[m]) && localFatigue(ex, assessment) < 4 && (!ex.equipmentRequired.includes('fixed_dumbbells') || g.dumbbellWeightsKg.length));
+      pool = EXERCISES.filter(ex => !ex.generationDisabled&&ex.id!=='SG-0235' && ['main', 'core'].includes(ex.category) && exerciseAllowed(ex, g, c) && replacementMeta(ex).difficulty <= (low ? 3 : s.profileSnapshot.fitnessLevel === 'beginner' ? 3 : 4) && !assessment.sore.some(m => muscleWeights(ex)[m]) && localFatigue(ex, assessment) < 4 && (!ex.equipmentRequired.includes('fixed_dumbbells') || g.dumbbellWeightsKg.length));
     if (low) for (const {
       we
     } of flatSequence(s)) {
@@ -998,7 +997,7 @@ function generateWorkout(p, g, c, duration) {
     const s = {
       buildId: '__BUILD_ID__',
       id: uid(),
-      version: '0.0.17',
+      version: '0.0.18',
       selectionSeed,
       title: `${duration}-Minute ${ZONES[c.zone]} Workout`,
       date: new Date().toISOString(),

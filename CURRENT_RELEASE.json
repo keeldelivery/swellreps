@@ -1,0 +1,15 @@
+{
+  "version": "0.0.18",
+  "build": "a0fce852e31f9576",
+  "package": "releases/0.0.18/SeaGym_v0.0.18_Netlify.zip",
+  "sha256": "9ff300d46fe2b343c8abfba77f9ae832dce75c1126259b19368fae390885dcdf",
+  "bytes": 300516,
+  "schemaVersion": 4,
+  "runtimeUniqueIds": 406,
+  "masterRows": 347,
+  "regression": "231/231",
+  "languageChecks": "3/3",
+  "physicalAndroid": "NOT RUN",
+  "netlifyDeployed": false,
+  "previousCommit": "4e14cb876278c1b0f5a75421854bc045fb7bb9b2"
+}

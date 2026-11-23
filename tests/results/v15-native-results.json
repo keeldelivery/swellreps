@@ -41,7 +41,7 @@
       "passed": true
     },
     {
-      "name": "logged and current sets stay open while future sets remain compact",
+      "name": "all compact set rows remain open and editable",
       "passed": true
     },
     {

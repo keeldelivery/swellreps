@@ -1,3 +1,4 @@
+import { translateText } from '../core/i18n.js';
 import { validatePerformanceExtensions } from '../core/watchkeeping.js';
 import { validateBodyMetrics } from '../core/body-metrics.js';
 /* SeaGym v0.0.11 — storage; native ES module. */
@@ -57,7 +58,7 @@ function snapshot() {
     updatedAt: dataUpdatedAt,
     writerId: TAB_ID,
     app: 'SeaGym',
-    appVersion: '0.0.17', buildId: '__BUILD_ID__',
+    appVersion: '0.0.18', buildId: '__BUILD_ID__',
     exportedAt: new Date().toISOString(),
     data: {
       ...retainedData,
@@ -89,7 +90,7 @@ function exportJSON() {
     url = URL.createObjectURL(blob),
     a = document.createElement('a');
   a.href = url;
-  a.download = 'SeaGym_0.0.17_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'SeaGym_0.0.18_backup_' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.append(a);
   a.click();
   a.remove();
@@ -556,7 +557,7 @@ function reloadCurrentData() {
 function recoverChoice(index) {
   const c = recoveryChoices[index];
   if (!c) return;
-  if (!confirm('Restore this separate unfinished workout? Current work is preserved in a local recovery branch. Export first if you want a portable copy.')) return;
+  if (!confirm(translateText('Restore this separate unfinished workout? Current work is preserved in a local recovery branch. Export first if you want a portable copy.'))) return;
   const before = snapshot();
   before.conflictBranch = true;
   try {
@@ -731,11 +732,14 @@ function validateV5Data(raw, data) {
             if (d.edited && (!obj(d.edited) || Object.values(d.edited).some(v => typeof v !== 'boolean'))) fail();
             if (d.timeText != null && !str(d.timeText, 40)) fail();
             if (d.actualTimeEdited != null && typeof d.actualTimeEdited !== 'boolean') fail();
+            if(d.timeEditScope!=null&&d.timeEditScope!=='current_side')fail();
             const t = d.timer;
             if (t) {
               for (const k of ['continuous', 'milestoneReached', 'interrupted']) if (t[k] != null && typeof t[k] !== 'boolean') fail();
               for (const k of ['overrunMs', 'lastObservedAt']) if (t[k] != null && !num(t[k])) fail();
               if (t.overrunSince != null && !num(t.overrunSince)) fail();
+              if(t.reportedSideSec!=null&&(!Number.isInteger(t.reportedSideSec)||!num(t.reportedSideSec,3600)||t.reportedSideSec===0))fail();
+              if(t.reportedSideDurationsSec!=null&&(!Array.isArray(t.reportedSideDurationsSec)||t.reportedSideDurationsSec.length>1||t.reportedSideDurationsSec.some(n=>!Number.isInteger(n)||!num(n,3600)||n===0)))fail();
               if (t.sideDurationsMs && (!Array.isArray(t.sideDurationsMs) || t.sideDurationsMs.length > 2 || t.sideDurationsMs.some(n => !num(n, 86400000)))) fail();
             }
           }

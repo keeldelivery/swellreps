@@ -586,3 +586,27 @@ input,select,textarea{background:#0E141B;border-color:var(--line-hi);border-radi
 /* Final timer-row sizing also overrides the older 70px minimum. */
 .timed-target-controls .timer-target-input{min-height:50px;height:50px}
 .timed-target-controls>.btn{min-width:44px!important}
+
+/* v0.0.18: compact, always-editable set rows; retain 44px targets. */
+.set-row{padding:10px 12px!important;margin:8px 0!important;border-radius:14px!important;min-width:0}
+.set-row>summary{pointer-events:none;list-style:none;padding:0 0 6px!important;min-height:0!important;font-size:.85rem;display:flex;justify-content:space-between;gap:8px}
+.set-row>summary::-webkit-details-marker{display:none}.set-row-status{font-size:.8rem;overflow-wrap:anywhere}
+.set-row-fields{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px!important;align-items:end}
+.set-row-fields.single-field{grid-template-columns:minmax(0,1fr) auto}.set-row-fields input{min-height:44px!important;padding:8px!important;font-size:1.1rem!important;width:100%;box-sizing:border-box}
+.set-row-fields label{font-size:.72rem!important;margin-bottom:4px!important}.set-row .num-field{min-width:0}
+.set-log-btn{min-height:44px!important;padding:9px 14px!important}.set-minor-actions{margin-top:4px!important;justify-content:flex-end}
+.set-minor-actions .btn{min-height:44px!important;width:auto!important;padding:4px 10px!important;font-size:.75rem}
+.logged-set .set-row-status{display:none}.logged-set .set-row-head{padding-bottom:3px!important}.logged-set .set-minor-actions{display:flex}
+.timed-target-controls{display:grid!important;grid-template-columns:52px minmax(0,1fr) 52px!important;align-items:center;gap:8px!important}
+.timed-target-controls .btn{min-height:48px!important;height:48px!important;padding:4px!important}.timed-target-controls input{max-width:100%;min-width:0}
+.rest-adjust-controls .btn,.rest-controls .btn{min-height:48px!important;padding:8px!important}
+.tl-step{min-width:90px;max-width:150px;min-height:44px!important;padding:8px!important;font-size:.8rem!important;overflow-wrap:anywhere}
+.player-actions .btn,.rest-bottom-actions .btn{min-height:46px!important;padding:8px 14px!important}
+.plan-open b{overflow-wrap:anywhere}.exercise-instructions{text-align:left!important}.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important}
+.weight-chart{width:100%;height:auto;max-height:240px;color:var(--accent,#3ecfb2)}.weight-range{display:flex;gap:6px;margin:10px 0}.weight-range button{flex:1;min-height:44px}
+.muscle-map svg{width:100%;max-height:340px}.muscle-map .map-side{display:inline-block;width:49%}.muscle-map .map-base{fill:#2b3442}.muscle-map path,.muscle-map ellipse{stroke:#111823;stroke-width:2}.muscle-map h3{margin:0 0 8px}
+@media(max-width:350px){.set-row-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.set-log-btn{grid-column:1/-1}.timed-target-controls{grid-template-columns:48px minmax(0,1fr) 48px!important}.timer-target-input{font-size:1.7rem!important}}
+
+.ci-field [data-check="zone"],.ci-field [data-check="seaState"]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.ci-field .chip{word-break:normal!important;overflow-wrap:normal!important;min-width:0}.ci-field .chip-group{min-width:0}.exercise-actions>.btn,.rest-actions>.btn{height:46px!important;padding:8px!important;font-size:24px}.timed-target-controls>.btn{min-width:0!important}.set-row-fields label{min-height:2em!important}.set-row:not(.current):not(.logged-set) .set-minor-actions{margin-top:0!important}
+
+.logged-set{position:relative!important;padding:8px!important}.logged-set>summary{display:none!important}.logged-set::before{content:'✓ ' attr(data-set);position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:12px;color:#3ecfb2}.logged-set .set-row-fields{margin-left:28px;margin-right:42px;padding:0!important}.logged-set .set-minor-actions{position:absolute;right:3px;top:50%;transform:translateY(-50%);margin:0!important}.logged-set .set-minor-actions .btn{width:44px!important;height:44px!important;padding:4px!important;font-size:24px!important}.logged-set .set-row-fields label{font-size:10px!important;min-height:2em!important}.logged-set .set-row-fields input{font-size:18px!important}

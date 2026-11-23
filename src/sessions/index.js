@@ -1,3 +1,4 @@
+import { localizedInstruction } from '../core/i18n.js';
 import { beginPerformanceWindow, interruptPerformanceWindow, performanceObservation } from './performance-observation.js';
 import { translateText } from '../core/i18n.js';
 /* SeaGym v0.0.11 — sessions; native ES module. */
@@ -144,7 +145,13 @@ function remaining(t) {
   return Math.max(0, t.running ? t.deadline - Date.now() : t.remainingMs);
 }
 function updateTimerDraft(info) {
-  if (info?.timer) info.draft.seconds = String(Math.floor(timerElapsed(info.timer) / 1000));
+  if(!info?.timer)return;
+  const t=info.timer,d=info.draft;
+  if(t.continuous&&t.reportedSideDurationsSec?.length){
+   const prior=(t.sideDurationsMs||[]).reduce((a,b)=>a+b,0)/1000;
+   const actual=t.reportedSideDurationsSec.reduce((a,b)=>a+b,0)+(t.reportedSideSec??Math.max(0,Math.floor(timerElapsed(t)/1000)-prior));
+   d.seconds=String(actual);d.timeText=actualTimeInputValue(actual);d.actualTimeEdited=true;d.timeEditScope='current_side';
+  }else if(!d.actualTimeEdited)d.seconds=String(Math.floor(timerElapsed(t)/1000));
 }
 function startRest(seconds, nextIndex = null, nextSet = null) {
   state.planEditing=false;state.playerView='exercise';
@@ -681,7 +688,7 @@ function heartbeat() {
       }
       const v = document.querySelector(`[data-timer-value="${n}"]`),
         l = document.querySelector(`[data-timer-label="${n}"]`);
-      if (v) {if(typeof v.value!=='undefined'){if(document.activeElement!==v)v.value=timerDisplay(t);}else v.textContent=timerDisplay(t);}
+      if (v) {if(typeof v.value!=='undefined'){if(document.activeElement!==v&&v.dataset.editing!=='true')v.value=timerDisplay(t).padStart(5,'0');}else v.textContent=timerDisplay(t);}
       if (l) l.textContent = translateText(timerText(t, item.ex));
       if (t.running && t.stage === 'work') {
         const input = document.getElementById('actual-' + n);
@@ -767,8 +774,8 @@ function timerAction(n, action) {
   };
   if (!d.timer) {
     const timed = !!item.we.targetDurationSec,
-      repsMode = !timed && item.ex.id !== 'SG-0061',
-      total = timed ? (d.targetDurationSec ?? item.we.targetDurationSec) * (item.ex.perSide ? 2 : 1) : repsMode ? 3600 : Number(d.reps || item.we.targetReps) * 6;
+      repsMode = !timed && !item.ex.tempoPhases,
+      total = timed ? (d.targetDurationSec ?? item.we.targetDurationSec) * (item.ex.perSide ? 2 : 1) : repsMode ? 3600 : Number(d.reps || item.we.targetReps) * (item.ex.tempoPhases?.reduce((a,p)=>a+p.seconds,0)||6);
     d.timer = {
       mode: repsMode ? 'reps' : 'target',
       continuous: timed,
@@ -838,19 +845,33 @@ function setSetTarget(n, seconds, redraw=true) {
   persistAll();refreshPrediction(s);if(redraw)render();return true;
 }
 function setTimerValue(n, seconds, redraw=true) {
-  if(!Number.isInteger(seconds)||seconds<0||seconds>3600)return false;
-  const item=currentPlayerItem();if(!item)return false;
-  const timer=rowDraft(item.we,n).timer;
-  if(timer&&['work','ready'].includes(timer.stage)){
+  if(!Number.isInteger(seconds)||seconds<0||seconds>3600||storageConflict)return false;
+  const item=currentPlayerItem();if(!item||state.session?.endedAt)return false;
+  const d=rowDraft(item.we,n),timer=d.timer;
+  if(item.we.actualSets.some(l=>l.setNumber===n))return false;
+  // A completed countdown is now actual-work entry. Keep the original prescription.
+  if(timer?.stage==='ready'){
+    if(seconds<=0)return false;
+    const priorSides=(timer.sideDurationsMs||[]).reduce((a,b)=>a+b,0);
+    const actualMs=seconds*1000;
+    timer.reportedSideSec=seconds;
+    const priorReported=timer.reportedSideDurationsSec?.reduce((a,b)=>a+b,0)??priorSides/1000;
+    d.seconds=String(priorReported+seconds);d.timeText=actualTimeInputValue(Number(d.seconds));d.actualTimeEdited=true;d.timeEditScope='current_side';
+    persistAll();if(redraw)render();return true;
+  }
+  if(timer?.stage==='work'){
     const priorSides=(timer.sideDurationsMs||[]).reduce((a,b)=>a+b,0);
     const elapsed=Math.max(0,timerElapsed(timer)-priorSides);
     return setSetTarget(n,Math.max(5,Math.ceil(elapsed/1000)+seconds),redraw);
   }
   return setSetTarget(n,seconds,redraw);
 }
+function actualTimeInputValue(seconds){return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}
+
 function adjustSetTarget(n, delta) {
   const we=currentPlayerItem()?.we;if(!we)return;
   const d=rowDraft(we,n);
+  if(d.timer?.stage==='ready'){const prior=(d.timer.sideDurationsMs||[]).reduce((a,b)=>a+b,0)/1000;return setTimerValue(n,Math.max(1,Math.min(3600,(d.timer.reportedSideSec??Math.round(timerElapsed(d.timer)/1000-prior))+delta)));}
   return setSetTarget(n,Math.max(5,Math.min(3600,(d.targetDurationSec??we.targetDurationSec)+delta)));
 }
 function nextTimerSide(n) {
@@ -860,6 +881,8 @@ function nextTimerSide(n) {
   if (!info || info.setNumber !== n || !t?.continuous || t.parts !== 2 || t.side !== 0 || s.clock.runningSince == null) return;
   pauseWork();
   const total = timerElapsed(t);
+  if(t.reportedSideSec!=null)t.reportedSideDurationsSec=[t.reportedSideSec];
+  delete t.reportedSideSec;info.draft.actualTimeEdited=false;delete info.draft.timeText;
   t.sideDurationsMs = [total];
   t.completedMs = total;
   t.side = 1;
@@ -1113,7 +1136,7 @@ function saveEditedSet(we, n) {
   }
   const el = document.getElementById('edit-status-' + n);
   if (error) {
-    if (el) el.textContent = 'Enter valid values. The previous logged result is retained.';
+    if (el) el.textContent = translateText('Enter valid values. The previous logged result is retained.');
     return false;
   }
   if (we.targetDurationSec) {
@@ -1130,7 +1153,7 @@ function saveEditedSet(we, n) {
     if (v === '' || v == null) delete log[f.key];else log[f.key] = +v;
   }
   log.editedAt = Date.now();
-  if (el) el.textContent = 'Saved automatically.';
+  if (el) el.textContent = translateText('Saved automatically.');
   const summary = document.getElementById('logged-summary-' + n);
   if (summary) summary.textContent = loggedSummary(log, ex);
   return true;
@@ -1138,7 +1161,7 @@ function saveEditedSet(we, n) {
 function changeSets(n, action) {
   const we = currentPlayerItem()?.we;
   if (!we) return;
-  if (['remove', 'undo'].includes(action) && we.actualSets.some(l => l.setNumber === n) && !confirm(action === 'undo' ? 'Undo this logged set? Its recorded result will be removed.' : 'Remove this logged set and its recorded result?')) return;
+  if (['remove', 'undo'].includes(action) && we.actualSets.some(l => l.setNumber === n) && !confirm(translateText(action === 'undo' ? 'Undo this logged set? Its recorded result will be removed.' : 'Remove this logged set and its recorded result?'))) return;
   const before = we.targetSets;
   (function (n, action) {
     if (currentPlayerItem()?.we.replacedBy) return;
@@ -1219,7 +1242,7 @@ function logSet(n) {
       return;
     }
     const log = {
-      sidesCompleted: ex.perSide && isTimed ? d.actualTimeEdited ? 2 : d.sidesCompleted || (d.timer?.continuous ? d.timer.side + 1 : undefined) : undefined,
+      sidesCompleted: ex.perSide && isTimed ? d.actualTimeEdited ? (d.timeEditScope==='current_side'&&d.timer?.continuous?d.timer.side+1:2) : d.sidesCompleted || (d.timer?.continuous ? d.timer.side + 1 : undefined) : undefined,
       setNumber: n,
       ...(we.doseMode?{doseMode:we.doseMode}:{}),
       completed: true,
@@ -1233,7 +1256,7 @@ function logSet(n) {
       }),
       timing: {
         source: d.timer?.measuredFromStart && timerElapsed(d.timer) > 0 ? 'set_timer' : 'manual',
-        precision: !d.timer?.interrupted && d.timer?.measuredFromStart && timerElapsed(d.timer) > 0 && (!isTimed || Math.abs(timerElapsed(d.timer) / 1000 - actual) < 1) ? 'measured' : 'reported',
+        precision: !d.actualTimeEdited && !d.timer?.interrupted && d.timer?.measuredFromStart && timerElapsed(d.timer) > 0 && (!isTimed || Math.abs(timerElapsed(d.timer) / 1000 - actual) < 1) ? 'measured' : 'reported',
         activeSec: d.timer?.measuredFromStart ? Math.floor(timerElapsed(d.timer) / 1000) : null
       },
       actualWeightKg: weight,
@@ -1546,8 +1569,9 @@ function settleTimers() {
         changed = true;
         updateTimerDraft(info);
       }
-      if (t.running && info.ex.id === 'SG-0061' && t.stage === 'work' && document.visibilityState !== 'hidden') {
-        const beat = Math.floor((t.segmentMs - remaining(t)) / 3000);
+      if (t.running && info.ex.tempoPhases && t.stage === 'work' && document.visibilityState !== 'hidden') {
+        const phases=info.ex.tempoPhases,cycle=phases.reduce((a,p)=>a+p.seconds,0),secs=(t.segmentMs-remaining(t))/1000;
+        const beat=Math.floor(secs/cycle)*phases.length+(secs%cycle>=phases[0].seconds?1:0);
         if (t.lastBeat !== beat) {
           t.lastBeat = beat;
           signal();
@@ -1736,10 +1760,10 @@ function reorderCurrent(direction) {
 function manualControls(we) {
   return function (we) {
     return `<div class="manual-controls"><button class="btn btn-secondary" data-action="add-exercise">＋ Add Exercise</button>${manualEditable(we) ? '<div class="btn-row"><button class="btn btn-ghost btn-sm" data-action="edit-manual">Edit added exercise</button><button class="btn btn-ghost btn-sm" data-action="remove-manual">Remove added exercise</button></div>' : ''}</div>`;
-  }(we) + `<details class="exercise-options"><summary>Exercise order</summary><div class="btn-row"><button class="btn btn-ghost btn-sm" data-action="order-earlier" ${state.session.playerIndex === 0 ? 'disabled' : ''}>Move earlier</button><button class="btn btn-ghost btn-sm" data-action="order-later" ${state.session.playerIndex === flatSequence(state.session).length - 1 ? 'disabled' : ''}>Move later</button></div></details>`;
+  }(we);
 }
 function timerDisplay(t) {
-  return t.continuous && t.stage === 'ready' ? '0:00' : t.continuous && t.stage !== 'prepare' ? formatTime(Math.ceil(remaining(t) / 1000)) : function (t) {
+  return t.continuous && t.stage === 'ready' ? actualTimeInputValue(t.reportedSideSec??Math.round((timerElapsed(t)-(t.sideDurationsMs||[]).reduce((a,b)=>a+b,0))/1000)) : t.continuous && t.stage !== 'prepare' ? formatTime(Math.ceil(remaining(t) / 1000)) : function (t) {
     if (t.continuous && t.milestoneReached) return formatTime(timerElapsed(t) / 1000);
     return formatTime(t.mode === 'reps' && t.stage !== 'prepare' ? Math.floor(timerElapsed(t) / 1000) : Math.ceil(remaining(t) / 1000));
   }(t);
@@ -1752,9 +1776,10 @@ function timerText(t, ex) {
       if (t.stage === 'ready') return '';
       if (t.continuous) return `${t.parts === 2 ? 'Side ' + (t.side + 1) + ' of 2 · ' : ''}${t.milestoneReached ? 'Target reached · continuing · ' + formatTime(timerElapsed(t) / 1000) + ' total' : 'Work toward target'}${t.interrupted ? ' · confirm time after interruption' : ''}`;
       if (t.mode === 'reps') return 'Count reps with control · Log to confirm';
-      if (ex.id === 'SG-0061') {
-        const beat = Math.floor((t.segmentMs - remaining(t)) / 3000);
-        return (beat % 2 ? 'PRESS UP · 3 seconds' : 'LOWER · 3 seconds') + ' · rep ' + Math.min(Math.floor(t.totalMs / 6000), Math.floor(beat / 2) + 1);
+      if(ex.tempoPhases){
+        const phases=ex.tempoPhases,cycle=phases.reduce((a,p)=>a+p.seconds,0),elapsed=(t.segmentMs-remaining(t))/1000;
+        const phase=elapsed%cycle<phases[0].seconds?phases[0]:phases[1];
+        return phase.label+' · '+phase.seconds+' seconds · rep '+Math.min(Math.floor(t.totalMs/(cycle*1000)),Math.floor(elapsed/cycle)+1);
       }
       return 'Hold / move with control';
     }(t, ex);
@@ -1902,12 +1927,12 @@ function libraryVisible(mode) {
   if (!query && d.libraryTab === 'muscles' && d.libraryFilter) rows = rows.filter(x => x.ex.muscleGroup === d.libraryFilter);
   if (!query && d.libraryTab === 'equipment' && d.libraryFilter) rows = rows.filter(x => x.ex.equipmentRequired.includes(d.libraryFilter));
   const seen=new Set();
-  return rows.filter(x=>{const key=['SG-0191','ex_bicycle_crunch'].includes(x.ex.id)?'bicycle crunch':x.ex.name.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+  return rows.filter(x=>{const key=['SG-0191','ex_bicycle_crunch'].includes(x.ex.id)?'bicycle crunch':['SG-0234','SG-0235','ex_treadmill_walk'].includes(x.ex.id)?'treadmill walk':x.ex.name.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
 }
 function librarySearchMatches(ex, query) {
   const words = text => text.toLowerCase().replace(/[^a-zа-яё0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
   const aliases = ex.id === 'deck_core' ? 'standing knee to elbow standing elbow to knee cross body knee raise crunch' : ex.equipmentRequired.includes('stationary_bike')||/bike/i.test(ex.name)&&!/bicycle/i.test(ex.name) ? 'bicycle cycling cycle stationary exercise bike велосипед велотренажер велотренажёр' : '';
-  const haystack = words(ex.name + ' ' + ex.id + ' ' + aliases+' '+(ex.searchAliases||''));
+  const haystack = words(ex.name + ' '+localizedInstruction(ex.id,null)?.name+' ' + ex.id + ' ' + aliases+' '+(ex.searchAliases||''));
   return words(query).every(word => haystack.some(token => token.includes(word)));
 }
 function libraryMuscleContext(mode) {
