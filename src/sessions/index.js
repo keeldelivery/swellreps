@@ -269,6 +269,7 @@ function skipExercise() {
 }
 function startWorkout() {
  delete state.planReturnId;
+ if(state.checkinDraft.zone==='pool'&&(state.checkinDraft.seaState!=='calm'||state.checkinDraft.painToday)){state.notice='Pool sessions require calm conditions and an open pool. Choose a dry training zone today.';render();return;}
  if(state.updateLocked){state.notice='Installing update. Please wait a moment before starting a workout.';render();return;}
   if (state.session) {
     state.notice = 'A workout is already saved. Resume it or finish and save it before generating another.';
@@ -1890,11 +1891,12 @@ function libraryCandidates(mode) {
     source = mode === 'replace' ? replacementTarget(d) : null,
     assessment = recoveryAssessment(c),
     used = new Set(flatSequence(s).filter(x => !x.we.skipped && !x.we.replacedBy).map(x => replacementMeta(x.ex).variant));
-  return EXERCISES.filter(ex=>!source||ex.id!==source.ex.id).map(ex => {
+  return EXERCISES.filter(ex=>(!!ex.aquatic===(c.zone==='pool'))&&(!source||ex.id!==source.ex.id)).map(ex => {
     const problems = replacementProblems(ex, g, c, d.reason || 'preference', s),
       similarity = source ? movementSimilarity(source.ex, ex) : null,
       manualHard = problems.hard.filter(reason=>!/^Equipment not enabled here:/.test(reason)&&!/^No known dumbbell weights/.test(reason)&&!/^Empty-bar weight unverified/.test(reason));
     let score = (similarity?.points || 0) * 10 - manualHard.length * 90 - problems.missingEquipment.length*12 - localFatigue(ex, assessment) * 3 - environmentPenalty(ex, c) * 5 - (problems.headroomCaution?160:0);
+    if(source?.ex.aquatic&&!!ex.swimming!==!!source.ex.swimming)score-=80;
     if(s.profileSnapshot.goal==='strength'&&['main','core'].includes(ex.category))score+=20;
     if(s.profileSnapshot.goal==='weight_loss'&&['cardio','step','knee_dominant','horizontal_push'].includes(replacementMeta(ex).pattern))score+=20;
     if (!source) {

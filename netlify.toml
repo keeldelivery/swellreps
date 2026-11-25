@@ -4,3 +4,7 @@
 [build.environment]
   NODE_VERSION = "22.22.1"
 # The publish directory also contains _headers and _redirects for manual deploys.
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

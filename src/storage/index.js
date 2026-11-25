@@ -58,7 +58,7 @@ function snapshot() {
     updatedAt: dataUpdatedAt,
     writerId: TAB_ID,
     app: 'SeaGym',
-    appVersion: '0.0.18', buildId: '__BUILD_ID__',
+    appVersion: '0.0.19', buildId: '__BUILD_ID__',
     exportedAt: new Date().toISOString(),
     data: {
       ...retainedData,
@@ -90,7 +90,7 @@ function exportJSON() {
     url = URL.createObjectURL(blob),
     a = document.createElement('a');
   a.href = url;
-  a.download = 'SeaGym_0.0.18_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'SeaGym_0.0.19_backup_' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.append(a);
   a.click();
   a.remove();
@@ -134,7 +134,7 @@ function validateBaselineImport(raw) {
   function gym(g) {
     if (!obj(g) || !str(g.id, 100) || !g.id || !str(g.name, 200) || !obj(g.zoneEquipment)) fail('Invalid vessel inventory.');
     const zones = {};
-    for (const z of Object.keys(ZONES)) zones[z] = equipment(g.zoneEquipment[z]);
+    for (const z of Object.keys(ZONES)) if(z!=='pool'||g.zoneEquipment[z]!=null) zones[z] = equipment(g.zoneEquipment[z]);
     if (!Array.isArray(g.plates) || g.plates.length > 30 || g.plates.some(p => !obj(p) || !num(p.kg, .01, 100) || !int(p.count, 1, 100))) fail('Invalid plate quantities.');
     return {
       id: g.id,
@@ -637,12 +637,14 @@ function recoverStorage() {
       dataLineage = winner.raw.lineageId || uid();
       dataRevision = Number(winner.raw.revision) || 0;
       dataUpdatedAt = winner.time;
+      const deleted=new Set(retainedData.deletedWorkoutIds||[]);
+      state.history=state.history.filter(s=>!deleted.has(s.id));
       const seen = new Map(state.history.map(s => [s.id, s]));
       let retained = 0;
       for (const c of candidates) {
         if (!sameRecoveryScope(c.raw, winner.raw)) continue;
         for (const s of c.data.history) {
-          if (!seen.has(s.id)) {
+          if (!seen.has(s.id) && !deleted.has(s.id)) {
             state.history.push(s);
             seen.set(s.id, s);
             retained++;
@@ -711,6 +713,7 @@ function validateV5Data(raw, data) {
         }
       }
       data.gymProfiles.forEach(gym);
+      if (data.deletedWorkoutIds && (!Array.isArray(data.deletedWorkoutIds)||data.deletedWorkoutIds.length>10000||data.deletedWorkoutIds.some(id=>!str(id)))) fail();
       if (data.discardedSessionIds && (!Array.isArray(data.discardedSessionIds) || data.discardedSessionIds.length > 1000 || data.discardedSessionIds.some(id => !str(id)))) fail();
       if (data.checkinDraft.workoutMode != null && !['normal', 'cabin_core'].includes(data.checkinDraft.workoutMode)) fail();
       for (const s of [...data.history, ...(data.session ? [data.session] : [])]) {

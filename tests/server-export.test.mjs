@@ -1,0 +1,24 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+import {createBackupHandler,MAX_BACKUP_BYTES} from '../netlify/lib/backup-api.mjs';
+const results=[],upload='u'.repeat(48),read='r'.repeat(48),files=new Map(),opened=[];
+const env=k=>({SEAGYM_BACKUP_UPLOAD_TOKEN:upload,SEAGYM_BACKUP_READ_TOKEN:read,CONTEXT:'production'})[k];
+const store={async set(k,v,o){assert(o.onlyIfNew);if(!files.has(k))files.set(k,v)},async get(k){return files.has(k)?JSON.parse(files.get(k)):null},list(){return(async function*(){yield{blobs:[...files.keys()].sort().map(key=>({key}))}})()}};
+const handler=createBackupHandler({getStore:o=>{opened.push(o.name);return store},env});
+const raw={app:'SeaGym',schemaVersion:4,lineageId:'synthetic-only',revision:1,appVersion:'0.0.19',data:{profile:null,gymProfiles:[],history:[],session:null}};
+const req=(method='POST',token=upload,body=JSON.stringify(raw),extra={})=>new Request('https://example.netlify.app/.netlify/functions/workout-backups',{method,headers:{authorization:'Bearer '+token,'content-type':'application/json',...extra},...(method==='POST'?{body}:{})});
+async function test(name,fn){try{await fn();results.push({name,passed:true})}catch(e){results.push({name,passed:false,error:e.stack});console.error(name,e.message)}}
+await test('Missing configuration fails closed',async()=>{const h=createBackupHandler({getStore:()=>{throw Error('must not open')},env:()=>''});assert.equal((await h(req())).status,503)});
+await test('Unauthenticated writes and reads never open storage',async()=>{const n=opened.length;assert.equal((await handler(req('POST','bad'))).status,401);assert.equal((await handler(req('GET',''))).status,401);assert.equal(opened.length,n)});
+await test('Upload-only token cannot read other tester backups',async()=>assert.equal((await handler(req('GET',upload))).status,401));
+await test('Read-only token cannot write',async()=>assert.equal((await handler(req('POST',read))).status,401));
+await test('Cross-origin POST denied',async()=>assert.equal((await handler(req('POST',upload,JSON.stringify(raw),{origin:'https://other.example'}))).status,403));
+await test('Invalid content types, JSON and backup shape rejected',async()=>{assert.equal((await handler(req('POST',upload,'x',{'content-type':'text/plain'}))).status,415);assert.equal((await handler(req('POST',upload,'{'))).status,400);assert.equal((await handler(req('POST',upload,'{}'))).status,400)});
+await test('Oversized declared and streamed payloads rejected',async()=>{assert.equal((await handler(req('POST',upload,'x',{'content-length':String(MAX_BACKUP_BYTES+1)}))).status,413);assert.equal((await handler(req('POST',upload,'x'.repeat(MAX_BACKUP_BYTES+1)))).status,413)});
+let receipt;
+await test('Valid schema4 upload is byte-identical, immutable and not cached',async()=>{const res=await handler(req());assert.equal(res.status,201);receipt=(await res.json()).receipt;assert.equal(files.get(receipt),JSON.stringify(raw));assert.equal(res.headers.get('cache-control'),'no-store')});
+await test('Identical retry does not duplicate or overwrite a file',async()=>{const n=files.size;assert.equal((await(await handler(req())).json()).receipt,receipt);assert.equal(files.size,n)});
+await test('Owner can list and retrieve exact JSON via read-only endpoint',async()=>{assert((await(await handler(req('GET',read))).json()).files.some(x=>x.key===receipt));const r=new Request('https://example.netlify.app/.netlify/functions/workout-backups?key='+receipt,{headers:{authorization:'Bearer '+read}});assert.deepEqual(await(await handler(r)).json(),raw)});
+await test('Path traversal rejected',async()=>{const r=new Request('https://example.netlify.app/.netlify/functions/workout-backups?key=../private',{headers:{authorization:'Bearer '+read}});assert.equal((await handler(r)).status,400)});
+await test('Preview uses isolated object store',async()=>{const h=createBackupHandler({getStore:o=>{assert.equal(o.name,'seagym-backup-files-deploy-preview');return store},env:k=>k==='CONTEXT'?'deploy-preview':env(k)});assert.equal((await h(req())).status,201)});
+await test('Storage failure is not reported as success',async()=>{const h=createBackupHandler({getStore:()=>({set(){throw Error('internal secret')}}),env});const r=await h(req());assert.equal(r.status,503);assert(!JSON.stringify(await r.json()).includes('internal secret'))});
+const report={version:'0.0.19',environment:'Real Request/Response/crypto; simulated Netlify Blobs, NOT live service',passed:results.filter(x=>x.passed).length,total:results.length,results};fs.writeFileSync('tests/results/server-export-results.json',JSON.stringify(report,null,2));console.log(report.passed+'/'+report.total);if(report.passed!==report.total)process.exitCode=1;

@@ -1,10 +1,14 @@
+import { interruptPerformanceWindow } from '../sessions/performance-observation.js';
+import { serverExportHTML, bindServerExport } from './server-export.js';
+let serverExportOpen=false;
+import { deleteSavedWorkout, undoWorkoutDeletion, hasWorkoutUndo } from '../storage/history.js';
 import { renderMuscleMap } from './muscle-map.js';
 import { WATCH_PRESETS, parseWatchPeriods, formatWatchPeriods, validateWatchProfile } from '../core/watchkeeping.js';
 import { exerciseTimingInsight, performanceSamples, watchTimingInsights } from '../engine/performance.js';
 import { switchBridgeMode } from '../sessions/index.js';
 import { renderBodyMetrics, bindBodyMetrics, renderWeightReminder } from './body-metrics.js';
 import { instructionContent } from '../exercises/instructions.js';
-/* SeaGym v0.0.18 — ui; native ES module. */
+/* SeaGym v0.0.19 — ui; native ES module. */
 import { EQUIPMENT_LIST, EXERCISES, EXTRA_FIELDS, SHORT_LABELS, findExercise } from '../exercises/index.js';
 import { DEFAULT_PROFILE, LABELS, ZONES, activeGymProfile, resetDailyCheckin, state, zoneEquipment } from '../core/index.js';
 import { availableLanguages, localizedInstruction, t, locale, setLocale, localizeUI, translateText } from '../core/i18n.js';
@@ -35,7 +39,7 @@ function topbar() {
       <div class="brand-mark"></div>
       <div>
         <div class="brand-name">SeaGym</div>
-        <div class="brand-sub">v0.0.18 · ${esc(t('app.tagline'))}</div>
+        <div class="brand-sub">v0.0.19 · ${esc(t('app.tagline'))}</div>
       </div>
     </div>
     <button type="button" class="icon-btn" data-action="go-profile" aria-label="Open profile and settings">⚙</button>
@@ -89,7 +93,7 @@ function renderOnboarding() {
 
       <div class="section-title">Units</div>
       <div class="chip-group" data-group="units">
-        ${chip('kg', 'Kilograms · metric only', true)}
+        ${chip('kg', 'kg / km / cm', true)}
         
       </div>
     </div>
@@ -98,7 +102,7 @@ function renderOnboarding() {
   </div>`;
 }
 function chip(value, label, active) {
-  return `<button type="button" class="chip ${active ? 'active' : ''}" data-chip-value="${esc(value)}" ${value==='pool'?'disabled aria-disabled="true"':''} aria-pressed="${active ? 'true' : 'false'}">${label}</button>`;
+  return `<button type="button" class="chip ${active ? 'active' : ''}" data-chip-value="${esc(value)}"  aria-pressed="${active ? 'true' : 'false'}">${label}</button>`;
 }
 function bindOnboarding() {
   document.querySelectorAll('[data-group]').forEach(group => {
@@ -130,6 +134,7 @@ function go(route) {
   window.scrollTo(0, 0);
 }
 function render() {
+  if(state.notice?.startsWith('Unfinished workout discarded.'))state.notice='';
   const scrollY=window.scrollY||0,modalScroll=document.querySelector('.modal-card')?.scrollTop||0,detailsOpen=[...document.querySelectorAll('details[id]')].filter(d=>!d.getAttribute('id').startsWith('set-')).map(d=>[d.getAttribute('id'),d.open]);
   if(state.route==='checkin')resetDailyCheckin();
   const focusedId=document.activeElement?.id;
@@ -154,12 +159,14 @@ function render() {
     profile: renderProfile
   };
   const body = (routes[state.route] || renderCheckin)();
-  app.innerHTML = topbar() + `<main>${storageError ? `<div class="notice error" role="alert">${esc(storageError)}<button class="btn btn-secondary btn-sm" data-action="export-json">Export JSON now</button></div>` : ''}${state.notice ? `<div class="notice" role="status">${esc(state.notice)}</div>` : ''}${body}</main>` + (!['player', 'exerciseDetail', 'summary', 'gymProfile'].includes(state.route) ? bottomNav() : '') + (storageConflict ? renderStorageConflict() : state.addDialog ? renderAddExercise() : state.replacementDialog ? renderReplacementSheet() : state.session?.rest && state.route === 'player' && !state.planEditing ? renderRestModal() : '') + (state.route === 'gymProfile' && state.inventoryEditor ? renderInventoryEditor() : '');
-  const modalActive = storageConflict || !!state.addDialog || !!state.replacementDialog || !!state.session?.rest && state.route === 'player' && !state.planEditing || state.route === 'gymProfile' && !!state.inventoryEditor;
+  app.innerHTML = topbar() + `<main>${storageError ? `<div class="notice error" role="alert">${esc(storageError)}<button class="btn btn-secondary btn-sm" data-action="export-json">Export JSON now</button></div>` : ''}${state.notice ? `<div class="notice" role="status">${esc(state.notice)}</div>` : ''}${body}</main>` + (!['player', 'exerciseDetail', 'summary', 'gymProfile'].includes(state.route) ? bottomNav() : '') + (storageConflict ? renderStorageConflict() : state.addDialog ? renderAddExercise() : state.replacementDialog ? renderReplacementSheet() : state.session?.rest && state.route === 'player' && !state.planEditing ? renderRestModal() : '') + (state.route === 'gymProfile' && state.inventoryEditor ? renderInventoryEditor() : '') + (serverExportOpen?serverExportHTML():'');
+  const modalActive = serverExportOpen || storageConflict || !!state.addDialog || !!state.replacementDialog || !!state.session?.rest && state.route === 'player' && !state.planEditing || state.route === 'gymProfile' && !!state.inventoryEditor;
   document.querySelector('main').inert = modalActive;
   document.querySelector('.topbar').inert = modalActive;
+  const nav=document.querySelector('.bottomnav');if(nav)nav.inert=!!serverExportOpen;
   bindEvents();
   bindPlanDrag();
+  if(serverExportOpen)bindServerExport(()=>{serverExportOpen=false;render();});
   bindLanguage();localizeUI(document.getElementById('app'));
   const modal=document.querySelector('.modal-card');if(modal)modal.scrollTop=modalScroll;
   for(const [key,open] of detailsOpen){const el=document.getElementById(key);if(el)el.open=open;}
@@ -173,7 +180,7 @@ function checkinCompactField(label, key, values, current) {
   return `<div class="ci-field"><div class="section-title">${label}</div><div class="chip-group" data-check="${key}">${values.map(([v, l]) => chip(String(v), l, String(current) === String(v))).join('')}</div></div>`;
 }
 function normalDuration(value){return [20,45,60].reduce((best,n)=>Math.abs(n-value)<Math.abs(best-value)?n:best,20)}
-function renderCheckin(){const c=state.checkinDraft;c.duration=normalDuration(c.duration??state.profile.preferredDuration);const g=activeGymProfile(),s=state.session;return `${storageRecoveryHTML()}${renderWeightReminder()}<div class="ci-head"><h2>${esc(t('home.title'))}</h2><p>${esc(t('home.ready'))}</p></div>${s?'<div class="ci-session"><div><b>'+ (s.endedAt?'Workout ready to save':'Workout in progress')+'</b><p>'+esc(s.title)+' · '+stats(s).sets+' sets logged</p></div><button class="btn btn-primary btn-sm" data-action="resume-session">'+(s.endedAt?'Review & Save':'Resume Workout')+'</button><details class="saved-options"><summary>Workout options</summary><button class="btn btn-ghost btn-sm" data-action="discard-session">Discard unfinished workout</button></details></div>':''}<div class="card checkin-form">${checkinCompactField(t('field.zone'),'zone',c.workoutMode==='cabin_core'?[['cabin',ZONES.cabin]]:[['gym','Ship Gym'],['cabin','Cabin/Bridge'],['deck','Deck'],['pool','Pool']],c.zone==='bridge'?'cabin':c.zone)}${checkinCompactField(t('field.sea'),'seaState',Object.entries(LABELS.seaState),c.seaState)}${checkinCompactField(t('field.energy'),'energy',Object.entries(LABELS.energy),c.energy)}${checkinCompactField(t('field.duration'),'duration',[[20,'20 min'],[45,'45 min'],[60,'60 min']],c.duration)}<details id="readiness-options" class="duration-details" ${state.readinessOpen?'open':''}><summary>Workout options & readiness</summary>${checkinCompactField('Session type','workoutMode',[['normal','Full workout'],['cabin_core','Cabin Core']],c.workoutMode||'normal')}${checkinCompactField('Soreness','soreness',Object.entries(LABELS.soreness),c.soreness)}${checkinCompactField('Pain today','painToday',[['false','No'],['true','Yes']],c.painToday)}${checkinCompactField('Duration preference','durationMode',[['target','Target (approx.)'],['strict','Strict limit']],c.durationMode||state.profile.durationMode||'target')}${checkinCompactField('Recent rest','restQuality',[['not_reported','Not reported'],['rested','Rested'],['interrupted','Interrupted'],['poor','Poor']],c.restQuality||'not_reported')}</details></div>${c.painToday?'<p class="safety-note">Pain reported. Rest or gentle movement; do not work through pain.</p>':''}${environmentNote(c)}<button class="btn btn-primary" data-action="generate-workout" ${s?'disabled':''}>${esc(t('action.generate'))}</button>${dataControls()}`}
+function renderCheckin(){const c=state.checkinDraft;if(c.zone==='pool')c.workoutMode='normal';c.duration=normalDuration(c.duration??state.profile.preferredDuration);const g=activeGymProfile(),s=state.session;return `${storageRecoveryHTML()}${renderWeightReminder()}<div class="ci-head"><h2>${esc(t('home.title'))}</h2><p>${esc(t('home.ready'))}</p></div>${s?'<div class="ci-session"><div><b>'+ (s.endedAt?'Workout ready to save':'Workout in progress')+'</b><p>'+esc(s.title)+' · '+stats(s).sets+' sets logged</p></div><button class="btn btn-primary btn-sm" data-action="resume-session">'+(s.endedAt?'Review & Save':'Resume Workout')+'</button><details class="saved-options"><summary>Workout options</summary><button class="btn btn-ghost btn-sm" data-action="discard-session">Discard unfinished workout</button></details></div>':''}<div class="card checkin-form">${checkinCompactField(t('field.zone'),'zone',c.workoutMode==='cabin_core'?[['cabin',ZONES.cabin]]:[['gym','Ship Gym'],['cabin','Cabin/Bridge'],['deck','Deck'],['pool','Pool']],c.zone==='bridge'?'cabin':c.zone)}${checkinCompactField(t('field.sea'),'seaState',Object.entries(LABELS.seaState),c.seaState)}${checkinCompactField(t('field.energy'),'energy',Object.entries(LABELS.energy),c.energy)}${checkinCompactField(t('field.duration'),'duration',[[20,'20 min'],[45,'45 min'],[60,'60 min']],c.duration)}<details id="readiness-options" class="duration-details" ${state.readinessOpen?'open':''}><summary>Workout options & readiness</summary>${c.zone!=='pool'?checkinCompactField('Session type','workoutMode',[['normal','Full workout'],['cabin_core','Cabin Core']],c.workoutMode||'normal'):''}${checkinCompactField('Soreness','soreness',Object.entries(LABELS.soreness),c.soreness)}${checkinCompactField('Pain today','painToday',[['false','No'],['true','Yes']],c.painToday)}${checkinCompactField('Duration preference','durationMode',[['target','Target (approx.)'],['strict','Strict limit']],c.durationMode||state.profile.durationMode||'target')}${checkinCompactField('Recent rest','restQuality',[['not_reported','Not reported'],['rested','Rested'],['interrupted','Interrupted'],['poor','Poor']],c.restQuality||'not_reported')}</details></div>${c.painToday?'<p class="safety-note">Pain reported. Rest or gentle movement; do not work through pain.</p>':''}${c.zone==='pool'?poolOptionsHTML(c):environmentNote(c)}<button class="btn btn-primary" data-action="generate-workout" ${s?'disabled':''}>${esc(t('action.generate'))}</button>${dataControls()}`}
 function renderGymProfile() {
   const g = activeGymProfile(),
     z = state.inventoryZone,
@@ -183,7 +190,7 @@ function renderGymProfile() {
    <div class="inventory-hero">
      <div class="field"><label>Vessel profile</label><div class="chip-group" data-gym-profiles>${state.gymProfiles.map(g => chip(g.id, esc(g.name), g.id === state.activeGymId)).join('')}</div></div>
      <div class="section-title" style="margin-top:12px">Training zone</div>
-     <div class="inventory-tabs" data-inventory-zone>${Object.entries(ZONES).map(([v, l]) => `<button type="button" class="inventory-tab ${z === v ? 'active' : ''} chip" data-chip-value="${v}">${esc(l)}</button>`).join('')}</div>
+     <div class="inventory-tabs" data-inventory-zone>${Object.entries(ZONES).filter(([v])=>v!=='pool').map(([v, l]) => `<button type="button" class="inventory-tab ${z === v ? 'active' : ''} chip" data-chip-value="${v}">${esc(l)}</button>`).join('')}</div>
      <p class="inventory-note">Zone active now: <strong>${esc(ZONES[z])}</strong>. Equipment marked here becomes eligible for workout generation in this zone only.</p>
    </div>
    ${[...INVENTORY_GROUPS,{title:'Additional library equipment',items:EQUIPMENT_LIST.map(x=>x[0]).filter(id=>id!=='bike_or_elliptical'&&!INVENTORY_GROUPS.some(g=>g.items.includes(id)))}].filter(g=>g.items.length).map(group => `<div class="inventory-card"><h3>${esc(group.title)}</h3><div class="inventory-group">${group.items.map(id => {
@@ -235,7 +242,7 @@ function renderPlayer() {
     length: we.targetSets
   }, (_, i) => renderSet(we, ex, i + 1)).join('')}</div>
  ${!we.replacedBy ? `<button class="add-set-btn" data-action="add-set" ${we.targetSets >= 20 ? 'disabled' : ''}>＋ Add Set</button>` : ''}
- ${!we.replacedBy ? `<div class="btn-row exercise-actions"><button class="btn btn-secondary" data-action="replace-exercise" ${we.targetSets - we.actualSets.length <= 0 ? 'disabled' : ''} aria-label="Replace Exercise" title="Replace Exercise">⇄</button><button class="btn btn-ghost" data-action="skip-exercise" aria-label="Skip Exercise" title="Skip Exercise">▷|</button></div>` : ''}</div>
+ ${!we.replacedBy ? `<div class="btn-row exercise-actions"><button class="btn btn-secondary" data-action="replace-exercise" ${we.targetSets - we.actualSets.length <= 0 ? 'disabled' : ''} aria-label="Replace Exercise" title="Replace Exercise">⇄</button><button class="btn btn-ghost" data-action="skip-exercise" aria-label="Skip Exercise" title="Skip Exercise"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6 5v14l10-7z"/><path stroke="currentColor" stroke-width="2" d="M19 5v14"/></svg></button></div>` : ''}</div>
  ${manualControls(we)}<button class="btn btn-secondary" data-action="finish-session">Finish workout</button><details><summary>Backup this workout</summary>${dataControls()}</details>`;
 }
 function renderExerciseDetail() {
@@ -259,13 +266,15 @@ function renderSummary() {
 }
 let historyLimit=5;
 function renderHistory() {
-  return `<h2>History</h2>${dataControls()}${state.history.length ? state.history.slice(0,historyLimit).map(s => {
-    const a = stats(s);
-    return `<div class="card history-card"><h3 style="margin-top:0">${esc(new Date(s.date).toLocaleDateString(locale()==='ru'?'ru-RU':'en-GB'))} · ${esc(ZONES[s.dailyCheckIn.zone] || 'Workout')}</h3><div class="small">${formatTime(s.elapsedSec ?? sessionSeconds(s))} actual · ${s.durationTargetMin} min planned</div><p class="small">${s.finished ? 'Saved · ' : ''}${s.completed ? 'fully performed' : 'not fully performed'} · ${a.completed}/${a.total} completed · ${a.skipped} skipped · ${a.partial} partial · ${a.pending} not started · ${a.replaced} replaced · ${a.sets} logged sets</p><p class="instruction">${esc(s.feedback?.notes || '')}</p><details><summary>Duration comparison</summary>${durationFeedbackHTML(s)}</details><details><summary>View logged results</summary>${historyRows(s)}</details>${performanceHistoryHTML(s)}</div>`;
-  }).join('') : '<div class="empty-state"><div class="em-icon">⛵</div>No history yet. Finish and save a workout to see it here.</div>'}${state.history.length>historyLimit?'<button class="btn btn-secondary" data-history-more>More workouts</button>':''}`;
+ return `<h2>History</h2>${dataControls()}${hasWorkoutUndo()?'<button class="btn btn-ghost" data-action="undo-workout-delete">Undo deletion</button>':''}<div class="history-timeline">${state.history.length?state.history.slice(0,historyLimit).map(s=>{
+ const a=stats(s),rows=flatSequence(s).filter(x=>x.we.actualSets.some(a=>a.completed!==false)),groups=[...new Set(rows.map(x=>x.ex.muscleGroup))],date=new Date(s.date).toLocaleDateString(locale()==='ru'?'ru-RU':'en-GB');
+ return `<article class="card history-card"><header class="history-heading"><div><span class="small">${esc(date)} · ${esc(ZONES[s.dailyCheckIn.zone]||'Workout')}</span><h3>${groups.length?groups.map(x=>esc(translateText(x))).join(' · '):'Workout'}</h3></div><details class="history-menu"><summary aria-label="Workout actions">⋮</summary><button class="btn btn-danger btn-sm" data-action="delete-workout" data-id="${esc(s.id)}">Delete workout</button></details></header><div class="history-metrics"><span><b>${formatTime(s.elapsedSec??sessionSeconds(s))}</b><small>Duration</small></span><span><b>${a.completed}/${a.total}</b><small>Exercises</small></span><span><b>${a.sets}</b><small>Sets</small></span></div><p class="history-exercises">${rows.slice(0,3).map(x=>esc(exerciseDisplayName(x.ex))).join(' · ')}${rows.length>3?' · +'+(rows.length-3):''}</p>${s.feedback?.notes?'<p class="instruction">'+esc(s.feedback.notes)+'</p>':''}<details><summary>View logged results</summary>${historyRows(s)}<details><summary>Duration comparison</summary>${durationFeedbackHTML(s)}</details>${performanceHistoryHTML(s)}</details></article>`;
+ }).join(''):'<div class="empty-state">No history yet. Finish and save a workout to see it here.</div>'}</div>${state.history.length>historyLimit?'<button class="btn btn-secondary" data-history-more>More workouts</button>':''}`;
 }
+function poolOptionsHTML(c){return `<section class="pool-options"><div class="field"><label>Pool session</label>${checkinCompactField('Activity','poolMode',[['aqua','Aqua fitness'],['swim','Swim intervals']],c.poolMode||'aqua')}</div><p class="small">Open pool, calm conditions and normal supervision. Aqua fitness requires waist-to-chest-deep water with secure footing and an accessible edge. Swim only if confident; no breath-holding challenges.</p></section>`;}
+
 function dataControls() {
-  return `<div class="section-title">Portable workout data</div><div class="card"><p class="small">JSON includes profile, equipment, History and the current session with unsaved entries and timers. ${esc(storageContextText())}</p><div class="btn-row"><button class="btn btn-secondary btn-sm" data-action="export-json">Export JSON</button><button class="btn btn-ghost btn-sm" data-action="import-json">Import JSON</button></div><input type="file" id="import-file" accept="application/json,.json" class="hidden" aria-label="Import SeaGym JSON"></div>`;
+  return `${state.route==='history'?'':'<div class="section-title">Portable workout data</div>'}<div class="card data-controls">${state.route==='history'?'':'<p class="small">JSON includes profile, equipment, History and the current session with unsaved entries and timers. '+esc(storageContextText())+'</p>'}<div class="btn-row"><button class="btn btn-secondary btn-sm" data-action="export-json">Export JSON</button><button class="btn btn-ghost btn-sm" data-action="import-json">Import JSON</button></div>${state.profile?'<button class="btn btn-ghost server-export-open" data-action="export-server">Export JSON to server</button>':''}<input type="file" id="import-file" accept="application/json,.json" class="hidden" aria-label="Import SeaGym JSON"></div>`;
 }
 let EQUIPMENT_UI;
 function _initializeUi45() {
@@ -565,6 +574,9 @@ function bindEvents() {
     }
     state.notice = '';
     if (handlePlanAction(a, el) || handleV7Action(a, el, n) || handleV6Action(a, el, n) || handleV5Action(a, el, n)) return;
+    if(a==='export-server'){interruptPerformanceWindow(state.session);serverExportOpen=true;render();return;}
+    if(a==='delete-workout'){if(deleteSavedWorkout(el.dataset.id))state.notice='Workout deleted.';render();return;}
+    if(a==='undo-workout-delete'){if(undoWorkoutDeletion())state.notice='';render();return;}
     if (a === 'nav') go(el.dataset.route);else if (a === 'go-profile') go('profile');else if (a === 'zone-inventory') {
       state.inventoryZone = state.checkinDraft.zone;
       go('gymProfile');
@@ -577,7 +589,7 @@ function bindEvents() {
       state.session.activeTimer = null;
       state.session = null;
       clearRecoveryChoices();
-      state.notice = 'Unfinished workout discarded. Your saved history and equipment are unchanged.';
+      state.notice = '';
       state.route = 'checkin';
       persistAll();
       render();
@@ -831,6 +843,7 @@ function confirmLoggedWeight() {
   render();
 }
 function coreCoverageHTML(s) {
+  if(s.dailyCheckIn.zone==='pool')return '';
   if (coreCovered(s)) return '';
   const options = coreRepairOptions(s);
   return `<details class="notice"><summary>Abdominal/core slot is currently missing</summary><p class="small">${options.length ? 'You can add a suitable core option, or keep your decision to skip. Adding work may exceed a strict target.' : 'No suitable core option is available under current conditions. Rest or skip; safety takes priority.'}</p>${options.map(ex => `<button class="btn btn-secondary btn-sm" data-action="add-core-option" data-exercise="${ex.id}">${esc(exerciseDisplayName(ex))} · 1 set</button>`).join('')}</details>`;
@@ -948,7 +961,7 @@ function renderProfile() {
     fitnessLevel: 'Fitness level',
     goal: 'Fitness goal',
     activityLevel: 'Typical workday (optional)'
-  }[k]}</label><select id="profile-${k}">${Object.entries(LABELS[k]).map(([v, l]) => `<option value="${v}" ${p[k] === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`).join('')}<label for="profile-customRole">Custom role (when Other selected)</label><input id="profile-customRole" maxlength="100" value="${esc(p.customRole || '')}"><label for="profile-duration">Preferred duration</label><select id="profile-duration">${[20, 45, 60].map(n => `<option value="${n}" ${normalDuration(p.preferredDuration) === n ? 'selected' : ''}>${n} minutes</option>`).join('')}</select><label for="profile-units">Units</label><select id="profile-units"><option value="kg">Metric · kg / km / seconds</option></select><p class="small">Metric units remain the project standard. Today’s readiness takes priority over typical workday; role does not determine fitness.</p><button class="btn btn-primary" data-action="save-profile">Save Profile</button><button class="btn btn-ghost" data-action="cancel-profile">Cancel</button></div>`;
+  }[k]}</label><select id="profile-${k}">${Object.entries(LABELS[k]).map(([v, l]) => `<option value="${v}" ${p[k] === v ? 'selected' : ''}>${esc(translateText(l))}</option>`).join('')}</select>`).join('')}<label for="profile-customRole">Custom role (when Other selected)</label><input id="profile-customRole" maxlength="100" value="${esc(p.customRole || '')}"><label for="profile-duration">Preferred duration</label><select id="profile-duration">${[20, 45, 60].map(n => `<option value="${n}" ${normalDuration(p.preferredDuration) === n ? 'selected' : ''}>${n} minutes</option>`).join('')}</select><label for="profile-units">Units</label><select id="profile-units"><option value="kg">kg / km / seconds</option></select><p class="small">Metric units remain the project standard. Today’s readiness takes priority over typical workday; role does not determine fitness.</p><button class="btn btn-primary" data-action="save-profile">Save Profile</button><button class="btn btn-ghost" data-action="cancel-profile">Cancel</button></div>`;
 }
 function saveProfile() {
   const p = {
@@ -1165,7 +1178,7 @@ function renderLibrary(mode) {
   return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="library-title"><div class="modal-card replacement-sheet exercise-library"><div class="inv-modal-head"><h2 id="library-title">${mode === 'replace' ? 'Replace' : 'Add'} Exercise</h2><button class="icon-btn" data-action="library-close" aria-label="Close exercise library">✕</button></div>${source ? '<p class="small">' + esc(source.ex.name) + ' · ' + source.we.actualSets.length + ' logged · ' + (source.we.targetSets - source.we.actualSets.length) + ' remaining</p>' : ''}${d.error ? '<p class="notice error" role="alert">' + esc(d.error) + '</p>' : ''}${selected ? ex ? `<h3>${esc(exerciseDisplayName(ex))}</h3>${libraryVariants(mode,ex.id).length>1?`<label for="library-variant">Equipment / support</label><select id="library-variant">${libraryVariants(mode,ex.id).map(x=>`<option value="${x.ex.id}" ${x.ex.id===ex.id?'selected':''}>${x.ex.equipmentRequired.map(equipmentName).map(esc).join(' · ')}</option>`).join('')}</select>`:''}${mode==='add'?additionPositionHTML(d):''}${source && (!option.similarity || option.similarity.points < 65) ? '<p class="small">Different training purpose from ' + esc(source.ex.name) + '.</p>' : ''}<details class="player-details"><summary>How to do it</summary>${instructionHTML(ex)}</details>${option.hard.some(text=>/equipment|weights|weight|machine/i.test(text))?'<button class="btn btn-secondary btn-sm" data-action="library-equipment">Edit saved equipment</button>':''}${option.cautions?.length ? '<p class="safety-note">' + esc(option.cautions.join(' · ')) + '</p>' : ''}<p class="small">${esc(ex.breathing)} · ${ex.equipmentRequired.map(equipmentName).map(esc).join(' · ')}</p><div class="manual-fields"><div><label for="library-sets">Sets</label><input id="library-sets" type="number" min="1" max="20" inputmode="numeric" data-library-field="sets" value="${esc(d.sets)}" ${mode === 'replace' ? 'readonly aria-describedby="remaining-note"' : ''}>${mode === 'replace' ? '<p id="remaining-note" class="small">Remaining prescribed sets. Use Add Set afterward for extra work.</p>' : ''}</div><div><label for="library-target">${ex.defaultDurationSec ? 'Target time (MM:SS)' : 'Reps ' + (ex.perSide ? 'per side' : 'total')}</label><input id="library-target" type="${ex.defaultDurationSec ? 'text' : 'number'}" ${ex.defaultDurationSec ? 'inputmode="text" placeholder="00:30" pattern="[0-9]{1,3}:[0-5][0-9]"' : 'min="1" max="1000" inputmode="numeric"'} data-library-field="${ex.defaultDurationSec ? 'seconds' : 'reps'}" value="${esc(ex.defaultDurationSec ? String(d.seconds).padStart(5,'0') : d.reps)}"></div>${usesWeightedEquipment(ex) ? `<div><label for="library-weight">kg ${ex.equipmentRequired.includes('fixed_dumbbells') ? 'per dumbbell' : (ex.equipmentRequired.some(q => ['barbell', 'ez_curl_bar'].includes(q))||ex.catalog?.loadKind==='total') ? 'total' : 'stack'}</label><input id="library-weight" type="number" inputmode="decimal" min="0" max="2000" data-library-field="weight" value="${esc(d.weight)}"></div>` : ''}</div><button class="btn btn-primary" data-action="library-use" ${option.hard.length?'disabled':''}>${d.editInstanceId ? 'Save changes' : mode === 'replace' ? 'Use replacement' : additionLabel(d)}</button><button class="btn btn-ghost" data-action="library-back">Back to exercises</button>` : '<p class="notice">This exercise is no longer available under current conditions.</p><button class="btn btn-ghost" data-action="library-back">Back to exercises</button>' : `<div class="library-search"><label for="library-search">Search all exercises</label><div class="library-search-row"><input id="library-search" type="search" maxlength="100" placeholder="Name or exercise ID" value="${esc(d.search || '')}"><button class="btn btn-secondary btn-sm" data-action="library-search">Search</button></div></div><div class="library-tabs" role="tablist" aria-label="Browse exercises">${['best', 'muscles', 'equipment'].map(tab => `<button id="library-tab-${tab}" tabindex="${d.libraryTab===tab?0:-1}" class="chip ${d.libraryTab === tab ? 'active' : ''}" data-action="library-tab" data-tab="${tab}" role="tab" aria-selected="${d.libraryTab === tab}">${{
     best: 'Best',
     muscles: 'Muscles',
-    equipment: 'Equipment'
+    equipment: 'Gear'
   }[tab]}</button>`).join('')}</div>${d.libraryTab === 'muscles' || d.libraryTab === 'equipment' ? `<div class="library-filters"><button class="chip ${!d.libraryFilter ? 'active' : ''}" data-action="library-filter" data-filter="">All</button>${(d.libraryTab === 'muscles' ? groups.map(k => [k, k.replaceAll('_', ' ')]) : eq.map(k => [k, equipmentName(k)])).map(([key, name]) => `<button class="chip ${d.libraryFilter === key ? 'active' : ''}" data-action="library-filter" data-filter="${esc(key)}">${esc(name)}</button>`).join('')}</div>` : ''}<div class="library-results">${rows.slice(0, d.showAll ? rows.length : d.libraryTab === 'best' && !d.search ? 6 : 20).map(({
     ex,
     hard,
@@ -1318,6 +1331,7 @@ function environmentNote(c) {
   return c.zone === 'deck' ? '<p class="small">Deck at sea: clear authorized route, dry footing and stable motion. Stop if conditions change. Use ship stairs and rails only when available; use only available, suitable equipment.</p>' : c.zone === 'cabin' ? '<p class="small">Cabin: about 2.5 m headroom, limited space and neighbours. Quiet, low-impact movements come first.</p>' : '';
 }
 function goalPlanNote(s){
+ if(s.dailyCheckIn.zone==='pool')return '';
  if(s.workoutMode==='cabin_core')return 'Short core session. Current conditions and readiness take priority.';
  if(s.dailyCheckIn.energy==='low'||s.recovery?.level!=='standard')return 'Reduced effort today. Current readiness and conditions take priority over your usual goal.';
  return ({strength:'Strength focus: repeat your working level, with more recovery between working sets.',weight_loss:'Conditioning focus: suitable dynamic movements and denser pacing. Extend rest whenever needed.',general_fitness:'General fitness: a balance of strength, movement and conditioning.'})[s.profileSnapshot.goal]||'';

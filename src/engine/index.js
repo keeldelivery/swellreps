@@ -1,7 +1,8 @@
+import { makePoolWorkout } from './pool.js';
 import { captureLocalContext, watchContext } from '../core/watchkeeping.js';
 import { adaptivePatterns, adaptiveRole, coreSuitability, orderMainMovements } from './adaptive.js';
 import { applyProgression, durationTrend } from './progression.js';
-/* SeaGym v0.0.18 — engine; native ES module. */
+/* SeaGym v0.0.19 — engine; native ES module. */
 import { ZONES, bounded, state, uid, zoneEquipment } from '../core/index.js';
 import { flatSequence, initTiming, lastActualResult, partialActivity, plausibleMeasuredWork, replacementGym, stableTimingConditions, statusOf, workoutFullyPerformed } from '../sessions/index.js';
 import { equipmentName, formatTime } from '../ui/index.js';
@@ -638,6 +639,7 @@ function movementAllowed(ex, g, c, forReplacement = false) {
   }(ex, g, c, forReplacement);
 }
 function exerciseAllowed(ex,g,c,forReplacement=false){
+ if(!!ex.aquatic !== (c.zone==='pool'))return false;
  if(!forReplacement&&(ex.generationDisabled||ex.id==='SG-0235'||ex.catalog?.status==='Exclude'))return false;
  const result=assessExercise(ex,g,c,'preference',null);
  return !result.hard.length&&!result.missing.length&&(forReplacement||movementAllowed(ex,g,{...c,setup:result.setup},false));
@@ -908,6 +910,7 @@ function exerciseRestPolicy(plan, ex, c, p) {
 function generateWorkout(p, g, c, duration) {
   const setup = effectiveSetup(g,c);
   return function (p, g, c, duration) {
+    if(c.zone==='pool')return makePoolWorkout(p,g,c,duration);
     if (c.workoutMode === 'cabin_core') c = {
       ...c,
       zone: 'cabin'
@@ -997,7 +1000,7 @@ function generateWorkout(p, g, c, duration) {
     const s = {
       buildId: '__BUILD_ID__',
       id: uid(),
-      version: '0.0.18',
+      version: '0.0.19',
       selectionSeed,
       title: `${duration}-Minute ${ZONES[c.zone]} Workout`,
       date: new Date().toISOString(),
@@ -1235,6 +1238,9 @@ function makeExtraPlan(ex, s, sets = 1) {
   return exerciseRestPolicy(w,ex,s.dailyCheckIn,s.profileSnapshot);
 }
 function environmentPenalty(ex,c){
+ if(c.zone==='gym'&&(ex.category==='warmup_cardio'||ex.sessionRoles?.includes('warmup'))){
+  if(ex.equipmentRequired.some(q=>['stationary_bike','treadmill','elliptical_trainer','rowing_machine'].includes(q)))return -18;
+ }
  const env=ex.environment;if(!env)return 0;
  let penalty=-(env.zoneSuitability[c.zone]||0);
  if(c.zone==='cabin'||c.zone==='bridge'){

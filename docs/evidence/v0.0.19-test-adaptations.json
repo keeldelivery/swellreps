@@ -1,0 +1,19 @@
+{
+  "files": [
+    "tests/v18-native.test.mjs",
+    "tests/web-flows.cjs",
+    "tests/v16-native.test.mjs",
+    "tests/source-audit.cjs",
+    "tests/v17-native.test.mjs",
+    "tests/v15-native.test.mjs",
+    "tests/v15-1-native.test.mjs",
+    "tests/v13-tests.cjs",
+    "tests/v12-tests.cjs",
+    "tests/native-modules.test.mjs",
+    "tests/v13-1-tests.cjs"
+  ],
+  "reason": "Runtime count413=406old+7pool; filename/build version19; enabledPool explicitly replaces placeholder. Behavioural regression assertions retained; original tests preserved in v18 source.",
+  "landPickerCount": 406,
+  "aquaticPickerCount": 7,
+  "note": "Old tests retain behaviour. Only release/count/enabled-Pool assertions updated. Additional v19 tests verify all old IDs, all7pool IDs, isolation, schema4, deletion failure/recovery and server auth."
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-24",
+  "environment": "Real Codex IAB Chromium with isolated synthetic profile; manual UI actions and read-only DOM measurements",
+  "status": "PARTIAL",
+  "observedBuilds": [
+    "81cee12dc7c9de5c",
+    "4e7e630a2a3f510b",
+    "a37bfb3f618b21ac",
+    "105f06866cf5c2e7"
+  ],
+  "finalBuild": "105f06866cf5c2e7",
+  "viewports": [
+    320,
+    390
+  ],
+  "verified": [
+    "Russian onboarding/equipment/profile options",
+    "22x22checkbox in44pxlabel",
+    "Pool Generate/Plan/Player/Replace",
+    "Timer input and both +/-5 buttons52px at identical vertical coordinates",
+    "No horizontal page overflow observed",
+    "Picker footer equal heights at320",
+    "Saved pool set and completed session survive actual reload",
+    "Update waiting PWA from4e7e630a2a3f510b to a37bfb3f618b21ac preserves history",
+    "Delete one synthetic saved workout and Undo restore entry through actual UI",
+    "Compact timeline with top exports",
+    "Server export consent/code modal and opening focus",
+    "Redrawn muscle map",
+    "Final105f native module script observed in real DOM",
+    "Final server modal Russian Close label, outside navigation inert in AX, ShiftTab cycles inside modal, Escape returns focus to Export",
+    "Final history at320 and390 without horizontal overflow"
+  ],
+  "limitations": [
+    "No physical Android or real pool",
+    "No live Netlify API",
+    "Intermediate abandoned81cee12 build had invalid pool durationFit and was rejected on reload; fixed beforefinal4e+; native imports and actual reload verified on4e; not a defect in delivered release",
+    "Real browser coverage remains targeted, not every route/language/device permutation."
+  ],
+  "screenshots": [
+    "docs/evidence/screenshots/v19/history-390-ru.jpg",
+    "docs/evidence/screenshots/v19/history-final-390-ru.jpg",
+    "docs/evidence/screenshots/v19/home-pool-390-ru.jpg",
+    "docs/evidence/screenshots/v19/muscle-map-390-ru.jpg",
+    "docs/evidence/screenshots/v19/pool-plan-390-ru.jpg",
+    "docs/evidence/screenshots/v19/server-export-final-390-ru.jpg"
+  ]
+}

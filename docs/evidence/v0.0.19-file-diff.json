@@ -1,0 +1,403 @@
+{
+  "baseline": "0.0.18",
+  "version": "0.0.19",
+  "changes": [
+    {
+      "path": "netlify.toml",
+      "before": "3291b31d9d73dadc9a735ecfba24f2e47ec2fabcd994f5a1b605b0430770d7f7",
+      "after": "f9651d2f3ec7d8b2c9d6f561a7521ce9f052e8a068b2a4cca2a25bdb87d956d5",
+      "kind": "changed"
+    },
+    {
+      "path": "package.json",
+      "before": "25eb46375bcfaa2392b977a83f7af54f153d40e8006e233ea2d21a44a9c0c798",
+      "after": "8011679f750e0e2634f7724d54714507eeed34d36882010cff20f79803b6ec24",
+      "kind": "changed"
+    },
+    {
+      "path": "Android_Checklist_RU.md",
+      "before": "50803f9093f5606fa3d31fcf5a68a89affea226e4c43e94e342e151152358f59",
+      "after": "87039ec1f074ef41467508ea557cb8fa225ca27a26480183de25c7caf092fedd",
+      "kind": "changed"
+    },
+    {
+      "path": "QA_Report.md",
+      "before": "4540b1ee8eac2f02a45a0c3b517bc53e6356a845d32f6219ad9c2243348d6268",
+      "after": "1045316268f7508741395929ae9de438ba1556e15b68cf42cd4a933caab2e181",
+      "kind": "changed"
+    },
+    {
+      "path": "index.html",
+      "before": "e509c3cd45e3d193cf75b400f6998b5c56855eccccbbd4240a59813a4986afec",
+      "after": "c84b32b33e1115600ec049ffac60a8e6054e7cb075a802ef8467c7512d04eaab",
+      "kind": "changed"
+    },
+    {
+      "path": "package-lock.json",
+      "before": "cad9f788d64b9ebe7bbd58973aace3d0be3c36841f68815ed262ddad5af9f379",
+      "after": "531cd8a653aaccdda9cc4978f1dfcfe7e95a0480498a6dc30e2bb554c91e6a46",
+      "kind": "changed"
+    },
+    {
+      "path": "README.md",
+      "before": "c8243bc6fff15a4fc52effbeceb609482c30c9d5bde3a5e5a82c7329aec84fd8",
+      "after": "1dfa2ad63d80705193d67a8aac60689c271ccf6c10ddff428f041452d16450fd",
+      "kind": "changed"
+    },
+    {
+      "path": "Release_Notes.md",
+      "before": "d09c6a3ac95d3f7f4cdfa1154c20cda531e2f0fc8f346536cf8c70266f2b2996",
+      "after": "ab77182e0442895fcbc2da01bb476a52e12d0966d9c5eccacc6167d5de918162",
+      "kind": "changed"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "before": "eb3c04ba08e9a4569060a3191797cfb7c80a613dfce8779edda4c1fa7f2955b1",
+      "after": "83346b12bac5487567804684f77929e4c6d273a4670b931475623835ae1a3660",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/v18-native.test.mjs",
+      "before": "3367802dde2c44a1abf3c03fcf937e211eff69d3d7c15e607a4bb00502d732fb",
+      "after": "ccc2e595213f2d3e457e0748191009adc02da3bfb9b543355569ba316164e226",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/v19-native.test.mjs",
+      "before": null,
+      "after": "26a7a09d289e1e31561f29ae3c2462093728d61a569591277cb63353e113523f",
+      "kind": "new"
+    },
+    {
+      "path": "tests/web-flows.cjs",
+      "before": "4736e0689db8d7b7d1edf78c0bcf5e5727419166b59d223a6e7ff9c831482aed",
+      "after": "ed6fe1f37e0819b06944726d6a09a15aa781bf4aa72b25c9ab07fca083f5c063",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/v16-native.test.mjs",
+      "before": "3785cbe5c3b8fe421ce05e8e48d95d5d0979782b3b3071192ff855ac980936b8",
+      "after": "8c2f147af20e3db36d0a032a2c66c4bd8cf5c039816be9851155efd9493d456a",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/source-audit.cjs",
+      "before": "a4dcff61aed695f0a99a22734c979c01b0b1706d5632c93b6d9124d8bc1ddc85",
+      "after": "a9fcf30430ca265af744331981fc1419f6134d94b19ec1a1cf2044172c2ef5aa",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/server-export.test.mjs",
+      "before": null,
+      "after": "20a0111f75374935fd31407ba48a13a37f0aaf306d95757a4da8036b30fed353",
+      "kind": "new"
+    },
+    {
+      "path": "tests/v17-native.test.mjs",
+      "before": "d35945e2901a1589414f0c3e32f1115e10b137a954200d32fd899681653a415c",
+      "after": "f894385c766c06948427e85039e9b88726339263b1420d299ec43dea4d4976d1",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/run-current.cjs",
+      "before": "9393f0a051f81fed4ee53be59220025c09c85b5772c7b35adeda220eec713ebc",
+      "after": "2224190e898196da2213e467412af8a8c018c9613d2bc2591bdb57dccd14ee6d",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/v15-native.test.mjs",
+      "before": "45998bee4df48d137235831b050845bee146565e4916fa89a48717fdf122dccc",
+      "after": "47890f88a5e9ebd265a751f088b0771b5850d9a905085d62fddb4d3814c345a9",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/v15-1-native.test.mjs",
+      "before": "ef5f14520558ea9960a51f74ff98b546adba4930d7dfea53cbb13aea3b6fb202",
+      "after": "981505ef4f9b6d9b3b6d57ab750703fea0e2d1105cfe3355bba7683c88c6d84f",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/v12-tests.cjs",
+      "before": "0e493f3324805ae1a3b613e51d8a3b8ce26ea6a291bfff8c092ff7f5a74ae046",
+      "after": "a628db0ff9db4566be055e839cb3ade1b2e5896f359cbd69a6508120822562df",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/native-modules.test.mjs",
+      "before": "f18f7af738e55b1e1bace909cb955deca36ab6aa6a0d37c7824c6d3853f33f69",
+      "after": "939e095c8b53c9ae37359ccdd783a6a939c90605d541eed218b983f4d306e544",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/v13-1-tests.cjs",
+      "before": "65cbc1de60436652f6253d4b8cb4b4c1e3ecd5f8d198f26d1aef9cd5b85ee4c5",
+      "after": "805ff7cc552d3a730c48391b3d473e9fc45b602c40f6d2dc128cb53091e82fd5",
+      "kind": "changed"
+    },
+    {
+      "path": "src/main.js",
+      "before": "450005c7b15aaf875c574ce4446c15c9569b56b1a5232fad0b0f3d347e051d18",
+      "after": "4521b70f10faa1ddddb5f83dc0a0041f1263ac8ac8e891898516b02cf8fc632f",
+      "kind": "changed"
+    },
+    {
+      "path": "docs/NEXT_VERSION.md",
+      "before": "bc04ddb175a4cc703e5301f84d346a31c765cafe0916d778c0df654fac6bf131",
+      "after": "5c2e36469128b98e12cddd535f835b82c252c4f5a4286a53cdde3b51391a8577",
+      "kind": "changed"
+    },
+    {
+      "path": "docs/evidence/v0.0.19-test-adaptations.json",
+      "before": null,
+      "after": "9e8846976763450093e302b272bde473fec3cd49c8176e52f8e629cb4199e0d5",
+      "kind": "new"
+    },
+    {
+      "path": "docs/evidence/v0.0.19-browser-qa.json",
+      "before": null,
+      "after": "f1eff4fb97b4ff64873af393061ea0843a7d5aef97f5e843997276bb06c8d28d",
+      "kind": "new"
+    },
+    {
+      "path": "docs/evidence/v0.0.19-release-verification.json",
+      "before": null,
+      "after": "5d55665b87d15f13ab95d5c71b03e3697273e74dae7c5dac03eda5cb86ce9808",
+      "kind": "new"
+    },
+    {
+      "path": "docs/evidence/v0.0.19-baseline.json",
+      "before": null,
+      "after": "5fc222147e96d5dcc20a4ac7acc4277bf617a7fb06f0e94c0e687dd8926d0638",
+      "kind": "new"
+    },
+    {
+      "path": "docs/audits/v0.0.19-implementation-audit.md",
+      "before": null,
+      "after": "d55160855977df6cf7b930dc3a5b93755b86b09dde459c0cdb94e8a6386c7c8a",
+      "kind": "new"
+    },
+    {
+      "path": "docs/development/Server_JSON_Export_RU.md",
+      "before": null,
+      "after": "7e3bef52ee32ac7183bd268297335a8af3cac92207e6db635c23b155c6de0470",
+      "kind": "new"
+    },
+    {
+      "path": "docs/development/Pool_RU.md",
+      "before": null,
+      "after": "b73a31e98594d4ae1797e2288ea234c6ead9c3894e01f6332427118d5122d659",
+      "kind": "new"
+    },
+    {
+      "path": "docs/baseline-v0.0.18/Android_Checklist_RU.md",
+      "before": null,
+      "after": "50803f9093f5606fa3d31fcf5a68a89affea226e4c43e94e342e151152358f59",
+      "kind": "new"
+    },
+    {
+      "path": "docs/baseline-v0.0.18/QA_Report.md",
+      "before": null,
+      "after": "4540b1ee8eac2f02a45a0c3b517bc53e6356a845d32f6219ad9c2243348d6268",
+      "kind": "new"
+    },
+    {
+      "path": "docs/baseline-v0.0.18/README.md",
+      "before": null,
+      "after": "c8243bc6fff15a4fc52effbeceb609482c30c9d5bde3a5e5a82c7329aec84fd8",
+      "kind": "new"
+    },
+    {
+      "path": "docs/baseline-v0.0.18/Release_Notes.md",
+      "before": null,
+      "after": "d09c6a3ac95d3f7f4cdfa1154c20cda531e2f0fc8f346536cf8c70266f2b2996",
+      "kind": "new"
+    },
+    {
+      "path": "docs/evidence/screenshots/v19/history-final-390-ru.jpg",
+      "before": null,
+      "after": "21deacf9d7dcc8973c2a7417a428ac5411476d75d76041c3161a8a388a26cf90",
+      "kind": "new"
+    },
+    {
+      "path": "docs/evidence/screenshots/v19/pool-plan-390-ru.jpg",
+      "before": null,
+      "after": "28b9ab53785afb241c148a1c46601c5476baf5a0e9acc84b42e3d99dd606be9a",
+      "kind": "new"
+    },
+    {
+      "path": "docs/evidence/screenshots/v19/muscle-map-390-ru.jpg",
+      "before": null,
+      "after": "1d9decd690577792dc555f7099298abf24bb99e8d89eea15f5d953b5b57e2fc6",
+      "kind": "new"
+    },
+    {
+      "path": "docs/evidence/screenshots/v19/history-390-ru.jpg",
+      "before": null,
+      "after": "d7786565790ad6295bfbe981ff33bfbdb8c8b5fa4ee437dc3883bb7bebb7114a",
+      "kind": "new"
+    },
+    {
+      "path": "docs/evidence/screenshots/v19/home-pool-390-ru.jpg",
+      "before": null,
+      "after": "1cc44520f3cdf40624036ab3aac8b66022446a20c732bbeda80091f252b1e97d",
+      "kind": "new"
+    },
+    {
+      "path": "docs/evidence/screenshots/v19/server-export-final-390-ru.jpg",
+      "before": null,
+      "after": "5425610ef1f917ac2d50bf5719144830cd8b8b9e941e5feb776e724b4fc3494a",
+      "kind": "new"
+    },
+    {
+      "path": "src/core/index.js",
+      "before": "722ca037746e441743fee6c2df495a0fa17e1bc00e2829265c9691b47f9c405a",
+      "after": "e2d5e9fb28e3352fee3732d3154234a41adde0a19702f27b197454daf6074b27",
+      "kind": "changed"
+    },
+    {
+      "path": "src/core/language-registry.js",
+      "before": "94c4590aa10709344a5246ac8cabd03c3cfd530660c1a3096f880c1492fbbd86",
+      "after": "c93bb41b8d616fe34ff53459d66b5202762578c668e52fc4112f61b3bdb9afb1",
+      "kind": "changed"
+    },
+    {
+      "path": "src/engine/index.js",
+      "before": "717d512f164e65f4e8d5af589a1d447f8977e681bce4e6bb7bf6d84f21982c8b",
+      "after": "3c2e276dd1d5d00a71dee17c0156c6836a3939eacc26c1947c7c98fa7dcea222",
+      "kind": "changed"
+    },
+    {
+      "path": "src/engine/pool.js",
+      "before": null,
+      "after": "aaeaade339464fd3cc4d398cbc85c577ee1a1035a511fefe6caa40145f0b88e1",
+      "kind": "new"
+    },
+    {
+      "path": "src/engine/progression.js",
+      "before": "c99ab2d80ea7d106199bfc2880e0dcf2c2b2f08e780534429d13968546746848",
+      "after": "5b8355d02b9ee4d6061641b96428abdf975bd13fe669e6c7411e638874c0fd99",
+      "kind": "changed"
+    },
+    {
+      "path": "src/styles/app.css",
+      "before": "b07f826606099e4e5c55905e96bde83bebc1b8041a48df358eb57e2ccdd1f0a3",
+      "after": "93cd2e7e32bd56447b3b3da6869e093ce9ef5ed881dac27e9ecc4ac00003a4f8",
+      "kind": "changed"
+    },
+    {
+      "path": "src/locales/ru.json",
+      "before": "1a55e3b2f4bdcdb5e88a41d2910c77b242b6dc92dfd88ebaad90750db6e7dd1e",
+      "after": "bd029d62f6b2f522d4b35640ed93ffb76d4917b6c619262277b4542f6a2dabd4",
+      "kind": "changed"
+    },
+    {
+      "path": "src/exercises/pool.js",
+      "before": null,
+      "after": "d20ced428c9060319c4dca93abce4a7e8f3c92ae6ed2df86ee1c605cf25f7219",
+      "kind": "new"
+    },
+    {
+      "path": "src/sessions/index.js",
+      "before": "6d9067d9f58ada4366ea506ff2627bdee3f7d1948be6ca4e4b76942cab072f92",
+      "after": "4c0f8cec2aa961ab6edaac6e607a0e2c49ec5b0d4537b0dc35737a8b1eee572b",
+      "kind": "changed"
+    },
+    {
+      "path": "src/storage/index.js",
+      "before": "66703654a0eb1709bd2bd9eb940cf2baa3ce6f259031953ab062d747a736e8fa",
+      "after": "764cae127da621be5c3b3af2911bd3d23d2bd003917e1fe34f946ed122057097",
+      "kind": "changed"
+    },
+    {
+      "path": "src/storage/server-export.js",
+      "before": null,
+      "after": "b17b88499e63fc3ea7688a2016425a52f334e0cb7522df503bf55c2623677631",
+      "kind": "new"
+    },
+    {
+      "path": "src/storage/history.js",
+      "before": null,
+      "after": "6499075016748b818216bf5d6a578dfa00addb17de4e4ed3fa3b694cb7065326",
+      "kind": "new"
+    },
+    {
+      "path": "src/ui/index.js",
+      "before": "c7843e324aed9baddc53431b418d6a655fa6ee8db0c96b5e0147c6946e6a5927",
+      "after": "c23cf9827c3fe5198bd0d5b73dd22ae626060bb43e3d8800b7a3e17350106588",
+      "kind": "changed"
+    },
+    {
+      "path": "src/ui/server-export.js",
+      "before": null,
+      "after": "adb1e51dfd62ccedd9f0321d6621cc54955e0537b0108a65149b98715beea61e",
+      "kind": "new"
+    },
+    {
+      "path": "src/ui/muscle-map.js",
+      "before": "7d257b68140e6f23f5abfe41529099fae72414efa805778ff20f11b7129129ae",
+      "after": "a7c9b9c25fb3c6ba9abb3b20d8ff3354e80bf69eaee8c901af3b88e391856224",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/results/v13-1-results.json",
+      "before": "49cb49d1d414df0524898c41ff0b312caddad43a259cf924e09307b58b402a10",
+      "after": "1e2b9780628fdededcaa758b1e5428e591abe63c46d6e86732633f8a6cc098ec",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/results/v18-native-results.json",
+      "before": "1d6fadcc9584327a51adb3ef50fa1a0026be71460d32d59d588cc1199d8a72ae",
+      "after": "bcbd49b1fafe5921ab5dfcf11768d47a1a00f7a4cc856a0d92f177be7567eff0",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/results/QA_results.json",
+      "before": "10022e5b0dfa5e18e76415f5a8fd182fe05c23f708658647343b6cd226bd06b8",
+      "after": "47a854ad7e651c5ab2b6e119863c9539e5bb10649401e993e5cf6756fe7df522",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/results/source-audit.json",
+      "before": "4fcc36bdd3b9032374eda86c05d948245816a89fc6a68a727cf544e962432621",
+      "after": "9e63828916f94d935d1f0efc8e9d9f5a3d3cbbdac893cd092db1c5c32118467f",
+      "kind": "changed"
+    },
+    {
+      "path": "tests/results/v19-native-results.json",
+      "before": null,
+      "after": "cd79f212197a8b92148dea427de5876d722d70ded13234f24f8d126d97a5ac47",
+      "kind": "new"
+    },
+    {
+      "path": "tests/results/v19-native.test.mjs.current.log",
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "new"
+    },
+    {
+      "path": "tests/results/server-export.test.mjs.current.log",
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "new"
+    },
+    {
+      "path": "tests/results/server-export-results.json",
+      "before": null,
+      "after": "dec95a51c9f65ed25f09164f65995ff5be99b76b56531501986e792502f6383c",
+      "kind": "new"
+    },
+    {
+      "path": "netlify/lib/backup-api.mjs",
+      "before": null,
+      "after": "f4baf0e333679ae5e1514465d1769ae838d9acc719dfe4b4c3d7de719c4a3fc6",
+      "kind": "new"
+    },
+    {
+      "path": "netlify/functions/workout-backups.mjs",
+      "before": null,
+      "after": "fc0d146764089d691cf3b750baa0c0eeb60842175f8bad5ddb60238225d69342",
+      "kind": "new"
+    }
+  ],
+  "unchanged": 246
+}

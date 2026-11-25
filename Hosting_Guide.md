@@ -1,17 +1,5 @@
-# Размещение SeaGym 0.0.13
+# Hosting — SeaGym v0.0.14
 
-## Cloudflare Pages
+This version is packaged for Netlify only. Use `SeaGym_v0.0.14_Netlify.zip`, with the static deploy files at the archive root. GitHub upload and deployment are intentionally pending archive review and owner testing.
 
-1. Экспортируйте backup из текущего SeaGym.
-2. В Cloudflare создайте Pages-проект с Direct Upload. Загрузите SeaGym_v0.0.13_Cloudflare.zip (или распакованную папку с index.html в корне). Исходный Source_QA.zip для этого не используется.
-3. Откройте выданный адрес pages.dev. Проверьте версию 0.0.13, импортируйте backup, проверьте число записей истории и текущую тренировку.
-4. После первого онлайн-открытия проверьте перезапуск без сети, PWA и безопасное обновление на Android. Это необходимо подтвердить физически.
-5. Следующие выпуски публикуйте в тот же проект и адрес, чтобы не переносить локальные данные заново.
-
-Direct Upload принимает ZIP или папку; такой проект не переключается на Git integration напрямую. Документация: https://developers.cloudflare.com/pages/get-started/direct-upload/ . Публикация из этой рабочей сессии не выполнялась.
-
-## Netlify
-
-Обновляйте существующий сайт архивом SeaGym_v0.0.13_Netlify.zip. Ограничение badge зависит от доступной настройки/тарифа аккаунта: прежнюю рекомендацию о гарантированном бесплатном отключении не считать действующей. Артефакт не меняет настройки провайдера и не скрывает чужой badge обходным кодом.
-
-На сервере должны сохраняться MIME-типы JavaScript/CSS, заголовки кеширования и доступность sw.js. В ZIP находятся _headers и _redirects для статического размещения. Клиентские данные локальны; провайдер не становится облачной базой тренировок.
+SeaGym stores history locally in the browser; Netlify is only the static host, not a workout database. Before moving to another origin, export JSON from the old origin and import it on the new one. Keep the prior deployed release available until the new build has passed the Android/Vivaldi check.

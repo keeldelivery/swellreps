@@ -58,7 +58,8 @@ function _initializeCore3() {
     gym: 'Ship Gym',
     cabin: 'Cabin',
     bridge: 'Bridge',
-    deck: 'Deck (at sea)'
+    deck: 'Deck (at sea)',
+    pool: 'Pool'
   };
 }
 let DEFAULT_PROFILE;
