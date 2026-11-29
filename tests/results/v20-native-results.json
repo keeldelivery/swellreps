@@ -1,0 +1,84 @@
+{
+  "version": "0.0.20",
+  "environment": "Production native modules; simulated DOM/time/storage and synthetic histories; NOT physiological validation or physical Android",
+  "passed": 19,
+  "total": 19,
+  "results": [
+    {
+      "name": "11/12/12/8 retains at least11, does not collapse to8/9 or invent completed work",
+      "passed": true
+    },
+    {
+      "name": "35/35/35/22 hold keeps35 seconds and does not progress an incomplete prescription",
+      "passed": true
+    },
+    {
+      "name": "Latest too_hard cannot be skipped to grow stale ordinary result",
+      "passed": true
+    },
+    {
+      "name": "Successful full work still progresses without a required timer",
+      "passed": true
+    },
+    {
+      "name": "Repeated estimated slowing with fewer reps can hold progression",
+      "passed": true
+    },
+    {
+      "name": "One delayed Log cannot hold progression",
+      "passed": true
+    },
+    {
+      "name": "More reps with unchanged interval per rep do not imply fatigue",
+      "passed": true
+    },
+    {
+      "name": "Recent cross-zone overlapping push work reduces dose without erasing working target",
+      "passed": true
+    },
+    {
+      "name": "Dead Hang is timed, hangs do not unlock pull-ups",
+      "passed": true
+    },
+    {
+      "name": "Band Curl new plans per arm and legacy totals remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "Unsupported standing Aqua yields no exercise; known footing enables it",
+      "passed": true
+    },
+    {
+      "name": "Shared set table exposes rows without disclosure, only one Log and editable prior work",
+      "passed": true
+    },
+    {
+      "name": "Setup is the first numbered instruction",
+      "passed": true
+    },
+    {
+      "name": "Replace Best does not lead with next already planned climber; dose not copied from March",
+      "passed": true
+    },
+    {
+      "name": "Thirty synthetic successive sessions retain valid IDs, actuals and productive progression",
+      "passed": true
+    },
+    {
+      "name": "Duration balancing cannot add back sets removed for recent overlapping work",
+      "passed": true
+    },
+    {
+      "name": "New calisthenics have distinct IDs, complete bilingual instructions and precise units",
+      "passed": true
+    },
+    {
+      "name": "Pool footing setting survives schema4 import; malformed value is rejected",
+      "passed": true
+    },
+    {
+      "name": "Weekly comparable observations can influence progression without daily repetition",
+      "passed": true
+    }
+  ]
+}

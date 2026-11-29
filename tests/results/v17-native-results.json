@@ -9,7 +9,7 @@
       "passed": true
     },
     {
-      "name": "Sustained slowing can hold progression only with measured evidence",
+      "name": "Sustained slowing can hold progression with repeated measured or estimated evidence",
       "passed": true
     },
     {
@@ -89,7 +89,7 @@
       "passed": true
     },
     {
-      "name": "Sustained measured deterioration holds actual progression; estimated delays do not",
+      "name": "Sustained measured deterioration holds actual progression; repeated estimated intervals also hold",
       "passed": true
     },
     {

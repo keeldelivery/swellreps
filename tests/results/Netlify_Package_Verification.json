@@ -1,8 +1,16 @@
 {
-  "path": "/home/tj/\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b/ChatGPT/SeaApps/SeaGym_v0.0.18_Netlify.zip",
-  "bytes": 300516,
-  "sha256": "9ff300d46fe2b343c8abfba77f9ae832dce75c1126259b19368fae390885dcdf",
-  "crc": "PASS",
-  "distByteEquality": true,
-  "files": 37
+  "version": "0.0.20",
+  "build": "ddb61cc27bd76d3a",
+  "path": "/home/tj/\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b/ChatGPT/SeaApps/SeaGym_v0.0.20_Netlify.zip",
+  "bytes": 313582,
+  "sha256": "d3c6445a2f2d7a41f7edc4ded88b589568e305d13dd2c44d9393be77484abdb8",
+  "files": 43,
+  "indexAtRoot": true,
+  "testzip": "PASS",
+  "containsStandaloneHTML": false,
+  "functionsIncludedInStaticZip": false,
+  "regressionPassed": 282,
+  "regressionTotal": 282,
+  "sourceOldIdsPreserved": 413,
+  "runtimeUniqueIds": 417
 }

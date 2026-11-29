@@ -39,10 +39,11 @@ function cautiousVariantBaseline(w,ex,g,c){
 function applyWorkingProgression(w,ex,g,c){
  const observed=progressRows(ex,g,c,w);if(!observed.length)return cautiousVariantBaseline(w,ex,g,c);
  const ordinary=observed.filter(x=>x.s.dailyCheckIn?.energy!=='low'&&x.s.feedback?.difficulty!=='too_hard');
- const rows=ordinary.length?ordinary:observed;
+ const rows=observed[0].s.feedback?.difficulty==='too_hard'?observed:(ordinary.length?ordinary:observed);
  const {s,logs,w:prior}=rows[0],recent=rows.slice(0,3),last=logs.at(-1);
  const amount=a=>w.targetDurationSec?a.actualDurationSec/(ex.perSide?2:1):a.actualReps;
- const observedLevel=x=>Math.min(...x.logs.map(amount));
+ // The lower median preserves repeatable work without inventing unperformed reps.
+ const observedLevel=x=>{const values=x.logs.map(amount).sort((a,b)=>a-b);return values[Math.floor((values.length-1)/2)];};
  // A single low day must not erase a repeated working level (same equipment and load).
  const repeated=recent.filter(x=>x.logs.length>=2&&x.logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg)).map(observedLevel).sort((a,b)=>b-a);
  const achieved=repeated.length>=3?Math.max(observedLevel(rows[0]),repeated[1]):observedLevel(rows[0]);if(!Number.isFinite(achieved)||achieved<=0)return w;
@@ -52,9 +53,9 @@ function applyWorkingProgression(w,ex,g,c){
  const allPrescribed=logs.length>=Math.max(1,prior.targetSets)&&logs.every(l=>amount(l)>=(w.targetDurationSec?(l.targetDurationSec??prior.targetDurationSec??achieved):(l.targetReps??prior.targetReps??achieved)));
  const stable=recent.length>=2&&recent.slice(0,2).every(x=>x.logs.length>=Math.max(1,x.w.targetSets)&&x.s.feedback?.difficulty!=='too_hard'&&x.logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg)&&Math.min(...x.logs.map(amount))>=achieved);
  // Clock classification is not evidence of muscular failure. Manual/reported work is valid.
- const ready=!tired&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
+ const ready=!tired&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
  let target=achieved,reason='Repeat your recorded working level';
- if(ready&&(allPrescribed||stable)){
+ if(ready&&allPrescribed){
   const step=w.targetDurationSec?5:(easy&&state.profile.fitnessLevel!=='beginner'?2:1);
   target+=step;reason='Progress from your recorded working level';
  }

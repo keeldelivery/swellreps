@@ -1,9 +1,9 @@
 {
-  "version": "0.0.18",
-  "date": "2026-11-23",
+  "version": "0.0.20",
+  "date": "2026-11-29",
   "success": true,
-  "passed": 231,
-  "total": 231,
+  "passed": 282,
+  "total": 282,
   "suites": [
     {
       "suite": "v12-tests.cjs",
@@ -58,6 +58,24 @@
       "passed": 24,
       "total": 24,
       "environment": "Production native modules with simulated DOM/time/storage/audio; NOT physical Android"
+    },
+    {
+      "suite": "v19-native.test.mjs",
+      "passed": 19,
+      "total": 19,
+      "environment": "Production native modules with simulated DOM/time/storage/network, NOT Android"
+    },
+    {
+      "suite": "v20-native.test.mjs",
+      "passed": 19,
+      "total": 19,
+      "environment": "Production native modules; simulated DOM/time/storage and synthetic histories; NOT physiological validation or physical Android"
+    },
+    {
+      "suite": "server-export.test.mjs",
+      "passed": 13,
+      "total": 13,
+      "environment": "Real Request/Response/crypto; simulated Netlify Blobs, NOT live service"
     },
     {
       "suite": "web-flows.cjs",

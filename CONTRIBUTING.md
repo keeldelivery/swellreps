@@ -1,11 +1,13 @@
-# Shared development — 0.0.16
+# Shared development — SeaGym0.0.20
 
-- Current audit candidate0.0.16, build5a0d5748a349fe38, schema4. Continue existing modules; this release is not a rewrite or the old UI-only scope.
-- Work sequentially. Read/pin the published commit SHA and use a separate audit branch. No force-push or overwriting another contributor.
-- Perplexity: independent audit/analytics only. Do not automatically fix, rewrite, deploy or change access. Report exact reproductions and what was actually read/run; use NOT RUN when necessary. Use bounded line ranges for large files.
-- Preserve all IDs, schema4 history, old scope semantics, completed work, atomic import/recovery and active-workout update protection. New unanswered feedback is null, not an invented positive response.
-- Do not use chat clarifications as hidden training data. No external-activity diary, cloud backend, CDN, telemetry or remote translation service.
-- Node22/Python3/lxml are used by the existing suite; no npm dependency/browser download is required. `npm run build` then `npm test`. Current evidence:178/178 groups,10 read-only backup imports and90 simulated plans.
-- New personal exports/browser storage/secrets must not be committed. Preserve previously specifically authorized assets and anonymized fixtures.
-- Node simulation, real desktop browser and physical Android are distinct. No screen-off audio guarantees from simulated tests. Read QA_Report.md for remaining cosmetic findings and on-device limits.
-- Codex owns architecture/integration/packaging. Audit findings are proposals until reviewed with the owner.
+Continue the existing native ES modules; no rewrite or parallel audit edits. Pin the published commit, use a separate audit branch, and report exact source/commands read or run. Do not force-push or deploy from audit instructions.
+
+Node22: npm run build, then npm test. Build has no frontend dependencies or remote assets. @netlify/blobs is only a server dependency. No browser/package download is required. Current results are tests/results/QA_results.json; browser evidence is separate. Historical test:legacy asserts superseded UX and is retained as historical evidence, not counted as current regression.
+
+Schema4, original IDs/scopes/actuals, atomic import/recovery and active-workout update protection must remain intact. Unknown feedback stays unknown. Chat clarifications and external activities are not hidden training data. New optional fields require validation and roundtrip coverage. Never commit secrets or new personal exports without explicit authorization.
+
+Approximate timing may influence progression only after repeated comparable quality observations. It remains estimated, never measured by relabeling. Recent workload adjustments must survive duration balancing. Keep movement variants and supports comparable; a hang-only support must not unlock pull-ups.
+
+Current library:347 master rows,417 runtime IDs, complete RU instructions. Four additive calisthenics records retain all413 prior IDs. Preserve rollback files. Run focused tests after a change and the complete current suite before release; no claim of physical Android testing from Node or desktop evidence.
+
+Source architecture:core,engine,exercises,sessions,storage,ui,locales,pwa. Remove replaced UI branches and handlers rather than adding rendering replacement chains. See docs/development/v0.0.20-requirements-ru.md and QA_Report.md.

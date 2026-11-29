@@ -1,0 +1,104 @@
+{
+  "version": "0.0.16",
+  "environment": "Production native modules; simulated DOM/time/storage/audio, NOT physical Android",
+  "passed": 24,
+  "total": 24,
+  "results": [
+    {
+      "name": "Finish immediately persists actual work, partial status, no fabricated feedback, idempotent",
+      "passed": true
+    },
+    {
+      "name": "Failed finish retains recoverable session and history, retry saves once",
+      "passed": true
+    },
+    {
+      "name": "Finishing active countdown never logs unconfirmed work",
+      "passed": true
+    },
+    {
+      "name": "Save and leave remains resumable and separate from Finish",
+      "passed": true
+    },
+    {
+      "name": "Replacement without original logs counts one exercise, not two",
+      "passed": true
+    },
+    {
+      "name": "First side primary action is Next side, no duplicate, final log records both",
+      "passed": true
+    },
+    {
+      "name": "Pending time editor removed, recorded actual time remains editable",
+      "passed": true
+    },
+    {
+      "name": "Profile BMI formula and validation reject malformed measurements",
+      "passed": true
+    },
+    {
+      "name": "BMI backup roundtrip preserves extension; invalid import is rejected without mutation",
+      "passed": true
+    },
+    {
+      "name": "Weekly reminder is optional, postponable and non-blocking",
+      "passed": true
+    },
+    {
+      "name": "BMI measurements never influence workout generation",
+      "passed": true
+    },
+    {
+      "name": "Confirmed 12+12 at prescription9 progresses13; moving zone does not reset level",
+      "passed": true
+    },
+    {
+      "name": "Repeated working level survives single lower result; historical actuals immutable",
+      "passed": true
+    },
+    {
+      "name": "A new related bodyweight variant uses cautious evidence without merging history or Strength reset",
+      "passed": true
+    },
+    {
+      "name": "No automatic post-break deload",
+      "passed": true
+    },
+    {
+      "name": "Exact-equivalence whitelist never treats Knee Plank or different equipment as regular plank",
+      "passed": true
+    },
+    {
+      "name": "Intermediate core preference retains manual Knee Plank but ranks stronger alternatives",
+      "passed": true
+    },
+    {
+      "name": "Cardio roles include treadmill and quiet alternatives; recent warm-up changes ranking",
+      "passed": true
+    },
+    {
+      "name": "Warm-up continuous role does not change original manual reps/per-side metadata",
+      "passed": true
+    },
+    {
+      "name": "New Under Knee Clap is discoverable by English and Russian aliases; all old IDs and instructions remain",
+      "passed": true
+    },
+    {
+      "name": "Glute Bridge defaults additional load0; dynamic timed mode roundtrips without changing past reps",
+      "passed": true
+    },
+    {
+      "name": "No redundant Technique, inventory edit, rest sound, insertion plus or replacement notice",
+      "passed": true
+    },
+    {
+      "name": "Ordering separates lower-body slots when other work can alternate",
+      "passed": true
+    },
+    {
+      "name": "Direct arm role is selected before fixed tail when recent multi-session workload favours it",
+      "passed": true
+    }
+  ]
+}

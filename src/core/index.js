@@ -242,7 +242,9 @@ function activeGymProfile() {
   return state.gymProfiles.find(g => g.id === state.activeGymId) || state.gymProfiles[0];
 }
 function zoneEquipment(g, z) {
-  return [...new Set(['bodyweight', ...(g.zoneEquipment[z] || [])])];
+  const eq=['bodyweight',...(g.zoneEquipment[z]||[])];
+  if(eq.includes('pull_up_bar'))eq.push('hang_support');
+  return [...new Set(eq)];
 }
 function migrateMetricDrafts(data) {
   if (!data.profile) return;

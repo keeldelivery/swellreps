@@ -1162,7 +1162,6 @@ function saveEditedSet(we, n) {
 function changeSets(n, action) {
   const we = currentPlayerItem()?.we;
   if (!we) return;
-  if (['remove', 'undo'].includes(action) && we.actualSets.some(l => l.setNumber === n) && !confirm(translateText(action === 'undo' ? 'Undo this logged set? Its recorded result will be removed.' : 'Remove this logged set and its recorded result?'))) return;
   const before = we.targetSets;
   (function (n, action) {
     if (currentPlayerItem()?.we.replacedBy) return;
@@ -1171,7 +1170,7 @@ function changeSets(n, action) {
     } = currentPlayerItem();
     pauseWork();
     state.session.activeTimer = null;
-    if (action === 'add' && we.targetSets < 20) we.targetSets++;else if (action === 'remove' && we.targetSets > 1) {
+    if (action === 'add' && we.targetSets < 20) we.targetSets++;else if (action === 'remove' && we.targetSets >= 1) {
       we.actualSets = we.actualSets.filter(x => x.setNumber !== n).map(x => ({
         ...x,
         setNumber: x.setNumber > n ? x.setNumber - 1 : x.setNumber
@@ -1179,13 +1178,8 @@ function changeSets(n, action) {
       const d = {};
       for (let i = 1; i <= we.targetSets; i++) if (i !== n && we.drafts[i]) d[i > n ? i - 1 : i] = we.drafts[i];
       we.drafts = d;
-      we.targetSets--;
+      we.targetSets=Math.max(1,we.targetSets-1);
       we.selectedSet = null;
-    } else if (action === 'undo') {
-      we.actualSets = we.actualSets.filter(x => x.setNumber !== n);
-      we.skipped = false;
-      delete we.drafts[n];
-      we.selectedSet = n;
     }
     refreshPrediction(state.session);
     persistAll();
@@ -1491,7 +1485,7 @@ function restAction(action) {
         });
         if (r.nextIndex != null) state.session.playerIndex = r.nextIndex;
         state.session.rest = null;
-        const ready=currentPlayerItem();if(ready)beginPerformanceWindow(state.session,ready.we,r.nextSet||currentSet(ready.we),Date.now(),elapsedMsAt(state.session));
+        const ready=currentPlayerItem();if(ready){if(r.nextSet!=null)ready.we.selectedSet=r.nextSet;state.pendingSetAnchor='set-'+ready.we.instanceId+'-'+currentSet(ready.we);beginPerformanceWindow(state.session,ready.we,r.nextSet||currentSet(ready.we),Date.now(),elapsedMsAt(state.session));}
         state.session.notice = 'Rest skipped. Start the next set when ready.';
       } else if (action === 'pause') {
         if (r.running) {
@@ -1591,9 +1585,9 @@ function settleTimers() {
       if (r.nextIndex != null) s.playerIndex = r.nextIndex;
       if (r.nextSet != null) {
         const item = flatSequence(s)[s.playerIndex];
-        if (item) item.we.selectedSet = r.nextSet;
+        if (item) {item.we.selectedSet = r.nextSet;state.pendingSetAnchor='set-'+item.we.instanceId+'-'+r.nextSet;}
       }
-      const ready=currentPlayerItem();if(ready)beginPerformanceWindow(s,ready.we,r.nextSet||currentSet(ready.we),r.deadline,elapsedMsAt(s,r.deadline));
+      const ready=currentPlayerItem();if(ready){state.pendingSetAnchor='set-'+ready.we.instanceId+'-'+currentSet(ready.we);beginPerformanceWindow(s,ready.we,r.nextSet||currentSet(ready.we),r.deadline,elapsedMsAt(s,r.deadline));}
       s.notice = 'Rest complete · ready for the next ' + (r.nextIndex != null ? 'exercise' : 'set') + '. Start when ready.';
       signal();
       changed = true;
@@ -1635,7 +1629,14 @@ function replacementPlan(ex, original, reason, g, c, learning) {
     w.targetDurationSec = ropeDose(state.session).seconds;
     w.restBetweenSetsSec = w.baseRestBetweenSetsSec = 45;
   }
-  if(original.doseMode==='warmup_continuous'&&ex.sessionRoles?.includes('warmup')){w.doseMode='warmup_continuous';w.targetReps=null;w.perSide=false;w.targetDurationSec=original.targetDurationSec;w.targetSets=1;if(w.progression)w.progression={...w.progression,reason:'Warm-up slot duration retained; working history stays unchanged'};}
+  if(original.doseMode==='warmup_continuous'&&ex.sessionRoles?.includes('warmup')){
+    w.doseMode='warmup_continuous';w.targetReps=null;w.perSide=false;w.targetSets=ex.id==='SG-0247'?ropeDose(state.session).sets:1;
+    const source=findExercise(original.exerciseId),similar=source&&source.position===ex.position&&replacementMeta(source).difficulty===replacementMeta(ex).difficulty;
+    // Different mechanics receive their own useful dose; floor conditioning is not marching.
+    const floor=ex.position==='floor'||/climber|inchworm|burpee/i.test(ex.name);
+    w.targetDurationSec=ex.id==='SG-0247'?ropeDose(state.session).seconds:similar?original.targetDurationSec:floor?Math.min(60,w.targetDurationSec||45):Math.min(original.targetDurationSec||180,Math.max(60,w.targetDurationSec||120));
+    if(w.progression)w.progression={...w.progression,reason:'Warm-up dose adjusted for the replacement movement'};
+  }
   return exerciseRestPolicy(w,ex,c,state.session.profileSnapshot);
 }
 function locateInstance(s, id) {
@@ -1896,6 +1897,7 @@ function libraryCandidates(mode) {
       similarity = source ? movementSimilarity(source.ex, ex) : null,
       manualHard = problems.hard.filter(reason=>!/^Equipment not enabled here:/.test(reason)&&!/^No known dumbbell weights/.test(reason)&&!/^Empty-bar weight unverified/.test(reason));
     let score = (similarity?.points || 0) * 10 - manualHard.length * 90 - problems.missingEquipment.length*12 - localFatigue(ex, assessment) * 3 - environmentPenalty(ex, c) * 5 - (problems.headroomCaution?160:0);
+    if(source&&used.has(replacementMeta(ex).variant))score-=300;
     if(source?.ex.aquatic&&!!ex.swimming!==!!source.ex.swimming)score-=80;
     if(s.profileSnapshot.goal==='strength'&&['main','core'].includes(ex.category))score+=20;
     if(s.profileSnapshot.goal==='weight_loss'&&['cardio','step','knee_dominant','horizontal_push'].includes(replacementMeta(ex).pattern))score+=20;
@@ -1929,7 +1931,7 @@ function libraryVisible(mode) {
   if (!query && d.libraryTab === 'muscles' && d.libraryFilter) rows = rows.filter(x => x.ex.muscleGroup === d.libraryFilter);
   if (!query && d.libraryTab === 'equipment' && d.libraryFilter) rows = rows.filter(x => x.ex.equipmentRequired.includes(d.libraryFilter));
   const seen=new Set();
-  return rows.filter(x=>{const key=['SG-0191','ex_bicycle_crunch'].includes(x.ex.id)?'bicycle crunch':['SG-0234','SG-0235','ex_treadmill_walk'].includes(x.ex.id)?'treadmill walk':x.ex.name.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+  return rows.filter(x=>{const key=['SG-0191','ex_bicycle_crunch'].includes(x.ex.id)?'bicycle crunch':['SG-0234','SG-0235','ex_treadmill_walk'].includes(x.ex.id)?'treadmill walk':x.ex.equipmentRequired.includes('stationary_bike')?'stationary bike':x.ex.name.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
 }
 function librarySearchMatches(ex, query) {
   const words = text => text.toLowerCase().replace(/[^a-zа-яё0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);

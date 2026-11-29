@@ -1,0 +1,84 @@
+{
+  "version": "0.0.19",
+  "environment": "Production native modules with simulated DOM/time/storage/network, NOT Android",
+  "passed": 19,
+  "total": 19,
+  "results": [
+    {
+      "name": "Seven aquatic IDs are additive, fully localized and have no separate side timers",
+      "passed": true
+    },
+    {
+      "name": "Pool20/45/60 plans contain water exercises only and validate as schema4",
+      "passed": true
+    },
+    {
+      "name": "Swimming requires explicit choice, timed intervals and no invented distance",
+      "passed": true
+    },
+    {
+      "name": "Pool generation blocks non-calm conditions; dry plans never include aquatic IDs",
+      "passed": true
+    },
+    {
+      "name": "Add/Replace pickers keep water and land separate",
+      "passed": true
+    },
+    {
+      "name": "Pool timer logs edited actual work and opens set rest",
+      "passed": true
+    },
+    {
+      "name": "Delete one saved workout and Undo preserve exact other records and active work",
+      "passed": true
+    },
+    {
+      "name": "Active workout cannot be deleted via saved-history action",
+      "passed": true
+    },
+    {
+      "name": "Deleted saved record does not resurrect from stale recovery journal",
+      "passed": true
+    },
+    {
+      "name": "Delete storage failure preserves in-memory history",
+      "passed": true
+    },
+    {
+      "name": "Partial local write failure cannot commit a hidden deletion into recovery snapshots",
+      "passed": true
+    },
+    {
+      "name": "Malformed deletion metadata rejects atomically",
+      "passed": true
+    },
+    {
+      "name": "Profile select options have exact Russian labels",
+      "passed": true
+    },
+    {
+      "name": "Known gym cardio machines rank ahead without hiding manual rope",
+      "passed": true
+    },
+    {
+      "name": "Compact history includes deletion and both local/server exports",
+      "passed": true
+    },
+    {
+      "name": "Explicit server export sends schema4 and keeps credential out of backup",
+      "passed": true
+    },
+    {
+      "name": "Missing code, offline connection and unconfigured server never destroy local history",
+      "passed": true
+    },
+    {
+      "name": "Duration trend supports upcoming0.1 versions without excluding v0.0.19 history",
+      "passed": true
+    },
+    {
+      "name": "Older schema4 history validates without rewriting original input",
+      "passed": true
+    }
+  ]
+}

@@ -1,41 +1,239 @@
 {
-  "version": "0.0.17",
-  "build": "e4a427c2c246a368",
-  "schemaVersion": 4,
-  "masterRows": 347,
-  "runtimeUniqueIds": 406,
-  "exerciseFilesUnchanged": [
+  "version": "0.0.20",
+  "build": "ddb61cc27bd76d3a",
+  "scope": "Manual targeted review plus syntax, import graph, reproducible build and current regression source audit. Not a proof that every legacy export is globally dead-code-free.",
+  "syntax": [
     {
-      "path": "src/exercises/index.js",
-      "sha256": "2ace3649073fa5a215491fec1e5a4cacfa61f5985a4b9ff0e374de86db1c58cd"
+      "file": "src/main.js",
+      "passed": true,
+      "error": null
     },
     {
-      "path": "src/exercises/environment.js",
-      "sha256": "cd33ca7c43576d31ed2f956c077eefe329abfa4337f63b26db9777b02b77d038"
+      "file": "src/bootstrap.js",
+      "passed": true,
+      "error": null
     },
     {
-      "path": "src/exercises/conditioning.js",
-      "sha256": "58ca63407a0c75205d02dcd45a53757ee5d57f0a634443acbfc80afcb492247b"
+      "file": "src/core/i18n.js",
+      "passed": true,
+      "error": null
     },
     {
-      "path": "src/exercises/side-policy.js",
-      "sha256": "b15e023175de184b8c0bbc0256f28389c4a6ba6e848d26dba52a2d7a442c2673"
+      "file": "src/core/index.js",
+      "passed": true,
+      "error": null
     },
     {
-      "path": "src/exercises/instructions.en.js",
-      "sha256": "36a86c9b7c11a8b94a0e74c34684a99934a4cfa0e7d6a87e50265d9c77fd17fd"
+      "file": "src/core/body-metrics.js",
+      "passed": true,
+      "error": null
     },
     {
-      "path": "src/exercises/catalog.js",
-      "sha256": "f75fc9ac7f035e9584fe4db060c3ee413b6e65c57a03fb0f854af010e14663ea"
+      "file": "src/core/language-registry.js",
+      "passed": true,
+      "error": null
     },
     {
-      "path": "src/exercises/instructions.js",
-      "sha256": "6fcc7f7b78a6e37722a42d449c87d15bad98187afbb3eb71013ae28731f6c090"
+      "file": "src/core/watchkeeping.js",
+      "passed": true,
+      "error": null
     },
     {
-      "path": "src/exercises/master-data.js",
-      "sha256": "8abd6f3d08335143af476d48b569bde666cf396689c446c99c22536279553780"
+      "file": "src/engine/index.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/engine/performance.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/engine/pool.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/engine/adaptive.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/engine/progression.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/pwa/policy.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/pwa/client.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/pwa/worker.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/exercises/index.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/exercises/environment.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/exercises/calisthenics.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/exercises/pool.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/exercises/conditioning.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/exercises/side-policy.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/exercises/instructions.en.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/exercises/catalog.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/exercises/instructions.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/exercises/master-data.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/sessions/performance-observation.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/sessions/index.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/storage/index.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/storage/server-export.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/storage/history.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/ui/index.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/ui/body-metrics.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/ui/server-export.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "src/ui/muscle-map.js",
+      "passed": true,
+      "error": null
     }
+  ],
+  "allSyntaxPassed": true,
+  "changedSourceFiles": [
+    "src/core/index.js",
+    "src/core/language-registry.js",
+    "src/engine/index.js",
+    "src/engine/performance.js",
+    "src/engine/pool.js",
+    "src/engine/adaptive.js",
+    "src/engine/progression.js",
+    "src/styles/app.css",
+    "src/locales/ru.json",
+    "src/exercises/environment.js",
+    "src/exercises/calisthenics.js",
+    "src/exercises/side-policy.js",
+    "src/exercises/instructions.en.js",
+    "src/exercises/catalog.js",
+    "src/sessions/index.js",
+    "src/storage/index.js",
+    "src/ui/index.js",
+    "src/ui/muscle-map.js"
+  ],
+  "masterRowsUnchanged": true,
+  "baselinePreserved": true,
+  "removedSupersededCode": [
+    "goalPlanNote function and visible goal service paragraphs",
+    "Optional stopwatch UI and its obsolete click listener/styles",
+    "Per-set details/summary and per-row Log buttons",
+    "Undo button, event route and obsolete changeSets undo branch",
+    "Superseded set-row CSS rules",
+    "Nested replacement-audit rendering wrapper and technical prescribed/extra-set counters",
+    "Nested replacement-audit rendering wrapper and English technical replacement counters"
+  ],
+  "compatibilityRetained": [
+    "Legacy exercise IDs and stored count scopes",
+    "Historical fixtures and test:legacy assertions retained as historical, not counted as current product checks",
+    "Schema4 extensions remain optional and validated; pool footing boolean roundtrip covered"
+  ],
+  "catalog": {
+    "master": 347,
+    "before": 413,
+    "after": 417,
+    "oldIdsPreserved": 413,
+    "newIds": [
+      "sg20_pushup_hold",
+      "sg20_seated_leg_lift",
+      "sg20_tuck_lsit",
+      "sg20_lsit"
+    ]
+  },
+  "noNewRuntimeDependencies": true,
+  "newExerciseSources": [
+    "https://gmb.io/l-sit/",
+    "https://www.acefitness.org/continuing-education/certified/september-2026/9193/body-weight-training-by-design-programming-for-every-fitness-goal/"
+  ],
+  "physicalAndroid": "NOT RUN by Codex",
+  "oldIdsPreservedVerified": 413,
+  "newIdsVerified": [
+    "sg20_lsit",
+    "sg20_pushup_hold",
+    "sg20_seated_leg_lift",
+    "sg20_tuck_lsit"
   ]
 }

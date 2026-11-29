@@ -1,0 +1,182 @@
+{
+  "E01": {
+    "requirement": "Устойчивый уровень серии вместо минимума: 11/12/12/8 не снижает все подходы до 8–9; одиночное отклонение не считается пределом возможностей.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "E02": {
+    "requirement": "Последняя оценка too hard не обходится ради увеличения от старой удачной записи. Рабочая способность и прогрессия после перерыва сохраняются.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "E03": {
+    "requirement": "Приблизительное время до Log Set влияет на прогрессию при повторяющемся согласованном замедлении с учётом количества работы и качества наблюдений. Одна задержка, фон или правка — не мышечный отказ.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "E04": {
+    "requirement": "Недавняя работа общих мышц и опора на руки учитываются через зоны. При необходимости меняются объём и отдых; подбор длительности не отменяет снижение объёма.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "E05": {
+    "requirement": "Replace Best понижает упражнения, уже находящиеся в плане, включая следующее. Ручной поиск сохраняет доступ.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "E06": {
+    "requirement": "Замена получает дозу по своей механике и истории. Длительность March не копируется напрямую в Mountain Climber. Записанная работа сохраняется.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "E07": {
+    "requirement": "Баланс паттернов нескольких тренировок вместо жёсткого шаблона. Икры и вис не раздуваются до четырёх подходов ради заполнения времени. Разминка учитывается в общей нагрузке.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "E08": {
+    "requirement": "Разные опоры и варианты не объединяются автоматически: отжимания с палубы на кулаках отличаются от наклонных отжиманий на кнехте.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "E09": {
+    "requirement": "Явное No для волнения моря не перекрывается общим Calm→Slight допуском. Ручной выбор не получает нового blanket-запрета.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "E10": {
+    "requirement": "Стоячий аквафитнес требует сохранённой возможности стоять на дне. Глубокий бассейн не маскируется переименованием упражнений; плавание выбирается явно.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "E11": {
+    "requirement": "Неотмеченная боль остаётся неизвестной. Она не превращается в no и не выключает весь учёт истории. Новые обязательные подтверждения не добавляются.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "C01": {
+    "requirement": "Dead Hang — время MM:SS, а не повторения. Старые ошибочные записи не конвертируются по догадке.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "C02": {
+    "requirement": "Band Biceps Curl — повторы на руку. Старые total используются с правильным пересчётом для сопоставления; оригиналы сохраняются.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "C03": {
+    "requirement": "Варианты велотренажёра сгруппированы в библиотеке. Старые ID, история и различие велосипеда/эллипса сохранены.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "C04": {
+    "requirement": "Вис может выбираться на палубе при сохранённой подходящей опоре. Возможность висеть не включает подтягивания; ежедневных проверок нет.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "C05": {
+    "requirement": "Ролик действительно требует усилия. Плавное вращение не означает отсутствие сопротивления; натяжение конца 39 тонн не является нагрузкой рук. Для автоматической дозы пока не хватает спецификации движения и сопротивления.",
+    "status": "documented_candidate_not_automatically_prescribed",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "C06": {
+    "requirement": "Леера трапа как опора для отжиманий Calm/Intermediate+ — сохранённое предложение. Фото над лестничным проёмом не даёт основания автоматически рекомендовать любую такую конструкцию.",
+    "status": "documented_candidate_not_automatically_prescribed",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "C07": {
+    "requirement": "Проверка калистеники и статических вариантов до добавления. Split Squat Hold, Hollow, Shoulder Taps и Pike уже есть. Добавлены Push-Up Hold, Seated Straight-Leg Lift, Tuck L-Sit и L-Sit с EN/RU инструкциями; дублей нет.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "C08": {
+    "requirement": "Запасные швартовные концы и overcoming holds остаются кандидатами: нужны подходящая опора, направление усилия и конкретный вариант. Операционное оборудование не назначается по умолчанию.",
+    "status": "documented_candidate_not_automatically_prescribed",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U01": {
+    "requirement": "Общая таблица всех подходов, одна кнопка Log Set. Прошлые результаты сразу видны и редактируются. Удаление возле строки; отдельный Undo удалён.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U02": {
+    "requirement": "Повторения и вес находятся в одной строке, включая записанные подходы. Время редактируется MM:SS; активный таймер без второго поля факта.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U03": {
+    "requirement": "Окончание и пропуск отдыха однократно переводят экран к активному подходу. Heartbeat и кнопки изменения времени не перетягивают страницу.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U04": {
+    "requirement": "Горизонтальная лента центрирует активное упражнение при переходе.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U05": {
+    "requirement": "Replace/Remove в строке названия справа, с достаточными зонами касания. Кнопки замены, пропуска и выхода выровнены.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U06": {
+    "requirement": "Единый стиль галочек и выравнивание полей на узких экранах.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U07": {
+    "requirement": "Исправлены контуры ног карты мышечной нагрузки. Новых процентов физиологической усталости, анкет и расшифровок нет.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U08": {
+    "requirement": "Исходная позиция — первый нумерованный шаг инструкции.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U09": {
+    "requirement": "Убраны Strength focus, дублирующий текст 0 kg additional · 0 и технические счётчики замен. Исходные данные остаются в JSON.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U10": {
+    "requirement": "Устаревшее пояснение 3×45 не показывается после добавления четвёртого подхода: текущая сводка берётся из плана.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "U11": {
+    "requirement": "Новые и изменённые строки доступны EN/RU офлайн. Полный редизайн главной по старому референсу остаётся отложенным решением владельца.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "R01": {
+    "requirement": "Инкрементальная работа от текущей 0.0.19. Удалены заменённые UI-ветки, обработчики и стили. Документация и CONTRIBUTING актуализированы.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "R02": {
+    "requirement": "Сохранены schema4, старые ID, история, резервные копии, активная работа, атомарный импорт, восстановление и офлайн. Переписка не становится скрытыми данными движка.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "R03": {
+    "requirement": "Полный текущий регрессионный прогон, целевые тесты и 30 синтетических последовательных тренировок. Реальный desktop-браузер 320/390; физический Android проверяется отдельно.",
+    "status": "implemented_or_preserved",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "R04": {
+    "requirement": "Netlify ZIP, исходники с QA, отчёт, release notes и Android checklist. Новая версия на GitHub, старый пакет убран из текущего дерева, локальный откат и Git-история сохранены.",
+    "status": "packaged_after_pass; github publication verified separately",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "R05": {
+    "requirement": "Серверный экспорт уже реализован. Для активации нужны Netlify Functions deployment и два секрета; статический Drop этого не делает. Живая активация этим запросом на GitHub не поручена.",
+    "status": "backend_code_tested_live_activation_not_authorized_by_this_github_release_request",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  },
+  "R06": {
+    "requirement": "Обновление локальной памяти и тех же файлов Google Drive с проверкой чтения и контрольных сумм. Статус синхронизации указывается по фактической квитанции.",
+    "status": "mandatory release-memory sync follows publication; see project-memory/DRIVE_SYNC.json",
+    "evidence": "tests/results/QA_results.json; docs/evidence/v0.0.20-release-verification.json"
+  }
+}

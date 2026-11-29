@@ -1,0 +1,34 @@
+{
+  "build": "ddb61cc27bd76d3a",
+  "environment": "Real Codex IAB desktop browser, responsive viewports320x740 and390x844; NOT physical Android",
+  "finalBuildReadback": "http://localhost:4181/assets/main.ddb61cc27bd76d3a.js",
+  "tested": [
+    "Fresh profile Intermediate/Strength, Russian UI, Equipment and pool setting visible",
+    "Generate opens player plan; shared rows visible without disclosure, one Log button",
+    "Recorded12reps edited to13, rest7rapid-10presses completed naturally, active set2 top309px within741px viewport",
+    "Replace of remaining2sets with new timedPushUpHold, manual3sec target; all buttons usable after replacement",
+    "Deleted future set without confirmation; explicit countdown completed; logged3sec, exercise rest90sec",
+    "Finish automatically saved2sets; History/reload preserved13reps original and3sec replacement",
+    "PWA update deferred while active, installed after finishing; final build readback verified",
+    "No horizontal overflow at320/390; targetinput widths108.7/165.5px; checkbox styles/screenshots captured"
+  ],
+  "notRun": [
+    "Physical Android",
+    "Screen-off/background audio on physical phone",
+    "Actual water or ship structure safety validation",
+    "Live Netlify Functions upload/read",
+    "Formal live offline network-disabled browser cycle"
+  ],
+  "screenshots": [
+    "sets-320-final.jpg",
+    "history-expanded-390-final.jpg",
+    "player-320-final.jpg",
+    "rest-320-final.jpg",
+    "history-390-final.jpg",
+    "plan-320-final.jpg",
+    "replace-320-final.jpg",
+    "equipment-320-final.jpg",
+    "player-390-final.jpg",
+    "home-320-final.jpg"
+  ]
+}

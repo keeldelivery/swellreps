@@ -58,7 +58,7 @@ function snapshot() {
     updatedAt: dataUpdatedAt,
     writerId: TAB_ID,
     app: 'SeaGym',
-    appVersion: '0.0.19', buildId: '__BUILD_ID__',
+    appVersion: '0.0.20', buildId: '__BUILD_ID__',
     exportedAt: new Date().toISOString(),
     data: {
       ...retainedData,
@@ -90,7 +90,7 @@ function exportJSON() {
     url = URL.createObjectURL(blob),
     a = document.createElement('a');
   a.href = url;
-  a.download = 'SeaGym_0.0.19_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'SeaGym_0.0.20_backup_' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.append(a);
   a.click();
   a.remove();
@@ -757,6 +757,7 @@ function validateV5Data(raw, data) {
         throw Error('Invalid v0.0.11 extension data.');
       };
     function gym(g) {
+      if(g.poolStandingFooting!=null&&typeof g.poolStandingFooting!=='boolean')fail();
       if(g.zoneCeilingHeightM!=null&&(!obj(g.zoneCeilingHeightM)||Object.entries(g.zoneCeilingHeightM).some(([zone,height])=>!Object.hasOwn(ZONES,zone)||!validNumber(height,10)||height<1.5)))fail();
       if (g.ezBarWeightsKg != null && (!Array.isArray(g.ezBarWeightsKg) || g.ezBarWeightsKg.length > 40 || g.ezBarWeightsKg.some(x => !validNumber(x, 500) || x === 0))) fail();
       if (g.ezPlates != null && (!Array.isArray(g.ezPlates) || g.ezPlates.length > 30 || g.ezPlates.some(p => !obj(p) || !validNumber(p.kg, 100) || p.kg === 0 || !Number.isInteger(p.count) || p.count < 1 || p.count > 100))) fail();

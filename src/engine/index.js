@@ -1,3 +1,4 @@
+import { applyRecentWorkDose } from './adaptive.js';
 import { makePoolWorkout } from './pool.js';
 import { captureLocalContext, watchContext } from '../core/watchkeeping.js';
 import { adaptivePatterns, adaptiveRole, coreSuitability, orderMainMovements } from './adaptive.js';
@@ -547,7 +548,7 @@ function configureCabinCore(s, pool, duration, make) {
     while (predictedDuration(s).totalSec < duration * 54 && guard++ < 20) {
       let grew = false;
       for (const w of s.blocks.core.slice().sort((a, b) => a.targetSets - b.targetSets)) {
-        if (w.targetSets >= cap || w.performanceHold) continue;
+        if (w.targetSets >= (['calf','calf_raise','tibialis','grip_hang'].includes(replacementMeta(findExercise(w.exerciseId)).pattern)?Math.min(cap,2):cap) || w.performanceHold) continue;
         w.targetSets++;
         if (predictedDuration(s).totalSec <= duration * 60) {
           grew = true;
@@ -612,6 +613,7 @@ function requiredSetup(ex, c) {
   }(ex, c), ...(c.zone === 'deck' && ex.position === 'floor' ? ['deckSurface'] : []), ...(c.zone === 'bridge' ? ['operationalClear'] : []), ...(c.zone==='deck'?['operationalClear']:[]), ...(c.zone==='deck'&&['moderate','rough'].includes(c.seaState)?['motionControlled']:[]), ...(ex.id === 'SG-0247' ? ['jumpClearance',...(c.zone==='deck'?['deckSurface','motionStable']:[])] : []), ...(c.zone==='deck'&&ex.environment?.impact==='high'?['deckSurface','motionStable','jumpClearance']:[]), ...(c.zone==='deck'&&ex.environment?.locomotion==='route'?['deckSurface','motionStable']:[])])];
 }
 function movementAllowed(ex, g, c, forReplacement = false) {
+  if(!forReplacement&&/^no/i.test(ex.catalog?.seaRules?.[c.seaState]||''))return false;
   if(!forReplacement&&lowStandingHeadroom(ex,g,c))return false;
   if(!forReplacement&&ex.catalog){if(!ex.catalog.setting.toLowerCase().includes(c.zone==='bridge'?'cabin':c.zone))return false;if(['cabin','bridge'].includes(c.zone)&&ex.catalog.impact>0&&!['SG-0204','SG-0205','SG-0227'].includes(ex.id))return false;}
 
@@ -813,7 +815,7 @@ function fitDuration(s) {
     const cap = low ? 3 : 4;
     const region = ex => {
       const pattern = replacementMeta(ex).pattern;
-      if (['knee_dominant','knee_hold','step','hip_hinge','hip_extension','calf_raise'].includes(pattern)) return 'lower';
+      if (['knee_dominant','knee_hold','step','hip_hinge','hip_extension','calf_raise','calf','tibialis'].includes(pattern)) return 'lower';
       if (['horizontal_push','vertical_push','elbow_flexion'].includes(pattern)) return 'push';
       if (['horizontal_pull','vertical_pull'].includes(pattern)) return 'pull';
       if (['anti_extension','anti_rotation','lateral_stability','trunk_flexion','trunk_rotation'].includes(pattern)) return 'core';
@@ -828,9 +830,9 @@ function fitDuration(s) {
     let guard = 0;
     while (predictedDuration(s).totalSec < lo && guard++ < 60) {
       let grew = false;
-      const rows = [...s.blocks.main, ...s.blocks.core].filter(w => !w.performanceHold && !w.actualSets.length && pool.some(e => replacementMeta(e).variant === replacementMeta(findExercise(w.exerciseId)).variant) && !(lowerBodyOverloaded() && region(findExercise(w.exerciseId))==='lower')).sort((a, b) => regionLoad(region(findExercise(a.exerciseId)))-regionLoad(region(findExercise(b.exerciseId))) || a.targetSets - b.targetSets);
+      const rows = [...s.blocks.main, ...s.blocks.core].filter(w => !w.performanceHold && !w.recentWorkAdjustment && !w.actualSets.length && pool.some(e => replacementMeta(e).variant === replacementMeta(findExercise(w.exerciseId)).variant) && !(lowerBodyOverloaded() && region(findExercise(w.exerciseId))==='lower')).sort((a, b) => regionLoad(region(findExercise(a.exerciseId)))-regionLoad(region(findExercise(b.exerciseId))) || a.targetSets - b.targetSets);
       for (const w of rows) {
-        if (w.targetSets >= cap || w.performanceHold) continue;
+        if (w.targetSets >= (['calf','calf_raise','tibialis','grip_hang'].includes(replacementMeta(findExercise(w.exerciseId)).pattern)?Math.min(cap,2):cap) || w.performanceHold) continue;
         w.targetSets++;
         if (predictedDuration(s).totalSec <= hi) {
           changes.push('useful set');
@@ -845,6 +847,7 @@ function fitDuration(s) {
       if (!ex) break;
       seen.add(replacementMeta(ex).variant);
       const w = goalDose(makeExtraPlan(ex, s, 1),ex,s.profileSnapshot,c,assessment.level);
+      if(w.recentWorkAdjustment)continue;
       if (low) {
         w.targetReps = w.targetReps ? Math.min(w.targetReps, 10) : null;
         if (w.targetDurationSec) w.targetDurationSec = Math.min(w.targetDurationSec, 25);
@@ -896,7 +899,7 @@ function goalDose(plan,ex,p,c,recoveryLevel){
   if(!plan.progression?.samples){plan.restBetweenSetsSec=Math.max(30,Math.min(plan.restBetweenSetsSec,45));plan.restBetweenExercisesSec=Math.max(30,Math.min(plan.restBetweenExercisesSec,45));}
  }
  plan.goalContext=p.goal;
- return plan;
+ return applyRecentWorkDose(plan,ex,c);
 }
 function exerciseRestPolicy(plan, ex, c, p) {
  if(![20,45,60].includes(c.duration))return plan;
@@ -1000,7 +1003,7 @@ function generateWorkout(p, g, c, duration) {
     const s = {
       buildId: '__BUILD_ID__',
       id: uid(),
-      version: '0.0.19',
+      version: '0.0.20',
       selectionSeed,
       title: `${duration}-Minute ${ZONES[c.zone]} Workout`,
       date: new Date().toISOString(),
@@ -1065,7 +1068,7 @@ function generateWorkout(p, g, c, duration) {
     const trend=durationTrend(c,g);s.durationTrend=trend;
     if(c.durationMode==='strict'&&trend.factor<1)for(const w of s.blocks.main)if(w.targetSets>1)w.targetSets=Math.max(1,w.targetSets-1);
     fitDuration(s);
-    if(c.durationMode==='strict'&&trend.factor>1&&predictedDuration(s).totalSec<duration*60){const w=s.blocks.main.find(w=>w.targetSets<4&&!w.performanceHold);if(w){w.targetSets++;if(predictedDuration(s).totalSec>duration*60)w.targetSets--;}}
+    if(c.durationMode==='strict'&&trend.factor>1&&predictedDuration(s).totalSec<duration*60){const w=s.blocks.main.find(w=>w.targetSets<4&&!w.performanceHold&&!w.recentWorkAdjustment);if(w){w.targetSets++;if(predictedDuration(s).totalSec>duration*60)w.targetSets--;}}
     s.blocks.main=orderMainMovements(s.blocks.main);
     s.composition={model:'history-balanced-1',roles:roles,selectionSeed};
     // Duration balancing may append extra rows after the initial rest pass.

@@ -1,27 +1,7 @@
-# SeaGym / SwellReps 0.0.19
+# SeaGym0.0.20
 
-Модульное офлайн-приложение тренировок для моряков. Build `105f06866cf5c2e7`.
+Modular offline PWA for shipboard training. Native JavaScript modules and a dependency-free frontend build. Node22: `npm run build`, `npm test`, `npm run preview`.
 
-[Скачать архив для Netlify](releases/0.0.19/SeaGym_v0.0.19_Netlify.zip). Предыдущий пакет 0.0.18 сохранён в истории Git и локально.
+Publish `dist` as a static Netlify site. The Netlify ZIP has index.html at its root. A full source deployment is required for optional Netlify Functions; static drag-and-drop cannot activate server exports. See docs/development/Server_JSON_Export_RU.md.
 
-В этой версии: компактная история с удалением и отменой, исправления интерфейса и русского перевода, обновлённая карта недавней мышечной нагрузки, приоритет известных кардиотренажёров в зале и бассейн (аквафитнес и интервалы плавания). 347 исходных записей Master Library, 413 уникальных ID; schemaVersion 4. Карта отражает условную недавнюю нагрузку, а не измеренную боль или физиологическую усталость.
-
-## Сборка и проверки
-
-Node 22+, Python 3/lxml для сохранённого DOM-harness. Для локальной сборки браузерного приложения установка зависимостей не требуется; `@netlify/blobs` нужен только для необязательной серверной функции.
-
-```sh
-npm run build
-npm test
-npm run preview
-```
-
-Сборка в `dist/`; архив сайта содержит `index.html` в корне. Проверено 263/263 регрессионных групп: production-модули с симуляциями DOM, времени, хранилища, аудио и сети. Серверные проверки используют реальный Request/Response и имитацию Blobs. Реальный браузер проверен выборочно при ширине 320/390 px. **Физический Android, реальная тренировка в воде и живой серверный экспорт Codex не проверял.**
-
-[Изменения](Release_Notes.md) · [QA](QA_Report.md) · [Android-чеклист](Android_Checklist_RU.md) · [Аудит реализации](docs/audits/v0.0.19-implementation-audit.md) · [Доказательства](docs/evidence/v0.0.19-release-verification.json).
-
-## Серверный экспорт: пока не работает на сайте
-
-Подготовлены клиент и защищённая серверная функция, но приём файлов **не активирован**. Обычная загрузка статического ZIP через Netlify Drop не устанавливает Functions. Владелец отложил активацию на следующую версию. [Подробности](docs/development/Server_JSON_Export_RU.md). Локальный экспорт JSON работает независимо от сервера. Нет автоматической отправки или синхронизации.
-
-Публикация в GitHub не означает деплой сайта. Перед обновлением сохраните JSON; используйте прежний адрес сайта для доступа к localStorage. Исходные backup и пользовательские записи не переписываются. Предыдущая версия не знает новых pool ID: сохраняйте отдельный backup до обновления для отката.
+SchemaVersion4;347 unchanged master rows,417 runtime IDs; English/Russian UI and instructions. Prior histories, active workouts, backups and original count scopes are preserved. No remote fonts, runtime CDN, cloud dependency or automatic background upload. See Release_Notes.md, QA_Report.md, Android_Checklist_RU.md and docs/development/v0.0.20-requirements-ru.md.

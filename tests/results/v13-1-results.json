@@ -69,7 +69,7 @@
       "passed": true
     },
     {
-      "name": "catalog retains 347 master and 406 unique runtime IDs",
+      "name": "catalog retains 347 master and 417 unique runtime IDs",
       "passed": true
     }
   ]

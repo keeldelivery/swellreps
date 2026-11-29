@@ -5,7 +5,7 @@
   "total": 24,
   "results": [
     {
-      "name": "All 406 runtime IDs have complete Cyrillic names, setup, movement, cues, breathing and counting",
+      "name": "All 417 runtime IDs have complete Cyrillic names, setup, movement, cues, breathing and counting",
       "passed": true
     },
     {
@@ -69,7 +69,7 @@
       "passed": true
     },
     {
-      "name": "Cabin/Bridge and disabled Pool do not rewrite legacy zone equipment or histories",
+      "name": "Cabin/Bridge and enabled Pool do not rewrite legacy zone equipment or histories",
       "passed": true
     },
     {
@@ -89,7 +89,7 @@
       "passed": true
     },
     {
-      "name": "Measured hold also cancels 2 to 3 set progression at stable ceiling; estimated data never holds",
+      "name": "Measured hold also cancels 2 to 3 set progression at stable ceiling; repeated estimated data also holds",
       "passed": true
     },
     {

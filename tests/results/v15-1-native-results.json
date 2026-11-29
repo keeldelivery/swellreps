@@ -49,7 +49,7 @@
       "passed": true
     },
     {
-      "name": "Nov09 optional stopwatch stays open across preparation render, current set stays open",
+      "name": "Rep rows are visible without an optional stopwatch or disclosure",
       "passed": true
     },
     {

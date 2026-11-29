@@ -1,15 +1,16 @@
 {
-  "version": "0.0.19",
-  "build": "105f06866cf5c2e7",
-  "package": "releases/0.0.19/SeaGym_v0.0.19_Netlify.zip",
-  "sha256": "9214aa9597c60175a8adad32e6098b638b95a5a2e3fec4c311bdc8a4531fbaca",
-  "bytes": 309545,
+  "version": "0.0.20",
+  "build": "ddb61cc27bd76d3a",
+  "date": "2026-11-29",
   "schemaVersion": 4,
-  "runtimeUniqueIds": 413,
-  "masterRows": 347,
-  "regression": "263/263",
+  "netlifyZip": "releases/0.0.20/SeaGym_v0.0.20_Netlify.zip",
+  "netlifyZipSHA256": "d3c6445a2f2d7a41f7edc4ded88b589568e305d13dd2c44d9393be77484abdb8",
+  "netlifyZipBytes": 313582,
+  "regressionPassed": 282,
+  "regressionTotal": 282,
+  "runtimeUniqueIds": 417,
   "physicalAndroid": "NOT RUN by Codex",
-  "netlifyDeployedByCodex": false,
-  "serverExport": "Code prepared; backend NOT activated; deferred to next version by owner 2026-11-24",
-  "previousCommit": "2246b6178561820ba9e6dc3aeb57cddfa14fab93"
+  "netlifyProductionDeployment": "Not performed by this release task",
+  "serverExportLive": "NOT ACTIVATED",
+  "previousRelease": "0.0.19 remains in Git history and local rollback"
 }

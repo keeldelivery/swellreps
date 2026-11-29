@@ -1,5 +1,7 @@
-# Hosting — SeaGym v0.0.14
+# SeaGym0.0.20 — deployment
 
-This version is packaged for Netlify only. Use `SeaGym_v0.0.14_Netlify.zip`, with the static deploy files at the archive root. GitHub upload and deployment are intentionally pending archive review and owner testing.
+For static Netlify upload, unpack SeaGym_v0.0.20_Netlify.zip and upload its contents (index.html at root). This installs the offline PWA, not server Functions.
 
-SeaGym stores history locally in the browser; Netlify is only the static host, not a workout database. Before moving to another origin, export JSON from the old origin and import it on the new one. Keep the prior deployed release available until the new build has passed the Android/Vivaldi check.
+For optional server exports, deploy the full source via Git/CLI with publish directory dist and functions netlify/functions. Follow docs/development/Server_JSON_Export_RU.md and configure the two distinct secret tokens there. Do not put secrets in Git or client code.
+
+Local validation: Node22, npm run build, npm test. No frontend dependency installation is needed. Runtime works offline after initial cache preparation. Keep an exported JSON and v19 ZIP before updating. See Android_Checklist_RU.md and QA_Report.md.

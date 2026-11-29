@@ -1,0 +1,184 @@
+{
+  "version": "0.0.20",
+  "date": "2026-11-29",
+  "build": "ddb61cc27bd76d3a",
+  "schema": 4,
+  "masterRows": 347,
+  "runtimeUniqueIds": 417,
+  "oldRuntimeIdsPreserved": 413,
+  "newRuntimeIds": 4,
+  "russianInstructions": 417,
+  "regression": {
+    "version": "0.0.20",
+    "date": "2026-11-29",
+    "success": true,
+    "passed": 282,
+    "total": 282,
+    "suites": [
+      {
+        "suite": "v12-tests.cjs",
+        "passed": 31,
+        "total": 31,
+        "environment": "Node VM, simulated DOM/time/storage; not browser or physical Android"
+      },
+      {
+        "suite": "v13-tests.cjs",
+        "passed": 23,
+        "total": 23,
+        "environment": "Node VM / simulated DOM, clocks and storage; not Android or browser rendering"
+      },
+      {
+        "suite": "v13-1-tests.cjs",
+        "passed": 17,
+        "total": 17,
+        "environment": "Node VM simulated DOM/time/storage; not physical Android or real browser"
+      },
+      {
+        "suite": "v14-tests.cjs",
+        "passed": 4,
+        "total": 4,
+        "environment": "Node VM simulated DOM/time/storage; not a rendering browser or physical Android"
+      },
+      {
+        "suite": "v15-native.test.mjs",
+        "passed": 23,
+        "total": 23,
+        "environment": "Actual production native ES module graph; simulated DOM, storage, clock and audio. Not physical Android."
+      },
+      {
+        "suite": "v15-1-native.test.mjs",
+        "passed": 15,
+        "total": 15,
+        "environment": "Actual production native ES modules; simulated DOM/time/storage/audio; not physical Android"
+      },
+      {
+        "suite": "v16-native.test.mjs",
+        "passed": 24,
+        "total": 24,
+        "environment": "Production native modules; simulated DOM/time/storage/audio, NOT physical Android"
+      },
+      {
+        "suite": "v17-native.test.mjs",
+        "passed": 29,
+        "total": 29,
+        "environment": "Pure statistics plus production native modules in simulated DOM/time/storage; NOT physical Android"
+      },
+      {
+        "suite": "v18-native.test.mjs",
+        "passed": 24,
+        "total": 24,
+        "environment": "Production native modules with simulated DOM/time/storage/audio; NOT physical Android"
+      },
+      {
+        "suite": "v19-native.test.mjs",
+        "passed": 19,
+        "total": 19,
+        "environment": "Production native modules with simulated DOM/time/storage/network, NOT Android"
+      },
+      {
+        "suite": "v20-native.test.mjs",
+        "passed": 19,
+        "total": 19,
+        "environment": "Production native modules; simulated DOM/time/storage and synthetic histories; NOT physiological validation or physical Android"
+      },
+      {
+        "suite": "server-export.test.mjs",
+        "passed": 13,
+        "total": 13,
+        "environment": "Real Request/Response/crypto; simulated Netlify Blobs, NOT live service"
+      },
+      {
+        "suite": "web-flows.cjs",
+        "passed": 12,
+        "total": 12,
+        "environment": "Node VM / lxml simulated DOM and clocks; not physical Android"
+      },
+      {
+        "suite": "native-modules.test.mjs",
+        "passed": 7,
+        "total": 7,
+        "environment": "Actual compiled production native ES module graph and PWA client imported by Node, simulated DOM/registration/storage; not a browser"
+      },
+      {
+        "suite": "pwa.test.mjs",
+        "passed": 22,
+        "total": 22,
+        "environment": "Service worker production code in Node VM with real Request/Response, simulated CacheStorage and clients; not a browser"
+      }
+    ],
+    "realBrowser": false,
+    "physicalAndroid": false,
+    "scopeNote": "Current release suite covers active product requirements. The historical tests/run-all.cjs is retained unchanged as test:legacy; several cases assert superseded UI behavior (visible actual-time input, inventory-gated manual selection, checklist confirmations, and old duration options) and are not counted as current release checks."
+  },
+  "syntheticLongitudinal": {
+    "generatedSessions": 30,
+    "crossZone": true,
+    "result": "PASS",
+    "file": "longitudinal-plans.json",
+    "notPhysiologicalValidation": true
+  },
+  "codeAudit": "v0.0.20-code-quality.json",
+  "browser": {
+    "build": "ddb61cc27bd76d3a",
+    "environment": "Real Codex IAB desktop browser, responsive viewports320x740 and390x844; NOT physical Android",
+    "finalBuildReadback": "http://localhost:4181/assets/main.ddb61cc27bd76d3a.js",
+    "tested": [
+      "Fresh profile Intermediate/Strength, Russian UI, Equipment and pool setting visible",
+      "Generate opens player plan; shared rows visible without disclosure, one Log button",
+      "Recorded12reps edited to13, rest7rapid-10presses completed naturally, active set2 top309px within741px viewport",
+      "Replace of remaining2sets with new timedPushUpHold, manual3sec target; all buttons usable after replacement",
+      "Deleted future set without confirmation; explicit countdown completed; logged3sec, exercise rest90sec",
+      "Finish automatically saved2sets; History/reload preserved13reps original and3sec replacement",
+      "PWA update deferred while active, installed after finishing; final build readback verified",
+      "No horizontal overflow at320/390; targetinput widths108.7/165.5px; checkbox styles/screenshots captured",
+      "Final build History after PWA update: original13reps and timed3sec retained; technical replacement counters removed and RU text verified",
+      "Final build History after PWA update: original13reps and timed3sec retained; technical replacement counters removed and RU text verified",
+      "Final build History after PWA update: original13reps and timed3sec retained; technical replacement counters removed and RU text verified",
+      "Final build History after PWA update: original13reps and timed3sec retained; technical replacement counters removed and RU text verified"
+    ],
+    "notRun": [
+      "Physical Android",
+      "Screen-off/background audio on physical phone",
+      "Actual water or ship structure safety validation",
+      "Live Netlify Functions upload/read",
+      "Formal live offline network-disabled browser cycle"
+    ],
+    "screenshots": [
+      "sets-320-final.jpg",
+      "history-expanded-390-final.jpg",
+      "player-320-final.jpg",
+      "rest-320-final.jpg",
+      "history-390-final.jpg",
+      "plan-320-final.jpg",
+      "replace-320-final.jpg",
+      "equipment-320-final.jpg",
+      "player-390-final.jpg",
+      "home-320-final.jpg"
+    ]
+  },
+  "physicalAndroid": "NOT RUN by Codex",
+  "serverLive": "NOT ACTIVATED / NOT RUN",
+  "netlifyDeployment": "NOT performed",
+  "github": "Publication is verified separately after packaging; local receipt github/Swellreps_v0.0.20_Upload_Verification.json",
+  "rollback": "seagym-web-v0.0.19 and SeaGym_v0.0.19_Netlify.zip preserved locally",
+  "testChanges": {
+    "files": [
+      "v18-native.test.mjs",
+      "v19-native.test.mjs",
+      "web-flows.cjs",
+      "v16-native.test.mjs",
+      "source-audit.cjs",
+      "v17-native.test.mjs",
+      "run-current.cjs",
+      "v15-native.test.mjs",
+      "v15-1-native.test.mjs",
+      "v13-tests.cjs",
+      "v12-tests.cjs",
+      "native-modules.test.mjs",
+      "v13-1-tests.cjs"
+    ],
+    "reason": "Only changed product requirements, release version, catalog counts, known pool-footing fixture; old measured-only/disclosure/stopwatch assertions superseded. ServerHTTP413 restored unchanged. No test suite skipped to obtain pass."
+  },
+  "oldIdsPreservedVerified": true,
+  "githubScreenshots": "Excluded from GitHub after automatic approval rejection; retained only in local QA artifacts. No image-upload workaround used."
+}
