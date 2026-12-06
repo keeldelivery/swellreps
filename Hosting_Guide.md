@@ -1,7 +1,5 @@
-# SeaGym0.0.20 — deployment
+# Netlify — 0.0.21
 
-For static Netlify upload, unpack SeaGym_v0.0.20_Netlify.zip and upload its contents (index.html at root). This installs the offline PWA, not server Functions.
+Готовый SeaGym_v0.0.21_Netlify.zip содержит index.html в корне. Для ручного Drop распакуйте ZIP и перетащите полученную папку с index.html. При обновлении используйте тот же site/origin, предварительно экспортировав JSON. Через Git build-команда npm run build, publish dist. Этот релиз агент не публиковал.
 
-For optional server exports, deploy the full source via Git/CLI with publish directory dist and functions netlify/functions. Follow docs/development/Server_JSON_Export_RU.md and configure the two distinct secret tokens there. Do not put secrets in Git or client code.
-
-Local validation: Node22, npm run build, npm test. No frontend dependency installation is needed. Runtime works offline after initial cache preparation. Keep an exported JSON and v19 ZIP before updating. See Android_Checklist_RU.md and QA_Report.md.
+Source_QA.zip — исходники/тесты, не папка статического деплоя. Functions и секреты отдельно; статический Drop не включает серверный экспорт. См. Server_JSON_Export_RU.md. Никаких cloudflare/standalone пакетов0.0.21 не создавалось.

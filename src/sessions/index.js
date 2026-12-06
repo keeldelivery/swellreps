@@ -1163,6 +1163,12 @@ function changeSets(n, action) {
   const we = currentPlayerItem()?.we;
   if (!we) return;
   const before = we.targetSets;
+  if(!we.originalPrescription)we.originalPrescription={targetSets:we.targetSets,targetReps:we.targetReps,targetDurationSec:we.targetDurationSec};
+  if(action==='remove'){
+    we.setChanges ||= [];
+    const removed=we.actualSets.find(x=>x.setNumber===n);
+    we.setChanges.push({action:'manual_remove_set',setNumber:n,timestamp:Date.now(),priorTargetSets:before,recorded:!!removed,removedRecord:removed?structuredClone(removed):null});
+  }
   (function (n, action) {
     if (currentPlayerItem()?.we.replacedBy) return;
     const {
@@ -1478,6 +1484,7 @@ function restAction(action) {
       const r = state.session?.rest;
       if (!r) return;
       if (action === 'skip') {
+        if(state.session.clock.runningSince==null)resumeSession();
         trackPhase(state.session, 'waiting', {
           context: 'unclassified'
         }, elapsedMsAt(state.session), {
@@ -1489,8 +1496,7 @@ function restAction(action) {
         state.session.notice = 'Rest skipped. Start the next set when ready.';
       } else if (action === 'pause') {
         if (r.running) {
-          r.remainingMs = remaining(r);
-          r.running = false;
+          pauseSession();
         } else {
           const session=state.session;
           if(session.clock.runningSince==null){
@@ -1563,14 +1569,6 @@ function settleTimers() {
         }
         changed = true;
         updateTimerDraft(info);
-      }
-      if (t.running && info.ex.tempoPhases && t.stage === 'work' && document.visibilityState !== 'hidden') {
-        const phases=info.ex.tempoPhases,cycle=phases.reduce((a,p)=>a+p.seconds,0),secs=(t.segmentMs-remaining(t))/1000;
-        const beat=Math.floor(secs/cycle)*phases.length+(secs%cycle>=phases[0].seconds?1:0);
-        if (t.lastBeat !== beat) {
-          t.lastBeat = beat;
-          signal();
-        }
       }
       updateTimerDraft(info);
     }

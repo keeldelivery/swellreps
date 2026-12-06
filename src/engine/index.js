@@ -404,6 +404,7 @@ function localFatigue(ex, r) {
 }
 function reducedLoad(ex, we, g) {
   if (we.suggestedWeightKg == null) return;
+  if(ex.optionalExternalLoad){we.suggestedWeightKg=0;we.entryWeightKg=0;we.suggestedWeightText='0 kg additional TOTAL · bodyweight';return;}
   const target = we.suggestedWeightKg * .8;
   if (ex.equipmentRequired.includes('fixed_dumbbells')) {
     const choices = g.dumbbellWeightsKg.filter(x => x <= target);
@@ -548,7 +549,7 @@ function configureCabinCore(s, pool, duration, make) {
     while (predictedDuration(s).totalSec < duration * 54 && guard++ < 20) {
       let grew = false;
       for (const w of s.blocks.core.slice().sort((a, b) => a.targetSets - b.targetSets)) {
-        if (w.targetSets >= (['calf','calf_raise','tibialis','grip_hang'].includes(replacementMeta(findExercise(w.exerciseId)).pattern)?Math.min(cap,2):cap) || w.performanceHold) continue;
+        if (w.targetSets >= (isSmallAccessory(findExercise(w.exerciseId))?Math.min(cap,2):cap) || w.performanceHold) continue;
         w.targetSets++;
         if (predictedDuration(s).totalSec <= duration * 60) {
           grew = true;
@@ -572,7 +573,7 @@ function effectiveSetup(g,c){
 }
 function lowStandingHeadroom(ex,g,c){
  const standing=ex.position==='standing'&&!/seated|kneel|lying/i.test(ex.name)&&(replacementMeta(ex).pattern==='vertical_push'||/overhead/i.test(ex.name));
- const height=g.zoneCeilingHeightM?.[c.zone]??(c.zone==='gym'?2.1:['cabin','bridge'].includes(c.zone)?2.5:null);
+ const height=['cabin','bridge'].includes(c.zone)?Math.min(g.zoneCeilingHeightM?.cabin??2.5,g.zoneCeilingHeightM?.bridge??2.5):g.zoneCeilingHeightM?.[c.zone]??(c.zone==='gym'?2.1:null);
  return standing&&height!=null&&height<2.6;
 }
 function assessExercise(ex,g,c,reason='preference',s=state.session){
@@ -634,7 +635,7 @@ function movementAllowed(ex, g, c, forReplacement = false) {
     if (c.seaState === 'rough') return e.id.startsWith('r_') && e.equipmentRequired.every(x => ['bodyweight', 'low_bar'].includes(x));
     if (e.id.startsWith('r_') && !(e.replacementInQuieterSeas&&(forReplacement||c.zone==='deck'&&e.position==='supported'))) return false;
     if (!e.seaStateAllowed.includes(c.seaState) && !(c.seaState === 'slight' && e.seaStateAllowed.includes('calm'))) return false;
-    if (c.seaState === 'moderate' && (e.position === 'standing' || e.position === 'hanging')) return false;
+    if (c.seaState === 'moderate' && (e.position === 'standing' || e.position === 'hanging'&&e.id!=='SG-0117')) return false;
     if (!forReplacement && e.equipmentRequired.includes('barbell') && !g.barbellWeightsKg.length) return false;
     if (c.painToday && !['ex_breathing', 'ex_catcow', 'ex_dead_bug', 'r_catcow', 'r_deadbug'].includes(e.id)) return false;
     return true;
@@ -805,8 +806,10 @@ function fitDuration(s) {
     blocked = c.painToday || healthRestrictionPresent(s) || assessment.level === 'high' || ['moderate', 'rough'].includes(c.seaState),
     changes = [];
   if (!blocked) {
+    const floorLimited=low&&['cabin','bridge'].includes(c.zone);
+    if(floorLimited){const floor=[...s.blocks.main,...s.blocks.core].filter(w=>findExercise(w.exerciseId)?.position==='floor');for(const w of floor.slice(3)){s.blocks.main=s.blocks.main.filter(x=>x!==w);s.blocks.core=s.blocks.core.filter(x=>x!==w);}}
     const seen = new Set(flatSequence(s).map(x => replacementMeta(x.ex).variant)),
-      pool = EXERCISES.filter(ex => !ex.generationDisabled&&ex.id!=='SG-0235' && ['main', 'core'].includes(ex.category) && exerciseAllowed(ex, g, c) && replacementMeta(ex).difficulty <= (low ? 3 : s.profileSnapshot.fitnessLevel === 'beginner' ? 3 : 4) && !assessment.sore.some(m => muscleWeights(ex)[m]) && localFatigue(ex, assessment) < 4 && (!ex.equipmentRequired.includes('fixed_dumbbells') || g.dumbbellWeightsKg.length));
+      pool = EXERCISES.filter(ex => !ex.generationDisabled&&ex.id!=='SG-0235' && ['main', 'core'].includes(ex.category) && replacementMeta(ex).pattern!=='mobility' && ex.category!=='mobility' && !/mobility|stretch|breathing/i.test((ex.catalog?.sourceCategory||'')+' '+(ex.catalog?.exerciseType||'')) && exerciseAllowed(ex, g, c) && replacementMeta(ex).difficulty <= (low ? 3 : s.profileSnapshot.fitnessLevel === 'beginner' ? 3 : 4) && !assessment.sore.some(m => muscleWeights(ex)[m]) && localFatigue(ex, assessment) < 4 && (!ex.equipmentRequired.includes('fixed_dumbbells') || g.dumbbellWeightsKg.length));
     if (low) for (const {
       we
     } of flatSequence(s)) {
@@ -832,7 +835,7 @@ function fitDuration(s) {
       let grew = false;
       const rows = [...s.blocks.main, ...s.blocks.core].filter(w => !w.performanceHold && !w.recentWorkAdjustment && !w.actualSets.length && pool.some(e => replacementMeta(e).variant === replacementMeta(findExercise(w.exerciseId)).variant) && !(lowerBodyOverloaded() && region(findExercise(w.exerciseId))==='lower')).sort((a, b) => regionLoad(region(findExercise(a.exerciseId)))-regionLoad(region(findExercise(b.exerciseId))) || a.targetSets - b.targetSets);
       for (const w of rows) {
-        if (w.targetSets >= (['calf','calf_raise','tibialis','grip_hang'].includes(replacementMeta(findExercise(w.exerciseId)).pattern)?Math.min(cap,2):cap) || w.performanceHold) continue;
+        if (w.targetSets >= (isSmallAccessory(findExercise(w.exerciseId))?Math.min(cap,2):cap) || w.performanceHold) continue;
         w.targetSets++;
         if (predictedDuration(s).totalSec <= hi) {
           changes.push('useful set');
@@ -843,7 +846,7 @@ function fitDuration(s) {
       }
       if (grew) continue;
       if (s.blocks.main.length + s.blocks.core.length >= (s.durationTargetMin >= 45 ? 14 : 10)) break;
-      const ex = pool.filter(e => !(isAbdominal(e)&&flatSequence(s).filter(x=>isAbdominal(x.ex)).length>=2) && !(coreFamily(e)==='plank'&&flatSequence(s).some(x=>coreFamily(x.ex)==='plank')) && !seen.has(replacementMeta(e).variant) && flatSequence(s).filter(x => replacementMeta(x.ex).pattern === replacementMeta(e).pattern).length < 2 && !(lowerBodyOverloaded() && region(e)==='lower')).sort((a,b)=>regionLoad(region(a))-regionLoad(region(b)) || localFatigue(a,assessment)-localFatigue(b,assessment) || EXERCISES.indexOf(a)-EXERCISES.indexOf(b))[0];
+      const ex = pool.filter(e => !(floorLimited&&e.position==='floor'&&flatSequence(s).filter(x=>x.ex.position==='floor').length>=3) && !(isAbdominal(e)&&flatSequence(s).filter(x=>isAbdominal(x.ex)).length>=2) && !(coreFamily(e)==='plank'&&flatSequence(s).some(x=>coreFamily(x.ex)==='plank')) && !seen.has(replacementMeta(e).variant) && flatSequence(s).filter(x => replacementMeta(x.ex).pattern === replacementMeta(e).pattern).length < 2 && !(lowerBodyOverloaded() && region(e)==='lower')).sort((a,b)=>regionLoad(region(a))-regionLoad(region(b)) || localFatigue(a,assessment)-localFatigue(b,assessment) || EXERCISES.indexOf(a)-EXERCISES.indexOf(b))[0];
       if (!ex) break;
       seen.add(replacementMeta(ex).variant);
       const w = goalDose(makeExtraPlan(ex, s, 1),ex,s.profileSnapshot,c,assessment.level);
@@ -886,6 +889,7 @@ function fitDuration(s) {
 function averageSpeed(log) {
   return Number.isFinite(log.distanceKm) && log.distanceKm > 0 && Number.isFinite(log.actualDurationSec) && log.actualDurationSec > 0 ? roundKg(log.distanceKm * 3600 / log.actualDurationSec) : null;
 }
+function isSmallAccessory(ex){return ['calf','calf_raise','tibialis','grip_hang'].includes(replacementMeta(ex).pattern);}
 function goalDose(plan,ex,p,c,recoveryLevel){
  if(c.workoutMode==='cabin_core'||recoveryLevel!=='standard'||c.energy==='low'||plan.doseMode==='warmup_continuous'||!['main','core'].includes(ex.category)&&replacementMeta(ex).pattern!=='knee_dominant')return plan;
  const pattern=replacementMeta(ex).pattern, strength=['horizontal_push','vertical_push','horizontal_pull','vertical_pull','knee_dominant','hip_hinge','hip_extension','step','elbow_flexion'].includes(pattern);
@@ -1003,7 +1007,7 @@ function generateWorkout(p, g, c, duration) {
     const s = {
       buildId: '__BUILD_ID__',
       id: uid(),
-      version: '0.0.20',
+      version: '__APP_VERSION__',
       selectionSeed,
       title: `${duration}-Minute ${ZONES[c.zone]} Workout`,
       date: new Date().toISOString(),

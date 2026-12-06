@@ -1,0 +1,152 @@
+{
+  "version": "0.0.21",
+  "build": "81e07986f01e4578",
+  "automated": {
+    "version": "0.0.21",
+    "date": "2026-12-06",
+    "success": true,
+    "passed": 298,
+    "total": 298,
+    "suites": [
+      {
+        "suite": "v12-tests.cjs",
+        "passed": 31,
+        "total": 31,
+        "environment": "Node VM, simulated DOM/time/storage; not browser or physical Android"
+      },
+      {
+        "suite": "v13-tests.cjs",
+        "passed": 23,
+        "total": 23,
+        "environment": "Node VM / simulated DOM, clocks and storage; not Android or browser rendering"
+      },
+      {
+        "suite": "v13-1-tests.cjs",
+        "passed": 17,
+        "total": 17,
+        "environment": "Node VM simulated DOM/time/storage; not physical Android or real browser"
+      },
+      {
+        "suite": "v14-tests.cjs",
+        "passed": 4,
+        "total": 4,
+        "environment": "Node VM simulated DOM/time/storage; not a rendering browser or physical Android"
+      },
+      {
+        "suite": "v15-native.test.mjs",
+        "passed": 23,
+        "total": 23,
+        "environment": "Actual production native ES module graph; simulated DOM, storage, clock and audio. Not physical Android."
+      },
+      {
+        "suite": "v15-1-native.test.mjs",
+        "passed": 15,
+        "total": 15,
+        "environment": "Actual production native ES modules; simulated DOM/time/storage/audio; not physical Android"
+      },
+      {
+        "suite": "v16-native.test.mjs",
+        "passed": 24,
+        "total": 24,
+        "environment": "Production native modules; simulated DOM/time/storage/audio, NOT physical Android"
+      },
+      {
+        "suite": "v17-native.test.mjs",
+        "passed": 29,
+        "total": 29,
+        "environment": "Pure statistics plus production native modules in simulated DOM/time/storage; NOT physical Android"
+      },
+      {
+        "suite": "v18-native.test.mjs",
+        "passed": 24,
+        "total": 24,
+        "environment": "Production native modules with simulated DOM/time/storage/audio; NOT physical Android"
+      },
+      {
+        "suite": "v19-native.test.mjs",
+        "passed": 19,
+        "total": 19,
+        "environment": "Production native modules with simulated DOM/time/storage/network, NOT Android"
+      },
+      {
+        "suite": "v20-native.test.mjs",
+        "passed": 19,
+        "total": 19,
+        "environment": "Production native modules; simulated DOM/time/storage and synthetic histories; NOT physiological validation or physical Android"
+      },
+      {
+        "suite": "v21-native.test.mjs",
+        "passed": 16,
+        "total": 16,
+        "environment": "Production native modules; simulated DOM/time/storage; NOT physical Android"
+      },
+      {
+        "suite": "server-export.test.mjs",
+        "passed": 13,
+        "total": 13,
+        "environment": "Real Request/Response/crypto; simulated Netlify Blobs, NOT live service"
+      },
+      {
+        "suite": "web-flows.cjs",
+        "passed": 12,
+        "total": 12,
+        "environment": "Node VM / lxml simulated DOM and clocks; not physical Android"
+      },
+      {
+        "suite": "native-modules.test.mjs",
+        "passed": 7,
+        "total": 7,
+        "environment": "Actual compiled production native ES module graph and PWA client imported by Node, simulated DOM/registration/storage; not a browser"
+      },
+      {
+        "suite": "pwa.test.mjs",
+        "passed": 22,
+        "total": 22,
+        "environment": "Service worker production code in Node VM with real Request/Response, simulated CacheStorage and clients; not a browser"
+      }
+    ],
+    "realBrowser": false,
+    "physicalAndroid": false,
+    "scopeNote": "Current release suite covers active product requirements. The historical tests/run-all.cjs is retained unchanged as test:legacy; several cases assert superseded UI behavior (visible actual-time input, inventory-gated manual selection, checklist confirmations, and old duration options) and are not counted as current release checks."
+  },
+  "browser": {
+    "date": "2026-12-06",
+    "environment": "Real desktop Codex IAB, not physical Android",
+    "viewportOverrideReset": true,
+    "finalBuild": "81e07986f01e4578",
+    "checks": [
+      {
+        "build": "6ac37b87cf0b61ef",
+        "widths": [
+          320,
+          390
+        ],
+        "scope": "Same final table UI/CSS; reps edit11→12 with check retained, timed5sec start/log/rest/direct edit7sec, rest pause froze session, skip resumed, RU settings; reload preserved2loggedsets",
+        "screenshots": [
+          "sets-390-final.png",
+          "sets-320-final.png",
+          "timed-320-final.png"
+        ]
+      },
+      {
+        "build": "81e07986f01e4578",
+        "widths": [
+          320
+        ],
+        "scope": "Fresh exact final dist; RU onboarding/equipment singleCabinBridge; addGluteBridge/addset/log10reps5kg/rest/skip; finish autoHistory and reload; no consoleerrors",
+        "documentScrollWidth": 305,
+        "innerWidth": 320,
+        "screenshot": "weighted-320-final.png"
+      }
+    ],
+    "limitations": [
+      "Final engine/catalog metadata fix has full298pass but390pixel visual evidence uses preceding6ac build with identical table CSS/UI.",
+      "Physical Android/background audio/PWA install offline reload NOT RUN in this browser pass.",
+      "Picker remaining English snippets/elliptical variants recorded for later."
+    ]
+  },
+  "sourceProtection": "../../Source_Protection_Verification.json",
+  "physicalAndroid": "NOT RUN",
+  "github": "NOT PUBLISHED",
+  "netlify": "NOT DEPLOYED"
+}

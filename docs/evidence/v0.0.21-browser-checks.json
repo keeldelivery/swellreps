@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-06",
+  "environment": "Real desktop Codex IAB, not physical Android",
+  "viewportOverrideReset": true,
+  "finalBuild": "81e07986f01e4578",
+  "checks": [
+    {
+      "build": "6ac37b87cf0b61ef",
+      "widths": [
+        320,
+        390
+      ],
+      "scope": "Same final table UI/CSS; reps edit11→12 with check retained, timed5sec start/log/rest/direct edit7sec, rest pause froze session, skip resumed, RU settings; reload preserved2loggedsets",
+      "screenshots": [
+        "sets-390-final.png",
+        "sets-320-final.png",
+        "timed-320-final.png"
+      ]
+    },
+    {
+      "build": "81e07986f01e4578",
+      "widths": [
+        320
+      ],
+      "scope": "Fresh exact final dist; RU onboarding/equipment singleCabinBridge; addGluteBridge/addset/log10reps5kg/rest/skip; finish autoHistory and reload; no consoleerrors",
+      "documentScrollWidth": 305,
+      "innerWidth": 320,
+      "screenshot": "weighted-320-final.png"
+    }
+  ],
+  "limitations": [
+    "Final engine/catalog metadata fix has full298pass but390pixel visual evidence uses preceding6ac build with identical table CSS/UI.",
+    "Physical Android/background audio/PWA install offline reload NOT RUN in this browser pass.",
+    "Picker remaining English snippets/elliptical variants recorded for later."
+  ]
+}

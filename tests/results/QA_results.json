@@ -1,9 +1,9 @@
 {
-  "version": "0.0.20",
-  "date": "2026-11-29",
+  "version": "0.0.21",
+  "date": "2026-12-06",
   "success": true,
-  "passed": 282,
-  "total": 282,
+  "passed": 298,
+  "total": 298,
   "suites": [
     {
       "suite": "v12-tests.cjs",
@@ -70,6 +70,12 @@
       "passed": 19,
       "total": 19,
       "environment": "Production native modules; simulated DOM/time/storage and synthetic histories; NOT physiological validation or physical Android"
+    },
+    {
+      "suite": "v21-native.test.mjs",
+      "passed": 16,
+      "total": 16,
+      "environment": "Production native modules; simulated DOM/time/storage; NOT physical Android"
     },
     {
       "suite": "server-export.test.mjs",

@@ -58,7 +58,7 @@ function snapshot() {
     updatedAt: dataUpdatedAt,
     writerId: TAB_ID,
     app: 'SeaGym',
-    appVersion: '0.0.20', buildId: '__BUILD_ID__',
+    appVersion: '__APP_VERSION__', buildId: '__BUILD_ID__',
     exportedAt: new Date().toISOString(),
     data: {
       ...retainedData,
@@ -90,7 +90,7 @@ function exportJSON() {
     url = URL.createObjectURL(blob),
     a = document.createElement('a');
   a.href = url;
-  a.download = 'SeaGym_0.0.20_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'SeaGym___APP_VERSION___backup_' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.append(a);
   a.click();
   a.remove();
@@ -787,7 +787,17 @@ function validateV5Data(raw, data) {
       } of flatSequence(s)) {
         if (we.origin != null && !['manual_addition', 'duration_balance', 'conditioning'].includes(we.origin)) fail();
         if (we.addedAt != null && !validNumber(we.addedAt)) fail();
-        if (we.setChanges != null && (!Array.isArray(we.setChanges) || we.setChanges.length > 1000 || we.setChanges.some(x => !obj(x) || x.action !== 'manual_add_set' || !Number.isInteger(x.setNumber) || x.setNumber < 1 || x.setNumber > 20 || !validNumber(x.timestamp)))) fail();
+        if(we.originalPrescription!=null){const p=we.originalPrescription;if(!obj(p)||!Number.isInteger(p.targetSets)||p.targetSets<1||p.targetSets>20||p.targetReps!=null&&(!Number.isInteger(p.targetReps)||p.targetReps<1||p.targetReps>1000)||p.targetDurationSec!=null&&(!Number.isInteger(p.targetDurationSec)||p.targetDurationSec<1||p.targetDurationSec>3600))fail();}
+        if(we.setChanges!=null){
+          if(!Array.isArray(we.setChanges)||we.setChanges.length>1000)fail();
+          for(const x of we.setChanges){
+            if(!obj(x)||!['manual_add_set','manual_remove_set'].includes(x.action)||!Number.isInteger(x.setNumber)||x.setNumber<1||x.setNumber>20||!validNumber(x.timestamp))fail();
+            if(x.action==='manual_remove_set'){
+              if(!Number.isInteger(x.priorTargetSets)||x.priorTargetSets<1||x.priorTargetSets>20||typeof x.recorded!=='boolean'||x.recorded!==(x.removedRecord!=null)||!we.originalPrescription)fail();
+              if(x.recorded){const a=x.removedRecord;if(!obj(a)||a.completed!==true||a.setNumber!==x.setNumber||a.actualReps!=null&&(!Number.isInteger(a.actualReps)||a.actualReps<1||a.actualReps>1000)||a.actualDurationSec!=null&&(!validNumber(a.actualDurationSec,86400)||a.actualDurationSec===0)||a.actualReps==null&&a.actualDurationSec==null||a.actualWeightKg!=null&&!validNumber(a.actualWeightKg,2000)||JSON.stringify(a).length>20000)fail();}
+            }
+          }
+        }
         for (const l of we.actualSets) if (l.editedAt != null && !validNumber(l.editedAt)) fail();
       }
       for (const e of s.replacements || []) if (e.partialActivity != null && (!Array.isArray(e.partialActivity) || e.partialActivity.length > 20 || e.partialActivity.some(p => !obj(p) || p.status !== 'interrupted' || p.logged !== false || !Number.isInteger(p.setNumber) || p.setNumber < 1 || p.setNumber > e.originalTargetSets || !validNumber(p.actualDurationSec, 86400) || p.actualDurationSec === 0 || !obj(p.provenance) || !['archived_set_timer', 'reported_draft'].includes(p.provenance.source) || !['measured', 'reported'].includes(p.provenance.precision)))) fail();

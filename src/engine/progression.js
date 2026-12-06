@@ -1,8 +1,8 @@
 import { exerciseTimingInsight } from './performance.js';
 import { equivalentWorkingIds } from './adaptive.js';
-import { finalized, interruptionHeavy } from './index.js';
-import { state, zoneEquipment } from '../core/index.js';
-import { EXERCISES, findExercise, replacementMeta } from '../exercises/index.js';
+import { finalized } from './index.js';
+import { state } from '../core/index.js';
+import { findExercise, replacementMeta } from '../exercises/index.js';
 function progressRows(ex,g,c,plan){
  const matching=state.history.filter(s=>finalized(s)&&s.feedback?.pain!=='yes'&&s.gymProfileSnapshot?.id===g.id).sort((a,b)=>(b.completedAt||b.endedAt||Date.parse(b.date))-(a.completedAt||a.endedAt||Date.parse(a.date)));
  return matching.flatMap(s=>Object.values(s.blocks).flat().filter(w=>equivalentWorkingIds(ex).includes(w.exerciseId)&&!!w.targetDurationSec===!!plan.targetDurationSec).map(w=>{
@@ -50,11 +50,11 @@ function applyWorkingProgression(w,ex,g,c){
  const sore=c.soreness&&c.soreness!=='none'&&(c.soreness==='full_body'||(c.soreness==='upper_body'?['chest','back','shoulders','arms','upper_back','biceps','triceps'].includes(ex.muscleGroup):c.soreness==='lower_body'?['legs','glutes','quads','hamstrings','calves'].includes(ex.muscleGroup):ex.muscleGroup===c.soreness));
  const tired=observed.slice(0,2).length===2&&observed.slice(0,2).every(x=>x.s.feedback?.difficulty==='too_hard')||c.energy==='low'||c.painToday||sore;
  const sameLoad=logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg);
- const allPrescribed=logs.length>=Math.max(1,prior.targetSets)&&logs.every(l=>amount(l)>=(w.targetDurationSec?(l.targetDurationSec??prior.targetDurationSec??achieved):(l.targetReps??prior.targetReps??achieved)));
+ const allPrescribed=!(prior.setChanges||[]).some(x=>x.action==='manual_remove_set')&&logs.length>=Math.max(1,prior.originalPrescription?.targetSets??prior.targetSets)&&logs.every(l=>amount(l)>=(w.targetDurationSec?(l.targetDurationSec??prior.targetDurationSec??achieved):(l.targetReps??prior.targetReps??achieved)));
  const stable=recent.length>=2&&recent.slice(0,2).every(x=>x.logs.length>=Math.max(1,x.w.targetSets)&&x.s.feedback?.difficulty!=='too_hard'&&x.logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg)&&Math.min(...x.logs.map(amount))>=achieved);
  // Clock classification is not evidence of muscular failure. Manual/reported work is valid.
  const ready=!tired&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
- let target=achieved,reason='Repeat your recorded working level';
+ let target=achieved,reason='Use your recorded working level; no extra progression step';
  if(ready&&allPrescribed){
   const step=w.targetDurationSec?5:(easy&&state.profile.fitnessLevel!=='beginner'?2:1);
   target+=step;reason='Progress from your recorded working level';

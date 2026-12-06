@@ -997,7 +997,19 @@
     "Suitable support for hanging (not necessarily pull-ups)": "Подходящая опора для виса (не обязательно для подтягиваний)",
     "Repeated comparable intervals took longer for the same or fewer reps. Keep the working level; timing remains approximate.": "В нескольких сопоставимых подходах столько же или меньше повторений заняли больше времени. Пока сохраняем рабочий уровень; измерение времени приблизительное.",
     "No suitable exercises for these conditions.": "Для этих условий нет подходящих упражнений.",
-    "Warm-up dose adjusted for the replacement movement": "Доза разминки пересчитана под выбранное движение"
+    "Warm-up dose adjusted for the replacement movement": "Доза разминки пересчитана под выбранное движение",
+    "Reps": "Повторы",
+    "Time per side": "Время на сторону",
+    "Time · both sides": "Время · обе стороны",
+    "Enable tester server export": "Включить тестовый экспорт на сервер",
+    "Recorded set": "Записанный подход",
+    "0 kg additional TOTAL · bodyweight": "0 кг дополнительно · собственный вес",
+    "Use your recorded working level; no extra progression step": "Сохраняем выполненный рабочий уровень без дополнительного повышения",
+    "Weight (kg) / dumbbell": "Вес (кг) / гантель",
+    "Weight (kg) additional": "Доп. вес (кг)",
+    "Weight (kg) TOTAL": "Общий вес (кг)",
+    "Weight (kg) stack": "Вес блока (кг)",
+    "Time · both sides (MM:SS)": "Время обеих сторон (ММ:СС)"
   },
   "exercises": {
     "SG-0001": {

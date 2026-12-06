@@ -1,7 +1,12 @@
-# SeaGym0.0.20
+# SeaGym 0.0.21
 
-Modular offline PWA for shipboard training. Native JavaScript modules and a dependency-free frontend build. Node22: `npm run build`, `npm test`, `npm run preview`.
+Offline modular PWA. Build `81e07986f01e4578`. Start with Release_Notes.md and QA_Report.md.
 
-Publish `dist` as a static Netlify site. The Netlify ZIP has index.html at its root. A full source deployment is required for optional Netlify Functions; static drag-and-drop cannot activate server exports. See docs/development/Server_JSON_Export_RU.md.
+- Build: `npm run build` (Node22+, dependency-free static builder).
+- Tests: `npm test` —298/298 current groups. Historical superseded UI assertions remain under `npm run test:legacy`, not counted as current release acceptance.
+- Preview: `npm run preview`.
+- Netlify: upload the **contents of dist** or deploy the supplied Netlify ZIP (index.html at archive root). Source_QA ZIP is for review, not drag-and-drop hosting.
 
-SchemaVersion4;347 unchanged master rows,417 runtime IDs; English/Russian UI and instructions. Prior histories, active workouts, backups and original count scopes are preserved. No remote fonts, runtime CDN, cloud dependency or automatic background upload. See Release_Notes.md, QA_Report.md, Android_Checklist_RU.md and docs/development/v0.0.20-requirements-ru.md.
+Published source snapshot0.0.21. Production Netlify deployment remains separate. Static Drop does not deploy optional Netlify Functions. See Server_JSON_Export_RU.md before activating server export. Export a JSON backup before replacing an existing deployment; keep the prior0.0.20 backup for rollback.
+
+417 exercise IDs;347 original Master rows unchanged;schema4. Android field checklist: Android_Checklist_RU.md. English/Russian available offline; remaining mixed labels are documented in QA. Current evidence has v0.0.21 prefix; older docs and evidence are historical, not current verification.

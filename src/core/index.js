@@ -242,7 +242,8 @@ function activeGymProfile() {
   return state.gymProfiles.find(g => g.id === state.activeGymId) || state.gymProfiles[0];
 }
 function zoneEquipment(g, z) {
-  const eq=['bodyweight',...(g.zoneEquipment[z]||[])];
+  const zones=['cabin','bridge'].includes(z)?['cabin','bridge']:[z];
+  const eq=['bodyweight',...zones.flatMap(zone=>g.zoneEquipment[zone]||[])];
   if(eq.includes('pull_up_bar'))eq.push('hang_support');
   return [...new Set(eq)];
 }

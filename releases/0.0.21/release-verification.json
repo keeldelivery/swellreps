@@ -1,0 +1,21 @@
+{
+  "version": "0.0.21",
+  "build": "81e07986f01e4578",
+  "date": "2026-12-06",
+  "status": "GitHub release source snapshot; Netlify deployment separate",
+  "netlifyPackage": {
+    "path": "releases/0.0.21/SeaGym_v0.0.21_Netlify.zip",
+    "size": 315408,
+    "sha256": "43669e49fb1379a0707f018d70c92704b815a3e393c46dfcf07a178c2516b1ff"
+  },
+  "tests": {
+    "passed": 298,
+    "total": 298,
+    "syntheticSessions": 30,
+    "physicalAndroid": "NOT RUN"
+  },
+  "schemaVersion": 4,
+  "exerciseIds": 417,
+  "parentCommit": "66c59498581447a88490b38cc06eea05d73b4d27",
+  "packageDocsNote": "Docs in tested ZIP preserve pre-publication status; Git log and CURRENT_RELEASE.json are authoritative publication records."
+}
