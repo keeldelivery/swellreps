@@ -1,24 +1,17 @@
-# SeaGym 0.0.21 — 6 декабря 2026
+# SeaGym 0.0.22
 
-Инкрементальное обновление 0.0.20. История и исходные записи не переписаны.
+Corrected repeat-value carry-forward, personalized rest, Deck exercise handling and server-export feedback.
 
-- Все подходы видны одинаковыми строками по выбранному референсу: номер/галочка слева, повторы либо ММ:СС и применимый вес, удаление справа. Одна кнопка записи подхода; время и прошлые результаты редактируются прямо в строке.
-- В оборудовании одна видимая зона «Каюта/мостик». Старые ключи и списки сохранены; для генерации используется их объединение, для потолка — меньшая известная высота. Явные изменения общей зоны применяются к обоим спискам.
-- Пауза отдыха останавливает общее время занятия. Рабочий перерыв исключается из тренировочного времени; продолжение и Skip Rest возобновляют сессию.
-- Tempo Squat: тихая смена фаз, видимые подсказки 3 секунды вниз / 1 вверх и финальный сигнал. Доза и история не пересчитаны.
-- На низкой энергии в каюте/на мостике ограничено число основных движений, помеченных каталогом как floor. Мобильность, растяжка и дыхание не используются для заполнения основной нагрузки; Child Pose не возвращается как обязательная заминка. Подсказка нулевого внешнего веса больше не описывает тренажёр.
-- Dead Hang поддерживает Slight и Moderate с подходящей опорой для виса. Это не расширение допуска для подтягиваний и динамических висов; полевой проверки Moderate пока нет.
-- Удаление подхода сохраняет исходное назначение и запись об удалении; удалённый низкий результат не превращает оставшуюся серию в полностью выполненное назначение. Повторное применение recentWorkDose больше не меняет отдых второй раз. Существующий рабочий уровень по серии сохранён, прогрессия целиком не переписана.
-- Серверный экспорт выключен по умолчанию и включается явно в профиле. Статический Netlify ZIP не активирует backend.
+- Repetition edits carry to untouched future rows without changing completed records or the original engine prescription.
+- Personal rest uses at least three independent comparable sessions. Rest pauses/work interruptions do not become recovery data. Learned rest survives global timing and rope warmup/addition policies.
+- Duration filling avoids adding sets on top of an already increased working target. Unweighted hip hinge and wall push-up are no longer used to inflate Intermediate strength plans.
+- Standard burpees no longer require a mat; new Deck/Calm prescriptions use repetitions. Existing timed records remain timed. Automatic selection avoids stacking burpee variants; identities remain separate.
+- Burpee/rope muscle accounting includes upper body/core/calves. Fixed-step or welded-gear alternatives support the existing triceps-dip ID without an extra questionnaire.
+- New local front/back human vector; aligned set badges; two rest disclosures (How to / Target muscles); redundant reset icon removed while Next side and internal timer transitions remain.
+- Manual server export uses the existing automatically generated lineage identifier. No invitation or code field. Read access remains owner-only; no public shared secret in the client. Upload status/receipt persists locally; timeout is reported as an unconfirmed outcome, retry uses a new signal and identical unchanged bytes.
 
-## Сохранность и проверка
+Schema4, all417 existing exercise IDs and the347-row Master Library are retained. Original workout files and prior release are unchanged. No new dependencies or network requirements for offline workouts.
 
-SchemaVersion 4; все 417 ID сохранены, 347 исходных строк Master Library неизменны. Новые упражнения не добавлялись. Нет новых сетевых зависимостей. Оригинальный workout JSON 5 декабря и 18 предыдущих записей сохранены без изменений.
+The static Netlify ZIP does not deploy Functions. Server changes require a backend deployment with SEAGYM_BACKUP_UPLOAD_ENABLED=true and a separate SEAGYM_BACKUP_READ_TOKEN. No production deployment or GitHub publication was performed for this local release. See docs/development/Server_JSON_Export_RU.md.
 
-298/298 текущих регрессионных групп, 16 новых групп v21, 30 синтетических тренировок. Реальный настольный браузер: 320/390 px, строки повторов/времени/веса, ввод, пауза, запись и восстановление. Симуляции не доказывают физиологическую точность. Физический Android, погасший экран, аудио в фоне и полевая качка не проверены Codex.
-
-## Известные ограничения
-
-Остаются отдельные английские служебные подписи в русском Add picker/ручном весе (включая After/before/Editable manual load), повторяющиеся эллиптические варианты в ручном списке. Ограничение floor опирается на каталожную позу: seated/core также могут выполняться на полу, это не обещание только стоячей тренировки. Требуются полевые отзывы.
-
-0.0.20 и её ZIP сохранены для отката. Перед обновлением экспортируйте резервную копию; старая версия не обязана импортировать новые события удаления подходов. GitHub и production Netlify этим выпуском не обновлялись.
+Validation: see QA_Report.md and tests/results/QA_results.json. Physical Android and live Netlify are not verified by simulated tests.

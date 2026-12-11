@@ -1,20 +1,37 @@
 import { snapshot, persistAll, storageConflict } from './index.js';
 import { settleTimers, activeTimerInfo, updateTimerDraft } from '../sessions/index.js';
-let serverExportBusy=false;
+let serverExportBusy=false, serverRetryBody=null, serverRetryData=null;
+const uploadObservers=new Set();
+function subscribeServerExport(fn){uploadObservers.add(fn);return ()=>uploadObservers.delete(fn);}
+function notifyServerExport(){for(const fn of uploadObservers){try{fn();}catch{/* A view cannot cancel backup delivery. */}}}
+const UPLOAD_STATUS_KEY='seagym_backup_upload_status';
 function serverExportStatus(){return serverExportBusy;}
-async function exportBackupToServer(token,{fetcher=globalThis.fetch,signal}={}){
+function lastServerExport(){try{return JSON.parse(localStorage.getItem(UPLOAD_STATUS_KEY)||'null');}catch{return null;}}
+function recordServerExport(value){try{localStorage.setItem(UPLOAD_STATUS_KEY,JSON.stringify({...lastServerExport(),...value}));}catch{/* Upload receipt still remains visible if local status storage is unavailable. */}notifyServerExport();}
+async function exportBackupToServer(token,{fetcher=globalThis.fetch,signal,automatic=false}={}){
  if(serverExportBusy)throw Error('An upload is already in progress.');
- if(!token||token.length<32)throw Error('Enter the tester upload code.');
+ if(!automatic&&(!token||token.length<32))throw Error('Enter the tester upload code.');
  if(storageConflict)throw Error('Resolve the local storage conflict before uploading.');
- serverExportBusy=true;
+ serverExportBusy=true;recordServerExport({state:'preparing',attemptAt:Date.now(),message:null});
  try{
   settleTimers();updateTimerDraft(activeTimerInfo());if(!persistAll())throw Error('Local save failed. Your backup was not uploaded.');
-  const body=JSON.stringify(snapshot());if(new TextEncoder().encode(body).length>4*1024*1024)throw Error('Backup exceeds the server limit. Export a local JSON instead.');
-  const response=await fetcher('/.netlify/functions/workout-backups',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body,cache:'no-store',credentials:'omit',signal});
+  const raw=snapshot(),dataKey=JSON.stringify([raw.lineageId,raw.data]);
+  const body=dataKey===serverRetryData&&serverRetryBody?serverRetryBody:JSON.stringify(raw);
+  if(new TextEncoder().encode(body).length>4*1024*1024)throw Error('Backup exceeds the server limit. Export a local JSON instead.');
+  serverRetryData=dataKey;serverRetryBody=body;
+  const headers={'Content-Type':'application/json'};
+  if(automatic)headers['X-SeaGym-Participant']=raw.lineageId;else headers.Authorization='Bearer '+token;
+  recordServerExport({state:'uploading'});
+  const response=await fetcher('/.netlify/functions/workout-backups',{method:'POST',headers,body,cache:'no-store',credentials:'omit',signal});
   let result;try{result=await response.json();}catch{throw Error('Server export is not available on this deployment.');}
-  if(!response.ok){const messages={unauthorized:'The upload code was not accepted.',server_not_configured:'Server export has not been configured yet.',storage_unavailable:'Server storage is temporarily unavailable.',backup_too_large:'Backup exceeds the server limit. Export a local JSON instead.',invalid_backup:'The server could not accept this backup.'};throw Error(messages[result.error]||'Upload failed. Your local history is unchanged.');}
+  if(!response.ok){const messages={unauthorized:'The server did not accept this upload.',server_not_configured:'Server export has not been configured yet.',storage_unavailable:'Server storage is temporarily unavailable.',backup_too_large:'Backup exceeds the server limit. Export a local JSON instead.',invalid_backup:'The server could not accept this backup.',invalid_participant:'The server could not identify this backup.'};throw Error(messages[result.error]||(response.status===429?'Too many attempts. Please try again later.':'Upload failed. Your local history is unchanged.'));}
   if(typeof result.receipt!=='string'||!/^[a-f0-9]{64}\.json$/.test(result.receipt))throw Error('The server did not confirm receipt. Your local history is unchanged.');
+  recordServerExport({state:'received',successAt:Date.now(),receipt:result.receipt,message:null});serverRetryBody=serverRetryData=null;
   return result;
- }catch(error){if(error.name==='AbortError')throw Error('Upload timed out. Your local history is unchanged.');if(error instanceof TypeError)throw Error('No server connection. Your local history is unchanged.');throw error;}finally{serverExportBusy=false;}
+ }catch(error){
+  const unknown=error.name==='AbortError'||error instanceof TypeError;
+  const message=error.name==='AbortError'?'No confirmation received in time. The server may have received the backup. You can retry.':error instanceof TypeError?'No server confirmation. Check your connection and retry.':error.message;
+  recordServerExport({state:unknown?'unconfirmed':'error',message});throw Error(message);
+ }finally{serverExportBusy=false;notifyServerExport();}
 }
-export { exportBackupToServer, serverExportStatus };
+export { subscribeServerExport, exportBackupToServer, serverExportStatus, lastServerExport };

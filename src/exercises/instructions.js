@@ -7,6 +7,7 @@ function applyExerciseInstructions(exercises) {
   if(ex.id==='SG-0338')ex.optionalExternalLoad=true;
   if(ex.id==='SG-0005')ex.tempoPhases=[{label:'LOWER',seconds:3},{label:'STAND',seconds:1}];
   if(ex.id==='SG-0061')ex.tempoPhases=[{label:'LOWER',seconds:3},{label:'PRESS',seconds:3}];const content=EXERCISE_INSTRUCTIONS_EN[ex.id];if(!content)continue;
+  if(ex.id==='SG-0071')content.setup='Sit on the edge of a bench or suitable fixed ship support. Place your palms beside your hips with fingers forward and your feet on the deck in front of you.';
   ex.instructions=content;
   ex.technique=[content.setup,...content.steps,...content.cues].join(' ');
   ex.breathing=content.breathing;

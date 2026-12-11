@@ -1,9 +1,9 @@
 {
-  "version": "0.0.21",
-  "date": "2026-12-06",
+  "version": "0.0.22",
+  "date": "2026-12-11",
   "success": true,
-  "passed": 298,
-  "total": 298,
+  "passed": 322,
+  "total": 322,
   "suites": [
     {
       "suite": "v12-tests.cjs",
@@ -76,6 +76,12 @@
       "passed": 16,
       "total": 16,
       "environment": "Production native modules; simulated DOM/time/storage; NOT physical Android"
+    },
+    {
+      "suite": "v22-native.test.mjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Production native modules and Request/Response; simulated DOM/clock/storage/network, NOT live Netlify or Android"
     },
     {
       "suite": "server-export.test.mjs",

@@ -1,23 +1,13 @@
-# QA SeaGym 0.0.21
+# SeaGym 0.0.22 — QA
 
-Дата: 2026-12-06. Build `81e07986f01e4578`. Полный текущий прогон: **298/298 PASS**. Подробные результаты: tests/results/QA_results.json и отдельные логи; сборка повторяема, 43 production-файла, 34 исходных JS-модуля проверены на синтаксис. Тесты запускаются `npm test`, сборка `npm run build`; дополнительные загрузки не нужны при установленном Node22+. Backend SDK нужен только для живого Functions deployment, не для статической сборки.
+Build `6b5ab6d2034766f7`. Current regressions **322/322 PASS**, including24 new v22 groups. Prior suites retained; v21 package-version assertion now reads package.json instead of hard-coded21. No behavior assertion removed to pass a regression.
 
-## Объём
+30 sequential synthetic generated workouts and18 scenarios on a clone of the owner's20-record export pass. Native production modules, simulated DOM/time/storage/network, plus real Request/Response/crypto with mocked Blobs. These are software checks, not physiological validation.
 
-16 новых v21 групп: pause/skip и повторные паузы; удаление записанного и незаписанного подхода с provenance; атомарный импорт события удаления; незавершённая серия без добавочного шага прогрессии; повторная доза; Cabin/Bridge и сохранение legacy-данных; таблица/время/галочка после редактирования; TempoSquat; DeadHang/sea gates; low-energy floor и mobility-filler; опциональный serverexport; единая runtime-версия.
+347 Master Library rows and417 runtime IDs retained; schema4 unchanged. Original20 workout records and source21 baseline297 files verified unchanged. No new runtime dependencies/downloads.
 
-30 последовательных синтетических тренировок Cabin/Gym/Deck,20/45/60мин,Normal/Low,Calm/Slight — PASS на финальном build. Это программная проверка, не физическая тренировка или оценка физиологии.
+SVG anatomy preview rasterized and visually inspected. **Real browser/mobile geometry, physical Android, screen-off sounds, live Netlify/server deployment NOT RUN**. No installed browser executable was available; no heavy browser download attempted. Android checklist is included.
 
-Декабрьская проверка использовала клон реального JSON: 18 прежних записей равны оригиналам; исходный файл не переписан. Контрфактический Low-план:2295сек вместо прежнего2414; больше нет ChildPose/ShoulderRolls filler. Это не прогноз реально проведённой новой тренировки.
+Static ZIP only deploys frontend. Server upload requires the updated Functions backend and administrative opt-in; no claim it is active. GitHub/production not published by this task.
 
-## Реальный браузер
-
-См. docs/evidence/v0.0.21-browser-checks.json. 320/390px проверены на таблице; точный финальный build отдельно открыт с чистого local origin и проверен на320px. Последнее изменение касалось классификации mobility-filler;390px картинки относятся к предшествующему6ac build с теми же UI/CSS. Проверены повторы/время/дополнительный вес, редактирование и галочка, пауза/Skip, сохранение, RU оборудование, восстановление. Weighted320 screenshot просмотрен визуально. Ошибок console в финальном проходе нет.
-
-Не выполнено: физический Android/Vivaldi, экранOFF/фоновые звуки, реальная качка, liveNetlify/живой backend. PWA/storage/network проверялись существующими автоматическими симуляциями; не выдавать их за физический тест.
-
-## Качество кода и границы
-
-Удалены обнаруженные лишние импорты и дубли предиката аксессуаров, устранён повторный расчёт recentWorkDose. Единый источник версии package.json; исторические версии fixtures не заменялись. Проверены синтаксис/importgraph/детерминированная сборка/отсутствие CDN. Это адресный аудит, не доказательство отсутствия любого устаревшего экспорта во всём наследуемом коде. Изменения и SHA — Source_Protection_Verification.json. Master Library347 и417 ID сохранены, schema4 с валидируемыми добавочными полями provenance.
-
-Открытые замечания: отдельные смешанные EN/RU подписи в Addpicker и ручном весе; повторяющиеся эллиптические варианты ручного списка; seated-поза не равна отсутствию работы на полу. Основной движок прогрессии и качество estimated-измерений требуют дальнейших тренировочных данных.
+See tests/results/QA_results.json, Source_Protection_Verification.json and docs/evidence/v0.0.22-release-verification.json.

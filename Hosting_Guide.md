@@ -1,5 +1,5 @@
-# Netlify — 0.0.21
+# Netlify - SeaGym 0.0.22
 
-Готовый SeaGym_v0.0.21_Netlify.zip содержит index.html в корне. Для ручного Drop распакуйте ZIP и перетащите полученную папку с index.html. При обновлении используйте тот же site/origin, предварительно экспортировав JSON. Через Git build-команда npm run build, publish dist. Этот релиз агент не публиковал.
+Static client: releases/0.0.22/SeaGym_v0.0.22_Netlify.zip. Uploading the ZIP through Drop does not deploy Functions.
 
-Source_QA.zip — исходники/тесты, не папка статического деплоя. Functions и секреты отдельно; статический Drop не включает серверный экспорт. См. Server_JSON_Export_RU.md. Никаких cloudflare/standalone пакетов0.0.21 не создавалось.
+For server export, deploy this source with netlify.toml and follow docs/development/Server_JSON_Export_RU.md. This publication did not deploy or activate Netlify.

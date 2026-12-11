@@ -1,0 +1,2071 @@
+{
+  "build": "6b5ab6d2034766f7",
+  "scope": "Thirty synthetic generated workouts across Cabin/Gym/Deck,20/45/60min,normal/low and Calm/Slight. Completed work fabricated ONLY in simulation; not physiological validation or owner data.",
+  "passed": true,
+  "sessions": [
+    {
+      "n": 1,
+      "zone": "cabin",
+      "sea": "slight",
+      "energy": "low",
+      "targetMin": 20,
+      "predictedSec": 1101,
+      "exercises": [
+        {
+          "id": "cabin_march",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0045",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0059",
+          "pattern": "horizontal_push",
+          "sets": 3,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0244",
+          "pattern": "knee_dominant",
+          "sets": 1,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 2,
+      "zone": "gym",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 20,
+      "predictedSec": 1157,
+      "exercises": [
+        {
+          "id": "bike_easy",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bench_row",
+          "pattern": "horizontal_pull",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_hammer_curl",
+          "pattern": "elbow_flexion",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_plank",
+          "pattern": "anti_extension",
+          "sets": 3,
+          "reps": null,
+          "seconds": 45,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 3,
+      "zone": "deck",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 20,
+      "predictedSec": 1095,
+      "exercises": [
+        {
+          "id": "SG-0247",
+          "pattern": "cardio",
+          "sets": 3,
+          "reps": null,
+          "seconds": 45,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_stairs",
+          "pattern": "step",
+          "sets": 1,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_pushup",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_hinge",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_core",
+          "pattern": "anti_rotation",
+          "sets": 1,
+          "reps": 6,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 4,
+      "zone": "cabin",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 45,
+      "predictedSec": 2312,
+      "exercises": [
+        {
+          "id": "sg16_knee_clap",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "cabin_march",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 120,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0005",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0061",
+          "pattern": "horizontal_push",
+          "sets": 4,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0191",
+          "pattern": "trunk_flexion",
+          "sets": 4,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0211",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_superman",
+          "pattern": "back_extension",
+          "sets": 4,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 5,
+      "zone": "gym",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 45,
+      "predictedSec": 2353,
+      "exercises": [
+        {
+          "id": "SG-0237",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0021",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0110",
+          "pattern": "horizontal_pull",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "ex_curl",
+          "pattern": "elbow_flexion",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0043",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0202",
+          "pattern": "anti_rotation",
+          "sets": 2,
+          "reps": null,
+          "seconds": 30,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0098",
+          "pattern": "shoulder_abduction",
+          "sets": 4,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0224",
+          "pattern": "cardio",
+          "sets": 2,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 6,
+      "zone": "deck",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 45,
+      "predictedSec": 1926,
+      "exercises": [
+        {
+          "id": "deck_jog",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0218",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 6,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_pushup",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_core",
+          "pattern": "anti_rotation",
+          "sets": 1,
+          "reps": 7,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_hinge",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0247",
+          "pattern": "cardio",
+          "sets": 3,
+          "reps": null,
+          "seconds": 50,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_calf",
+          "pattern": "calf",
+          "sets": 2,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 7,
+      "zone": "cabin",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 60,
+      "predictedSec": 3137,
+      "exercises": [
+        {
+          "id": "sg16_heel_curl",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "cabin_march",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 120,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0194",
+          "pattern": "hip_flexion",
+          "sets": 4,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0007",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0200",
+          "pattern": "rotation",
+          "sets": 4,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0192",
+          "pattern": "anti_extension",
+          "sets": 4,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0067",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0038",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0188",
+          "pattern": "spinal_flexion",
+          "sets": 3,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 4,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 8,
+      "zone": "gym",
+      "sea": "slight",
+      "energy": "normal",
+      "targetMin": 60,
+      "predictedSec": 3229,
+      "exercises": [
+        {
+          "id": "bike_easy",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0264",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "ex_bench_row",
+          "pattern": "horizontal_pull",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0154",
+          "pattern": "elbow_flexion",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0065",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0016",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0124",
+          "pattern": "shoulder_extension",
+          "sets": 4,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0205",
+          "pattern": "cardio",
+          "sets": 4,
+          "reps": null,
+          "seconds": 120,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 1,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 9,
+      "zone": "deck",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 60,
+      "predictedSec": 1922,
+      "exercises": [
+        {
+          "id": "deck_walk",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_hinge",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_pushup",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_stairs",
+          "pattern": "step",
+          "sets": 2,
+          "reps": 6,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_core",
+          "pattern": "anti_rotation",
+          "sets": 1,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0247",
+          "pattern": "cardio",
+          "sets": 3,
+          "reps": null,
+          "seconds": 55,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_calf",
+          "pattern": "calf",
+          "sets": 1,
+          "reps": 13,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 10,
+      "zone": "cabin",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 20,
+      "predictedSec": 1091,
+      "exercises": [
+        {
+          "id": "sg16_step_touch",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0203",
+          "pattern": "anti_rotation",
+          "sets": 3,
+          "reps": null,
+          "seconds": 30,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0059",
+          "pattern": "horizontal_push",
+          "sets": 3,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_glute_bridge",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 11,
+      "zone": "gym",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 20,
+      "predictedSec": 1195,
+      "exercises": [
+        {
+          "id": "SG-0237",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0119",
+          "pattern": "horizontal_pull",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_curl",
+          "pattern": "elbow_flexion",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0216",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": null,
+          "seconds": 30,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 1,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 12,
+      "zone": "deck",
+      "sea": "calm",
+      "energy": "low",
+      "targetMin": 20,
+      "predictedSec": 1061,
+      "exercises": [
+        {
+          "id": "deck_jog",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_pushup",
+          "pattern": "horizontal_push",
+          "sets": 3,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_core",
+          "pattern": "anti_rotation",
+          "sets": 3,
+          "reps": 6,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_hinge",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 13,
+      "zone": "cabin",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 45,
+      "predictedSec": 2360,
+      "exercises": [
+        {
+          "id": "cabin_march",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 255,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0204",
+          "pattern": "anti_extension",
+          "sets": 1,
+          "reps": null,
+          "seconds": 45,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0005",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_superman",
+          "pattern": "back_extension",
+          "sets": 1,
+          "reps": 13,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0038",
+          "pattern": "hip_extension",
+          "sets": 4,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0191",
+          "pattern": "trunk_flexion",
+          "sets": 4,
+          "reps": 6,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0067",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0046",
+          "pattern": "hip_abduction",
+          "sets": 2,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 14,
+      "zone": "gym",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 45,
+      "predictedSec": 2327,
+      "exercises": [
+        {
+          "id": "bike_easy",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0018",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0122",
+          "pattern": "horizontal_pull",
+          "sets": 4,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_hammer_curl",
+          "pattern": "elbow_flexion",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0092",
+          "pattern": "vertical_push",
+          "sets": 4,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_rdl",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 1,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 15,
+      "zone": "deck",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 45,
+      "predictedSec": 1994,
+      "exercises": [
+        {
+          "id": "SG-0247",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_stairs",
+          "pattern": "step",
+          "sets": 2,
+          "reps": 7,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_core",
+          "pattern": "anti_rotation",
+          "sets": 1,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_hinge",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_burpee",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 6,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_jacks",
+          "pattern": "cardio",
+          "sets": 4,
+          "reps": 15,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_calf",
+          "pattern": "calf",
+          "sets": 1,
+          "reps": 14,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 16,
+      "zone": "cabin",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 60,
+      "predictedSec": 3263,
+      "exercises": [
+        {
+          "id": "SG-0230",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "cabin_march",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 120,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0194",
+          "pattern": "hip_flexion",
+          "sets": 1,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0062",
+          "pattern": "horizontal_push",
+          "sets": 4,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0200",
+          "pattern": "rotation",
+          "sets": 1,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0244",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0188",
+          "pattern": "spinal_flexion",
+          "sets": 1,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0177",
+          "pattern": "lateral_stability",
+          "sets": 4,
+          "reps": null,
+          "seconds": 30,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_superman",
+          "pattern": "back_extension",
+          "sets": 1,
+          "reps": 14,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0211",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0052",
+          "pattern": "calf",
+          "sets": 2,
+          "reps": 15,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0061",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 1,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 17,
+      "zone": "gym",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 60,
+      "predictedSec": 3192,
+      "exercises": [
+        {
+          "id": "SG-0237",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0124",
+          "pattern": "shoulder_extension",
+          "sets": 1,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0015",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0098",
+          "pattern": "shoulder_abduction",
+          "sets": 1,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0153",
+          "pattern": "elbow_flexion",
+          "sets": 2,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0099",
+          "pattern": "shoulder_abduction",
+          "sets": 4,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bench_row",
+          "pattern": "horizontal_pull",
+          "sets": 2,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0052",
+          "pattern": "calf",
+          "sets": 1,
+          "reps": 16,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0269",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "ex_shoulder_press",
+          "pattern": "vertical_push",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0224",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": 6,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0053",
+          "pattern": "calf",
+          "sets": 1,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 1,
+          "reps": 13,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 18,
+      "zone": "deck",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 60,
+      "predictedSec": 1964,
+      "exercises": [
+        {
+          "id": "deck_jog",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_hinge",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_core",
+          "pattern": "anti_rotation",
+          "sets": 1,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0218",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 7,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_pushup",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0247",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 305,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_calf",
+          "pattern": "calf",
+          "sets": 1,
+          "reps": 15,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 19,
+      "zone": "cabin",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 20,
+      "predictedSec": 1032,
+      "exercises": [
+        {
+          "id": "sg16_heel_curl",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0203",
+          "pattern": "anti_rotation",
+          "sets": 2,
+          "reps": null,
+          "seconds": 30,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0059",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "ex_bw_squat",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 20,
+      "zone": "gym",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 20,
+      "predictedSec": 1121,
+      "exercises": [
+        {
+          "id": "bike_easy",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0110",
+          "pattern": "horizontal_pull",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0092",
+          "pattern": "vertical_push",
+          "sets": 4,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 1,
+          "reps": 14,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 21,
+      "zone": "deck",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 20,
+      "predictedSec": 1122,
+      "exercises": [
+        {
+          "id": "deck_walk",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_hinge",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 13,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_core",
+          "pattern": "anti_rotation",
+          "sets": 1,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_stairs",
+          "pattern": "step",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_run",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 30,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 22,
+      "zone": "cabin",
+      "sea": "slight",
+      "energy": "normal",
+      "targetMin": 45,
+      "predictedSec": 2540,
+      "exercises": [
+        {
+          "id": "cabin_march",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 255,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0205",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 45,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0194",
+          "pattern": "hip_flexion",
+          "sets": 1,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0065",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0041",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0200",
+          "pattern": "rotation",
+          "sets": 1,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0204",
+          "pattern": "anti_extension",
+          "sets": 4,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0007",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 13,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0188",
+          "pattern": "spinal_flexion",
+          "sets": 1,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0061",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 23,
+      "zone": "gym",
+      "sea": "calm",
+      "energy": "low",
+      "targetMin": 45,
+      "predictedSec": 2327,
+      "exercises": [
+        {
+          "id": "SG-0234",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0030",
+          "pattern": "hip_hinge",
+          "sets": 3,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0154",
+          "pattern": "elbow_flexion",
+          "sets": 3,
+          "reps": 6,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0119",
+          "pattern": "horizontal_pull",
+          "sets": 3,
+          "reps": 6,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0004",
+          "pattern": "knee_hold",
+          "sets": 3,
+          "reps": null,
+          "seconds": 40,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_incline_pushup",
+          "pattern": "horizontal_push",
+          "sets": 3,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 3,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 24,
+      "zone": "deck",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 45,
+      "predictedSec": 2066,
+      "exercises": [
+        {
+          "id": "SG-0247",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_hinge",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 14,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_core",
+          "pattern": "anti_rotation",
+          "sets": 1,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_stairs",
+          "pattern": "step",
+          "sets": 2,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_pushup",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_jog",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 305,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_calf",
+          "pattern": "calf",
+          "sets": 1,
+          "reps": 16,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 25,
+      "zone": "cabin",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 60,
+      "predictedSec": 3331,
+      "exercises": [
+        {
+          "id": "sg16_kick_lunge",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "cabin_march",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 120,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0194",
+          "pattern": "hip_flexion",
+          "sets": 1,
+          "reps": 13,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0063",
+          "pattern": "horizontal_push",
+          "sets": 4,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0200",
+          "pattern": "rotation",
+          "sets": 1,
+          "reps": 13,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0045",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 5,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0188",
+          "pattern": "spinal_flexion",
+          "sets": 1,
+          "reps": 13,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0177",
+          "pattern": "lateral_stability",
+          "sets": 4,
+          "reps": null,
+          "seconds": 35,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_superman",
+          "pattern": "back_extension",
+          "sets": 1,
+          "reps": 15,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0005",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0052",
+          "pattern": "calf",
+          "sets": 1,
+          "reps": 17,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0061",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 1,
+          "reps": 15,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 26,
+      "zone": "gym",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 60,
+      "predictedSec": 3255,
+      "exercises": [
+        {
+          "id": "bike_easy",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0124",
+          "pattern": "shoulder_extension",
+          "sets": 1,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0264",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 6,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "ex_superman",
+          "pattern": "back_extension",
+          "sets": 1,
+          "reps": 16,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_curl",
+          "pattern": "elbow_flexion",
+          "sets": 2,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0210",
+          "pattern": "crawl",
+          "sets": 4,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0122",
+          "pattern": "horizontal_pull",
+          "sets": 3,
+          "reps": 9,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0244",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0092",
+          "pattern": "vertical_push",
+          "sets": 3,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0224",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": 7,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0052",
+          "pattern": "calf",
+          "sets": 1,
+          "reps": 18,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 1,
+          "reps": 16,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 27,
+      "zone": "deck",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 60,
+      "predictedSec": 2028,
+      "exercises": [
+        {
+          "id": "deck_walk",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 300,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0218",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_core",
+          "pattern": "anti_rotation",
+          "sets": 1,
+          "reps": 13,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_hinge",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 15,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "deck_pushup",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 13,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0247",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 305,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_calf",
+          "pattern": "calf",
+          "sets": 1,
+          "reps": 17,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 28,
+      "zone": "cabin",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 20,
+      "predictedSec": 1146,
+      "exercises": [
+        {
+          "id": "sg16_heel_dig",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0202",
+          "pattern": "anti_rotation",
+          "sets": 2,
+          "reps": null,
+          "seconds": 35,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0065",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 12,
+          "seconds": null,
+          "recentAdjustment": true
+        },
+        {
+          "id": "SG-0040",
+          "pattern": "hip_extension",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": true
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 29,
+      "zone": "gym",
+      "sea": "slight",
+      "energy": "normal",
+      "targetMin": 20,
+      "predictedSec": 1186,
+      "exercises": [
+        {
+          "id": "SG-0237",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_hammer_curl",
+          "pattern": "elbow_flexion",
+          "sets": 1,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bench_row",
+          "pattern": "horizontal_pull",
+          "sets": 2,
+          "reps": 11,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0011",
+          "pattern": "knee_dominant",
+          "sets": 2,
+          "reps": 8,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "ex_bicycle_crunch",
+          "pattern": "trunk_rotation",
+          "sets": 1,
+          "reps": 17,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    },
+    {
+      "n": 30,
+      "zone": "deck",
+      "sea": "calm",
+      "energy": "normal",
+      "targetMin": 20,
+      "predictedSec": 1152,
+      "exercises": [
+        {
+          "id": "deck_jog",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "seconds": 180,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_core",
+          "pattern": "anti_rotation",
+          "sets": 1,
+          "reps": 14,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_pushup",
+          "pattern": "horizontal_push",
+          "sets": 2,
+          "reps": 14,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "deck_hinge",
+          "pattern": "hip_hinge",
+          "sets": 2,
+          "reps": 16,
+          "seconds": null,
+          "recentAdjustment": false
+        },
+        {
+          "id": "SG-0071",
+          "pattern": "elbow_extension",
+          "sets": 1,
+          "reps": 10,
+          "seconds": null,
+          "recentAdjustment": false
+        }
+      ],
+      "duplicateIds": false,
+      "explicitNoSelected": false
+    }
+  ]
+}

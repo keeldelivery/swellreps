@@ -7,8 +7,9 @@ function createBackupHandler({getStore,env}){
  return async function(request){
   const method=request.method;if(!['POST','GET'].includes(method))return backupResponse(405,{error:'method_not_allowed'});
   const upload=env('SEAGYM_BACKUP_UPLOAD_TOKEN'),read=env('SEAGYM_BACKUP_READ_TOKEN');
-  if(!upload||upload.length<32||!read||read.length<32||upload===read)return backupResponse(503,{error:'server_not_configured'});
-  if(!backupAuth(request,method==='POST'?upload:read))return backupResponse(401,{error:'unauthorized'});
+  const automatic=env('SEAGYM_BACKUP_UPLOAD_ENABLED')==='true';
+  if(!read||read.length<32||(!automatic&&(!upload||upload.length<32||upload===read)))return backupResponse(503,{error:'server_not_configured'});
+  if(method==='GET'||!automatic){if(!backupAuth(request,method==='POST'?upload:read))return backupResponse(401,{error:'unauthorized'});}
   const requestURL=new URL(request.url),origin=request.headers.get('origin');
   if(method==='POST'&&origin&&origin!==requestURL.origin)return backupResponse(403,{error:'origin_not_allowed'});
   try{
@@ -27,9 +28,10 @@ function createBackupHandler({getStore,env}){
    while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>MAX_BACKUP_BYTES){await reader.cancel();return backupResponse(413,{error:'backup_too_large'});}chunks.push(Buffer.from(value));}
    const text=Buffer.concat(chunks).toString('utf8');let raw;try{raw=JSON.parse(text);}catch{return backupResponse(400,{error:'invalid_json'});}
    if(!validBackupShape(raw))return backupResponse(400,{error:'invalid_backup'});
+   if(automatic&&request.headers.get('x-seagym-participant')!==raw.lineageId)return backupResponse(400,{error:'invalid_participant'});
    const hash=createHash('sha256').update(text).digest('hex'),key=hash+'.json';
    // Immutable file upload, not user-account synchronization or a mutable history database.
-   await store.set(key,text,{onlyIfNew:true,metadata:{appVersion:String(raw.appVersion||'').slice(0,40),uploadedAt:new Date().toISOString(),bytes}});
+   await store.set(key,text,{onlyIfNew:true,metadata:{appVersion:String(raw.appVersion||'').slice(0,40),uploadedAt:new Date().toISOString(),participant:createHash('sha256').update(raw.lineageId).digest('hex'),bytes}});
    return backupResponse(201,{receipt:key,bytes});
   }catch{return backupResponse(503,{error:'storage_unavailable'});}
  };

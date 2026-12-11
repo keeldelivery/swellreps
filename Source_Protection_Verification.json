@@ -1,176 +1,39 @@
 {
-  "version": "0.0.21",
-  "build": "81e07986f01e4578",
-  "scope": "Incremental source diff plus syntax/import/reproducibility audit; not a global proof of dead code absence",
-  "previousV20SnapshotUnchanged": true,
+  "version": "0.0.22",
+  "date": "2026-12-11",
+  "build": "6b5ab6d2034766f7",
+  "baselineVersion": "0.0.21",
+  "baselineFilesVerified": 297,
+  "baselineUnchanged": true,
+  "workoutOriginalSHA256": "fe451fbbc589bff7d5dbc60fdbda2ac7dbf811007086d6469745e37d4c2f0cc7",
+  "workoutOriginalUnchanged": true,
   "masterRows": 347,
+  "masterDataUnchanged": true,
   "runtimeIdsBefore": 417,
   "runtimeIdsAfter": 417,
   "schemaVersion": 4,
-  "protectedFilesUnchanged": {
-    "src/exercises/master-data.js": "8abd6f3d08335143af476d48b569bde666cf396689c446c99c22536279553780",
-    "src/exercises/instructions.en.js": "4bbeb1c68e35ddc286e59c8f817d24f08b0a519cdaa72f863a0c9269f1b94ae4",
-    "src/storage/history.js": "6499075016748b818216bf5d6a578dfa00addb17de4e4ed3fa3b694cb7065326",
-    "src/engine/performance.js": "9941b8630ce664a1e30d562c39ea0196a3b24c05e43659b72fd287be7efbe900",
-    "src/sessions/performance-observation.js": "4acd768c30d0b2129b3f8394f7f386b3896c20a618dfe5129095000fdfe04e9a"
-  },
-  "changedFiles": [
-    {
-      "path": "Android_Checklist.md",
-      "before": "042f66b2d64e62de4943aa780efa81bca5e422dc30c65a8cf71607646d3be6e9",
-      "after": "dac1258606b0b0ff7674f24071bbf6ae1a9e5ed4848c46a20d0def1f1391b30e"
-    },
-    {
-      "path": "Android_Checklist_RU.md",
-      "before": "042f66b2d64e62de4943aa780efa81bca5e422dc30c65a8cf71607646d3be6e9",
-      "after": "1094ca9715ba8c337c6223fe28767bb0e8b96e0d5aa6eb4d62a6ef1a99f1827a"
-    },
-    {
-      "path": "Android_Test_Checklist.md",
-      "before": "042f66b2d64e62de4943aa780efa81bca5e422dc30c65a8cf71607646d3be6e9",
-      "after": "dac1258606b0b0ff7674f24071bbf6ae1a9e5ed4848c46a20d0def1f1391b30e"
-    },
-    {
-      "path": "Hosting_Guide.md",
-      "before": "a630f09fdcbf92ef8aac2f829a579eb1610ea62d2d9e48282e42325a68ae6d51",
-      "after": "b74e360ec380e1f49389e0e6c27865ae90ceee4b067ec165305e70229268b623"
-    },
-    {
-      "path": "Netlify_Deployment_Guide.md",
-      "before": "a630f09fdcbf92ef8aac2f829a579eb1610ea62d2d9e48282e42325a68ae6d51",
-      "after": "b74e360ec380e1f49389e0e6c27865ae90ceee4b067ec165305e70229268b623"
-    },
-    {
-      "path": "QA_Report.md",
-      "before": "0f1c5a09ee5658823dd8d5eda0a72bb1738801b9b5fa70d4b53a4c6fbfedcd57",
-      "after": "2449637c87372017d4508cf0783c2857766aa4ef1f36265b23bd0be68ee7c38d"
-    },
-    {
-      "path": "README.md",
-      "before": "96fd2238df7b09b969d1a94982c3362ea435c6d9efd5db3e78890b51e74bf3aa",
-      "after": "35a512dcc8c5f86ef7f97ed1d88e9dd2ddfede8253b3d9763274fe89b13479d8"
-    },
-    {
-      "path": "README_RU.md",
-      "before": "279a12c2de829b850334b906fc79b0c7333c3d578fab274b0b9d86e978ee68d3",
-      "after": "6e4af9b9548275387033d4c85986d4e05873059b16153ccb38790a3a769f43ee"
-    },
-    {
-      "path": "Release_Notes.md",
-      "before": "c53cc67220baa25fcfaa5751287a3662367317b9d6340d41d3df310db0acf0c0",
-      "after": "9a7c4a93a6143e12d5ac4a7ee5492428d37c7bad382c892237e1f0c2fc3815ec"
-    },
-    {
-      "path": "index.html",
-      "before": "24d6db31594c4f2a67d901b308aff404e13a117b7f52eef8727dc0f25a229d33",
-      "after": "b360bf11a0b8617cc9d3457a3a2390c862209e2c9afc90ece21b634d135f963d"
-    },
-    {
-      "path": "package-lock.json",
-      "before": "6dd5c40a47166f6c92f9574eaeaaa2f3cd0b0896b7f8723404f39cb83ec8f1eb",
-      "after": "c03d2a4db8ad66a4861832b10d6cfcbf98926c0c6359954dcfdc3712aa25f946"
-    },
-    {
-      "path": "package.json",
-      "before": "bee1294da7e5d2ec6a34dfbfc96cae7862a66e02cc724b1a80565dfdfe1fd16e",
-      "after": "5706a0d2d871c267ad273c5b86eeb3b5d422c095243d9304023a6c44685a1ee1"
-    },
-    {
-      "path": "scripts/build.mjs",
-      "before": "a4750535bb520cb5941776b38ed021fbac50870b38cef17cba6a1065533906dc",
-      "after": "c10b8e48217a8fa9e817f420aa55ee9ad928b5d66950c051f6a6e382740c7bc7"
-    },
-    {
-      "path": "src/core/index.js",
-      "before": "68f17a8595bfc2bc3db14b60d5a435cafb034c133954c7f77b1c92643c1529a9",
-      "after": "c9a61553d618e10454548f5387057737ee8d570d313ad08eb1f4da2f3cf2878f"
-    },
-    {
-      "path": "src/core/language-registry.js",
-      "before": "ccb6ef8978bb499708bf530098750b6edd26abff5a1977700a6a8d2037277756",
-      "after": "f5975770ba614dde191ec2a148bf597d992d3c36cd53362825113b0af31c4765"
-    },
-    {
-      "path": "src/engine/adaptive.js",
-      "before": "c42be6f612eb391f7325c3ca5d60852610824c54dd42b2bc28f0fd8107e99015",
-      "after": "6477a6e4c454fe574d7b19009cebb83bebe3660ecd20b616e187975f0978d840"
-    },
-    {
-      "path": "src/engine/index.js",
-      "before": "8f5e2662bf09af38a36bf9d19ed906964e5a5e1f950244ff235fec3d451fead1",
-      "after": "913d75fb70085ac8df61a61fa6b2e1d06158085117f336099d28c7a988c2aebd"
-    },
-    {
-      "path": "src/engine/pool.js",
-      "before": "0060c6fae3a8cd9b453c9413da7e3bbab4d82a71417d98ea258b25554643768b",
-      "after": "fb0fa22dc3124698272b9254b574c747498c1900033d5be48c32269deb39f02c"
-    },
-    {
-      "path": "src/engine/progression.js",
-      "before": "a99c3c1e7bee1aee89a1903ad042fc0bedc785d7ce810cb15492dc2b7ed71c4a",
-      "after": "0f147eecbb44f256ecd65de7211793eee03d7e1ae398e4b502b01e8efc6e7d77"
-    },
-    {
-      "path": "src/exercises/catalog.js",
-      "before": "24c085e17dbf0590f22363ae5f46cb2428529790e12e1bf45326550b4ec1ebf4",
-      "after": "563d9c77a3ab4955adad0f7827ecd5eaf43222e98e0672c32dd426f257024fa4"
-    },
-    {
-      "path": "src/exercises/side-policy.js",
-      "before": "2f80bb0f5b67dfa0c5aacae7c8b0290b58512a8d8e220318e49950cbabbe6247",
-      "after": "b947f06c03371dbdafe672731f5a8acfc2a6a5a85d5f3f1f7d1c5c5905a97939"
-    },
-    {
-      "path": "src/locales/ru.json",
-      "before": "ca07bcfd17d5bc6b8baa818d61105590f44cbc40fec73137da0b23624dbfcfad",
-      "after": "7a61de81d72ee9690d42c2a88d9b3f10e34d6c207e251413aeefa00b162c852b"
-    },
-    {
-      "path": "src/sessions/index.js",
-      "before": "313cb7596b13027cb26fc575f01ede0254f4a9de66154171181e0f17dfc06e38",
-      "after": "7d00735aa8a72765340f7cbfa8824b92442cdb2f1d88122dc6ee813724c9bdfc"
-    },
-    {
-      "path": "src/storage/index.js",
-      "before": "c9442e48fb761b534dd8a8cf6365b48b6d1f03e6a6bc232d0d60df182a8471c7",
-      "after": "7e74b0c664d114424ddbd7449da96acb5eee95cd6d08d41b08a145151e2355bd"
-    },
-    {
-      "path": "src/styles/app.css",
-      "before": "5a98c8284b6d83f7df23f442fa30960d5d9060b19f321b57b21f918cca25ca66",
-      "after": "a0f9a6e5a57b64540c8fbf277a121bfcf22cbc8b9e9538c436efc7a7ab7847ff"
-    },
-    {
-      "path": "src/ui/index.js",
-      "before": "d9d4debbd9b3d97c9bcd025e5790fbed9afeccdf0464600184c94c0759beaf94",
-      "after": "27fd25c1423dfb0928fcfcb99896d8f11f4aa034de5e00b204d0de3932d85cb3"
-    },
-    {
-      "path": "tests/run-current.cjs",
-      "before": "68c8a7a6e10cda7fa9b7d84508c898d36e4b22ce9dd0ecbad31c06beb6e4ea71",
-      "after": "163259a209e5a174d18f15ae513f6231b05e924b056eccc08e2f226ecd18d3c2"
-    },
-    {
-      "path": "tests/v13-1-tests.cjs",
-      "before": "8a03490e83cbe32396f58f688c816019a356dd063d5f9a73476455181100c279",
-      "after": "19a2d32edca967d85b0f8469091e36eb790c1774ce30152e97f3d39626781c36"
-    },
-    {
-      "path": "tests/v18-native.test.mjs",
-      "before": "ac67ca1dc5b3ca29664b83a1980273ac1e4123c82b36bf27a283af3194d3fc35",
-      "after": "a4559fcb4d9662710d9868334826f50a6b27e36551bd2ca9c772748e239aeac0"
-    },
-    {
-      "path": "tests/v19-native.test.mjs",
-      "before": "a3616f7a37b43c4ad65791b1ab28009bdb2d977500c1dc64e114c5f6643ccd71",
-      "after": "de862958c5143bb313fa68c6e98e66582137de3461e989b98fe0274d5b85b0b7"
-    },
-    {
-      "path": "tests/v21-native.test.mjs",
-      "before": null,
-      "after": "a5eeb8880eabd8f739a6766dc59cdefa39fb2e8cf9cbdccfecb3f01a2d632be4"
-    }
+  "regressionPassed": 322,
+  "regressionTotal": 322,
+  "newV22Groups": 24,
+  "syntheticSessions": 30,
+  "ownerHistoryScenarios": 18,
+  "realBrowser": "NOT RUN: no installed browser executable; no browser downloaded on metered internet",
+  "physicalAndroid": "NOT RUN",
+  "liveNetlify": "NOT RUN / NOT DEPLOYED",
+  "codeChanges": [
+    "src/core/language-registry.js",
+    "src/engine/index.js",
+    "src/engine/personal-rest.js",
+    "src/engine/progression.js",
+    "src/styles/app.css",
+    "src/locales/ru.json",
+    "src/exercises/environment.js",
+    "src/exercises/instructions.js",
+    "src/sessions/index.js",
+    "src/storage/server-export.js",
+    "src/ui/index.js",
+    "src/ui/server-export.js",
+    "src/ui/muscle-map.js"
   ],
-  "sourceAudit": "tests/results/source-audit.json",
-  "ownerOriginalSHA256": "2121938982d52946478e08064c24c30ac29080e662a9b81fc6a8543e004a155a"
+  "runtimeDependenciesUnchanged": true
 }

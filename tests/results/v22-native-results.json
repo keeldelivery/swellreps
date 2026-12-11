@@ -1,0 +1,105 @@
+{
+  "version": "0.0.22",
+  "date": "2026-12-11",
+  "environment": "Production native modules and Request/Response; simulated DOM/clock/storage/network, NOT live Netlify or Android",
+  "passed": 24,
+  "total": 24,
+  "results": [
+    {
+      "name": "Repeats propagate to all untouched future rows without logging them",
+      "passed": true
+    },
+    {
+      "name": "Actual input listener propagates reps immediately and persists after rerender",
+      "passed": true
+    },
+    {
+      "name": "Manual future values, recorded sets and active timers are not overwritten",
+      "passed": true
+    },
+    {
+      "name": "No visible timer reset button; next-side behavior retained",
+      "passed": true
+    },
+    {
+      "name": "Rest has two translated disclosures above the porthole",
+      "passed": true
+    },
+    {
+      "name": "Full burpees and rope contribute complete muscle groups",
+      "passed": true
+    },
+    {
+      "name": "Burpee is rep-based, no mat, deck calm only",
+      "passed": true
+    },
+    {
+      "name": "Dip accepts enabled fixed ship support without a bench",
+      "passed": true
+    },
+    {
+      "name": "One session with many extended rests cannot train personal rest",
+      "passed": true
+    },
+    {
+      "name": "Three independent sessions learn longer rest; timing keeps it",
+      "passed": true
+    },
+    {
+      "name": "Work interruptions excluded; paused time not counted as rest",
+      "passed": true
+    },
+    {
+      "name": "Unrelated movement, readiness or sea state cannot supply personal rest",
+      "passed": true
+    },
+    {
+      "name": "Upload dialog has no code or invitation input",
+      "passed": true
+    },
+    {
+      "name": "Automatic upload uses existing lineage; explicit action receives a receipt",
+      "passed": true
+    },
+    {
+      "name": "Timeout is unconfirmed, retry preserves identical bytes and can succeed",
+      "passed": true
+    },
+    {
+      "name": "Automatic backend scopes metadata, no upload token needed and reads remain private",
+      "passed": true
+    },
+    {
+      "name": "Mismatched participant rejected before writing; disabled backend reports configuration",
+      "passed": true
+    },
+    {
+      "name": "Dialog click shows immediate progress; timeout retry uses a fresh signal",
+      "passed": true
+    },
+    {
+      "name": "Three copies of one session cannot masquerade as independent evidence",
+      "passed": true
+    },
+    {
+      "name": "One long outlier and different doses do not train rest",
+      "passed": true
+    },
+    {
+      "name": "Body map retains front/back accessible labels without external assets",
+      "passed": true
+    },
+    {
+      "name": "Generated Deck plans never stack two burpee variants",
+      "passed": true
+    },
+    {
+      "name": "Rope warmup and manual addition keep learned rest after final dose setup",
+      "passed": true
+    },
+    {
+      "name": "Original master rows and IDs remain stable; map is self-contained",
+      "passed": true
+    }
+  ]
+}

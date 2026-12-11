@@ -1,7 +1,7 @@
 import { localizedInstruction } from '../core/i18n.js';
 import { beginPerformanceWindow, interruptPerformanceWindow, performanceObservation } from './performance-observation.js';
 import { translateText } from '../core/i18n.js';
-/* SeaGym v0.0.11 — sessions; native ES module. */
+/* SeaGym — sessions; native ES module. */
 import { EQUIPMENT_LIST, EXERCISES, EXTRA_FIELDS, findExercise, replacementMeta } from '../exercises/index.js';
 import { DEFAULT_PROFILE, ZONES, activeGymProfile, normalizeGym, resetDailyCheckin, state, uid } from '../core/index.js';
 import { load, persistAll, storageConflict } from '../storage/index.js';
@@ -971,6 +971,7 @@ function carryForward(we, log) {
   if (!n) return;
   const d = rowDraft(we, n);
   if (d.timer) return;
+  propagateReps(we, log.setNumber, String(log.actualReps ?? ''));
   d.fromPrevious = true;
   if (!d.edited?.reps && log.actualReps != null) d.reps = String(log.actualReps);
   if (!d.edited?.weight && log.actualWeightKg != null) d.weight = String(log.actualWeightKg);
@@ -1112,6 +1113,14 @@ function _initializeSessions75() {
   document.addEventListener('pointerdown', unlockAudio, {
     once: true
   });
+}
+function propagateReps(we, n, value) {
+  if (!Number.isInteger(+value) || +value < 1 || +value > 1000) return;
+  for (let j=n+1;j<=we.targetSets;j++) {
+    if (we.actualSets.some(l=>l.setNumber===j)) continue;
+    const d=rowDraft(we,j);
+    if (!d.edited?.reps && !d.timer) d.reps=value;
+  }
 }
 function propagateWeight(we, n, value) {
   if (value !== '' && (!Number.isFinite(+value) || +value < 0 || +value > 2000)) return;
@@ -2227,4 +2236,4 @@ function editWorkoutPlan(id, action, destination = null) {
   render();
 }
 
-export { exerciseForPlan, setTimerValue, setSetTarget, flatSequence, currentPlayerItem, statusOf, currentSet, sessionSeconds, pauseClock, resumeClock, audioCtx, _initializeSessions41, soundEnabled, _initializeSessions42, lastRestBeat, _initializeSessions43, lastPrepareBeat, _initializeSessions44, soundToggle, countdownBeep, unlockAudio, signal, activeTimerInfo, remaining, updateTimerDraft, startRest, pauseSession, moveTo, finishSession, skipExercise, startWorkout, stats, ensureWorkoutIds, REPLACEMENT_REASONS, _initializeSessions48, REPLACEMENT_SETUP, _initializeSessions49, REPLACEMENT_GROUPS, _initializeSessions50, REPLACEMENT_MUSCLES, _initializeSessions53, replacementGym, replacementConstraints, closeReplacement, commitReplacementConstraints, reestimateAfterReplacement, performReplacement, replacementFallback, workoutFullyPerformed, replacementPositionNote, replacementKeydown, TIMING_KINDS, _initializeSessions55, plausibleMeasuredWork, stableTimingConditions, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, heartbeat, recordTime, sessionLifecycle, timerElapsed, pauseWork, timerAction, adjustSetTarget, nextTimerSide, markTimerInterruption, parseActualTime, actualTimeInput, validActualLog, lastActualResult, rowDraft, carryForward, addCoreOption, replacementEligibility, applyReplacement, confirmReplacementSetup, replacementEquipmentEditor, saveReplacementEquipment, _initializeSessions71, _initializeSessions72, _initializeSessions73, _initializeSessions74, _initializeSessions75, propagateWeight, saveEditedSet, changeSets, logSet, partialActivity, replacementEvent, extraReplacementSets, replacementPlayerNotice, replacementDiagnostics, manualEditable, addContext, manualOptions, closeAddExercise, needsWork, nextUnfinishedIndex, showPlanCompleted, advanceAfterExercise, appropriatePosition, resumeSession, restAction, settleTimers, replacementPlan, locateInstance, insertAtContext, openAddExercise, appendManual, reorderCurrent, manualControls, timerDisplay, timerText, upgradeActiveTimers, hydrateLoggedDraft, resolvedSetup, replacementContext, libraryState, libraryMode, libraryContext, libraryCandidates, librarySearchMatches, libraryMuscleContext, libraryVisible, openReplacement, candidatePlan, selectLibraryExercise, recordEffectiveSetup, getReplacementCandidates, useLibrarySelection, normalizeSession, editWorkoutPlan };
+export { propagateReps, exerciseForPlan, setTimerValue, setSetTarget, flatSequence, currentPlayerItem, statusOf, currentSet, sessionSeconds, pauseClock, resumeClock, audioCtx, _initializeSessions41, soundEnabled, _initializeSessions42, lastRestBeat, _initializeSessions43, lastPrepareBeat, _initializeSessions44, soundToggle, countdownBeep, unlockAudio, signal, activeTimerInfo, remaining, updateTimerDraft, startRest, pauseSession, moveTo, finishSession, skipExercise, startWorkout, stats, ensureWorkoutIds, REPLACEMENT_REASONS, _initializeSessions48, REPLACEMENT_SETUP, _initializeSessions49, REPLACEMENT_GROUPS, _initializeSessions50, REPLACEMENT_MUSCLES, _initializeSessions53, replacementGym, replacementConstraints, closeReplacement, commitReplacementConstraints, reestimateAfterReplacement, performReplacement, replacementFallback, workoutFullyPerformed, replacementPositionNote, replacementKeydown, TIMING_KINDS, _initializeSessions55, plausibleMeasuredWork, stableTimingConditions, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, heartbeat, recordTime, sessionLifecycle, timerElapsed, pauseWork, timerAction, adjustSetTarget, nextTimerSide, markTimerInterruption, parseActualTime, actualTimeInput, validActualLog, lastActualResult, rowDraft, carryForward, addCoreOption, replacementEligibility, applyReplacement, confirmReplacementSetup, replacementEquipmentEditor, saveReplacementEquipment, _initializeSessions71, _initializeSessions72, _initializeSessions73, _initializeSessions74, _initializeSessions75, propagateWeight, saveEditedSet, changeSets, logSet, partialActivity, replacementEvent, extraReplacementSets, replacementPlayerNotice, replacementDiagnostics, manualEditable, addContext, manualOptions, closeAddExercise, needsWork, nextUnfinishedIndex, showPlanCompleted, advanceAfterExercise, appropriatePosition, resumeSession, restAction, settleTimers, replacementPlan, locateInstance, insertAtContext, openAddExercise, appendManual, reorderCurrent, manualControls, timerDisplay, timerText, upgradeActiveTimers, hydrateLoggedDraft, resolvedSetup, replacementContext, libraryState, libraryMode, libraryContext, libraryCandidates, librarySearchMatches, libraryMuscleContext, libraryVisible, openReplacement, candidatePlan, selectLibraryExercise, recordEffectiveSetup, getReplacementCandidates, useLibrarySelection, normalizeSession, editWorkoutPlan };

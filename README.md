@@ -1,12 +1,15 @@
-# SeaGym 0.0.21
+# SeaGym 0.0.22
 
-Offline modular PWA. Build `81e07986f01e4578`. Start with Release_Notes.md and QA_Report.md.
+Offline maritime training PWA. Current tested build: **6b5ab6d2034766f7**.
 
-- Build: `npm run build` (Node22+, dependency-free static builder).
-- Tests: `npm test` —298/298 current groups. Historical superseded UI assertions remain under `npm run test:legacy`, not counted as current release acceptance.
-- Preview: `npm run preview`.
-- Netlify: upload the **contents of dist** or deploy the supplied Netlify ZIP (index.html at archive root). Source_QA ZIP is for review, not drag-and-drop hosting.
+- [Netlify ZIP](releases/0.0.22/SeaGym_v0.0.22_Netlify.zip)
+- [Release notes](Release_Notes.md), [current publication status](CURRENT_RELEASE.json), [QA](QA_Report.md)
+- [Requirements and decisions](docs/releases/v0.0.22-requirements-ru.md)
+- [Android acceptance](Android_Checklist_RU.md) — physical testing pending
+- [Server export setup](docs/development/Server_JSON_Export_RU.md)
 
-Published source snapshot0.0.21. Production Netlify deployment remains separate. Static Drop does not deploy optional Netlify Functions. See Server_JSON_Export_RU.md before activating server export. Export a JSON backup before replacing an existing deployment; keep the prior0.0.20 backup for rollback.
+322/322 current regression groups,24 new v22 groups;30 synthetic workouts,18 owner-history scenarios.417 existing exercise IDs,347 Master rows,schema4 preserved. These are software tests, not physiological validation.
 
-417 exercise IDs;347 original Master rows unchanged;schema4. Android field checklist: Android_Checklist_RU.md. English/Russian available offline; remaining mixed labels are documented in QA. Current evidence has v0.0.21 prefix; older docs and evidence are historical, not current verification.
+Node22+: `npm run build`, `npm test`. No added dependencies; client remains offline. Netlify Drop deploys the static client only. Automatic-key server uploads require separately deployed Functions, administrative upload enablement and a private owner read token. This GitHub update does not deploy or activate Netlify.
+
+Historical evidence and audits are retained. Local packaging notes/QA were frozen before this publication; CURRENT_RELEASE.json is the current publication status. Previous release ZIPs remain in Git history and local rollback storage.

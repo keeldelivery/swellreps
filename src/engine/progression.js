@@ -74,12 +74,11 @@ function applyWorkingProgression(w,ex,g,c){
   const next=[...(g.dumbbellWeightsKg||[]),...(g.plates||[]).filter(p=>p.count>0).map(p=>p.kg)].filter(kg=>kg>last.actualWeightKg&&kg<=cap).sort((a,b)=>a-b)[0];
   if(next!=null){w.suggestedWeightKg=w.entryWeightKg=next;w.suggestedWeightText=next+' kg additional TOTAL';w.targetReps=w.entryReps=achieved;reason='Small additional-load step after repeated completed work';}
  }
- const rests=recent.flatMap(x=>(x.s.timing?.segments||[]).filter(t=>t.kind==='rest_sets'&&t.exerciseId===ex.id&&['completed','skipped'].includes(t.restEnd)).map(t=>(t.toMs-t.fromMs)/1000)).filter(n=>n>=20&&n<=180);
- if(!tired&&rests.length>=3){rests.sort((a,b)=>a-b);const mid=rests[Math.floor(rests.length/2)];if(rests.filter(n=>Math.abs(n-mid)<=10).length>=3)w.restBetweenSetsSec=Math.round(mid);}
+
  w.progression={model:'working-level-3',samples:recent.length,workingTarget:achieved,workingSets,reason,priorSession:s.id,fullPrescription:allPrescribed};return w;
 }
 export function durationTrend(c,g){
- const rows=state.history.filter(s=>(s.finished||s.completed)&&/^0\.(?:0\.(?:1[2-9]|[2-9]\d)|[1-9]\d*\.\d+)(?:\.\d+)?$/.test(s.version||'')&&s.gymProfileSnapshot?.id===g.id&&s.dailyCheckIn?.energy===c.energy&&s.profileSnapshot?.goal===state.profile.goal&&s.feedback?.pain==='no'&&!s.feedback?.interrupted&&s.elapsedSec>0&&s.initialPrediction?.totalSec>0&&Object.values(s.blocks).flat().every(w=>!w.skipped&&!w.replacedBy&&w.actualSets.length>=w.targetSets)).sort((a,b)=>(b.endedAt||0)-(a.endedAt||0)).slice(0,6);
+ const rows=state.history.filter(s=>(s.finished||s.completed)&&/^0\.(?:0\.(?:1[2-9]|[2-9]\d)|[1-9]\d*\.\d+)(?:\.\d+)?$/.test(s.version||'')&&s.gymProfileSnapshot?.id===g.id&&s.dailyCheckIn?.energy===c.energy&&s.profileSnapshot?.goal===state.profile.goal&&s.feedback?.pain!=='yes'&&!s.feedback?.interrupted&&s.elapsedSec>0&&s.initialPrediction?.totalSec>0&&Object.values(s.blocks).flat().every(w=>!w.skipped&&!w.replacedBy&&w.actualSets.length>=w.targetSets)).sort((a,b)=>(b.endedAt||0)-(a.endedAt||0)).slice(0,6);
  if(rows.length<5)return {factor:1,samples:rows.length};const ratios=rows.map(s=>s.elapsedSec/s.initialPrediction.totalSec).sort((a,b)=>a-b),mid=ratios[Math.floor(ratios.length/2)];
  if(ratios.every(n=>n>1.12)||ratios.every(n=>n<.88))return {factor:Math.max(.9,Math.min(1.1,1/mid)),samples:rows.length};return {factor:1,samples:rows.length};
 }
