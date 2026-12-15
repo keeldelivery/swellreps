@@ -1,3 +1,4 @@
+import { median, finalized, interruptionHeavy } from './history-utils.js';
 import { personalRest, retainPersonalRest } from './personal-rest.js';
 import { applyRecentWorkDose } from './adaptive.js';
 import { makePoolWorkout } from './pool.js';
@@ -101,17 +102,6 @@ function movementSimilarity(a, b) {
 let DURATION_MODEL;
 function _initializeEngine54() {
   DURATION_MODEL = 'components-1';
-}
-function median(values) {
-  const a = values.filter(Number.isFinite).sort((a, b) => a - b);
-  return a.length ? (a[Math.floor((a.length - 1) / 2)] + a[Math.ceil((a.length - 1) / 2)]) / 2 : null;
-}
-function finalized(s) {
-  const at = s.completedAt ?? s.endedAt;
-  return (s.finished === true || s.completed === true) && Number.isFinite(at) && at >= s.startedAt && at <= Date.now() + 60000 && Number.isFinite(s.elapsedSec) && s.elapsedSec > 0 && s.elapsedSec <= 86400;
-}
-function interruptionHeavy(s) {
-  return s.feedback?.interrupted === true || s.timing && (s.timing.segments || []).filter(x => x.kind === 'waiting' && ['interruption','background'].includes(x.context)).reduce((n, x) => n + x.toMs - x.fromMs, 0) / 1000 > Math.max(180, s.elapsedSec * .25);
 }
 function reliableHistory(c) {
   return state.history.filter(s => finalized(s) && !interruptionHeavy(s) && plausibleMeasuredWork(s) && s.feedback?.pain !== 'yes' && s.feedback?.difficulty !== 'too_hard' && s.feedback?.seaChange === 'same' && stableTimingConditions(s) && s.dailyCheckIn?.zone === c.zone && s.dailyCheckIn?.seaState === c.seaState).sort((a, b) => (b.completedAt ?? b.endedAt) - (a.completedAt ?? a.endedAt)).slice(0, 24);
@@ -578,7 +568,7 @@ function effectiveSetup(g,c){
 }
 function lowStandingHeadroom(ex,g,c){
  const standing=ex.position==='standing'&&!/seated|kneel|lying/i.test(ex.name)&&(replacementMeta(ex).pattern==='vertical_push'||/overhead/i.test(ex.name));
- const height=['cabin','bridge'].includes(c.zone)?Math.min(g.zoneCeilingHeightM?.cabin??2.5,g.zoneCeilingHeightM?.bridge??2.5):g.zoneCeilingHeightM?.[c.zone]??(c.zone==='gym'?2.1:null);
+ const height=c.zone==='deck'?null:2.03;
  return standing&&height!=null&&height<2.6;
 }
 function equipmentForExercise(ex,g,c){
@@ -1012,7 +1002,11 @@ function generateWorkout(p, g, c, duration) {
       };
       if (gentle || recovery.level === 'moderate') reducedLoad(e, we, g);
       const plan=timingForPlan(useHistoryTarget(we,e,g,c),e,c,learning);
-      if(plan.progression?.workingSets)plan.targetSets=Math.min(4,gentle?Math.min(2,plan.progression.workingSets):c.energy==='low'?Math.max(1,plan.progression.workingSets-1):plan.progression.workingSets);
+      if(plan.progression?.workingSets){
+        const working=plan.progression.workingSets;
+        plan.targetSets=Math.min(4,gentle?Math.min(2,working):(c.energy==='low'||recovery.level==='moderate'||local>=4)?Math.max(1,working-1):working);
+        plan.prescriptionContext={workingSets:working,recovery:recovery.level,recentLoad:local,assignedSets:plan.targetSets};
+      }
       if(e.supportsTimedMovement&&p.goal==='weight_loss'&&!plan.progression?.samples){plan.doseMode='dynamic_timed';plan.targetReps=null;plan.targetDurationSec=30;}
       return exerciseRestPolicy(goalDose(plan,e,p,c,recovery.level),e,c,p);
     }

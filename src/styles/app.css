@@ -628,6 +628,27 @@ input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)
 
 .rest-info-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
 .rest-info-actions details{min-width:0;margin:0;padding:0;border:0}.rest-info-actions summary{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:8px;border:1px solid var(--line-hi);border-radius:10px;color:var(--accent);cursor:pointer;font-size:14px;list-style:none}
-.rest-info-actions details[open]{grid-column:1/-1}.rest-info-actions summary::-webkit-details-marker{display:none}.target-muscles{padding-left:22px;text-align:left;line-height:1.8}
+.rest-info-actions summary::-webkit-details-marker{display:none}.target-muscles{padding-left:22px;text-align:left;line-height:1.8}
 .modal-overlay{align-items:safe center}.modal-card{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
 .server-export [data-server-status]{display:block;white-space:pre-line;overflow-wrap:anywhere;padding:10px 0;color:var(--text)}
+
+/* v23 stable information controls: disclosure content never participates in timer layout. */
+#ui-language{min-width:10.5rem;max-width:65vw;width:auto}
+.exercise-info-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.exercise-info{min-width:0;margin:0;padding:0;border:0}
+.exercise-info>summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;border:1px solid var(--line-hi);border-radius:10px;color:var(--accent);list-style:none;box-sizing:border-box;text-align:center}
+.exercise-info>summary::-webkit-details-marker{display:none}
+.exercise-info-panel{position:fixed;z-index:1200;inset:max(18px,env(safe-area-inset-top)) 5% auto;max-height:80dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:18px;background:var(--surface,#111823);border:1px solid var(--line-hi);border-radius:16px;box-shadow:0 0 0 100vmax #080c11c9;text-align:left}
+.exercise-info-panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;background:var(--surface,#111823);z-index:1}
+.metric-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric-entry-grid>div{min-width:0}.metric-entry-grid input{width:100%;min-width:0;box-sizing:border-box}
+.cardio-set .set-row-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.cardio-set .set-row-fields>.num-field:first-child{grid-column:1/-1}
+.set-row .set-timer-controls{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px}.set-row .set-timer-controls button{min-height:44px;min-width:0;width:100%;padding:8px}
+
+.set-clock-controls{display:grid!important;grid-template-columns:1fr 1.25fr 1fr!important;gap:8px}.set-clock-controls .timer-label{grid-column:1/-1}.set-clock-controls>.btn{width:100%;min-width:0;min-height:44px;padding:8px}
+
+/* Keep the set marker and deletion control beside the first input row, even with cardio metrics below it. */
+.cardio-set>.set-row-head{align-self:start;min-height:84px;padding-top:34px}
+.cardio-set>.set-delete{align-self:start;margin-top:37px}
+.exercise-info-panel{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+
+.exercise-info[open]::before{content:'';position:fixed;inset:0;background:#0008;z-index:1199}

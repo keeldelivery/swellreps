@@ -96,7 +96,7 @@ function _initializeCore14() {
   EXERCISES.push(...EXTRA_MASTER, ...ROUGH_EXERCISES);
 }
 function _initializeCore17() {
-  EQUIPMENT_LIST.push(['fixed_step', 'Ship stairs / fixed low step'], ['band_anchor', 'Fixed Band Anchor']);
+  EQUIPMENT_LIST.push(['fixed_step', 'Ship stairs / fixed low step'], ['band_anchor', 'Fixed Band Anchor'], ['suspension_trainer', 'TRX / Suspension trainer']);
 }
 function _initializeCore22() {
   for (const ex of EXERCISES) {
@@ -243,16 +243,17 @@ function activeGymProfile() {
 }
 function zoneEquipment(g, z) {
   const zones=['cabin','bridge'].includes(z)?['cabin','bridge']:[z];
-  const eq=['bodyweight',...zones.flatMap(zone=>g.zoneEquipment[zone]||[])];
+  const eq=['bodyweight','band_anchor',...zones.flatMap(zone=>g.zoneEquipment[zone]||[])];
   if(eq.includes('pull_up_bar'))eq.push('hang_support');
   return [...new Set(eq)];
 }
 function migrateMetricDrafts(data) {
   if (!data.profile) return;
-  if (data.profile.units === 'lb') for (const s of [...(data.history || []), ...(data.session ? [data.session] : [])]) for (const {
+  if (data.profile.units === 'lb' && data.profile.unitStorage!=='si-1') for (const s of [...(data.history || []), ...(data.session ? [data.session] : [])]) for (const {
     we
   } of flatSequence(s)) for (const d of Object.values(we.drafts || {})) if (d.weight !== '' && Number.isFinite(Number(d.weight))) d.weight = String(roundKg(Number(d.weight) / 2.20462));
-  data.profile.units = 'kg';
+  if(data.profile.unitStorage!=='si-1')data.profile.units = 'kg';
+  data.profile.unitStorage='si-1';
 }
 function _initializeCore52() {
   for (const [pattern, difficulty, variant, ids] of REPLACEMENT_GROUPS) for (const id of ids) REPLACEMENT_META.set(id, {
@@ -327,6 +328,7 @@ function _initializeCore65() {
 }
 function _initializeCore76() {
   Object.assign(LABELS.role, {
+    DeckOfficer:'Deck / Engine Officer',
     SecondOfficer: 'Second Officer',
     ThirdOfficer: 'Third Officer',
     DeckRating: 'Deck Rating',

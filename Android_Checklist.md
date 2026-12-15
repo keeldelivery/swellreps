@@ -1,3 +1,3 @@
-# Android acceptance - SeaGym 0.0.22
+# Android0.0.21
 
-See Android_Checklist_RU.md. Physical Android: NOT RUN.
+Единый актуальный checklist: Android_Checklist_RU.md. Физический прогон NOT RUN.

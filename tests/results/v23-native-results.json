@@ -1,0 +1,80 @@
+{
+  "version": "0.0.23",
+  "environment": "Native production modules and mock private Blobs; simulated DOM/clock",
+  "passed": 18,
+  "total": 18,
+  "results": [
+    {
+      "name": "US quantities preserve canonical SI and independent unit types",
+      "passed": true
+    },
+    {
+      "name": "New unit profile import does not re-convert SI drafts",
+      "passed": true
+    },
+    {
+      "name": "Anchor defaults available; TRX remains independently selected",
+      "passed": true
+    },
+    {
+      "name": "Very short accidental warmup is not a learning session",
+      "passed": true
+    },
+    {
+      "name": "Learned rest can decrease and final policy is idempotent",
+      "passed": true
+    },
+    {
+      "name": "Full generated poor-rest prescription does not restore four-set history",
+      "passed": true
+    },
+    {
+      "name": "Info controls share a fixed panel and treadmill hides speed input",
+      "passed": true
+    },
+    {
+      "name": "All 417 instruction IDs have complete Ukrainian/Russian fields; locale changes do not change stored history",
+      "passed": true
+    },
+    {
+      "name": "Inventory display/apply and unit toggles do not round-trip known SI weights",
+      "passed": true
+    },
+    {
+      "name": "Translated US unit labels convert numbers exactly once",
+      "passed": true
+    },
+    {
+      "name": "Hidden anchor/ceiling inputs are absent; role groups and separate TRX persist",
+      "passed": true
+    },
+    {
+      "name": "Three independent early skips can shorten rest; failed work or interruptions cannot",
+      "passed": true
+    },
+    {
+      "name": "All supported seated/floor triceps variants already pass the actual Slight assessment",
+      "passed": true
+    },
+    {
+      "name": "Anonymized Dec14 history fixture remains byte-identical while 30 candidate workouts are generated on clones",
+      "passed": true
+    },
+    {
+      "name": "Compressed upload is readable; same imported data deduplicates across envelopes",
+      "passed": true
+    },
+    {
+      "name": "Meaningful changes preserve distinct snapshots and quota rejects additional files",
+      "passed": true
+    },
+    {
+      "name": "Invalid compression and decompression overflow fail without storing",
+      "passed": true
+    },
+    {
+      "name": "Owner deletion is authenticated and key-scoped; anonymous clients cannot delete",
+      "passed": true
+    }
+  ]
+}

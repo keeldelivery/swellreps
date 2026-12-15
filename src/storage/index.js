@@ -119,6 +119,7 @@ function validateBaselineImport(raw) {
       goal: p.goal,
       preferredDuration: p.preferredDuration,
       units: p.units,
+      ...(p.unitStorage==='si-1'?{unitStorage:'si-1'}:{}),
       activeGymProfileId: str(p.activeGymProfileId, 100) ? p.activeGymProfileId : 'standard_ship_gym',
       healthLimitations: p.healthLimitations ?? 'none'
     };

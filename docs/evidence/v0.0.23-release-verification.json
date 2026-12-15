@@ -1,0 +1,88 @@
+{
+  "version": "0.0.23",
+  "build": "84956d1bab94dd1e",
+  "status": "local_ready_for_owner_testing",
+  "date": "2026-12-15",
+  "github": "not_published; previous main remains0.0.22",
+  "netlify": "not_deployed; backend update required for gzip",
+  "physicalAndroid": "NOT RUN",
+  "tests": {
+    "passed": 340,
+    "total": 340,
+    "v23": 18
+  },
+  "browser": "Final build320pxRU/US,390pxEN/US; Ukrainian320/390flows on same candidate lineage; final source styles verified; offline cached reload observed, further offline input blocked by browser CDP timeouts.",
+  "schemaVersion": 4,
+  "exerciseIds": 417,
+  "masterRows": 347,
+  "syntaxChecked": 39,
+  "syntaxFiles": [
+    "src/main.js",
+    "src/bootstrap.js",
+    "src/core/i18n.js",
+    "src/core/index.js",
+    "src/core/body-metrics.js",
+    "src/core/units.js",
+    "src/core/language-registry.js",
+    "src/core/watchkeeping.js",
+    "src/engine/index.js",
+    "src/engine/performance.js",
+    "src/engine/pool.js",
+    "src/engine/personal-rest.js",
+    "src/engine/adaptive.js",
+    "src/engine/history-utils.js",
+    "src/engine/progression.js",
+    "src/pwa/policy.js",
+    "src/pwa/client.js",
+    "src/pwa/worker.js",
+    "src/exercises/index.js",
+    "src/exercises/environment.js",
+    "src/exercises/calisthenics.js",
+    "src/exercises/pool.js",
+    "src/exercises/conditioning.js",
+    "src/exercises/side-policy.js",
+    "src/exercises/instructions.en.js",
+    "src/exercises/catalog.js",
+    "src/exercises/instructions.js",
+    "src/exercises/master-data.js",
+    "src/sessions/performance-observation.js",
+    "src/sessions/index.js",
+    "src/storage/index.js",
+    "src/storage/server-export.js",
+    "src/storage/history.js",
+    "src/ui/index.js",
+    "src/ui/body-metrics.js",
+    "src/ui/server-export.js",
+    "src/ui/muscle-map.js",
+    "netlify/lib/backup-api.mjs",
+    "netlify/functions/workout-backups.mjs"
+  ],
+  "nativeReport": "tests/results/QA_results.json",
+  "targetedReport": "tests/results/v23-native-results.json",
+  "browserReport": "docs/evidence/v23-browser/verification.json",
+  "sourceProtection": "Source_Protection_Verification.json",
+  "oldTestsUpdated": [
+    {
+      "file": "tests/v15-1-native.test.mjs",
+      "reason": "Owner removed ceiling input; old saved3m no longer authorizes standing overhead generation. Manual selection/history compatibility still asserted."
+    },
+    {
+      "file": "tests/v17-native.test.mjs",
+      "reason": "Exact available language list now en/uk/ru instead of en/ru."
+    },
+    {
+      "file": "tests/v18-native.test.mjs",
+      "reason": "TRX is an intentional retained acronym, like existing EZ; surrounding label must still be translated."
+    }
+  ],
+  "newDependencies": false,
+  "originalWorkoutModified": false,
+  "historicalSpeedFieldsRetained": true,
+  "learningAcrossUsers": false,
+  "productionBackupDeletion": false,
+  "compressionSample": {
+    "originalBytes": 574931,
+    "gzipBytes": 57154,
+    "syntheticUploadToProduction": false
+  }
+}

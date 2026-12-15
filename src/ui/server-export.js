@@ -1,6 +1,6 @@
 import { subscribeServerExport, exportBackupToServer, lastServerExport, serverExportStatus } from '../storage/server-export.js';
 import { translateText } from '../core/i18n.js';
-function serverExportHTML(){return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="server-export-title"><section class="modal-card server-export"><header class="inv-modal-head"><h2 id="server-export-title">Export JSON to server</h2><button type="button" class="icon-btn" data-server-close aria-label="Close">×</button></header><p>The backup includes your profile, weight, equipment, saved workouts and the current session. Upload it only if you want to share it with the project owner for testing.</p><p data-server-status role="status" aria-live="polite" tabindex="-1"></p><button class="btn btn-primary" data-server-submit>Upload backup</button></section></div>`;}
+function serverExportHTML(){return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="server-export-title"><section class="modal-card server-export"><header class="inv-modal-head"><h2 id="server-export-title">Export JSON to server</h2><button type="button" class="icon-btn" data-server-close aria-label="Close">×</button></header><p>The backup includes your profile, weight, equipment, saved workouts and the current session. Upload it only if you want to share it with the project owner for testing.</p><p class="small">Kept until the project owner deletes it. Testing only; no shared model training.</p><p data-server-status role="status" aria-live="polite" tabindex="-1"></p><button class="btn btn-primary" data-server-submit>Upload backup</button></section></div>`;}
 let serverExportCleanup=null;
 function bindServerExport(close){
  serverExportCleanup?.();
@@ -18,7 +18,7 @@ function bindServerExport(close){
  submit.addEventListener('click',async()=>{
   if(serverExportStatus())return;
   abort=new AbortController();submit.disabled=true;show('Uploading…');status.focus({preventScroll:true});timeout=setTimeout(()=>abort.abort(),30000);
-  try{await exportBackupToServer(undefined,{automatic:true,signal:abort.signal});show('Backup received. Thank you for helping test SeaGym.');if(!disposed)submit.hidden=true;}
+  try{await exportBackupToServer(undefined,{automatic:true,compress:true,signal:abort.signal});show('Backup received. Thank you for helping test SeaGym.');if(!disposed)submit.hidden=true;}
   catch(error){show(error.message);if(!disposed){submit.disabled=false;submit.textContent=translateText('Retry upload');}}
   finally{clearTimeout(timeout);}
  });

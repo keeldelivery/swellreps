@@ -1,0 +1,18 @@
+{
+  "version": "0.0.23",
+  "build": "84956d1bab94dd1e",
+  "status": "local_ready_for_owner_testing",
+  "date": "2026-12-15",
+  "github": "publication_authorized; verify branch head and publication receipt",
+  "netlify": "not_deployed; backend update required for gzip",
+  "physicalAndroid": "NOT RUN",
+  "tests": {
+    "passed": 340,
+    "total": 340,
+    "v23": 18
+  },
+  "browser": "Final build320pxRU/US,390pxEN/US; Ukrainian320/390flows on same candidate lineage; final source styles verified; offline cached reload observed, further offline input blocked by browser CDP timeouts.",
+  "schemaVersion": 4,
+  "exerciseIds": 417,
+  "masterRows": 347
+}

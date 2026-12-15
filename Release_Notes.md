@@ -1,17 +1,12 @@
-# SeaGym 0.0.22
+# SeaGym 0.0.23
 
-Corrected repeat-value carry-forward, personalized rest, Deck exercise handling and server-export feedback.
+Последний плановый выпуск серии0.0.x; переход к0.1.0после пользовательской приёмки. Текущую публикацию и точный build смотрите в RELEASE_STATUS.json.
 
-- Repetition edits carry to untouched future rows without changing completed records or the original engine prescription.
-- Personal rest uses at least three independent comparable sessions. Rest pauses/work interruptions do not become recovery data. Learned rest survives global timing and rope warmup/addition policies.
-- Duration filling avoids adding sets on top of an already increased working target. Unweighted hip hinge and wall push-up are no longer used to inflate Intermediate strength plans.
-- Standard burpees no longer require a mat; new Deck/Calm prescriptions use repetitions. Existing timed records remain timed. Automatic selection avoids stacking burpee variants; identities remain separate.
-- Burpee/rope muscle accounting includes upper body/core/calves. Fixed-step or welded-gear alternatives support the existing triceps-dip ID without an extra questionnaire.
-- New local front/back human vector; aligned set badges; two rest disclosures (How to / Target muscles); redundant reset icon removed while Next side and internal timer transitions remain.
-- Manual server export uses the existing automatically generated lineage identifier. No invitation or code field. Read access remains owner-only; no public shared secret in the client. Upload status/receipt persists locally; timeout is reported as an unconfirmed outcome, retry uses a new signal and identical unchanged bytes.
+- Полный локальный Ukrainian-пакет: интерфейс, сообщения, названия и инструкции417упражнений; English по умолчанию, Українська, Русский.
+- Американские единицы с сохранением канонических SI-данных; ввод веса/дистанции/роста, каталог, история и график.
+- Должность выбирается списком групп; Cadet отдельно; старые значения читаются. TRX отдельно, крепление резинок по умолчанию, поле потолка убрано (низкое indoor-значение по умолчанию2.03м).
+- Утверждённая анатомия карты мышц, единые How to/Muscles в отдельной панели, компактные и выровненные карточки таймера. Дорожка: время сверху, наклон/дистанция ниже, без поля скорости; старые данные скорости сохранены. Дата/вес50/50.
+- Личный отдых может постепенно уменьшаться после3независимых сопоставимых тренировок с сохранённой работой; паузы/срывы не трактуются как быстрый отдых. Рабочий объём не восстанавливается поверх снижения из-за восстановления; давние/случайные почти пустые записи меньше искажают баланс.
+- Сжатая отправка/хранение серверных снимков, дедупликация содержательных данных, чтение старогоJSON, квота и owner-only удаление.
 
-Schema4, all417 existing exercise IDs and the347-row Master Library are retained. Original workout files and prior release are unchanged. No new dependencies or network requirements for offline workouts.
-
-The static Netlify ZIP does not deploy Functions. Server changes require a backend deployment with SEAGYM_BACKUP_UPLOAD_ENABLED=true and a separate SEAGYM_BACKUP_READ_TOKEN. No production deployment or GitHub publication was performed for this local release. See docs/development/Server_JSON_Export_RU.md.
-
-Validation: see QA_Report.md and tests/results/QA_results.json. Physical Android and live Netlify are not verified by simulated tests.
+История/ID/347Masterстрок сохранены. Новых упражнений, регистрации и межпользовательского обучения нет. Для сжатых отправок необходимо отдельно обновить обработчик Netlify; статический Drop ZIP Functions не разворачивает. Физический Android/сигнал при заблокированном экране проверяет пользователь.

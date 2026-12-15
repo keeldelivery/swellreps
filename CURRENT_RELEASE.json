@@ -1,19 +1,12 @@
 {
-  "version": "0.0.22",
-  "build": "6b5ab6d2034766f7",
-  "path": "releases/0.0.22/SeaGym_v0.0.22_Netlify.zip",
-  "bytes": 319056,
-  "sha256": "8c503001d506d71b419aa4a92b6232bec6f7d8647d9372bb64f796a1e9d259f2",
-  "fileCount": 44,
-  "tests": {
-    "passed": 322,
-    "total": 322
-  },
-  "githubPublished": true,
-  "netlifyDeployed": false,
-  "serverActivated": false,
-  "status": "Current main release; Netlify deployment separate",
-  "date": "2026-12-11",
-  "repository": "keeldelivery/swellreps",
-  "parentCommit": "a3dbfb773749585ccffd5c12a9d2b952cacfb511"
+  "version": "0.0.23",
+  "build": "84956d1bab94dd1e",
+  "date": "2026-12-15",
+  "source": ".",
+  "netlifyZip": "releases/0.0.23/SeaGym_v0.0.23_Netlify.zip",
+  "netlifyZipSHA256": "220241689b3fb863ad5f40769f14760b1d2420bf3449e79d4e4f4d3f568e82d0",
+  "tests": "340/340; v23 18/18",
+  "netlify": "Not deployed by publication; update frontend and Functions together",
+  "schemaVersion": 4,
+  "runtimeExerciseIds": 417
 }

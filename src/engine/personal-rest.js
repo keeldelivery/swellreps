@@ -1,6 +1,6 @@
 import { state } from '../core/index.js';
 import { findExercise, replacementMeta } from '../exercises/index.js';
-import { finalized, interruptionHeavy, median } from './index.js';
+import { finalized, interruptionHeavy, median } from './history-utils.js';
 // One vote per independent session. No inferred breathlessness or new questionnaire.
 function personalRest(plan, ex, c) {
  if(c.painToday)return null;
@@ -17,7 +17,8 @@ function personalRest(plan, ex, c) {
    const item=groups.get(seg.restId)||{ms:0,base:seg.baseRestSec,end:false};
    item.ms+=seg.toMs-seg.fromMs;item.end||=['completed','skipped'].includes(seg.restEnd);groups.set(seg.restId,item);
   }
-  const values=[...groups.values()].filter(x=>x.end&&x.base>0&&x.ms/1000>=20&&x.ms/1000<=240&&x.ms/1000>=x.base*.5&&x.ms/1000<=x.base*3).map(x=>x.ms/1000);
+  const retainedWork=works.every(w=>w.actualSets.filter(l=>l.completed&&!l.skipped).every(l=>(w.targetDurationSec?l.actualDurationSec:l.actualReps)>=(w.targetDurationSec||w.targetReps)*.9));
+  const values=[...groups.values()].filter(x=>x.end&&x.base>0&&x.ms/1000>=20&&x.ms/1000<=240&&(x.ms/1000>=x.base||retainedWork)&&x.ms/1000>=x.base*.25&&x.ms/1000<=x.base*3).map(x=>x.ms/1000);
   if(values.length){sessions.push({id:session.id,seconds:median(values)});if(sessions.length===6)break;}
  }
  const center=median(sessions.map(x=>x.seconds));
@@ -26,12 +27,12 @@ function personalRest(plan, ex, c) {
  if(clean.length<3)return null;
  const typical=median(clean.map(x=>x.seconds)),base=plan.baseRestBetweenSetsSec??plan.restBetweenSetsSec;
  const factor=clean.length>=6?.75:.5;
- const seconds=Math.round(Math.max(20,Math.min(240,base*(1-factor)+typical*factor)));
- return {model:'personal-rest-1',seconds,typicalSeconds:typical,samples:clean.length,sessionIds:clean.map(x=>x.id),baseline:base};
+ const seconds=Math.round(Math.max(20,base*.8,Math.min(240,base*(1-factor)+typical*factor)));
+ return {model:'personal-rest-2',seconds,typicalSeconds:typical,samples:clean.length,sessionIds:clean.map(x=>x.id),baseline:base};
 }
 function retainPersonalRest(plan){
  const learning=plan.restLearning;if(!learning)return plan;
- plan.restBetweenSetsSec=Math.max(plan.restBetweenSetsSec,learning.seconds);
+ plan.restBetweenSetsSec=learning.seconds;
  plan.restBetweenExercisesSec=Math.max(plan.restBetweenExercisesSec,plan.restBetweenSetsSec+15);
  return plan;
 }

@@ -1,0 +1,73 @@
+{
+  "version": "0.0.21",
+  "date": "2026-12-06",
+  "environment": "Production native modules; simulated DOM/time/storage; NOT physical Android",
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "name": "Rest pause excludes work interruption from session and recovery; skip resumes",
+      "passed": true
+    },
+    {
+      "name": "Rest pause/resume preserves remaining seconds and repeated pauses",
+      "passed": true
+    },
+    {
+      "name": "Removing logged low work retains original prescription and prevents additive progression",
+      "passed": true
+    },
+    {
+      "name": "Removing unlogged prescribed set cannot manufacture allPrescribed",
+      "passed": true
+    },
+    {
+      "name": "Recent overlap dose is idempotent, including recovery entry paths",
+      "passed": true
+    },
+    {
+      "name": "Equipment has one visible Cabin/Bridge choice; legacy equipment is preserved until explicit edit",
+      "passed": true
+    },
+    {
+      "name": "Rows share editable time fields and one Log; completed time edits persist",
+      "passed": true
+    },
+    {
+      "name": "Tempo Squat phases retained; rhythmic phase beeps removed from source",
+      "passed": true
+    },
+    {
+      "name": "Static hang supports Slight and Moderate without permitting dynamic pull-ups",
+      "passed": true
+    },
+    {
+      "name": "Explicit sea No still excludes automatic selection while manual library policy remains",
+      "passed": true
+    },
+    {
+      "name": "Low-energy bridge does not stuff floor work or cooldown to reach duration",
+      "passed": true
+    },
+    {
+      "name": "Server export is explicitly opt-in; no availability request on render",
+      "passed": true
+    },
+    {
+      "name": "Incomplete series retains median without falsely claiming a progression step",
+      "passed": true
+    },
+    {
+      "name": "Editing a saved result keeps its visible number badge",
+      "passed": true
+    },
+    {
+      "name": "Removal provenance round-trips through schema4; malformed extensions reject atomically",
+      "passed": true
+    },
+    {
+      "name": "Version is emitted from the package, no unresolved version tokens",
+      "passed": true
+    }
+  ]
+}

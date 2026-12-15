@@ -1,3 +1,18 @@
+function imperialUnits(){return state.profile?.units==='lb';}
+function unitOut(value,kind='weight'){return displayUnitValue(value,kind,imperialUnits());}
+function unitIn(value,kind='weight'){return canonicalUnitValue(value,kind,imperialUnits());}
+function catalogueWeightIn(value,known=[]){const n=Number(value);return known.find(kg=>Number(unitOut(kg))===n)??unitIn(value);}
+function inventoryDraftValues(d,kind){
+ const g=activeGymProfile();
+ if(kind==='plates')return d.plates.split('\n').flatMap(line=>{const m=line.trim().match(/^(\d+(?:\.\d+)?)\s*[x×]\s*(\d+)$/i);if(!m)return [];const kg=catalogueWeightIn(m[1],g.plates.map(x=>x.kg));return kg>0&&kg<=100&&+m[2]>=1&&+m[2]<=100?[{kg,count:+m[2]}]:[];});
+ const known=kind==='db'?g.dumbbellWeightsKg:g.barbellWeightsKg;
+ return [...new Set(String(kind==='db'?d.db:d.bars).split(/[,;\n]+/).map(v=>catalogueWeightIn(v.trim(),known)).filter(n=>Number.isFinite(n)&&n>0&&n<=500))].sort((a,b)=>a-b);
+}
+function applyUnitLabels(root){if(!imperialUnits()||!root?.querySelectorAll)return;for(const el of root.querySelectorAll('*')){if(el.closest?.('[data-no-translate],textarea,input'))continue;for(const n of el.childNodes||[])if(n.nodeType===3)n.nodeValue=unitDisplayText(n.nodeValue,true);}}
+import { displayUnitValue, canonicalUnitValue, unitDisplayText } from '../core/units.js';
+const PROFILE_ROLES=[['Master','Master'],['ChiefOfficer','Chief Officer / Chief Engineer'],['DeckOfficer','Deck / Engine Officer'],['DeckRating','Deck / Engine Rating'],['Catering','Galley'],['Cadet','Cadet']];
+function roleOptions(value){const list=[...PROFILE_ROLES];if(!list.some(([id])=>id===value)&&LABELS.role[value])list.push([value,LABELS.role[value]]);return list;}
+function exerciseInfoHTML(ex){return `<div class="exercise-info-actions rest-info-actions">${[['how','How to',instructionHTML(ex)],['muscles','Target muscles',targetMusclesHTML(ex)]].map(([id,label,content])=>`<details data-info-exercise="${esc(ex.id)}" data-info-kind="${id}" class="exercise-info ${id==='how'?'rest-preview':'rest-muscles'}"><summary>${esc(translateText(label))}</summary><div class="exercise-info-panel" role="dialog" aria-modal="true" tabindex="-1" aria-label="${esc(translateText(label))}"><header><h3>${esc(translateText(label))}</h3><button type="button" class="icon-btn" data-info-close aria-label="Close">×</button></header>${content}</div></details>`).join('')}</div>`;}
 import { interruptPerformanceWindow } from '../sessions/performance-observation.js';
 import { serverExportHTML, bindServerExport } from './server-export.js';
 let serverExportOpen=false;
@@ -66,9 +81,7 @@ function renderOnboarding() {
 
     <div class="card">
       <div class="section-title">Role</div>
-      <div class="chip-group" data-group="role">
-        ${['Master', 'ChiefOfficer', 'ChiefEngineer', 'Crew'].map(r => chip(r, LABELS.role[r], d.role === r)).join('')}
-      </div>
+      <select id="onboard-role">${roleOptions(d.role).map(([v,l])=>`<option value="${v}" ${v===d.role?'selected':''}>${esc(translateText(l))}</option>`).join('')}</select>
 
       <div class="section-title">Activity level</div>
       <div class="chip-group" data-group="activityLevel">
@@ -93,7 +106,7 @@ function renderOnboarding() {
 
       <div class="section-title">Units</div>
       <div class="chip-group" data-group="units">
-        ${chip('kg', 'kg / km / cm', true)}
+        ${chip('kg', 'kg / km / cm', d.units!=='lb')}${chip('lb','lb / mi / ft',d.units==='lb')}
         
       </div>
     </div>
@@ -105,6 +118,7 @@ function chip(value, label, active) {
   return `<button type="button" class="chip ${active ? 'active' : ''}" data-chip-value="${esc(value)}"  aria-pressed="${active ? 'true' : 'false'}">${label}</button>`;
 }
 function bindOnboarding() {
+ document.getElementById('onboard-role')?.addEventListener('change',e=>{state.onboardDraft.role=e.target.value;});
   document.querySelectorAll('[data-group]').forEach(group => {
     const key = group.getAttribute('data-group');
     group.querySelectorAll('.chip').forEach(c => {
@@ -121,6 +135,7 @@ function bindOnboarding() {
     state.profile = {
       ...DEFAULT_PROFILE,
       ...state.onboardDraft,
+      unitStorage:'si-1',
       activeGymProfileId: 'standard_ship_gym'
     };
     state.checkinDraft.duration = state.profile.preferredDuration;
@@ -137,6 +152,7 @@ function render() {
   if(state.notice?.startsWith('Unfinished workout discarded.'))state.notice='';
   const scrollY=window.scrollY||0,modalScroll=document.querySelector('.modal-card')?.scrollTop||0,detailsOpen=[...document.querySelectorAll('details[id]')].filter(d=>!d.getAttribute('id').startsWith('set-')).map(d=>[d.getAttribute('id'),d.open]);
   if(state.route==='checkin')resetDailyCheckin();
+  const infoOpen=document.querySelector('details.exercise-info[open]'),infoView=infoOpen?{exercise:infoOpen.dataset.infoExercise,kind:infoOpen.dataset.infoKind,scroll:infoOpen.querySelector('.exercise-info-panel')?.scrollTop||0}:null;
   const focusedId=document.activeElement?.id;
   const readiness=document.getElementById('readiness-options');
   if(readiness)state.readinessOpen=readiness.open;
@@ -146,7 +162,7 @@ function render() {
     app.innerHTML = (state.notice ? `<div class="notice" role="status">${esc(state.notice)}</div>` : '') + renderOnboarding() + `<div style="max-width:440px;margin:auto;padding:0 20px 30px">${dataControls()}</div>`;
     bindOnboarding();
     bindData();
-    bindLanguage();localizeUI(document.getElementById('app'));
+    bindLanguage();localizeUI(document.getElementById('app'));applyUnitLabels(document.getElementById('app'));
     return;
   }
   const routes = {
@@ -167,10 +183,11 @@ function render() {
   bindEvents();
   bindPlanDrag();
   if(serverExportOpen)bindServerExport(()=>{serverExportOpen=false;render();});
-  bindLanguage();localizeUI(document.getElementById('app'));
+  bindLanguage();localizeUI(document.getElementById('app'));applyUnitLabels(document.getElementById('app'));
   const modal=document.querySelector('.modal-card');if(modal)modal.scrollTop=modalScroll;
   for(const [key,open] of detailsOpen){const el=document.getElementById(key);if(el)el.open=open;}
   if(focusedId)document.getElementById(focusedId)?.focus?.({preventScroll:true});
+  if(infoView){const detail=[...document.querySelectorAll('details.exercise-info')].find(el=>el.dataset.infoExercise===infoView.exercise&&el.dataset.infoKind===infoView.kind);if(detail){detail.open=true;const panel=detail.querySelector('.exercise-info-panel');if(panel)panel.scrollTop=infoView.scroll;detail.querySelector('[data-info-close]')?.focus({preventScroll:true});}}
   window.scrollTo(0,scrollY);
   if(state.route==='player'&&!modalActive){
    const item=currentPlayerItem(),key=item?.we.instanceId;
@@ -198,15 +215,15 @@ function renderGymProfile() {
      <div class="inventory-tabs" data-inventory-zone>${[['gym','Ship Gym'],['cabin','Cabin/Bridge'],['deck','Deck (at sea)']].map(([v, l]) => `<button type="button" class="inventory-tab ${z === v ? 'active' : ''} chip" data-chip-value="${v}">${esc(l)}</button>`).join('')}</div>
      <p class="inventory-note">Zone active now: <strong>${esc(z==='cabin'?'Cabin/Bridge':ZONES[z])}</strong>. Equipment marked here becomes eligible for workout generation in this zone only.</p>
    </div>
-   ${[...INVENTORY_GROUPS,{title:'Additional library equipment',items:EQUIPMENT_LIST.map(x=>x[0]).filter(id=>id!=='bike_or_elliptical'&&!INVENTORY_GROUPS.some(g=>g.items.includes(id)))}].filter(g=>g.items.length).map(group => `<div class="inventory-card"><h3>${esc(group.title)}</h3><div class="inventory-group">${group.items.map(id => {
+   ${[...INVENTORY_GROUPS,{title:'Additional library equipment',items:EQUIPMENT_LIST.map(x=>x[0]).filter(id=>!['bike_or_elliptical','band_anchor'].includes(id)&&!INVENTORY_GROUPS.some(g=>g.items.includes(id)))}].filter(g=>g.items.length).map(group => `<div class="inventory-card"><h3>${esc(group.title)}</h3><div class="inventory-group">${group.items.map(id => {
     const label = EQUIPMENT_LIST.find(e => e[0] === id)?.[1] || id;
     return equipmentCard(id, label, zoneEquipment(g, z).includes(id), id === 'bodyweight');
   }).join('')}</div></div>`).join('')}
-   <div class="inventory-card"><label for="zone-ceiling">Ceiling height (m)</label><input id="zone-ceiling" type="number" min="1.5" max="10" step="0.05" value="${esc((['cabin','bridge'].includes(z)?Math.min(g.zoneCeilingHeightM?.cabin??2.5,g.zoneCeilingHeightM?.bridge??2.5):g.zoneCeilingHeightM?.[z]??(z==='gym'?2.1:z==='deck'?'':2.5)))}"><p class="small">Saved for this zone. Standing overhead lifts need sufficient clearance; seated alternatives rank ahead in low rooms.</p></div><div class="inventory-card"><h3>Known weights · kg</h3><p class="small">Shared catalogue for this vessel. Use actual measured sizes only, so suggested loads match the ship gym.</p>
+<div class="inventory-card"><h3>Known weights · kg</h3><p class="small">Shared catalogue for this vessel. Use actual measured sizes only, so suggested loads match the ship gym.</p>
      <div class="catalog-list">
-       <div class="catalog-row"><div class="catalog-icon" aria-hidden="true">◉</div><div class="catalog-copy"><b>Fixed Dumbbells</b><span>${esc(compactList(parseWeightText(d.db)))}</span></div><button class="catalog-edit" data-action="open-editor" data-editor="db">Edit</button></div>
-       <div class="catalog-row"><div class="catalog-icon" aria-hidden="true">━</div><div class="catalog-copy"><b>Bars</b><span>${esc(compactList(parseWeightText(d.bars), 'Enter actual empty-bar weights'))}</span></div><button class="catalog-edit" data-action="open-editor" data-editor="bars">Edit</button></div>
-       <div class="catalog-row"><div class="catalog-icon" aria-hidden="true">◌</div><div class="catalog-copy"><b>Weight Plates</b><span>${esc(compactPlates(parsePlateText(d.plates)))}</span></div><button class="catalog-edit" data-action="open-editor" data-editor="plates">Edit</button></div>
+       <div class="catalog-row"><div class="catalog-icon" aria-hidden="true">◉</div><div class="catalog-copy"><b>Fixed Dumbbells</b><span>${esc(compactList(inventoryDraftValues(d,'db')))}</span></div><button class="catalog-edit" data-action="open-editor" data-editor="db">Edit</button></div>
+       <div class="catalog-row"><div class="catalog-icon" aria-hidden="true">━</div><div class="catalog-copy"><b>Bars</b><span>${esc(compactList(inventoryDraftValues(d,'bars'), 'Enter actual empty-bar weights'))}</span></div><button class="catalog-edit" data-action="open-editor" data-editor="bars">Edit</button></div>
+       <div class="catalog-row"><div class="catalog-icon" aria-hidden="true">◌</div><div class="catalog-copy"><b>Weight Plates</b><span>${esc(compactPlates(inventoryDraftValues(d,'plates')))}</span></div><button class="catalog-edit" data-action="open-editor" data-editor="plates">Edit</button></div>
      </div>
      <div class="hidden-inputs"><input id="db-weights" value="${esc(d.db)}"><input id="bar-weights" value="${esc(d.bars)}"><textarea id="plates">${esc(d.plates)}</textarea></div>
      <p class="inventory-note">Barbell totals always mean: <strong>selected empty bar + equal plates on both sides</strong>. Unknown bar weights are never assumed automatically.</p>
@@ -240,7 +257,7 @@ function renderPlayer() {
  <div class="card player-exercise"><div class="meta-row"><span class="badge badge-${s.dailyCheckIn.seaState}">${LABELS.seaState[s.dailyCheckIn.seaState]} sea</span><span class="meta-chip">${esc(['cabin','bridge'].includes(s.dailyCheckIn.zone)?'Cabin/Bridge':ZONES[s.dailyCheckIn.zone])}</span><span class="meta-chip">${statusOf(we)}</span></div>
  <h2 class="ex-name">${esc(exerciseDisplayName(ex))}</h2>${usesWeightedEquipment(ex)?'<p class="load-summary">'+esc(loadSummary(we,ex))+'</p>':''}<p class="small">${ex.equipmentRequired.map(id => EQUIPMENT_LIST.find(e => e[0] === id)?.[1] || id).map(esc).join(' · ')}</p>
  ${ex.supportsTimedMovement&&!we.actualSets.length?`<div class="btn-row"><button class="btn btn-secondary btn-sm" data-bridge-mode="reps" ${!we.targetDurationSec?'aria-pressed="true"':''}>${locale()==='ru'?'Повторения':'Reps'}</button><button class="btn btn-secondary btn-sm" data-bridge-mode="time" ${we.targetDurationSec?'aria-pressed="true"':''}>${locale()==='ru'?'Движение на время':'Timed movement'}</button></div>`:''}<div class="set-tracker"><div><div class="big">${we.targetSets} ${we.targetSets === 1 ? 'set' : 'sets'}</div><div class="target-line">${targetText(we, ex)}</div><p class="small">Rest: ${we.restBetweenSetsSec}s between sets · ${we.restBetweenExercisesSec}s before next exercise</p></div></div>
- <details id="exercise-technique" class="player-details"><summary>How to</summary>${lastResultHTML(we, ex)}${we.lastResult ? '<p class="small">Actual fields are editable prefills from the last performed result. Today’s recommended target is shown above; Log only what you perform.</p>' : ''}${instructionHTML(ex)}</details>
+ ${exerciseInfoHTML(ex)}
  ${usesWeightedEquipment(ex) ? `<div class="safety-note">${esc(we.suggestedWeightText)}</div>` : ''}
  
  ${we.skipped ? '<div class="notice error">Skipped. Existing logged sets are retained; this exercise is not counted as completed. Log a set to reopen it.</div>' : ''}
@@ -308,14 +325,14 @@ function _initializeUi45() {
     bike_or_elliptical: ['◍', 'Seated / supported cardio'],
     rowing_machine: ['≋', 'Cardio rowing machine'],
     fixed_step: ['▇', 'Fixed low step'],
-    band_anchor: ['⌁', 'Fixed anchor for bands']
+    suspension_trainer: ['⌁', 'TRX / Suspension trainer']
   };
 }
 let INVENTORY_GROUPS;
 function _initializeUi46() {
   INVENTORY_GROUPS = [{
     title: 'Bodyweight & support',
-    items: ['bodyweight', 'exercise_mat', 'fixed_rail', 'low_bar', 'fixed_step', 'pull_up_bar', 'dip_bars', 'resistance_bands', 'band_anchor']
+    items: ['bodyweight', 'exercise_mat', 'fixed_rail', 'low_bar', 'fixed_step', 'pull_up_bar', 'dip_bars', 'resistance_bands', 'suspension_trainer']
   }, {
     title: 'Free weights',
     items: ['fixed_dumbbells', 'adjustable_dumbbells', 'homemade_dumbbells', 'barbell', 'weight_plates', 'bench', 'adjustable_bench', 'homemade_equipment']
@@ -363,9 +380,9 @@ function ensureWeightDraft() {
   const g = activeGymProfile();
   state.weightDraft ||= {};
   if (!state.weightDraft[g.id]) state.weightDraft[g.id] = {
-    db: g.dumbbellWeightsKg.join(', '),
-    bars: g.barbellWeightsKg.join(', '),
-    plates: g.plates.map(p => p.kg + ' x ' + p.count).join('\n')
+    db: g.dumbbellWeightsKg.map(n=>unitOut(n)).join(', '),
+    bars: g.barbellWeightsKg.map(n=>unitOut(n)).join(', '),
+    plates: g.plates.map(p => unitOut(p.kg) + ' x ' + p.count).join('\n')
   };
   return state.weightDraft[g.id];
 }
@@ -382,7 +399,7 @@ function openInventoryEditor(kind) {
   state.inventoryEditor = kind;
   state.inventoryEditorDraft = {
     type: kind,
-    values: kind === 'plates' ? parsePlateText(d.plates) : parseWeightText(kind === 'db' ? d.db : d.bars)
+    values: inventoryDraftValues(d,kind)
   };
   render();
 }
@@ -419,8 +436,8 @@ function addCustomInventoryWeight() {
   const e = state.inventoryEditorDraft;
   if (!e) return;
   const input = document.getElementById('custom-weight'),
-    n = Number(input?.value);
-  if (!Number.isFinite(n) || n <= 0 || n > (e.type === 'plates' ? 100 : 500) || Math.round(n * 100) !== n * 100) {
+    n = unitIn(input?.value);
+  if (!Number.isFinite(n) || n <= 0 || n > (e.type === 'plates' ? 100 : 500) || !imperialUnits()&&Math.round(n * 100) !== n * 100) {
     const message = document.getElementById('custom-weight-feedback');
     if (message) message.textContent = 'Enter a valid weight in kg (maximum two decimals).';
     return;
@@ -431,7 +448,7 @@ function applyInventoryEditor() {
   const e = state.inventoryEditorDraft;
   if (!e) return;
   const d = ensureWeightDraft();
-  if (e.type === 'db') d.db = e.values.join(', ');else if (e.type === 'bars') d.bars = e.values.join(', ');else d.plates = serializePlateText(e.values);
+  if (e.type === 'db') d.db = e.values.map(n=>unitOut(n)).join(', ');else if (e.type === 'bars') d.bars = e.values.map(n=>unitOut(n)).join(', ');else d.plates = serializePlateText(e.values.map(p=>({...p,kg:unitOut(p.kg)})));
   state.inventoryEditor = null;
   state.inventoryEditorDraft = null;
   render();
@@ -508,9 +525,9 @@ function bindReplacementEvents() {
 function weightsDraft(g) {
   state.weightDraft ||= {};
   return state.weightDraft[g.id] || {
-    db: g.dumbbellWeightsKg.join(', '),
-    bars: g.barbellWeightsKg.join(', '),
-    plates: g.plates.map(p => p.kg + ' x ' + p.count).join('\n')
+    db: g.dumbbellWeightsKg.map(n=>unitOut(n)).join(', '),
+    bars: g.barbellWeightsKg.map(n=>unitOut(n)).join(', '),
+    plates: g.plates.map(p => unitOut(p.kg) + ' x ' + p.count).join('\n')
   };
 }
 function captureWeights() {
@@ -528,24 +545,24 @@ function saveWeights() {
   const g = activeGymProfile(),
     d = weightsDraft(g);
   try {
-    function sizes(s) {
+    function sizes(s,known) {
       if (!s.trim()) return [];
       const a = s.split(/[,;\n]+/).map(x => {
         if (!/^\s*\d+(\.\d{1,2})?\s*$/.test(x)) throw Error('Use comma-separated sizes and a dot for decimals.');
-        return Number(x);
+        return catalogueWeightIn(x,known);
       });
       if (a.length > 40 || a.some(n => n <= 0 || n > 500)) throw Error('Weights must be between 0.01 and 500 kg, with at most 2 decimal places.');
       return [...new Set(a)].sort((a, b) => a - b);
     }
-    const db = sizes(d.db),
-      bars = sizes(d.bars),
+    const db = sizes(d.db,g.dumbbellWeightsKg),
+      bars = sizes(d.bars,g.barbellWeightsKg),
       plates = [];
     for (const line of d.plates.split('\n').filter(x => x.trim())) {
       const m = line.trim().match(/^(\d+(?:\.\d{1,2})?)\s*[x×]\s*(\d+)$/i);
-      if (!m || +m[1] <= 0 || +m[1] > 100 || +m[2] > 100 || +m[2] < 1) throw Error('Plates: enter one size per line, e.g. 2.5 x 4. Count individual plates (1–100).');
-      if (plates.some(p => p.kg === +m[1])) throw Error('Combine duplicate plate sizes into one line.');
+      if (!m || +m[1] <= 0 || unitIn(m[1]) > 100 || +m[2] > 100 || +m[2] < 1) throw Error('Plates: enter one size per line, e.g. 2.5 x 4. Count individual plates (1–100).');
+      if (plates.some(p => p.kg === catalogueWeightIn(m[1],g.plates.map(x=>x.kg)))) throw Error('Combine duplicate plate sizes into one line.');
       plates.push({
-        kg: +m[1],
+        kg: catalogueWeightIn(m[1],g.plates.map(x=>x.kg)),
         count: +m[2]
       });
     }
@@ -565,7 +582,7 @@ function saveWeights() {
 function bindEvents() {
   document.querySelectorAll('[data-bridge-mode]').forEach(el=>el.addEventListener('click',()=>switchBridgeMode(el.dataset.bridgeMode))); 
   bindBodyMetrics();
-  document.getElementById('zone-ceiling')?.addEventListener('change',event=>{const text=event.target.value,value=Number(text);if(text!==''&&(!Number.isFinite(value)||value<1.5||value>10)){event.target.setAttribute?.('aria-invalid','true');return;}const g=activeGymProfile();g.zoneCeilingHeightM||={};for(const zone of (['cabin','bridge'].includes(state.inventoryZone)?['cabin','bridge']:[state.inventoryZone])){if(text==='')delete g.zoneCeilingHeightM[zone];else g.zoneCeilingHeightM[zone]=value;}persistAll();});
+
   bindReplacementEvents();
   const t = state.session?.rest;
   if (t && !state.replacementDialog && state.route === 'player') queueMicrotask(() => document.querySelector('[data-rest="pause"]')?.focus({
@@ -709,7 +726,7 @@ function bindEvents() {
       d = rowDraft(we, n);
     if (el.dataset.extra) {
       d.extras ||= {};
-      d.extras[el.dataset.extra] = el.value;
+      d.extras[el.dataset.extra] = String(unitIn(el.value,el.dataset.extra==='distanceKm'?'distance':el.dataset.extra==='speedKmh'?'speed':'none'));
       d.edited ||= {};
       d.edited[el.dataset.extra] = true;
     } else {
@@ -720,7 +737,7 @@ function bindEvents() {
           state.session.activeTimer = null;
         }
       }
-      d[el.dataset.draft] = el.value;
+      d[el.dataset.draft] = el.dataset.draft==='weight'?String(Number(el.value)===Number(unitOut(d.weight))?d.weight:unitIn(el.value)):el.value;
       d.edited ||= {};
       d.edited[el.dataset.draft] = true;
     }
@@ -948,18 +965,19 @@ function setupEditor(zone, where) {
   return `<details class="duration-details" ${where==='checkin'&&zone==='deck'&&setup.operationalClear!==true?'open':''}><summary>Space & conditions · ${esc(ZONES[zone])}</summary><p class="small">Change these when the setup changes. Deck surface and movement must be checked today.</p>${keys.map(k => `<label class="setup-option"><input type="checkbox" data-zone-setup="${k}" data-where="${where}" data-zone="${zone}" ${setup[k] ? 'checked' : ''}>${esc(REPLACEMENT_SETUP[k])}</label>`).join('')}</details>`;
 }
 function ezInventoryHTML(g) {
-  return `<details class="card"><summary>EZ Curl Bar · independent catalogue</summary><label for="ez-bars">Empty EZ bar weights kg (comma separated)</label><input id="ez-bars" value="${esc((g.ezBarWeightsKg || []).join(', '))}" placeholder="e.g. 8"><label for="ez-plates">Compatible individual plates only · kg x count</label><textarea id="ez-plates" placeholder="2.5 x 2">${esc((g.ezPlates || []).map(p => p.kg + ' x ' + p.count).join('\n'))}</textarea><button class="btn btn-secondary" data-action="save-ez">Save EZ catalogue</button><p class="small">Straight bar changes belong in Bars → Edit. Historical actual loads are never changed by catalogue edits.</p></details>`;
+  return `<details class="card"><summary>EZ Curl Bar · independent catalogue</summary><label for="ez-bars">Empty EZ bar weights kg (comma separated)</label><input id="ez-bars" value="${esc((g.ezBarWeightsKg || []).map(n=>unitOut(n)).join(', '))}" placeholder="e.g. 8"><label for="ez-plates">Compatible individual plates only · kg x count</label><textarea id="ez-plates" placeholder="2.5 x 2">${esc((g.ezPlates || []).map(p => unitOut(p.kg) + ' x ' + p.count).join('\n'))}</textarea><button class="btn btn-secondary" data-action="save-ez">Save EZ catalogue</button><p class="small">Straight bar changes belong in Bars → Edit. Historical actual loads are never changed by catalogue edits.</p></details>`;
 }
 function saveEZ() {
+  const g=activeGymProfile();
   try {
     const text = document.getElementById('ez-bars').value,
-      weights = text.trim() ? text.split(/[,;\n]/).map(s => Number(s.trim())) : [];
+      weights = text.trim() ? text.split(/[,;\n]/).map(s => catalogueWeightIn(s.trim(),g.ezBarWeightsKg||[])) : [];
     if (weights.length > 40 || weights.some(n => !Number.isFinite(n) || n <= 0 || n > 500)) throw Error('Use actual empty EZ bar weights from 0.01 to 500 kg.');
     const plates = document.getElementById('ez-plates').value.split('\n').filter(s => s.trim()).map(s => {
       const m = s.trim().match(/^(\d+(?:\.\d{1,2})?)\s*[x×]\s*(\d+)$/i);
-      if (!m || +m[1] <= 0 || +m[1] > 100 || +m[2] < 1 || +m[2] > 100) throw Error('Plates use kg x individual count.');
+      if (!m || +m[1] <= 0 || unitIn(m[1]) > 100 || +m[2] < 1 || +m[2] > 100) throw Error('Plates use kg x individual count.');
       return {
-        kg: +m[1],
+        kg: catalogueWeightIn(m[1],(g.ezPlates||[]).map(x=>x.kg)),
         count: +m[2]
       };
     });
@@ -982,7 +1000,7 @@ function renderProfile() {
     fitnessLevel: 'Fitness level',
     goal: 'Fitness goal',
     activityLevel: 'Typical workday (optional)'
-  }[k]}</label><select id="profile-${k}">${Object.entries(LABELS[k]).map(([v, l]) => `<option value="${v}" ${p[k] === v ? 'selected' : ''}>${esc(translateText(l))}</option>`).join('')}</select>`).join('')}<label for="profile-customRole">Custom role (when Other selected)</label><input id="profile-customRole" maxlength="100" value="${esc(p.customRole || '')}"><label for="profile-duration">Preferred duration</label><select id="profile-duration">${[20, 45, 60].map(n => `<option value="${n}" ${normalDuration(p.preferredDuration) === n ? 'selected' : ''}>${n} minutes</option>`).join('')}</select><label for="profile-units">Units</label><select id="profile-units"><option value="kg">kg / km / seconds</option></select><p class="small">Metric units remain the project standard. Today’s readiness takes priority over typical workday; role does not determine fitness.</p><button class="btn btn-primary" data-action="save-profile">Save Profile</button><button class="btn btn-ghost" data-action="cancel-profile">Cancel</button></div>`;
+  }[k]}</label><select id="profile-${k}">${(k==='role'?roleOptions(p[k]):Object.entries(LABELS[k])).map(([v, l]) => `<option value="${v}" ${p[k] === v ? 'selected' : ''}>${esc(translateText(l))}</option>`).join('')}</select>`).join('')}<label for="profile-customRole">Custom role (when Other selected)</label><input id="profile-customRole" maxlength="100" value="${esc(p.customRole || '')}"><label for="profile-duration">Preferred duration</label><select id="profile-duration">${[20, 45, 60].map(n => `<option value="${n}" ${normalDuration(p.preferredDuration) === n ? 'selected' : ''}>${n} minutes</option>`).join('')}</select><label for="profile-units">Units</label><select id="profile-units"><option value="kg" ${p.units!=='lb'?'selected':''}>kg / km / cm</option><option value="lb" ${p.units==='lb'?'selected':''}>lb / mi / ft</option></select><p class="small">Today’s readiness takes priority over typical workday; role does not determine fitness.</p><button class="btn btn-primary" data-action="save-profile">Save Profile</button><button class="btn btn-ghost" data-action="cancel-profile">Cancel</button></div>`;
 }
 function saveProfile() {
   const p = {
@@ -996,7 +1014,7 @@ function saveProfile() {
   p.preferredDuration = +document.getElementById('profile-duration').value;
   if (![20, 45, 60].includes(p.preferredDuration)) return;
   p.customRole = document.getElementById('profile-customRole').value.trim().slice(0, 100);
-  p.units = 'kg';
+  p.units = document.getElementById('profile-units').value==='lb'?'lb':'kg';p.unitStorage='si-1';state.weightDraft=null;state.inventoryEditorDraft=null;
   try{p.performanceSettings=readPerformanceSettings();}catch(error){state.notice=error.message;return;}
   state.profile = p;
   state.checkinDraft.duration = p.preferredDuration;
@@ -1014,7 +1032,7 @@ function renderRestModal() {
   const r = state.session.rest,
     seq = flatSequence(state.session),
     next = seq[r.nextIndex ?? state.session.playerIndex];
-  return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rest-title"><div class="modal-card"><div class="section-title" id="rest-title">${r.nextIndex != null ? 'Rest between exercises' : 'Rest between sets'}</div><h3>${esc(exerciseDisplayName(next.ex))}${r.nextSet ? ' · Next set ' + r.nextSet + '/' + next.we.targetSets : ' · Next set 1/' + next.we.targetSets}</h3>${usesWeightedEquipment(next.ex)?'<p class="load-summary">'+esc(loadSummary(next.we,next.ex))+'</p>':''}<div class="rest-info-actions"><details class="rest-preview"><summary>${esc(translateText('How to'))}</summary>${instructionHTML(next.ex)}<p class="rest-next-load">${esc(next.we.suggestedWeightText || exerciseEquipmentText(next.ex))}</p><b>${next.we.targetSets} set(s) · ${targetText(next.we, next.ex)}</b></details><details class="rest-muscles"><summary>${esc(translateText('Target muscles'))}</summary>${targetMusclesHTML(next.ex)}</details></div><div class="porthole"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pgrad"><stop offset="0%" stop-color="#3AAFD9"/><stop offset="100%" stop-color="#2DD4BF"/></linearGradient></defs><circle class="porthole-ring-bg" cx="100" cy="100" r="88"/><circle id="rest-ring" class="porthole-ring" cx="100" cy="100" r="88" stroke-dasharray="${2 * Math.PI * 88}" style="stroke-dashoffset:${2 * Math.PI * 88 * (1 - remaining(r) / Math.max(1, r.total * 1000))}"/></svg><div class="porthole-center"><div class="porthole-time mono" id="rest-time">${formatTime(Math.ceil(remaining(r) / 1000))}</div><div class="porthole-label">remaining</div></div></div><p class="small">${r.running ? 'Resting' : 'Rest paused'}</p><div class="btn-row rest-controls"><button class="btn btn-secondary btn-sm" data-rest="minus" aria-label="Shorten rest by 10 seconds">−10s</button><button class="btn btn-secondary btn-sm" data-rest="pause" aria-label="${r.running ? 'Pause rest' : 'Resume rest'}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">${r.running ? '<path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/>' : '<path fill="currentColor" d="M7 3v18l15-9z"/>'}</svg></button><button class="btn btn-secondary btn-sm" data-rest="plus" aria-label="Extend rest by 10 seconds">+10s</button></div><button class="btn btn-primary" style="margin-top:12px" data-rest="skip">Skip rest</button><div class="btn-row rest-actions"><button class="btn btn-secondary" data-action="replace-exercise" aria-label="${r.nextIndex != null ? 'Replace next exercise' : 'Replace Exercise'}" title="${r.nextIndex != null ? 'Replace next exercise' : 'Replace Exercise'}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M17 2l5 5-5 5V8H7V6h10zM7 12v4h10v2H7v4l-5-5z"/></svg></button><button class="btn btn-ghost" data-action="exit-player" aria-label="Save and leave workout" title="Save and leave workout"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 3h10v2H5v14h8v2H3zm13 4 5 5-5 5-1.4-1.4 2.6-2.6H9v-2h8.2l-2.6-2.6z"/></svg></button></div></div></div>`;
+  return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rest-title"><div class="modal-card"><div class="section-title" id="rest-title">${r.nextIndex != null ? 'Rest between exercises' : 'Rest between sets'}</div><h3>${esc(exerciseDisplayName(next.ex))}${r.nextSet ? ' · Next set ' + r.nextSet + '/' + next.we.targetSets : ' · Next set 1/' + next.we.targetSets}</h3>${usesWeightedEquipment(next.ex)?'<p class="load-summary">'+esc(loadSummary(next.we,next.ex))+'</p>':''}${exerciseInfoHTML(next.ex)}<div class="porthole"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pgrad"><stop offset="0%" stop-color="#3AAFD9"/><stop offset="100%" stop-color="#2DD4BF"/></linearGradient></defs><circle class="porthole-ring-bg" cx="100" cy="100" r="88"/><circle id="rest-ring" class="porthole-ring" cx="100" cy="100" r="88" stroke-dasharray="${2 * Math.PI * 88}" style="stroke-dashoffset:${2 * Math.PI * 88 * (1 - remaining(r) / Math.max(1, r.total * 1000))}"/></svg><div class="porthole-center"><div class="porthole-time mono" id="rest-time">${formatTime(Math.ceil(remaining(r) / 1000))}</div><div class="porthole-label">remaining</div></div></div><p class="small">${r.running ? 'Resting' : 'Rest paused'}</p><div class="btn-row rest-controls"><button class="btn btn-secondary btn-sm" data-rest="minus" aria-label="Shorten rest by 10 seconds">−10s</button><button class="btn btn-secondary btn-sm" data-rest="pause" aria-label="${r.running ? 'Pause rest' : 'Resume rest'}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">${r.running ? '<path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/>' : '<path fill="currentColor" d="M7 3v18l15-9z"/>'}</svg></button><button class="btn btn-secondary btn-sm" data-rest="plus" aria-label="Extend rest by 10 seconds">+10s</button></div><button class="btn btn-primary" style="margin-top:12px" data-rest="skip">Skip rest</button><div class="btn-row rest-actions"><button class="btn btn-secondary" data-action="replace-exercise" aria-label="${r.nextIndex != null ? 'Replace next exercise' : 'Replace Exercise'}" title="${r.nextIndex != null ? 'Replace next exercise' : 'Replace Exercise'}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M17 2l5 5-5 5V8H7V6h10zM7 12v4h10v2H7v4l-5-5z"/></svg></button><button class="btn btn-ghost" data-action="exit-player" aria-label="Save and leave workout" title="Save and leave workout"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 3h10v2H5v14h8v2H3zm13 4 5 5-5 5-1.4-1.4 2.6-2.6H9v-2h8.2l-2.6-2.6z"/></svg></button></div></div></div>`;
 }
 function handleV6Action(a, el, n) {
   const actions = {
@@ -1073,6 +1091,8 @@ function handleV6Action(a, el, n) {
   return true;
 }
 function bindV6Inputs() {
+ document.querySelectorAll('[data-info-close]').forEach(el=>el.addEventListener('click',()=>{const detail=el.closest('details');detail.open=false;detail.querySelector('summary')?.focus();}));
+ document.querySelectorAll('details.exercise-info').forEach(el=>{el.addEventListener('toggle',()=>{if(el.open){for(const other of document.querySelectorAll('details.exercise-info'))if(other!==el)other.open=false;el.querySelector('[data-info-close]')?.focus({preventScroll:true});}});el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();el.open=false;el.querySelector('summary')?.focus({preventScroll:true});}else if(e.key==='Tab'&&el.open){const nodes=[...el.querySelectorAll('.exercise-info-panel button,.exercise-info-panel a[href]')],first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});});
   document.querySelectorAll('[data-add-field]').forEach(el => el.addEventListener('input', () => {
     state.addDialog[el.dataset.addField] = el.value;
   }));
@@ -1138,27 +1158,27 @@ function renderSet(we, ex, n) {
  const d=rowDraft(we,n),log=we.actualSets.find(x=>x.setNumber===n),timed=!!we.targetDurationSec,timer=d.timer;
  const current=currentSet(we)===n&&!we.skipped,target=d.targetDurationSec??we.targetDurationSec;
  const scope=log?(log.perSide??['reps_per_side','both_sides_total_seconds'].includes(log.countScope)):ex.perSide;
- const weight=usesWeightedEquipment(ex),extras=visibleExtras(ex);
+ const weight=usesWeightedEquipment(ex),extras=visibleExtras(ex).filter(f=>f.key!=='speedKmh'&&f.key!=='speed');
  const timeValue=log?(d.timeText??formatTime(Number(d.seconds)||0)):(current&&timer?timerDisplay(timer):formatTime(target));
  const trash='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- return `<section id="set-${esc(we.instanceId)}-${n}" aria-label="Set ${n}" class="set-row ${log?'done logged-set':''} ${current?'current':''}" data-set="${n}" ${current?'aria-current="step"':''}>
+ return `<section id="set-${esc(we.instanceId)}-${n}" aria-label="Set ${n}" class="set-row ${timed&&extras.length?'cardio-set':''} ${log?'done logged-set':''} ${current?'current':''}" data-set="${n}" ${current?'aria-current="step"':''}>
  <div class="set-row-head" tabindex="-1"><span class="set-row-number" aria-label="${log?'Recorded set':'Set'} ${n}">${log?'✓':n}</span><span class="sr-only">${current?'Current set ':''}${n}/${we.targetSets}</span>${log?'<span class="sr-only" id="logged-summary-'+n+'">'+esc(log.actualDurationSec!=null?formatTime(log.actualDurationSec):log.actualReps+' reps')+'</span>':''}</div>
  <div class="set-row-fields ${!weight&&!extras.length?'single-field':''}">
  ${timed?`<div class="num-field"><label for="${log?'actual':'target'}-${n}">${scope?(log?'Time · both sides':'Time per side'):'Time'} (MM:SS)</label><input id="${log?'actual':'target'}-${n}" class="${log?'':'timer-target-input timer-value mono'}" type="text" inputmode="text" autocomplete="off" pattern="[0-9]{1,3}:[0-5][0-9]" ${log?'data-actual-time="'+n+'"':'data-target-time="'+n+'"'+(current?' data-timer-value="'+n+'"':'')} value="${esc(timeValue.padStart(5,'0'))}"></div>`:`<div class="num-field"><label for="actual-${n}">Reps${scope?' per side':' total'}</label><input id="actual-${n}" type="number" inputmode="numeric" min="1" step="1" data-draft="reps" data-n="${n}" value="${esc(d.reps)}"></div>`}
- ${weight?`<div class="num-field"><label for="weight-${n}">Weight (${state.profile.units})${ex.equipmentRequired.includes('fixed_dumbbells')?' / dumbbell':ex.optionalExternalLoad?' additional':(ex.equipmentRequired.some(q=>['barbell','ez_curl_bar'].includes(q))||ex.catalog?.loadKind==='total')?' TOTAL':' stack'}</label><input id="weight-${n}" type="number" inputmode="decimal" min="0" step="any" data-draft="weight" data-n="${n}" value="${esc(d.weight===''&&ex.optionalExternalLoad?'0':d.weight)}"></div>`:''}
- ${extras.map(f=>`<div class="num-field"><label for="extra-${n}-${f.key}">${f.label}</label><input id="extra-${n}-${f.key}" type="number" min="0" step="${f.step}" data-extra="${f.key}" data-n="${n}" value="${esc(d.extras?.[f.key]??f.default??'')}"></div>`).join('')}
+ ${weight?`<div class="num-field"><label for="weight-${n}">Weight (${state.profile.units})${ex.equipmentRequired.includes('fixed_dumbbells')?' / dumbbell':ex.optionalExternalLoad?' additional':(ex.equipmentRequired.some(q=>['barbell','ez_curl_bar'].includes(q))||ex.catalog?.loadKind==='total')?' TOTAL':' stack'}</label><input id="weight-${n}" type="number" inputmode="decimal" min="0" step="any" data-draft="weight" data-n="${n}" value="${esc(unitOut(d.weight===''&&ex.optionalExternalLoad?'0':d.weight))}"></div>`:''}
+ ${extras.map(f=>`<div class="num-field"><label for="extra-${n}-${f.key}">${f.label}</label><input id="extra-${n}-${f.key}" type="number" min="0" step="${f.step}" data-extra="${f.key}" data-n="${n}" value="${esc(unitOut(d.extras?.[f.key]??f.default??'',f.key==='distanceKm'?'distance':f.key==='speedKmh'?'speed':'none'))}"></div>`).join('')}
  ${log?`<span class="edit-status sr-only" id="edit-status-${n}" role="status"></span>`:''}</div>
  <button class="set-delete" data-action="${log?'delete-logged-set':'remove-set'}" data-n="${n}" aria-label="Remove set" title="Remove set" ${!log&&we.targetSets<=1?'disabled':''}>${trash}</button>
  ${!log&&current&&(timed||ex.tempoPhases)?`<div class="set-clock-controls">
  ${timed?`<button class="btn btn-secondary" data-action="adjust-target" data-delta="-5" data-n="${n}" aria-label="Reduce target by five seconds">−5s</button>`:`<span class="tempo-clock mono" data-timer-value="${n}">${timer?timerDisplay(timer):formatTime(we.targetReps*ex.tempoPhases.reduce((a,p)=>a+p.seconds,0))}</span>`}
- <button class="btn btn-secondary" data-action="${timed&&ex.perSide&&timer?.stage==='ready'&&timer.side===0?'timer-next-side':'timer-toggle'}" data-n="${n}">${timer?.running?'Pause':timed&&ex.perSide&&timer?.stage==='ready'&&timer.side===0?'Next side':timer?.stage==='ready'?'Repeat timer':timer?'Resume':'Start'}</button>
+ <button class="btn btn-secondary" data-action="${timed&&ex.perSide&&timer?.stage==='ready'&&timer.side===0?'timer-next-side':'timer-toggle'}" data-n="${n}">${timed&&ex.perSide&&timer?.stage==='ready'&&timer.side===0?'Next side':`<span class="sr-only">${timer?.running?'Pause':timer?.stage==='ready'?'Repeat timer':timer?'Resume':'Start'}</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="${timer?.running?'M6 4h4v16H6zm8 0h4v16h-4z':'M7 4v16l13-8z'}"/></svg>`}</button>
  ${timed?`<button class="btn btn-secondary" data-action="adjust-target" data-delta="5" data-n="${n}" aria-label="Add five seconds to target">+5s</button>`:''}
  <div class="timer-label" data-timer-label="${n}">${esc(translateText(timerText(timer,ex)))}</div></div>`:''}</section>`;
 }
 
 function instructionHTML(ex){
  const content=localizedInstruction(ex.id,instructionContent(ex));if(!content)return `<p class="instruction" lang="en">${esc(ex.technique)}</p>`;
- return `<section class="exercise-instructions" lang="${localizedInstruction(ex.id,null)?esc(locale()):'en'}" data-no-translate><ol>${[content.setup,...content.steps].map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><p class="instruction">${content.cues.map(esc).join(' ')}</p><p class="counting-note">${esc(translateText(ex.continuousWarmup?instructionContent(ex).counting:ex.perSide?(ex.defaultDurationSec?'Complete the displayed time on each side; use Next side before logging both sides.':'Complete the displayed repetitions on each side. One movement on one side counts once for that side.'):ex.defaultDurationSec?'Use the displayed total time; no repetition count is required.':content.counting))}</p><p class="instruction">${esc(content.breathing)}</p></section>`;
+ return `<section class="exercise-instructions" lang="${localizedInstruction(ex.id,null)?esc(locale()):'en'}" data-no-translate><ol>${[content.setup,...content.steps].map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><p class="instruction">${content.cues.map(esc).join(' ')}</p><p class="counting-note">${esc(translateText(ex.continuousWarmup?'Use the displayed total time; no repetition count is required.':ex.perSide?(ex.defaultDurationSec?'Complete the displayed time on each side; use Next side before logging both sides.':'Complete the displayed repetitions on each side. One movement on one side counts once for that side.'):ex.defaultDurationSec?'Use the displayed total time; no repetition count is required.':content.counting))}</p><p class="instruction">${esc(content.breathing)}</p></section>`;
 }
 function languageControl(){const tester=state.profile?`<label class="server-export-setting"><input type="checkbox" id="enable-server-export" ${load('seagym_server_export_enabled',false)?'checked':''}> Enable tester server export</label>`:'';return `${tester}<div class="language-control"><label for="ui-language">Language</label><select id="ui-language">${availableLanguages().map(p=>'<option value="'+esc(p.code)+'" '+(locale()===p.code?'selected':'')+'>'+esc(p.nativeName)+'</option>').join('')}</select></div>`;}
 
@@ -1208,7 +1228,7 @@ function renderLibrary(mode) {
     c = libraryContext(mode),
     eq = [...new Set([...EQUIPMENT_LIST.map(([id])=>id),...zoneEquipment(replacementGym(s),c.zone)])],
     groups = [...new Set(libraryCandidates(mode).map(x => x.ex.muscleGroup))];
-  return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="library-title"><div class="modal-card replacement-sheet exercise-library"><div class="inv-modal-head"><h2 id="library-title">${mode === 'replace' ? 'Replace' : 'Add'} Exercise</h2><button class="icon-btn" data-action="library-close" aria-label="Close exercise library">✕</button></div>${source ? '<p class="small">' + esc(source.ex.name) + ' · ' + source.we.actualSets.length + ' logged · ' + (source.we.targetSets - source.we.actualSets.length) + ' remaining</p>' : ''}${d.error ? '<p class="notice error" role="alert">' + esc(d.error) + '</p>' : ''}${selected ? ex ? `<h3>${esc(exerciseDisplayName(ex))}</h3>${libraryVariants(mode,ex.id).length>1?`<label for="library-variant">Equipment / support</label><select id="library-variant">${libraryVariants(mode,ex.id).map(x=>`<option value="${x.ex.id}" ${x.ex.id===ex.id?'selected':''}>${x.ex.equipmentRequired.map(equipmentName).map(esc).join(' · ')}</option>`).join('')}</select>`:''}${mode==='add'?additionPositionHTML(d):''}${source && (!option.similarity || option.similarity.points < 65) ? '<p class="small">Different training purpose from ' + esc(source.ex.name) + '.</p>' : ''}<details class="player-details"><summary>How to do it</summary>${instructionHTML(ex)}</details>${option.hard.some(text=>/equipment|weights|weight|machine/i.test(text))?'<button class="btn btn-secondary btn-sm" data-action="library-equipment">Edit saved equipment</button>':''}${option.cautions?.length ? '<p class="safety-note">' + esc(option.cautions.join(' · ')) + '</p>' : ''}<p class="small">${esc(ex.breathing)} · ${ex.equipmentRequired.map(equipmentName).map(esc).join(' · ')}</p><div class="manual-fields"><div><label for="library-sets">Sets</label><input id="library-sets" type="number" min="1" max="20" inputmode="numeric" data-library-field="sets" value="${esc(d.sets)}" ${mode === 'replace' ? 'readonly aria-describedby="remaining-note"' : ''}>${mode === 'replace' ? '<p id="remaining-note" class="small">Remaining prescribed sets. Use Add Set afterward for extra work.</p>' : ''}</div><div><label for="library-target">${ex.defaultDurationSec ? 'Target time (MM:SS)' : 'Reps ' + (ex.perSide ? 'per side' : 'total')}</label><input id="library-target" type="${ex.defaultDurationSec ? 'text' : 'number'}" ${ex.defaultDurationSec ? 'inputmode="text" placeholder="00:30" pattern="[0-9]{1,3}:[0-5][0-9]"' : 'min="1" max="1000" inputmode="numeric"'} data-library-field="${ex.defaultDurationSec ? 'seconds' : 'reps'}" value="${esc(ex.defaultDurationSec ? String(d.seconds).padStart(5,'0') : d.reps)}"></div>${usesWeightedEquipment(ex) ? `<div><label for="library-weight">kg ${ex.equipmentRequired.includes('fixed_dumbbells') ? 'per dumbbell' : (ex.equipmentRequired.some(q => ['barbell', 'ez_curl_bar'].includes(q))||ex.catalog?.loadKind==='total') ? 'total' : 'stack'}</label><input id="library-weight" type="number" inputmode="decimal" min="0" max="2000" data-library-field="weight" value="${esc(d.weight)}"></div>` : ''}</div><button class="btn btn-primary" data-action="library-use" ${option.hard.length?'disabled':''}>${d.editInstanceId ? 'Save changes' : mode === 'replace' ? 'Use replacement' : additionLabel(d)}</button><button class="btn btn-ghost" data-action="library-back">Back to exercises</button>` : '<p class="notice">This exercise is no longer available under current conditions.</p><button class="btn btn-ghost" data-action="library-back">Back to exercises</button>' : `<div class="library-search"><label for="library-search">Search all exercises</label><div class="library-search-row"><input id="library-search" type="search" maxlength="100" placeholder="Name or exercise ID" value="${esc(d.search || '')}"><button class="btn btn-secondary btn-sm" data-action="library-search">Search</button></div></div><div class="library-tabs" role="tablist" aria-label="Browse exercises">${['best', 'muscles', 'equipment'].map(tab => `<button id="library-tab-${tab}" tabindex="${d.libraryTab===tab?0:-1}" class="chip ${d.libraryTab === tab ? 'active' : ''}" data-action="library-tab" data-tab="${tab}" role="tab" aria-selected="${d.libraryTab === tab}">${{
+  return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="library-title"><div class="modal-card replacement-sheet exercise-library"><div class="inv-modal-head"><h2 id="library-title">${mode === 'replace' ? 'Replace' : 'Add'} Exercise</h2><button class="icon-btn" data-action="library-close" aria-label="Close exercise library">✕</button></div>${source ? '<p class="small">' + esc(source.ex.name) + ' · ' + source.we.actualSets.length + ' logged · ' + (source.we.targetSets - source.we.actualSets.length) + ' remaining</p>' : ''}${d.error ? '<p class="notice error" role="alert">' + esc(d.error) + '</p>' : ''}${selected ? ex ? `<h3>${esc(exerciseDisplayName(ex))}</h3>${libraryVariants(mode,ex.id).length>1?`<label for="library-variant">Equipment / support</label><select id="library-variant">${libraryVariants(mode,ex.id).map(x=>`<option value="${x.ex.id}" ${x.ex.id===ex.id?'selected':''}>${x.ex.equipmentRequired.map(equipmentName).map(esc).join(' · ')}</option>`).join('')}</select>`:''}${mode==='add'?additionPositionHTML(d):''}${source && (!option.similarity || option.similarity.points < 65) ? '<p class="small">Different training purpose from ' + esc(source.ex.name) + '.</p>' : ''}<details class="player-details"><summary>How to do it</summary>${instructionHTML(ex)}</details>${option.hard.some(text=>/equipment|weights|weight|machine/i.test(text))?'<button class="btn btn-secondary btn-sm" data-action="library-equipment">Edit saved equipment</button>':''}${option.cautions?.length ? '<p class="safety-note">' + esc(option.cautions.join(' · ')) + '</p>' : ''}<p class="small">${esc(ex.breathing)} · ${ex.equipmentRequired.map(equipmentName).map(esc).join(' · ')}</p><div class="manual-fields"><div><label for="library-sets">Sets</label><input id="library-sets" type="number" min="1" max="20" inputmode="numeric" data-library-field="sets" value="${esc(d.sets)}" ${mode === 'replace' ? 'readonly aria-describedby="remaining-note"' : ''}>${mode === 'replace' ? '<p id="remaining-note" class="small">Remaining prescribed sets. Use Add Set afterward for extra work.</p>' : ''}</div><div><label for="library-target">${ex.defaultDurationSec ? 'Target time (MM:SS)' : 'Reps ' + (ex.perSide ? 'per side' : 'total')}</label><input id="library-target" type="${ex.defaultDurationSec ? 'text' : 'number'}" ${ex.defaultDurationSec ? 'inputmode="text" placeholder="00:30" pattern="[0-9]{1,3}:[0-5][0-9]"' : 'min="1" max="1000" inputmode="numeric"'} data-library-field="${ex.defaultDurationSec ? 'seconds' : 'reps'}" value="${esc(ex.defaultDurationSec ? String(d.seconds).padStart(5,'0') : d.reps)}"></div>${usesWeightedEquipment(ex) ? `<div><label for="library-weight">kg ${ex.equipmentRequired.includes('fixed_dumbbells') ? 'per dumbbell' : (ex.equipmentRequired.some(q => ['barbell', 'ez_curl_bar'].includes(q))||ex.catalog?.loadKind==='total') ? 'total' : 'stack'}</label><input id="library-weight" type="number" inputmode="decimal" min="0" max="2000" data-library-field="weight" value="${esc(unitOut(d.weight))}"></div>` : ''}</div><button class="btn btn-primary" data-action="library-use" ${option.hard.length?'disabled':''}>${d.editInstanceId ? 'Save changes' : mode === 'replace' ? 'Use replacement' : additionLabel(d)}</button><button class="btn btn-ghost" data-action="library-back">Back to exercises</button>` : '<p class="notice">This exercise is no longer available under current conditions.</p><button class="btn btn-ghost" data-action="library-back">Back to exercises</button>' : `<div class="library-search"><label for="library-search">Search all exercises</label><div class="library-search-row"><input id="library-search" type="search" maxlength="100" placeholder="Name or exercise ID" value="${esc(d.search || '')}"><button class="btn btn-secondary btn-sm" data-action="library-search">Search</button></div></div><div class="library-tabs" role="tablist" aria-label="Browse exercises">${['best', 'muscles', 'equipment'].map(tab => `<button id="library-tab-${tab}" tabindex="${d.libraryTab===tab?0:-1}" class="chip ${d.libraryTab === tab ? 'active' : ''}" data-action="library-tab" data-tab="${tab}" role="tab" aria-selected="${d.libraryTab === tab}">${{
     best: 'Best',
     muscles: 'Muscles',
     equipment: 'Gear'
@@ -1235,7 +1255,7 @@ function bindV7Inputs() {
  }));
  document.getElementById('addition-position')?.addEventListener('change',e=>{const d=state.addDialog;if(!d)return;delete d.beforeInstanceId;delete d.afterInstanceId;const value=e.target.value,[side,...parts]=value.split(':');const id=parts.join(':');d.position=side==='after'?'after:'+id:value;d.atEnd=value==='end';if(value==='here'){d.beforeInstanceId=d.hereBeforeInstanceId;d.afterInstanceId=d.hereAfterInstanceId;}else if(side==='after')d.afterInstanceId=id;else if(value==='end')d.afterInstanceId=flatSequence(state.session).at(-1)?.we.instanceId;render();});
   document.querySelectorAll('[data-library-field]').forEach(el => el.addEventListener('input', () => {
-    libraryState(libraryMode())[el.dataset.libraryField] = el.value;
+    libraryState(libraryMode())[el.dataset.libraryField] = el.dataset.libraryField==='weight'?String(unitIn(el.value)):el.value;
   }));
   document.getElementById('library-search')?.addEventListener('keydown', e => {
     if (e.key === 'Enter') {
@@ -1361,7 +1381,7 @@ function bindData() {
   });
 }
 function environmentNote(c) {
-  return c.zone === 'deck' ? '<p class="small">Deck at sea: clear authorized route, dry footing and stable motion. Stop if conditions change. Use ship stairs and rails only when available; use only available, suitable equipment.</p>' : c.zone === 'cabin' ? '<p class="small">Cabin: about 2.5 m headroom, limited space and neighbours. Quiet, low-impact movements come first.</p>' : '';
+  return c.zone === 'deck' ? '<p class="small">Deck at sea: clear authorized route, dry footing and stable motion. Stop if conditions change. Use ship stairs and rails only when available; use only available, suitable equipment.</p>' : c.zone === 'cabin' ? '<p class="small">Cabin/Bridge: limited space and neighbours. Quiet, low-impact movements come first.</p>' : '';
 }
 function renderWorkoutOverview(s){
  state.planOpen=true;

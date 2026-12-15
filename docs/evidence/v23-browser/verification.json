@@ -1,0 +1,61 @@
+{
+  "build": "84956d1bab94dd1e",
+  "date": "2026-12-15",
+  "environment": "Codex IAB with isolated localhost profile; synthetic data only, no owner history imported",
+  "requestedViewports": [
+    {
+      "width": 320,
+      "height": 780
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "observedWidths": [
+    320,
+    391
+  ],
+  "overflow": false,
+  "finalTreadmill320": {
+    "timeCenterY": 868,
+    "badgeCenterY": 868,
+    "deleteCenterY": 868,
+    "controlHeights": [
+      44,
+      44,
+      44
+    ],
+    "controlsSameY": true,
+    "speedInput": false
+  },
+  "profile390": {
+    "dateWidth": 144.88,
+    "weightWidth": 144.88,
+    "units": "US",
+    "role": "Cadet",
+    "chartAriaLabel": "Weight trend in pounds"
+  },
+  "panelChecks": {
+    "howToAndMuscles": true,
+    "boundedPanel": true,
+    "focusOnCloseButton": true,
+    "restContinues": true,
+    "panelRetainedAfterRestEnds": true,
+    "contextRetained": "SG-0092",
+    "consoleErrors": []
+  },
+  "languages": "EN/RU/UK interface exercised;417 Ukrainian instructions structurally checked, selected instructions viewed, not417 visual inspections",
+  "offline": {
+    "serverProcessStopped": true,
+    "cachedReload": "PASS; correct84956d1bab94dd1e resources and Quick Start rendered",
+    "offlineWorkoutInteraction": "NOT CONFIRMED: browser Input.dispatchMouseEvent/Page.captureScreenshot timeouts; no app error established"
+  },
+  "physicalAndroid": "NOT RUN",
+  "screenshots": [
+    "docs/evidence/v23-browser/home-ru-320.jpg",
+    "docs/evidence/v23-browser/timer-card-320.jpg",
+    "docs/evidence/v23-browser/profile-en-us-390.jpg",
+    "docs/evidence/v23-browser/treadmill-ru-us-320.jpg"
+  ]
+}
