@@ -1,3 +1,4 @@
+import { rollingWorkload } from './workload.js';
 import { state } from '../core/index.js';
 import { replacementMeta, findExercise } from '../exercises/index.js';
 import { muscleWeights, localFatigue } from './index.js';
@@ -5,6 +6,7 @@ import { finalized, hasLearningWork } from './history-utils.js';
 const ADAPTIVE_ROLES={push:['horizontal_push','vertical_push'],pull:['horizontal_pull','vertical_pull'],squat:['knee_dominant','knee_hold','step'],hinge:['hip_hinge','hip_extension'],core:['anti_extension','anti_rotation','lateral_stability','trunk_flexion','trunk_rotation'],arms:['elbow_flexion','elbow_extension','grip_hang'],cardio:['cardio']};
 export function adaptiveRole(ex){if(!ex)return 'other';return Object.keys(ADAPTIVE_ROLES).find(k=>ADAPTIVE_ROLES[k].includes(replacementMeta(ex).pattern))||'other';}
 export function adaptivePatterns(pool,c,recovery,goal,seed){
+ const weekly=rollingWorkload(state.history);
  const roles=['push','pull','squat','hinge','core','arms'];if(c.zone==='deck'||goal==='weight_loss')roles.push('cardio');
  const past=state.history.filter(s=>finalized(s)&&hasLearningWork(s)&&Date.now()-(s.completedAt||s.endedAt)<=90*86400000).sort((a,b)=>(b.completedAt||b.endedAt||0)-(a.completedAt||a.endedAt||0)).slice(0,4);
  const burden=role=>{
@@ -12,7 +14,8 @@ export function adaptivePatterns(pool,c,recovery,goal,seed){
   const local=Math.min(...choices.map(ex=>localFatigue(ex,recovery)));
   const covered=past.reduce((sum,s,i)=>sum+Object.values(s.blocks||{}).flat().filter(w=>adaptiveRole(findExercise(w.exerciseId))===role).reduce((n,w)=>n+w.actualSets.filter(a=>a.completed&&!a.skipped).length,0)/(i+1)*Math.pow(.5,Math.max(0,Date.now()-(s.completedAt||s.endedAt))/86400000/7),0);
   // Direct arm work gets a fair slot after several sessions without it; never a fixed sixth slot.
-  return local*3+covered*.8+(goal==='weight_loss'&&role==='cardio'?-2:goal==='strength'&&role==='cardio'?6:0);
+  const rolling=ADAPTIVE_ROLES[role].reduce((n,pattern)=>n+(weekly.windows[7].patterns[pattern]||0)*.5+(weekly.windows[14].patterns[pattern]||0)*.2,0);
+  return local*3+covered*.3+rolling+(goal==='weight_loss'&&role==='cardio'?-2:goal==='strength'&&role==='cardio'?6:0);
  };
  const jitter=role=>{let n=seed;for(const ch of role)n=Math.imul(n^ch.charCodeAt(0),16777619)>>>0;return n/4294967296;};
  return roles.filter(r=>Number.isFinite(burden(r))).sort((a,b)=>burden(a)-burden(b)||jitter(a)-jitter(b));

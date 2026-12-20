@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0",
+  "environment": "Isolated real Node build and imported locale module; no browser",
+  "passed": 3,
+  "total": 3,
+  "results": [
+    {
+      "name": "New JSON pack is discovered without editing JavaScript registration",
+      "passed": true
+    },
+    {
+      "name": "Discovered locale translates messages and falls back for missing instructions",
+      "passed": true
+    },
+    {
+      "name": "Duplicate language codes fail the build",
+      "passed": true
+    }
+  ]
+}

@@ -1,3 +1,3 @@
-# Hosting — SeaGym0.0.23
+# Hosting — SeaGym0.1.0
 
-См. [Netlify deployment](Netlify_Deployment_Guide.md). Этот релиз требует обновления Functions вместе с frontend; статического ZIP недостаточно для gzip-экспорта.
+См. [Netlify deployment](Netlify_Deployment_Guide.md). Публикация исходников через GitCD обновляет frontend и Functions вместе. Статический ZIP обновляет только frontend.

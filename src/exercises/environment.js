@@ -15,7 +15,7 @@ export function initializeEnvironmentMetadata(){
   const burpee=EXERCISES.find(e=>e.id==='SG-0218');
   if(burpee){burpee.equipmentRequired=['bodyweight'];burpee.defaultDurationSec=null;burpee.defaultReps=6;burpee.defaultSets=3;burpee.impactVariant=true;}
   const dip=EXERCISES.find(e=>e.id==='SG-0071');
-  if(dip){dip.equipmentAlternatives=[['bodyweight','fixed_step'],['bodyweight','homemade_equipment']];}
+  if(dip){dip.equipmentRequired=['bodyweight'];dip.equipmentAlternatives=[];dip.technique='Use a firm ship support such as a step, seat or bed edge. Place hands beside hips, move hips just clear of the edge, bend elbows through a comfortable range, then press up. Keep the back close to the support.';}
   for(const ex of EXERCISES){
     const meta=REPLACEMENT_META.get(ex.id)||{pattern:ex.movementPattern},high=ex.impactVariant||['SG-0247','deck_jump','deck_burpee','deck_run','deck_jacks'].includes(ex.id),route=['deck_walk','deck_jog','deck_run'].includes(ex.id),floor=ex.position==='floor',overhead=ex.id==='SG-0247'||ex.id==='deck_jacks'||meta.pattern==='vertical_push'||ex.position==='hanging';
     const deckScores={'SG-0218':24,'SG-0247':35,deck_walk:10,deck_jog:25,deck_run:18,deck_jump:16,deck_burpee:18,deck_pushup:20,deck_stairs:25,deck_core:18,deck_hinge:12,deck_calf:12,deck_jacks:22,cabin_march:-20};

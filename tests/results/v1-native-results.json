@@ -1,0 +1,77 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-19T17:16:14.745Z",
+  "environment": "Production native modules with simulated DOM/time/localStorage; IndexedDB/browser evidence separate",
+  "passed": 17,
+  "total": 17,
+  "results": [
+    {
+      "name": "UI-visible Cabin Core options and legacy Core durations roundtrip",
+      "passed": true
+    },
+    {
+      "name": "Atomic finish failure cannot commit a different result on reload",
+      "passed": true
+    },
+    {
+      "name": "History is stored once with a compact atomic manifest in fallback journal",
+      "passed": true
+    },
+    {
+      "name": "History target does not override final or manually selected reps",
+      "passed": true
+    },
+    {
+      "name": "Manual addition persists five rather than historical sixteen",
+      "passed": true
+    },
+    {
+      "name": "Poor rest cannot turn a temporary reduction into a new weight record",
+      "passed": true
+    },
+    {
+      "name": "Return boundaries retain capability and suppress new records",
+      "passed": true
+    },
+    {
+      "name": "Pattern-specific strength return survives recent cardio",
+      "passed": true
+    },
+    {
+      "name": "Return phase persists and advances on independent completed sessions",
+      "passed": true
+    },
+    {
+      "name": "Incomplete side holds cannot teach shorter rest",
+      "passed": true
+    },
+    {
+      "name": "Cardio role cannot erase actual core muscle targets",
+      "passed": true
+    },
+    {
+      "name": "All owner-approved sea boundaries pass auto/manual independently",
+      "passed": true
+    },
+    {
+      "name": "Strict swimming fits its real time budget and low energy changes dose",
+      "passed": true
+    },
+    {
+      "name": "Rolling seven/fourteen-day work distinguishes windows and partial volume",
+      "passed": true
+    },
+    {
+      "name": "Support dips require no bench and normal planks have a single visible family",
+      "passed": true
+    },
+    {
+      "name": "Reload after exercise rest advances without duplicating earlier logs",
+      "passed": true
+    },
+    {
+      "name": "216 final generated plans preserve prescription and original fixture",
+      "passed": true
+    }
+  ]
+}

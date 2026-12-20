@@ -1,3 +1,4 @@
+import { commitDurableSnapshot, expandStoredHead, initializeDurableStorage, migrateDurableStorage, resetDurableRecovery } from './database.js';
 import { translateText } from '../core/i18n.js';
 import { validatePerformanceExtensions } from '../core/watchkeeping.js';
 import { validateBodyMetrics } from '../core/body-metrics.js';
@@ -24,7 +25,8 @@ function _initializeStorage1() {
 }
 function load(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    const raw = JSON.parse(localStorage.getItem(key));
+    return (key === 'seagym_current_snapshot' ? expandStoredHead(raw) : raw) ?? fallback;
   } catch {
     return fallback;
   }
@@ -262,7 +264,7 @@ function validateBaselineImport(raw) {
           loadPlan: loadPlan(w.loadPlan),
           actualSets: logs,
           drafts,
-          selectedSet: int(w.selectedSet, 1, w.targetSets) ? w.selectedSet : null,
+          ...(Object.hasOwn(w,'selectedSet')?{selectedSet:int(w.selectedSet,1,w.targetSets)?w.selectedSet:null}:{}),
           skipped: !!w.skipped
         };
       });
@@ -474,7 +476,9 @@ function _initializeStorage69() {
   headStamp = null;
 }
 function storageKeys() {
-  const keys = [...SNAPSHOT_KEYS];
+  let current = null;
+  try { current = JSON.parse(localStorage.getItem(CURRENT_KEY) || 'null'); } catch {}
+  const keys = current?.storageFormat ? [CURRENT_KEY] : [...SNAPSHOT_KEYS];
   try {
     if (typeof localStorage.key === 'function') for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
@@ -510,15 +514,13 @@ function writeSnapshot() {
   raw.lineageId = dataLineage;
   raw.conflictBranch = storageConflict;
   try {
-    localStorage.setItem('seagym_branch_' + TAB_ID, JSON.stringify(raw));
+    validateImport(raw);
     if (storageConflict) {
+      localStorage.setItem('seagym_branch_' + TAB_ID, JSON.stringify(raw));
       storageError = 'Another tab saved newer data. This tab is preserved separately. Export it or reload the current saved data before continuing.';
       return false;
     }
-    const previous = localStorage.getItem(CURRENT_KEY);
-    if (previous) localStorage.setItem(nextRevision % 2 ? 'seagym_v0105_journal_a' : 'seagym_v0105_journal_b', previous);
-    localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(raw));
-    localStorage.setItem(CURRENT_KEY, JSON.stringify(raw));
+    commitDurableSnapshot(raw);
     dataRevision = nextRevision;
     headStamp = JSON.stringify(raw);
     pruneRedundantBranches(raw);
@@ -550,7 +552,8 @@ function pruneRedundantBranches(head) {
     } catch {}
   }
 }
-function reloadCurrentData() {
+async function reloadCurrentData() {
+  await initializeDurableStorage();
   recoverStorage();
   persistAll();
   render();
@@ -625,6 +628,12 @@ function recoverStorage() {
         });
       } catch {
         rejected++;
+        // A damaged active session must not invalidate an otherwise valid history.
+        if(raw.data?.session)try {
+          const recovered={...raw,data:{...raw.data,session:null}};
+          const data=validateImport(recovered);
+          candidates.push({key,raw:recovered,data,time:recordTime(raw)});
+        } catch {}
       }
     }
     candidates.sort((a, b) => b.time - a.time || (Number(b.raw.revision) || 0) - (Number(a.raw.revision) || 0) || (a.key === CURRENT_KEY ? -1 : b.key === CURRENT_KEY ? 1 : 0));
@@ -716,12 +725,20 @@ function validateV5Data(raw, data) {
       data.gymProfiles.forEach(gym);
       if (data.deletedWorkoutIds && (!Array.isArray(data.deletedWorkoutIds)||data.deletedWorkoutIds.length>10000||data.deletedWorkoutIds.some(id=>!str(id)))) fail();
       if (data.discardedSessionIds && (!Array.isArray(data.discardedSessionIds) || data.discardedSessionIds.length > 1000 || data.discardedSessionIds.some(id => !str(id)))) fail();
+      const returnMetadata = value => {
+        if(value==null)return;
+        if(!obj(value)||value.model!=='return-1'||!num(value.anchor)||!num(value.gapDays,36500)||!Number.isInteger(value.stage)||value.stage<0||value.stage>3||!num(value.factor,1)||value.factor<.5||!['repeat','rebuild','recalibrate'].includes(value.mode)||value.noNewRecord!==true)fail();
+      };
+      for(const session of [...data.history,...(data.session?[data.session]:[])]){
+        returnMetadata(session.returnContext);
+        for(const {we} of flatSequence(session))returnMetadata(we.returnDose);
+      }
       if (data.checkinDraft.workoutMode != null && !['normal', 'cabin_core'].includes(data.checkinDraft.workoutMode)) fail();
       for (const s of [...data.history, ...(data.session ? [data.session] : [])]) {
         gym(s.gymProfileSnapshot);
         if (s.updatedAt != null && !num(s.updatedAt)) fail();
         if (s.workoutMode != null && !['normal', 'cabin_core'].includes(s.workoutMode)) fail();
-        if (s.workoutMode === 'cabin_core' && (![5, 10, 15].includes(s.durationTargetMin) || s.dailyCheckIn.zone !== 'cabin')) fail();
+        if (s.workoutMode === 'cabin_core' && (![5, 10, 15, 20, 45, 60].includes(s.durationTargetMin) || s.dailyCheckIn.zone !== 'cabin')) fail();
         if (s.feedback?.interrupted != null && typeof s.feedback.interrupted !== 'boolean' || s.feedbackDraft?.interrupted != null && typeof s.feedbackDraft.interrupted !== 'boolean') fail();
         for (const {
           we
@@ -1011,7 +1028,7 @@ function importBackup(raw, data, reviewedHead) {
     if (localStorage.getItem(CURRENT_KEY) !== reviewedHead) {
       throw Error('Another tab changed the saved data. Import was not applied.');
     }
-    localStorage.setItem(CURRENT_KEY, serialized);
+    commitDurableSnapshot(committed, { replaceBlocked: true });
   } catch (error) {
     for (const key of Object.keys(state)) delete state[key];
     Object.assign(state, previous.state);
@@ -1029,18 +1046,11 @@ function importBackup(raw, data, reviewedHead) {
   headStamp = serialized;
   storageError = '';
   state.notice = 'Backup imported and saved.';
-  const copies = [['seagym_branch_' + TAB_ID, serialized], [SNAPSHOT_KEY, serialized], ...(reviewedHead ? [[dataRevision % 2 ? 'seagym_v0105_journal_a' : 'seagym_v0105_journal_b', reviewedHead]] : [])];
-  for (const [key, value] of copies) {
-    try {
-      localStorage.setItem(key, value);
-    } catch {
-      storageError = 'Imported data are saved, but an additional recovery copy could not be stored. Export JSON.';
-    }
-  }
   return true;
 }
 function resetAllData() {
   resetStorageV5();
+  resetDurableRecovery();
   retainedEnvelope = {};
   retainedData = {};
   state.replacementDialog = null;
@@ -1082,3 +1092,10 @@ function clearRecoveryChoices() {
 }
 
 export { STORE_KEYS, _initializeStorage0, SNAPSHOT_KEY, _initializeStorage1, load, storageError, _initializeStorage31, retainedEnvelope, retainedData, _initializeStorage32, ownSnapshot, legacySnapshot, oldSnapshot, migratingLegacy, _initializeStorage33, snapshot, persistAll, save, applyPersistentData, exportJSON, validateBaselineImport, copyBackupJSON, mergeValidatedFields, migrateBackup, validateDurationData, CURRENT_KEY, _initializeStorage66, SNAPSHOT_KEYS, _initializeStorage67, TAB_ID, _initializeStorage68, dataLineage, dataRevision, dataUpdatedAt, storageConflict, recovering, recoveryChoices, headStamp, _initializeStorage69, storageKeys, writeSnapshot, pruneRedundantBranches, reloadCurrentData, recoverChoice, storageContextText, resetStorageV5, _initializeStorage70, recoverStorage, validateV5Data, validateImport, sameRecoveryScope, beginImportedState, stableRecordContent, importReviewText, importBackup, resetAllData, clearRecoveryChoices };
+
+export async function prepareDurableStorage() { await initializeDurableStorage(); }
+export async function migrateCurrentStorage() {
+  const raw = snapshot(); validateImport(raw);
+  await migrateDurableStorage(raw, storageKeys());
+  headStamp = JSON.stringify(load(CURRENT_KEY, null));
+}

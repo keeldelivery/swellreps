@@ -1,7 +1,7 @@
-# SeaGym 0.0.23
+# SeaGym / SwellReps 0.1.0
 
-Offline maritime training PWA, native ES modules, dependency-free build.
+Offline-first maritime fitness PWA with equipment/zone/sea-state selection, recorded-work progression and temporary return dosing after breaks. English, Ukrainian and Russian; canonical SI storage with US display units.
 
-`npm run build` creates dist; `npm test` runs current regression groups. Node22+. Runtime web assets are entirely local. Backend immutable file uploads use the already pinned @netlify/blobs dependency, separate from the offline frontend.
+Local release candidate; not a production deployment. Run `npm run build`, `npm test`, and `npm run preview`. Netlify publishes `dist` and deploys `netlify/functions` from the same source. A static ZIP cannot update Functions.
 
-See Release_Notes.md, QA_Report.md and docs/development/Server_JSON_Export_RU.md. The Netlify Drop ZIP is static; a Functions deploy is separate. Legacy0.0.x test fixtures and historical evidence are retained.
+Read Release_Notes.md and QA_Report.md. Storage/backend migration and rollback: docs/development/V1_Data_and_Backend_RU.md. Preserve a v23 JSON backup before upgrading. Physical Android acceptance is separate from automated checks.

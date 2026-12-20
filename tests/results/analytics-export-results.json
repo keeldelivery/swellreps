@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "passed": 1,
+  "total": 1,
+  "environment": "Pure whitelist export; synthetic privacy markers",
+  "results": [
+    {
+      "name": "Analytics removes free text, raw identities, role, body metrics and precise timestamps while preserving workout measurements",
+      "passed": true
+    }
+  ]
+}

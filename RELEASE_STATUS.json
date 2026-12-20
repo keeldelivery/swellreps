@@ -1,17 +1,19 @@
 {
-  "version": "0.0.23",
-  "build": "84956d1bab94dd1e",
-  "status": "local_ready_for_owner_testing",
-  "date": "2026-12-15",
-  "github": "publication_authorized; verify branch head and publication receipt",
-  "netlify": "not_deployed; backend update required for gzip",
+  "version": "0.1.0",
+  "build": "fb0abb7677f3b857",
+  "status": "github_publication_prepared",
+  "date": "2026-12-20",
+  "published": false,
+  "github": "Publication authorized; exact commit recorded in publication receipt",
+  "netlify": "GitCD expected; deployment success requires separate verification",
   "physicalAndroid": "NOT RUN",
   "tests": {
-    "passed": 340,
-    "total": 340,
-    "v23": 18
+    "passed": 369,
+    "total": 369,
+    "nativeV1": 17,
+    "storage": 8
   },
-  "browser": "Final build320pxRU/US,390pxEN/US; Ukrainian320/390flows on same candidate lineage; final source styles verified; offline cached reload observed, further offline input blocked by browser CDP timeouts.",
+  "browserEvidence": "docs/evidence/v0.1.0-browser-verification.json",
   "schemaVersion": 4,
   "exerciseIds": 417,
   "masterRows": 347

@@ -34,7 +34,7 @@
       "passed": true
     },
     {
-      "name": "Dip accepts enabled fixed ship support without a bench",
+      "name": "Dip accepts user-chosen ship support without an equipment checkbox",
       "passed": true
     },
     {

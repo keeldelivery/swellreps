@@ -1,3 +1,4 @@
+import { retainedPrescription } from './work-dose.js';
 import { state } from '../core/index.js';
 import { findExercise, replacementMeta } from '../exercises/index.js';
 import { finalized, interruptionHeavy, median } from './history-utils.js';
@@ -17,7 +18,7 @@ function personalRest(plan, ex, c) {
    const item=groups.get(seg.restId)||{ms:0,base:seg.baseRestSec,end:false};
    item.ms+=seg.toMs-seg.fromMs;item.end||=['completed','skipped'].includes(seg.restEnd);groups.set(seg.restId,item);
   }
-  const retainedWork=works.every(w=>w.actualSets.filter(l=>l.completed&&!l.skipped).every(l=>(w.targetDurationSec?l.actualDurationSec:l.actualReps)>=(w.targetDurationSec||w.targetReps)*.9));
+  const retainedWork=works.every(w=>!w.returnDose&&retainedPrescription({...w,perSide:w.perSide??findExercise(w.exerciseId)?.perSide}));
   const values=[...groups.values()].filter(x=>x.end&&x.base>0&&x.ms/1000>=20&&x.ms/1000<=240&&(x.ms/1000>=x.base||retainedWork)&&x.ms/1000>=x.base*.25&&x.ms/1000<=x.base*3).map(x=>x.ms/1000);
   if(values.length){sessions.push({id:session.id,seconds:median(values)});if(sessions.length===6)break;}
  }

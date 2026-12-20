@@ -1,0 +1,41 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-19T17:06:20.566Z",
+  "environment": "Asynchronous transaction/failure double; not real browser IndexedDB",
+  "passed": 8,
+  "total": 8,
+  "results": [
+    {
+      "name": "Verified migration archives legacy copies before freeing their quota",
+      "passed": true
+    },
+    {
+      "name": "New module instance reloads history from real transaction contract",
+      "passed": true
+    },
+    {
+      "name": "Failed manifest leaves the previous committed history authoritative",
+      "passed": true
+    },
+    {
+      "name": "Aborted IndexedDB flush retains pending work across a reload",
+      "passed": true
+    },
+    {
+      "name": "Failed migration never deletes the legacy source",
+      "passed": true
+    },
+    {
+      "name": "Missing referenced workout blocks writes rather than replacing history with empty data",
+      "passed": true
+    },
+    {
+      "name": "Malformed manifest blocks automatic writes and explicit import preserves original bytes",
+      "passed": true
+    },
+    {
+      "name": "Explicit reset clears a failed recovery state",
+      "passed": true
+    }
+  ]
+}

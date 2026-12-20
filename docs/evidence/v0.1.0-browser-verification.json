@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0",
+  "build": "fb0abb7677f3b857",
+  "date": "2026-12-19",
+  "realBrowser": "Chromium IAB",
+  "physicalAndroid": "NOT RUN",
+  "storage": {
+    "passed": true,
+    "syntheticHistoryCount": 3,
+    "checks": [
+      "real IndexedDB migration",
+      "verified legacy archive",
+      "compact manifest",
+      "history IDs preserved on reload",
+      "active session preserved",
+      "pending journal flushed",
+      "failed finish rollback",
+      "failed finish remains active after recovery"
+    ]
+  },
+  "ui": {
+    "finalBuild": "UK player and instructions, history retained after PWA update, support dips without bench; viewport DOM320/client305/no overflow; no visible enabled button below43px height",
+    "earlierSameUIBuild": "689f194adfe16e9b: EN player320 and390, RU profile390, UK profile320; How-to document position stable within0.001px; paused Log Set resumes and starts rest; skip rest advances; compact muscle selector",
+    "screenshots": [
+      "v0.1.0-player-uk-320.jpg"
+    ]
+  },
+  "baseline23FilesVerified": 44,
+  "baseline23Differences": [],
+  "limitations": [
+    "No physical Android, screen-lock, noisy deck audio or browser quota benchmark",
+    "Not physiological validation",
+    "No production upload/deploy performed"
+  ]
+}

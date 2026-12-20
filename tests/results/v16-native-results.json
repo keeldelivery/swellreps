@@ -61,7 +61,7 @@
       "passed": true
     },
     {
-      "name": "No automatic post-break deload",
+      "name": "Return after a long break preserves capability with a temporary dose",
       "passed": true
     },
     {

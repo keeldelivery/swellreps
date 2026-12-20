@@ -37,7 +37,7 @@ function cautiousVariantBaseline(w,ex,g,c){
  return w;
 }
 function applyWorkingProgression(w,ex,g,c){
- const observed=progressRows(ex,g,c,w);if(!observed.length)return cautiousVariantBaseline(w,ex,g,c);
+ let observed=progressRows(ex,g,c,w);const capabilityRows=observed.filter(x=>!x.s.returnContext);if(capabilityRows.length)observed=capabilityRows;if(!observed.length)return cautiousVariantBaseline(w,ex,g,c);
  const ordinary=observed.filter(x=>x.s.dailyCheckIn?.energy!=='low'&&x.s.feedback?.difficulty!=='too_hard');
  const rows=observed[0].s.feedback?.difficulty==='too_hard'?observed:(ordinary.length?ordinary:observed);
  const {s,logs,w:prior}=rows[0],recent=rows.slice(0,3),last=logs.at(-1);
@@ -48,12 +48,12 @@ function applyWorkingProgression(w,ex,g,c){
  const repeated=recent.filter(x=>x.logs.length>=2&&x.logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg)).map(observedLevel).sort((a,b)=>b-a);
  const achieved=repeated.length>=3?Math.max(observedLevel(rows[0]),repeated[1]):observedLevel(rows[0]);if(!Number.isFinite(achieved)||achieved<=0)return w;
  const sore=c.soreness&&c.soreness!=='none'&&(c.soreness==='full_body'||(c.soreness==='upper_body'?['chest','back','shoulders','arms','upper_back','biceps','triceps'].includes(ex.muscleGroup):c.soreness==='lower_body'?['legs','glutes','quads','hamstrings','calves'].includes(ex.muscleGroup):ex.muscleGroup===c.soreness));
- const tired=observed.slice(0,2).length===2&&observed.slice(0,2).every(x=>x.s.feedback?.difficulty==='too_hard')||c.energy==='low'||c.painToday||sore;
+ const tired=observed.slice(0,2).length===2&&observed.slice(0,2).every(x=>x.s.feedback?.difficulty==='too_hard')||c.energy==='low'||c.restQuality==='poor'||c.painToday||sore;
  const sameLoad=logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg);
  const allPrescribed=!(prior.setChanges||[]).some(x=>x.action==='manual_remove_set')&&logs.length>=Math.max(1,prior.originalPrescription?.targetSets??prior.targetSets)&&logs.every(l=>amount(l)>=(w.targetDurationSec?(l.targetDurationSec??prior.targetDurationSec??achieved):(l.targetReps??prior.targetReps??achieved)));
  const stable=recent.length>=2&&recent.slice(0,2).every(x=>x.logs.length>=Math.max(1,x.w.targetSets)&&x.s.feedback?.difficulty!=='too_hard'&&x.logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg)&&Math.min(...x.logs.map(amount))>=achieved);
  // Clock classification is not evidence of muscular failure. Manual/reported work is valid.
- const ready=!tired&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
+ const ready=!tired&&c.restQuality!=='interrupted'&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
  let target=achieved,reason='Use your recorded working level; no extra progression step';
  if(ready&&allPrescribed){
   const step=w.targetDurationSec?5:(easy&&state.profile.fitnessLevel!=='beginner'?2:1);
@@ -75,7 +75,7 @@ function applyWorkingProgression(w,ex,g,c){
   if(next!=null){w.suggestedWeightKg=w.entryWeightKg=next;w.suggestedWeightText=next+' kg additional TOTAL';w.targetReps=w.entryReps=achieved;reason='Small additional-load step after repeated completed work';}
  }
 
- w.progression={model:'working-level-3',samples:recent.length,workingTarget:achieved,workingSets,reason,priorSession:s.id,fullPrescription:allPrescribed};return w;
+ w.progression={model:'working-level-3',samples:recent.length,workingTarget:achieved,workingSets,workingWeightKg:last.actualWeightKg??null,reason,priorSession:s.id,fullPrescription:allPrescribed};return w;
 }
 export function durationTrend(c,g){
  const rows=state.history.filter(s=>(s.finished||s.completed)&&/^0\.(?:0\.(?:1[2-9]|[2-9]\d)|[1-9]\d*\.\d+)(?:\.\d+)?$/.test(s.version||'')&&s.gymProfileSnapshot?.id===g.id&&s.dailyCheckIn?.energy===c.energy&&s.profileSnapshot?.goal===state.profile.goal&&s.feedback?.pain!=='yes'&&!s.feedback?.interrupted&&s.elapsedSec>0&&s.initialPrediction?.totalSec>0&&Object.values(s.blocks).flat().every(w=>!w.skipped&&!w.replacedBy&&w.actualSets.length>=w.targetSets)).sort((a,b)=>(b.endedAt||0)-(a.endedAt||0)).slice(0,6);

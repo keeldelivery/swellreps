@@ -1,0 +1,65 @@
+{
+  "scope": "Unused production declarations and exports; retained compatibility functions with actual callers",
+  "removed": [
+    {
+      "file": "src/ui/index.js",
+      "name": "parseWeightText"
+    },
+    {
+      "file": "src/ui/index.js",
+      "name": "parsePlateText"
+    },
+    {
+      "file": "src/ui/index.js",
+      "name": "weightConfirmationHTML"
+    },
+    {
+      "file": "src/ui/index.js",
+      "name": "setupEditor"
+    },
+    {
+      "file": "src/ui/index.js",
+      "name": "safetyPhrase"
+    },
+    {
+      "file": "src/ui/index.js",
+      "name": "libraryConditionsHTML"
+    },
+    {
+      "file": "src/ui/index.js",
+      "name": "unavailableSearchHTML"
+    },
+    {
+      "file": "src/sessions/index.js",
+      "name": "replacementPositionNote"
+    },
+    {
+      "file": "src/sessions/index.js",
+      "name": "actualTimeInput"
+    },
+    {
+      "file": "src/sessions/index.js",
+      "name": "replacementEligibility"
+    },
+    {
+      "file": "src/sessions/index.js",
+      "name": "replacementEquipmentEditor"
+    },
+    {
+      "file": "src/sessions/index.js",
+      "name": "extraReplacementSets"
+    },
+    {
+      "file": "src/sessions/index.js",
+      "name": "replacementDiagnostics"
+    },
+    {
+      "file": "src/sessions/index.js",
+      "name": "addContext"
+    },
+    {
+      "file": "src/engine/index.js",
+      "name": "requiredSetup"
+    }
+  ]
+}

@@ -1,12 +1,14 @@
-# SeaGym 0.0.23
+# SeaGym 0.1.0 — local release candidate
 
-Последний плановый выпуск серии0.0.x; переход к0.1.0после пользовательской приёмки. Текущую публикацию и точный build смотрите в RELEASE_STATUS.json.
+This candidate stabilizes saved workouts and reconciles the engine prescription with the player. It adds a staged return after a break while retaining the demonstrated working level.
 
-- Полный локальный Ukrainian-пакет: интерфейс, сообщения, названия и инструкции417упражнений; English по умолчанию, Українська, Русский.
-- Американские единицы с сохранением канонических SI-данных; ввод веса/дистанции/роста, каталог, история и график.
-- Должность выбирается списком групп; Cadet отдельно; старые значения читаются. TRX отдельно, крепление резинок по умолчанию, поле потолка убрано (низкое indoor-значение по умолчанию2.03м).
-- Утверждённая анатомия карты мышц, единые How to/Muscles в отдельной панели, компактные и выровненные карточки таймера. Дорожка: время сверху, наклон/дистанция ниже, без поля скорости; старые данные скорости сохранены. Дата/вес50/50.
-- Личный отдых может постепенно уменьшаться после3независимых сопоставимых тренировок с сохранённой работой; паузы/срывы не трактуются как быстрый отдых. Рабочий объём не восстанавливается поверх снижения из-за восстановления; давние/случайные почти пустые записи меньше искажают баланс.
-- Сжатая отправка/хранение серверных снимков, дедупликация содержательных данных, чтение старогоJSON, квота и owner-only удаление.
+- IndexedDB history with a compact atomic manifest, durable pending journal, verified migration and legacy archive.
+- Cabin Core duration/recovery compatibility; invalid active-session salvage; atomic finish/import.
+- Final targets respect manual input and recovery. Partial side work cannot teach shorter rests.
+- Pattern-specific return phases, rolling7/14day workload, more accurate core targets, demand-aware warmup, approved auto/manual sea policy.
+- Support dips without a bench requirement; grouped plank display; compact library filters; shared Howto/Muscles; repeated set headings visually removed.
+- Strict swimming budget and readiness handling; short movement-control finishing option for eligible GeneralFitness plans.
+- Separate backend DELETE permission and an explicit offline pseudonymous analytical export utility.
+- Unused legacy UI helpers removed; regression suite extended.
 
-История/ID/347Masterстрок сохранены. Новых упражнений, регистрации и межпользовательского обучения нет. Для сжатых отправок необходимо отдельно обновить обработчик Netlify; статический Drop ZIP Functions не разворачивает. Физический Android/сигнал при заблокированном экране проверяет пользователь.
+Full gzip uploads remain full snapshots. There is no registration, delta synchronization or collective learning in this release. Physical Android acceptance is pending; local candidate is not a production deployment. See QA_Report.md for the final test evidence and V1_Data_and_Backend_RU.md for migration and rollback.

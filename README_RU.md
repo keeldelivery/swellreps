@@ -1,14 +1,16 @@
-# SeaGym 0.0.21
+# SeaGym / SwellReps 0.1.0
 
-Offline modular PWA. Build `81e07986f01e4578`. Start with Release_Notes.md and QA_Report.md.
+Офлайн-приложение тренировок для моряков: оборудование, доступное место, качка, выполненная работа и текущая готовность влияют на план. English / Українська / Русский; SI и US units.
 
-- Build: `npm run build` (Node22+, dependency-free static builder).
-- Tests: `npm test` —298/298 current groups. Historical superseded UI assertions remain under `npm run test:legacy`, not counted as current release acceptance.
-- Preview: `npm run preview`.
-- Netlify: upload the **contents of dist** or deploy the supplied Netlify ZIP (index.html at archive root). Source_QA ZIP is for review, not drag-and-drop hosting.
+Локальный кандидат для проверки владельцем. Опубликованная версия остаётся0.0.23, пока владелец не развернёт обновление.
 
-No production deployment or GitHub publication performed for this candidate. Static Drop does not deploy optional Netlify Functions. See Server_JSON_Export_RU.md before activating server export. Export a JSON backup before replacing an existing deployment; keep the prior0.0.20 backup for rollback.
+- `npm run build` — frontend вdist; зависимости frontend не скачиваются сборкой.
+- `npm test` — актуальные регрессионные проверки; браузер и Android отмечаются отдельно.
+- `npm run preview` — локальная проверкаdist.
+- Netlify Git CD: `npm ci && npm run build`, publish `dist`, Functions `netlify/functions`.
 
-417 exercise IDs;347 original Master rows unchanged;schema4. Android field checklist: Android_Checklist_RU.md. English/Russian available offline; remaining mixed labels are documented in QA. Current evidence has v0.0.21 prefix; older docs and evidence are historical, not current verification.
+Перед обновлением сохранить JSON23. История мигрирует в IndexedDB с проверкой и архивом исходных копий. Переносимый JSON остаётся schema4. Старую страницу нельзя считать совместимой с внутренним manifest0.1; подробности отката — [данные и backend](docs/development/V1_Data_and_Backend_RU.md).
 
-Русские изменения: Release_Notes.md. Результаты и ограничения: QA_Report.md.
+Полный gzip backup и аналитический экспорт различаются. Автоматического обучения по другим пользователям, регистрации и передачи только изменений пока нет. Модель мышечной нагрузки — эвристика, не измерение физиологического восстановления.
+
+Результаты проверки: QA_Report.md. Изменения: Release_Notes.md. Android_Checklist_RU.md — полевая приёмка.

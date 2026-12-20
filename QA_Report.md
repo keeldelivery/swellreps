@@ -1,15 +1,33 @@
-# SeaGym0.0.23 — QA,15.12.2026
+# SeaGym0.1.0 — локальная приёмка19.12.2026
 
-Build `84956d1bab94dd1e`. **340/340 regression groups PASS**, including18 targeted v23 groups. Build succeeds; 39 application/backend JavaScript files pass syntax checks. Existing prior suites ran;3 expectations were updated to approved v23 contracts (fixed low indoor assumption, third language, retained TRX acronym), with no assertion removed. Exact changes listed in docs/evidence/v0.0.23-release-verification.json.
+Сборка `fb0abb7677f3b857`. **369/369** текущих регрессионных проверок;23 suite завершились успешно, включая отдельный source audit. Итог: `tests/results/QA_results.json`. Source audit подтверждает повторяемость сборки,417ID,347Master-записей,100защищённых старых записей и отсутствие личных fixtures в dist. Baseline0.0.23: 44 исходных файлов сверены с сохранённым manifest, изменений нет.
 
-Native modules, simulated DOM/time/storage/network and real Request/Response/crypto/gzip with mocked private Blobs.30 candidate plans generated on a clone of the14Dec22-workout export without mutating history or original bytes.417 runtime IDs and347 Master Library rows preserved; schema4 retained with optional SI storage marker. Personal rest:3 independent comparable early skips can shorten rest75→60; failed work/interruption cannot. Server: gzip readback, semantic dedupe across imported envelopes, meaningful deletions, quota, malformed/compression-limit rejection, owner-only key deletion and legacy JSON.
+Native0.1:17/17групп, включая216комбинаций итоговых планов, контроль возврата/дозы/сторон/морской матрицы и восстановления отдыха. Storage8/8: транзакции, readback, quota/abort, повреждённый manifest, явный импорт с сохранением оригинальных байтов и reset. Аналитический экспорт1/1; языковые пакеты3/3. Это проверки программного поведения, не доказательство физиологической точности.
 
-Real browser: isolated local profile,320pxRU/US and390pxEN/US final build; Ukrainian320/390 instructions/profile tested during implementation. No horizontal overflow in observed views; badge/time/delete share center; timer buttons44px high; date/weight equal widths. How to/Muscles panels do not move the timer; focus/scroll/context survive end of rest. Front/rear anatomy inspected. Cached reload after stopping preview server rendered the final build; further offline interaction could not be confirmed because browser input/screenshot commands timed out. PWA automated checks pass.
+В настоящем Chromium на итоговом билде:8проверок IndexedDB/миграции/перезагрузки/отказа finish PASS. UI: разрешённое обновление тестовой PWA сохранило историю; проверены карточка/инструкции/опора вUK и узкая ширина320. В предыдущем билде с теми же UI/CSS проверены EN320/390,RU390,UK320; Log Set при общей паузе продолжает тренировку и начинает отдых, skip rest переводит к следующему упражнению. Открытие инструкции не меняет положение поля в документе. Детали и точные границы: `docs/evidence/v0.1.0-browser-verification.json`.
 
-Physical Android, blocked-screen audio, gzip CPU/memory on phone, live v23 Netlify abuse/quota enforcement: **NOT RUN**. No physiological validation implied. No production upload/deletion/deploy performed. Full Ukrainian pack covers417 exercises; this is structural/targeted review, not a claim that every translation has been visually reviewed by a native-language editor.
+## Закрытие аудитаA01–A12
 
-Original22 source/ZIP and owner exports unchanged. No extra runtime dependencies or external fonts/assets/translations introduced. Source JSON stays readable; generated registry is a build artifact.
+| Пункт | Реализация / доказательство |
+|---|---|
+|A01|CabinCore5/10/15 и legacy20/45/60 валидируются; повреждённая активная сессия не уничтожает валидную историю. Native/storage tests.|
+|A02|Единая окончательная цель; manual5 остаётся5; историческая подсказка не подменяет ввод. Native tests.|
+|A03|Readiness/return применяются после подбора объёма; poor rest не даёт новый весовой рекорд. Native216вариантов.|
+|A04|Неполные стороны/удалённые подходы не сокращают отдых; полные серии продолжают его обучать.|
+|A05/A06|Один атомарный manifest и отдельные объекты; проверяемая миграция; отказ finish сохраняет активную тренировку и после reload. Native+real IndexedDB.|
+|A07|Возврат по паттерну, сохранение рабочей способности и фазы;14/28/90дней — продуктовые defaults.|
+|A08|Требовательная разминка ограничена90/45сек по readiness.|
+|A09|StandingSideCrunch учитывает core+legs независимо от роли cardio.|
+|A10|Явная утверждённая auto/manualsea-policy, Caution не превращается в пустой список. Независимый fixture.|
+|A11|Pool учитывает readiness и strictbudget; полная многосессионная персонализация бассейна не заявлена.|
+|A12|Arms selector согласован с extension/grip.|
 
-Rollback: keep the pre-update22JSON. Importing a new US-profile23backup into22 is not supported for draft weights because22does not understand unitStorage; existing recorded actualSets are not converted by that old migration. See V23_Data_and_Backend_RU.md.
+## Границы
 
-Portability: the owner-clone test was re-run18/18using tests/fixtures/v23-history-anonymized.json, with consistent replacement of session/vessel IDs, generic vessel names, cleared notes/custom roles and omitted bodyMetrics. No dependency on the user's personal assets directory remains. Translation drafting notes are archived under release planning; editable runtime dictionaries are only src/locales.
+Физический Android, погасший экран, энергосбережение, звук/вибрация и производительность слабого телефона — **NOT RUN**. Проверки в `Android_Checklist_RU.md`. Браузерный размер журнала остаётся ограничен при отсутствии IndexedDB. Архив миграции и неиспользуемые объекты IndexedDB пока не очищаются автоматически.
+
+Удалены15проверенно неиспользуемых функций (`docs/evidence/v0.1.0-removed-functions.json`); код новых модулей оформлен отдельно. Большие старые модули и циклические зависимости ещё требуют постепенного рефакторинга. Нет заявления «лишнего кода больше нет».
+
+Регистрация, delta-sync, автоматическая retention и обучение общей модели не включены. Неизвестные интервалы не становятся точным темпом или физиологической усталостью. В0.1.0 удалены неработающие фильтры отсутствующих editing/loggingDelay значений; устойчивое estimated-замедление требует трёх независимых сессий.
+
+GitHub, productionNetlify и серверные данные этой приёмкой не изменялись. ZIP — frontend; backend обновляется из исходников. Сохраните переносимый JSON0.0.23 до перехода.

@@ -6,7 +6,7 @@ import { EQUIPMENT_LIST, EXERCISES, EXTRA_FIELDS, findExercise, replacementMeta 
 import { DEFAULT_PROFILE, ZONES, activeGymProfile, normalizeGym, resetDailyCheckin, state, uid } from '../core/index.js';
 import { load, persistAll, storageConflict } from '../storage/index.js';
 import { equipmentName, esc, formatTime, loggedSummary, offerUnknownWeight, partialHTML, render, visibleExtras } from '../ui/index.js';
-import { assessExercise, exerciseRestPolicy, effectiveSetup, coreCovered, coreRepairOptions, createTimingContext, environmentPenalty, estimatedSeconds, exerciseAllowed, finalized, fromDisplay, generateWorkout, isAbdominal, localFatigue, makeExtraPlan, movementSimilarity, recoveryAssessment, refreshPrediction, replacementProblems, replacementTarget, ropeDose, suggestedLoad, timingForPlan, trainingAt, useHistoryTarget, usesWeightedEquipment } from '../engine/index.js';
+import { assessExercise, exerciseRestPolicy, effectiveSetup, coreCovered, coreRepairOptions, createTimingContext, environmentPenalty, estimatedSeconds, exerciseAllowed, finalized, fromDisplay, generateWorkout, isAbdominal, localFatigue, muscleWeights, makeExtraPlan, movementSimilarity, recoveryAssessment, refreshPrediction, replacementProblems, replacementTarget, ropeDose, suggestedLoad, timingForPlan, trainingAt, useHistoryTarget, usesWeightedEquipment } from '../engine/index.js';
 
 function flatSequence(s) {
   return s ? ['warmup', 'main', 'core', 'cooldown'].flatMap(block => (s.blocks?.[block] || []).map(we => ({
@@ -501,14 +501,7 @@ function workoutFullyPerformed(s) {
   const entries = flatSequence(s).filter(x => !x.we.replacedBy);
   return entries.length > 0 && entries.every(x => statusOf(x.we) === 'completed');
 }
-function replacementPositionNote(ex) {
-  const notes = [];
-  if (ex.position === 'floor') notes.push('Clear floor; maintain stable hand/foot contact.');
-  if (['inclined', 'supported'].includes(ex.position)) notes.push('Use the verified fixed support shown.');
-  if (ex.equipmentRequired.some(q => ['bench', 'adjustable_bench'].includes(q))) notes.push('Bench must remain stable.');
-  if (ex.id.startsWith('r_') && state.replacementDialog?.seaState === 'rough') notes.push('Rough-sea candidate only while support remains controlled.');
-  return notes.join(' ');
-}
+
 function replacementKeydown(e) {
   if (!state.replacementDialog) return;
   if (e.key === 'Escape') {
@@ -914,9 +907,7 @@ function parseActualTime(value) {
   const m = String(value).trim().match(/^(\d{1,3}):([0-5]\d)$/);
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }
-function actualTimeInput(we, ex, n, d) {
-  return `<label for="actual-${n}">Actual time${ex.perSide ? ' · both sides total' : ''} (MM:SS)</label><input id="actual-${n}" type="text" inputmode="text" autocomplete="off" pattern="[0-9]{1,3}:[0-5][0-9]" data-actual-time="${n}" value="${esc(d.timeText ?? (d.seconds !== '' ? formatTime(Number(d.seconds)) : ''))}" placeholder="0:40" aria-describedby="time-help-${n}"><span class="small" id="time-help-${n}">Minutes:seconds, e.g. 0:45 or 9:05.</span>`;
-}
+
 function validActualLog(log, we) {
   return log.completed === true && log.skipped !== true && (we.targetDurationSec ? Number.isFinite(log.actualDurationSec) && log.actualDurationSec > 0 : Number.isInteger(log.actualReps) && log.actualReps > 0) && !(log.actualWeightKg != null && (!Number.isFinite(log.actualWeightKg) || log.actualWeightKg < 0 || log.actualWeightKg > 2000));
 }
@@ -954,7 +945,7 @@ function rowDraft(we, n) {
       previous = we.actualSets.filter(x => x.setNumber < n).at(-1);
     const seed = logged || previous;
     we.drafts[n] = {
-      reps: String(seed?.actualReps ?? we.entryReps ?? we.targetReps ?? ''),
+      reps: String(seed?.actualReps ?? we.targetReps ?? we.entryReps ?? ''),
       weight: seed?.actualWeightKg != null ? String(seed.actualWeightKg) : we.entryWeightKg != null ? String(we.entryWeightKg) : we.suggestedWeightKg != null ? String(we.suggestedWeightKg) : '',
       seconds: logged?.actualDurationSec != null ? String(logged.actualDurationSec) : we.targetDurationSec ? String(we.targetDurationSec*(exerciseForPlan(we)?.perSide?2:1)) : '',
       extras: {
@@ -986,10 +977,7 @@ function addCoreOption(id) {
   persistAll();
   render();
 }
-function replacementEligibility(ex, g, c, reason, s = state.session) {
-  const p = replacementProblems(ex, g, c, reason, s);
-  return !p.hard.length && !p.missing.length;
-}
+
 function applyReplacement(id) {
   const d = state.replacementDialog,
     candidate = getReplacementCandidates(d).find(x => x.ex.id === id);
@@ -1026,9 +1014,7 @@ function confirmReplacementSetup(id) {
   d.confirmCandidate = null;
   applyReplacement(id);
 }
-function replacementEquipmentEditor(g, zone) {
-  return `<div class="card"><h3>Add to ${esc(ZONES[zone])}</h3><label class="small" for="replacement-equipment-kind">Equipment</label><select id="replacement-equipment-kind">${EQUIPMENT_LIST.filter(([id]) => id !== 'bodyweight' && id !== 'bike_or_elliptical').map(([id, name]) => `<option value="${id}">${esc(name)}</option>`).join('')}<option value="custom">Other, unreviewed equipment</option></select><label class="small" for="custom-equipment-name">Name (for other equipment)</label><input id="custom-equipment-name" maxlength="120" placeholder="Describe the actual apparatus"><label class="small" for="custom-equipment-notes">Description / known function</label><input id="custom-equipment-notes" maxlength="500" placeholder="Unknown mechanisms are not used automatically"><label class="small"><input id="equipment-confirm" type="checkbox"> I confirm this equipment is available and stable in ${esc(ZONES[zone])}.</label><button class="btn btn-primary" data-action="replacement-equipment-save">Confirm equipment</button><button class="btn btn-ghost" data-action="replacement-equipment-cancel">Back</button><p class="small">A Scott bench requires a known dumbbell and verified arm support. New unknown equipment is recorded for review; no exercise mechanics are invented.</p></div>`;
-}
+
 function saveReplacementEquipment() {
   const d = state.replacementDialog,
     g = replacementGym(),
@@ -1361,10 +1347,7 @@ function replacementEvent(d, outcome, replacement = null) {
   e.partialActivity = partialActivity(e);
   return e;
 }
-function extraReplacementSets(s, e) {
-  const w = flatSequence(s).find(x => x.we.instanceId === e.replacementInstanceId)?.we;
-  return w ? Math.max(0, w.targetSets - e.remainingSets) : 0;
-}
+
 function replacementPlayerNotice(we) {
   return function (we) {
     const s = state.session;
@@ -1379,38 +1362,11 @@ function replacementPlayerNotice(we) {
     return html;
   }(we) + (state.session.replacements || []).filter(e => e.id === we.replacesEventId).map(partialHTML).join('');
 }
-function replacementDiagnostics(d) {
-  const item = replacementTarget(d),
-    c = replacementContext(d),
-    g = replacementGym(),
-    group = new Map();
-  for (const ex of EXERCISES) {
-    if (ex.id === item.ex.id || !movementSimilarity(item.ex, ex)) continue;
-    const p = replacementProblems(ex, g, c, d.reason);
-    if (!p.hard.length) continue;
-    const why = p.hard.join('; ');
-    if (!group.has(why)) group.set(why, []);
-    group.get(why).push(ex.name);
-  }
-  return [...group].slice(0, 8).map(([why, names]) => ({
-    ex: {
-      name: names.slice(0, 2).join(' / ') + (names.length > 2 ? ' + ' + (names.length - 2) + ' others' : '')
-    },
-    why
-  }));
-}
+
 function manualEditable(we) {
   return we?.origin === 'manual_addition' && !we.actualSets.length && !we.replacedBy && !we.replacesEventId && !Object.values(we.drafts || {}).some(d => d.timer && timerElapsed(d.timer) > 0 || d.actualTimeEdited && Number(d.seconds) > 0);
 }
-function addContext() {
-  return {
-    ...replacementContext(null),
-    setup: {
-      ...resolvedSetup(),
-      ...(state.addDialog?.setup || {})
-    }
-  };
-}
+
 function manualOptions() {
   return libraryCandidates('add');
 }
@@ -1733,7 +1689,7 @@ function appendManual() {
   d.error='Only unperformed manual additions can be edited.';render();return;
  }
  const w=old?.we||makeExtraPlan(ex,s,sets);
- Object.assign(w,{targetSets:sets,targetReps:ex.defaultDurationSec?null:target,targetDurationSec:ex.defaultDurationSec?target:null,origin:'manual_addition',suggestedWeightKg:kg,entryWeightKg:kg,drafts:{}});
+ Object.assign(w,{entryReps:ex.defaultDurationSec?null:target,targetSets:sets,targetReps:ex.defaultDurationSec?null:target,targetDurationSec:ex.defaultDurationSec?target:null,origin:'manual_addition',suggestedWeightKg:kg,entryWeightKg:kg,drafts:{}});
  w.addedAt??=Date.now();
  if(kg!=null)w.suggestedWeightText=`Editable manual load: ${kg} kg ${ex.equipmentRequired.includes('fixed_dumbbells')?'per dumbbell':ex.equipmentRequired.some(q=>['barbell','ez_curl_bar'].includes(q))||ex.catalog?.loadKind==='total'?'total':'stack setting'}.`;
  if(!old){s.blocks.cooldown.push(w);const rows=flatSequence(s),afterId=d.atEnd?rows.at(-2)?.we.instanceId:d.afterInstanceId,beforeId=d.atEnd?null:d.beforeInstanceId;insertAtContext(s,w,beforeId,afterId);}
@@ -1918,7 +1874,7 @@ function libraryCandidates(mode) {
       hard: manualHard,
       missing: [],
       missingEquipment: problems.missingEquipment,
-      cautions: [...(problems.headroomCaution?[problems.headroomCaution]:[]),...manualHard, ...(problems.missingEquipment.length ? ['Equipment is not in the saved inventory: '+problems.missingEquipment.map(equipmentName).join(', ')] : [])],
+      cautions: [...(problems.headroomCaution?[problems.headroomCaution]:[]),...manualHard, ...(problems.missingEquipment.length ? ['Equipment not enabled in this zone: '+problems.missingEquipment.map(equipmentName).join(', ')] : [])],
       score,
       similarity
     };
@@ -1935,10 +1891,11 @@ function libraryVisible(mode) {
       return score(b.ex)-score(a.ex)||b.score-a.score||a.ex.name.localeCompare(b.ex.name);
     });
   }
-  if (!query && d.libraryTab === 'muscles' && d.libraryFilter) rows = rows.filter(x => x.ex.muscleGroup === d.libraryFilter);
+  if (!query && d.libraryTab === 'muscles' && d.libraryFilter) rows = rows.filter(x => Object.hasOwn(muscleWeights(x.ex),d.libraryFilter));
   if (!query && d.libraryTab === 'equipment' && d.libraryFilter) rows = rows.filter(x => x.ex.equipmentRequired.includes(d.libraryFilter));
+  rows.sort((a,b)=>a.hard.length-b.hard.length);
   const seen=new Set();
-  return rows.filter(x=>{const key=['SG-0191','ex_bicycle_crunch'].includes(x.ex.id)?'bicycle crunch':['SG-0234','SG-0235','ex_treadmill_walk'].includes(x.ex.id)?'treadmill walk':x.ex.equipmentRequired.includes('stationary_bike')?'stationary bike':x.ex.name.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+  return rows.filter(x=>{const key=['ex_plank','SG-0172','r_plank'].includes(x.ex.id)?'standard plank':['ex_side_plank','SG-0176'].includes(x.ex.id)?'side plank':['SG-0191','ex_bicycle_crunch'].includes(x.ex.id)?'bicycle crunch':['SG-0234','SG-0235','ex_treadmill_walk'].includes(x.ex.id)?'treadmill walk':x.ex.equipmentRequired.includes('stationary_bike')?'stationary bike':x.ex.name.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
 }
 function librarySearchMatches(ex, query) {
   const words = text => text.toLowerCase().replace(/[^a-zа-яё0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
@@ -2236,4 +2193,4 @@ function editWorkoutPlan(id, action, destination = null) {
   render();
 }
 
-export { propagateReps, exerciseForPlan, setTimerValue, setSetTarget, flatSequence, currentPlayerItem, statusOf, currentSet, sessionSeconds, pauseClock, resumeClock, audioCtx, _initializeSessions41, soundEnabled, _initializeSessions42, lastRestBeat, _initializeSessions43, lastPrepareBeat, _initializeSessions44, soundToggle, countdownBeep, unlockAudio, signal, activeTimerInfo, remaining, updateTimerDraft, startRest, pauseSession, moveTo, finishSession, skipExercise, startWorkout, stats, ensureWorkoutIds, REPLACEMENT_REASONS, _initializeSessions48, REPLACEMENT_SETUP, _initializeSessions49, REPLACEMENT_GROUPS, _initializeSessions50, REPLACEMENT_MUSCLES, _initializeSessions53, replacementGym, replacementConstraints, closeReplacement, commitReplacementConstraints, reestimateAfterReplacement, performReplacement, replacementFallback, workoutFullyPerformed, replacementPositionNote, replacementKeydown, TIMING_KINDS, _initializeSessions55, plausibleMeasuredWork, stableTimingConditions, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, heartbeat, recordTime, sessionLifecycle, timerElapsed, pauseWork, timerAction, adjustSetTarget, nextTimerSide, markTimerInterruption, parseActualTime, actualTimeInput, validActualLog, lastActualResult, rowDraft, carryForward, addCoreOption, replacementEligibility, applyReplacement, confirmReplacementSetup, replacementEquipmentEditor, saveReplacementEquipment, _initializeSessions71, _initializeSessions72, _initializeSessions73, _initializeSessions74, _initializeSessions75, propagateWeight, saveEditedSet, changeSets, logSet, partialActivity, replacementEvent, extraReplacementSets, replacementPlayerNotice, replacementDiagnostics, manualEditable, addContext, manualOptions, closeAddExercise, needsWork, nextUnfinishedIndex, showPlanCompleted, advanceAfterExercise, appropriatePosition, resumeSession, restAction, settleTimers, replacementPlan, locateInstance, insertAtContext, openAddExercise, appendManual, reorderCurrent, manualControls, timerDisplay, timerText, upgradeActiveTimers, hydrateLoggedDraft, resolvedSetup, replacementContext, libraryState, libraryMode, libraryContext, libraryCandidates, librarySearchMatches, libraryMuscleContext, libraryVisible, openReplacement, candidatePlan, selectLibraryExercise, recordEffectiveSetup, getReplacementCandidates, useLibrarySelection, normalizeSession, editWorkoutPlan };
+export { propagateReps, exerciseForPlan, setTimerValue, setSetTarget, flatSequence, currentPlayerItem, statusOf, currentSet, sessionSeconds, pauseClock, resumeClock, audioCtx, _initializeSessions41, soundEnabled, _initializeSessions42, lastRestBeat, _initializeSessions43, lastPrepareBeat, _initializeSessions44, soundToggle, countdownBeep, unlockAudio, signal, activeTimerInfo, remaining, updateTimerDraft, startRest, pauseSession, moveTo, finishSession, skipExercise, startWorkout, stats, ensureWorkoutIds, REPLACEMENT_REASONS, _initializeSessions48, REPLACEMENT_SETUP, _initializeSessions49, REPLACEMENT_GROUPS, _initializeSessions50, REPLACEMENT_MUSCLES, _initializeSessions53, replacementGym, replacementConstraints, closeReplacement, commitReplacementConstraints, reestimateAfterReplacement, performReplacement, replacementFallback, workoutFullyPerformed, replacementKeydown, TIMING_KINDS, _initializeSessions55, plausibleMeasuredWork, stableTimingConditions, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, heartbeat, recordTime, sessionLifecycle, timerElapsed, pauseWork, timerAction, adjustSetTarget, nextTimerSide, markTimerInterruption, parseActualTime, validActualLog, lastActualResult, rowDraft, carryForward, addCoreOption, applyReplacement, confirmReplacementSetup, saveReplacementEquipment, _initializeSessions71, _initializeSessions72, _initializeSessions73, _initializeSessions74, _initializeSessions75, propagateWeight, saveEditedSet, changeSets, logSet, partialActivity, replacementEvent, replacementPlayerNotice, manualEditable, manualOptions, closeAddExercise, needsWork, nextUnfinishedIndex, showPlanCompleted, advanceAfterExercise, appropriatePosition, resumeSession, restAction, settleTimers, replacementPlan, locateInstance, insertAtContext, openAddExercise, appendManual, reorderCurrent, manualControls, timerDisplay, timerText, upgradeActiveTimers, hydrateLoggedDraft, resolvedSetup, replacementContext, libraryState, libraryMode, libraryContext, libraryCandidates, librarySearchMatches, libraryMuscleContext, libraryVisible, openReplacement, candidatePlan, selectLibraryExercise, recordEffectiveSetup, getReplacementCandidates, useLibrarySelection, normalizeSession, editWorkoutPlan };

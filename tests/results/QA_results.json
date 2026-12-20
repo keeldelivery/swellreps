@@ -1,9 +1,9 @@
 {
-  "version": "0.0.23",
-  "date": "2026-12-15",
+  "version": "0.1.0",
+  "date": "2026-12-19T17:06:21.765Z",
   "success": true,
-  "passed": 340,
-  "total": 340,
+  "passed": 369,
+  "total": 369,
   "suites": [
     {
       "suite": "v12-tests.cjs",
@@ -112,6 +112,30 @@
       "passed": 22,
       "total": 22,
       "environment": "Service worker production code in Node VM with real Request/Response, simulated CacheStorage and clients; not a browser"
+    },
+    {
+      "suite": "v1-native.test.mjs",
+      "passed": 17,
+      "total": 17,
+      "environment": "Production native modules with simulated DOM/time/localStorage; IndexedDB/browser evidence separate"
+    },
+    {
+      "suite": "database.test.mjs",
+      "passed": 8,
+      "total": 8,
+      "environment": "Asynchronous transaction/failure double; not real browser IndexedDB"
+    },
+    {
+      "suite": "analytics-export.test.mjs",
+      "passed": 1,
+      "total": 1,
+      "environment": "Pure whitelist export; synthetic privacy markers"
+    },
+    {
+      "suite": "language-packs.test.mjs",
+      "passed": 3,
+      "total": 3,
+      "environment": "Isolated real Node build and imported locale module; no browser"
     }
   ],
   "realBrowser": false,
