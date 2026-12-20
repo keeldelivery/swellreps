@@ -1,11 +1,20 @@
 {
   "version": "0.1.0",
   "build": "fb0abb7677f3b857",
-  "status": "github_publication_prepared",
+  "status": "published",
   "date": "2026-12-20",
-  "published": false,
-  "github": "Publication authorized; exact commit recorded in publication receipt",
-  "netlify": "GitCD expected; deployment success requires separate verification",
+  "published": true,
+  "codeCommit": "9f40a73d0fe4d76eee1a683fa989abc7e1301ee7",
+  "github": "main; publication receipt in docs/evidence/v0.1.0-publication.json",
+  "netlify": {
+    "state": "ready",
+    "deployId": "6b27345109b6a9f2267f3f34",
+    "commit": "9f40a73d0fe4d76eee1a683fa989abc7e1301ee7",
+    "liveBuildVerified": true,
+    "functionsDeployed": [
+      "workout-backups"
+    ]
+  },
   "physicalAndroid": "NOT RUN",
   "tests": {
     "passed": 369,
@@ -13,7 +22,6 @@
     "nativeV1": 17,
     "storage": 8
   },
-  "browserEvidence": "docs/evidence/v0.1.0-browser-verification.json",
   "schemaVersion": 4,
   "exerciseIds": 417,
   "masterRows": 347

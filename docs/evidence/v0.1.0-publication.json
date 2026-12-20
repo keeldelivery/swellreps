@@ -1,0 +1,30 @@
+{
+  "sha": "5ee847245d1ba916d5bbcc7aa033a10987d50496",
+  "files": 305,
+  "changed": 68,
+  "deleted": [
+    "releases/0.0.23/SeaGym_v0.0.23_Netlify.zip",
+    "releases/0.0.23/release-verification.json"
+  ],
+  "allExpectedHashesVerified": true,
+  "version": "0.1.0",
+  "build": "fb0abb7677f3b857",
+  "date": "2026-12-20",
+  "codeCommit": "9f40a73d0fe4d76eee1a683fa989abc7e1301ee7",
+  "parent": "5c2020bdd38ee5b397f85614296b408bc659f792",
+  "mainReadbackVerified": true,
+  "netlify": {
+    "state": "ready",
+    "deployId": "6b27345109b6a9f2267f3f34",
+    "commit": "9f40a73d0fe4d76eee1a683fa989abc7e1301ee7",
+    "liveBuildVerified": true,
+    "functionsDeployed": [
+      "workout-backups"
+    ]
+  },
+  "liveAssetsByteVerified": [
+    "main",
+    "storage-database"
+  ],
+  "note": "This publication receipt is a documentation-only follow-up; tested executable sources and build remain unchanged."
+}
