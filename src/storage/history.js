@@ -20,5 +20,6 @@ function undoWorkoutDeletion(){
  if(!persistAll()){restoreHistoryCheckpoint(checkpoint);state.history=previous;retainedData.deletedWorkoutIds=ids;return false;}
  deletedWorkoutUndo=null;return true;
 }
+export function clearWorkoutUndo(){deletedWorkoutUndo=null;}
 function hasWorkoutUndo(){return !!deletedWorkoutUndo;}
 export { deleteSavedWorkout, undoWorkoutDeletion, hasWorkoutUndo };

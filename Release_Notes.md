@@ -1,14 +1,9 @@
-# SeaGym 0.1.0 — local release candidate
+# SeaGym / SwellReps 0.1.1 · 20.12.2026
 
-This candidate stabilizes saved workouts and reconciles the engine prescription with the player. It adds a staged return after a break while retaining the demonstrated working level.
+Перед обновлением экспортируйте JSON и закройте вкладки старой версии. Ведите активную тренировку в одной вкладке.
 
-- IndexedDB history with a compact atomic manifest, durable pending journal, verified migration and legacy archive.
-- Cabin Core duration/recovery compatibility; invalid active-session salvage; atomic finish/import.
-- Final targets respect manual input and recovery. Partial side work cannot teach shorter rests.
-- Pattern-specific return phases, rolling7/14day workload, more accurate core targets, demand-aware warmup, approved auto/manual sea policy.
-- Support dips without a bench requirement; grouped plank display; compact library filters; shared Howto/Muscles; repeated set headings visually removed.
-- Strict swimming budget and readiness handling; short movement-control finishing option for eligible GeneralFitness plans.
-- Separate backend DELETE permission and an explicit offline pseudonymous analytical export utility.
-- Unused legacy UI helpers removed; regression suite extended.
+- Сохранение сравнивает исходный манифест до чтения тренировок из IndexedDB и ещё раз перед записью. Изменение, удаление или сбой чтения больше не означают разрешение заменить историю. Миграция проверяет, что за время асинхронного копирования никто не сменил манифест.
+- Reset ждёт завершения переноса в IndexedDB, очищает хранилище объектов вместе с архивами миграции, ключи SeaGym, кеш и Undo. Служебная метка блокирует запись из устаревших вкладок 0.1.1. При ошибке очистки повторите Reset после закрытия других вкладок. Серверные копии, файлы JSON и другие профили браузера сохраняются.
+- Формат экспорта schema 4, каталог, алгоритмы нагрузки и серверные функции не менялись.
 
-Full gzip uploads remain full snapshots. There is no registration, delta synchronization or collective learning in this release. Physical Android acceptance is pending; local candidate is not a production deployment. See QA_Report.md for the final test evidence and V1_Data_and_Backend_RU.md for migration and rollback.
+Проверки и границы исправлений описаны в QA_Report.md. При откате сохраните свежий JSON и используйте архив 0.1.0 с учётом известных ограничений нескольких вкладок.

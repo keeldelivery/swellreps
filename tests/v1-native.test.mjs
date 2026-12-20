@@ -14,8 +14,8 @@ function setup(){Object.assign(c.state,structuredClone(fixture.data));c.state.se
 function history(days=1,id='SG-0059',reps=12,weight=0){const g=c.activeGymProfile(),at=Date.now()-days*86400000;return {id:'synthetic-'+days+'-'+id,finished:true,completed:true,startedAt:at-1200000,endedAt:at,completedAt:at,date:new Date(at).toISOString(),elapsedSec:1200,gymProfileSnapshot:{id:g.id},dailyCheckIn:{...c.state.checkinDraft},feedback:{difficulty:'good',pain:'no',seaChange:'same'},blocks:{main:[{exerciseId:id,targetSets:3,targetReps:reps,perSide:false,actualSets:[1,2,3].map(n=>({setNumber:n,completed:true,actualReps:reps,targetReps:reps,actualWeightKg:weight,countScope:'total',timestamp:at}))}]}};}
 function extra(id='SG-0059'){return e.makeExtraPlan(db.findExercise(id),{gymProfileSnapshot:c.activeGymProfile(),dailyCheckIn:c.state.checkinDraft,profileSnapshot:c.state.profile},3);}
 await test('UI-visible Cabin Core options and legacy Core durations roundtrip',()=>{setup();c.state.route='checkin';c.state.checkinDraft.workoutMode='cabin_core';ui.render();assert.equal(c.state.checkinDraft.duration,10);for(const duration of [5,10,15,20,45,60]){c.state.session=e.generateWorkout(c.state.profile,c.activeGymProfile(),{...c.state.checkinDraft,duration},duration);assert(st.validateImport(st.snapshot()).session);assert(st.persistAll());assert(st.recoverStorage());assert.equal(c.state.session.durationTargetMin,duration);}});
-await test('Atomic finish failure cannot commit a different result on reload',()=>{const g=setup();h.stored.clear();c.state.session=e.generateWorkout(c.state.profile,g,c.state.checkinDraft,20);assert(st.persistAll());const id=c.state.session.id,set=localStorage.setItem.bind(localStorage);localStorage.setItem=(key,value)=>{if(key==='seagym_current_snapshot')throw Error('quota');set(key,value);};try{s.finishSession();assert.equal(c.state.session.id,id);}finally{localStorage.setItem=set;}assert(st.recoverStorage());assert.equal(c.state.session.id,id);assert(!c.state.history.some(x=>x.id===id));});
-await test('History is stored once with a compact atomic manifest in fallback journal',()=>{setup();h.stored.clear();Object.assign(c.state,structuredClone(fixture.data));c.state.session=null;assert(st.persistAll());assert(st.persistAll());const head=JSON.parse(localStorage.getItem('seagym_current_snapshot'));assert.equal(head.storageFormat,'seagym-objects-1');assert.equal(head.data.history.length,0);assert.equal(head.historyRefs.length,c.state.history.length);assert.equal([...h.stored.keys()].filter(k=>k.startsWith('seagym_object_')).length,c.state.history.length);const before=JSON.stringify(c.state.history);assert(st.recoverStorage());assert.deepEqual(c.state.history,JSON.parse(before));});
+await test('Atomic finish failure cannot commit a different result on reload',()=>{const g=setup();h.stored.clear();st.recoverStorage();c.state.session=e.generateWorkout(c.state.profile,g,c.state.checkinDraft,20);assert(st.persistAll());const id=c.state.session.id,set=localStorage.setItem.bind(localStorage);localStorage.setItem=(key,value)=>{if(key==='seagym_current_snapshot')throw Error('quota');set(key,value);};try{s.finishSession();assert.equal(c.state.session.id,id);}finally{localStorage.setItem=set;}assert(st.recoverStorage());assert.equal(c.state.session.id,id);assert(!c.state.history.some(x=>x.id===id));});
+await test('History is stored once with a compact atomic manifest in fallback journal',()=>{setup();h.stored.clear();st.recoverStorage();Object.assign(c.state,structuredClone(fixture.data));c.state.session=null;assert(st.persistAll());assert(st.persistAll());const head=JSON.parse(localStorage.getItem('seagym_current_snapshot'));assert.equal(head.storageFormat,'seagym-objects-1');assert.equal(head.data.history.length,0);assert.equal(head.historyRefs.length,c.state.history.length);assert.equal([...h.stored.keys()].filter(k=>k.startsWith('seagym_object_')).length,c.state.history.length);const before=JSON.stringify(c.state.history);assert(st.recoverStorage());assert.deepEqual(c.state.history,JSON.parse(before));});
 await test('History target does not override final or manually selected reps',()=>{setup();c.state.history=[history()];const w=extra();w.targetReps=5;w.entryReps=16;assert.equal(s.rowDraft(w,1).reps,'5');s.rowDraft(w,1).reps='9';s.rowDraft(w,1).edited.reps=true;assert.equal(s.rowDraft(w,1).reps,'9');});
 await test('Manual addition persists five rather than historical sixteen',()=>{const g=setup();c.state.history=[history(1,'SG-0059',16)];c.state.session=e.generateWorkout(c.state.profile,g,c.state.checkinDraft,20);s.openAddExercise();s.selectLibraryExercise('add','SG-0059');Object.assign(c.state.addDialog,{sets:'2',reps:'5',weight:'0'});s.appendManual();const w=s.flatSequence(c.state.session).find(x=>x.we.origin==='manual_addition').we;assert.equal(w.targetReps,5);assert.equal(+s.rowDraft(w,1).reps,5);});
 await test('Poor rest cannot turn a temporary reduction into a new weight record',()=>{const g=setup();g.dumbbellWeightsKg=[10,12.5,14];c.state.history=[history(1,'ex_db_bench',10,12.5),history(2,'ex_db_bench',10,12.5)];c.state.checkinDraft.restQuality='poor';const w=extra('ex_db_bench');assert(w.suggestedWeightKg<=12.5);assert(w.targetReps<=10);});
@@ -29,9 +29,47 @@ await test('Strict swimming fits its real time budget and low energy changes dos
 await test('Rolling seven/fourteen-day work distinguishes windows and partial volume',()=>{setup();c.state.history=[history(2),history(10)];const windows=work.rollingWorkload(c.state.history).windows;assert.equal(windows[7].sessions,1);assert.equal(windows[14].sessions,2);assert(windows[14].patterns.horizontal_push>windows[7].patterns.horizontal_push);});
 await test('Support dips require no bench and normal planks have a single visible family',()=>{setup();assert.deepEqual(db.findExercise('SG-0071').equipmentRequired,['bodyweight']);c.state.session=e.generateWorkout(c.state.profile,c.activeGymProfile(),c.state.checkinDraft,20);s.openAddExercise();c.state.addDialog.search='plank';const rows=s.libraryVisible('add');assert.equal(rows.filter(x=>['ex_plank','SG-0172','r_plank'].includes(x.ex.id)).length,1);});
 await test('Reload after exercise rest advances without duplicating earlier logs',()=>{
- const g=setup();h.stored.clear();c.state.session=e.generateWorkout(c.state.profile,g,c.state.checkinDraft,20);
+ const g=setup();h.stored.clear();st.recoverStorage();c.state.session=e.generateWorkout(c.state.profile,g,c.state.checkinDraft,20);
  const session=c.state.session;session.blocks={warmup:[],main:['ex_bw_squat','ex_glute_bridge'].map(id=>e.makeExtraPlan(db.findExercise(id),session,2)),core:[],cooldown:[]};session.playerIndex=0;c.state.route='player';
  s.logSet(1);if(session.rest)s.restAction('skip');s.logSet(2);assert(session.rest);const first=session.blocks.main[0].instanceId;assert(st.persistAll());h.clock.now+=600000;assert(st.recoverStorage());s.settleTimers();assert.equal(c.state.session.blocks.main[0].actualSets.length,2);assert.notEqual(s.currentPlayerItem().we.instanceId,first);assert.equal(s.currentSet(s.currentPlayerItem().we),1);
 });
 await test('216 final generated plans preserve prescription and original fixture',()=>{const g=setup();for(const duration of [20,45,60])for(const zone of ['cabin','gym','deck'])for(const seaState of ['calm','slight','moderate','rough'])for(const energy of ['normal','low'])for(const goal of ['strength','weight_loss','general_fitness']){c.state.profile.goal=goal;const plan=e.generateWorkout(c.state.profile,g,{...c.state.checkinDraft,zone,seaState,energy,duration},duration);c.state.session=plan;for(const {we}of s.flatSequence(plan))if(we.targetReps)assert.equal(+s.rowDraft(we,1).reps,we.targetReps);st.validateImport(st.snapshot());}assert.equal(JSON.stringify(fixture),original);});
+await test('Uncached foreign refs block writes with or without a storage event', async () => {
+  const shared = new Map(), a = createHarness(shared);
+  const key = 'seagym_current_snapshot', foreign = JSON.parse(shared.get(key));
+  foreign.writerId = 'other';
+  foreign.revision++;
+  foreign.historyRefs = [{id:'other-workout',key:'already-flushed'}];
+  const bytes = JSON.stringify(foreign);
+  a.context.capture = {};
+  a.run('window.addEventListener=(name,fn)=>capture[name]=fn;_initializeStorage70()');
+  shared.set(key, bytes);
+  assert(a.run('load(CURRENT_KEY,null)===null'));
+  assert.equal(a.run('persistAll()'),false);
+  a.run('storageConflict=false;capture.storage({key:CURRENT_KEY})');
+  assert(a.run('storageConflict'));
+  assert.equal(shared.get(key),bytes);
+});
+await test('Reset removes journal, recovery, Undo and blocks a stale tab after reopen', async () => {
+  const shared = new Map(), a = createHarness(shared), b = createHarness(shared);
+  b.context.fixture = structuredClone(fixture);
+  b.run('Object.assign(state,fixture.data);state.session=null;state.history=state.history.slice(0,1)');
+  assert(b.run('persistAll() && deleteSavedWorkout(state.history[0].id) && hasWorkoutUndo()'));
+  shared.set('unrelated','keep');
+  shared.set('seagym_recovery_invalid_head_x','old');
+  await b.run('resetAllData()');
+  assert(!b.run('hasWorkoutUndo()'));
+  assert.equal(a.run('persistAll()'),false);
+  assert(![...shared.keys()].some(k=>/^seagym_(object|branch|recovery)_/.test(k)));
+  assert.equal(shared.get('unrelated'),'keep');
+  assert.equal(createHarness(shared).run('state.history.length'),0);
+});
+await test('Read failure and external removal never recreate a missing head', () => {
+  const shared = new Map(), a = createHarness(shared);
+  shared.clear();
+  assert.equal(a.run('persistAll()'),false);
+  assert(!shared.has('seagym_current_snapshot'));
+  a.run('localStorage.getItem=()=>{throw Error("denied")}');
+  assert.equal(a.run('persistAll()'),false);
+});
 const report={version:info.version,date:new Date().toISOString(),environment:'Production native modules with simulated DOM/time/localStorage; IndexedDB/browser evidence separate',passed:results.filter(x=>x.passed).length,total:results.length,results};fs.writeFileSync('tests/results/v1-native-results.json',JSON.stringify(report,null,2));console.log(report.passed+'/'+report.total);if(report.passed!==report.total)process.exitCode=1;

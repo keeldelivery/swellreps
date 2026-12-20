@@ -96,8 +96,21 @@ export async function initializeDurableStorage() {
 export function resetDurableRecovery() {
   blocked = false;
   previous = new Map();
+  cache.clear();
+  durableKeys.clear();
 }
-export function commitDurableSnapshot(raw, { replaceBlocked = false } = {}) {
+export async function eraseWorkoutDatabase() {
+  if (flushing) await flushing.catch(() => {});
+  if (!db && globalThis.indexedDB) throw Error('Database unavailable');
+  if (db) {
+    const tx = db.transaction('objects', 'readwrite');
+    const finished = done(tx);
+    tx.objectStore('objects').clear();
+    await finished;
+  }
+  resetDurableRecovery();
+}
+export function commitDurableSnapshot(raw, { replaceBlocked = false, expectedHead = localStorage.getItem(HEAD), onSaved } = {}) {
   if (blocked && !replaceBlocked) throw Error('History recovery is incomplete; export a backup before making changes.');
   if (blocked) {
     // Explicit validated import may recover a broken manifest; retain its exact bytes.
@@ -129,7 +142,7 @@ export function commitDurableSnapshot(raw, { replaceBlocked = false } = {}) {
         text
       });
     }
-    localStorage.setItem(HEAD, JSON.stringify({
+    const manifest = JSON.stringify({
       ...raw,
       storageFormat: FORMAT,
       historyRefs: refs,
@@ -137,10 +150,12 @@ export function commitDurableSnapshot(raw, { replaceBlocked = false } = {}) {
         ...raw.data,
         history: []
       }
-    }));
+    });
+    if (localStorage.getItem(HEAD) !== expectedHead) throw Error('Another tab changed history');
+    localStorage.setItem(HEAD, manifest);
+    onSaved?.(manifest);
     previous = next;
     blocked = false;
-    refs.forEach(ref => cache.set(ref.key, object(ref.key)));
     void flushDurableStorage().catch(() => {});
     return true;
   } catch (error) {
@@ -151,7 +166,7 @@ export function commitDurableSnapshot(raw, { replaceBlocked = false } = {}) {
   }
 }
 export async function flushDurableStorage() {
-  if (!db) return;
+  if (!db || localStorage.getItem('seagym_reset_epoch')?.startsWith('pending:')) return;
   if (flushing) {
     await flushing;
     return flushDurableStorage();
@@ -184,7 +199,10 @@ export async function flushDurableStorage() {
     flushing = null;
   }
 }
-export async function migrateDurableStorage(raw, legacyKeys) {
+export async function migrateDurableStorage(raw, legacyKeys, onSaved) {
+  const originalHead = localStorage.getItem(HEAD);
+  const epoch = localStorage.getItem('seagym_reset_epoch');
+  if (epoch?.startsWith('pending:')) return false;
   if (!db || !raw || JSON.parse(localStorage.getItem(HEAD) || 'null')?.storageFormat === FORMAT) return false;
   const refs = raw.data.history.map((item, i) => ({
     id: item.id,
@@ -207,7 +225,7 @@ export async function migrateDurableStorage(raw, legacyKeys) {
     cache.set(refs[i].key, v);
     durableKeys.add(refs[i].key);
   });
-  localStorage.setItem(HEAD, JSON.stringify({
+  const manifest = JSON.stringify({
     ...raw,
     storageFormat: FORMAT,
     historyRefs: refs,
@@ -215,7 +233,10 @@ export async function migrateDurableStorage(raw, legacyKeys) {
       ...raw.data,
       history: []
     }
-  }));
+  });
+  if (localStorage.getItem('seagym_reset_epoch') !== epoch || localStorage.getItem(HEAD) !== originalHead) throw Error('Another tab changed history during migration');
+  localStorage.setItem(HEAD, manifest);
+  onSaved?.(manifest);
   previous = new Map(values.map((item, i) => [item.id, {
     key: refs[i].key,
     text: JSON.stringify(item)

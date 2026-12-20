@@ -1,4 +1,5 @@
-import { commitDurableSnapshot, expandStoredHead, initializeDurableStorage, migrateDurableStorage, resetDurableRecovery } from './database.js';
+import { clearWorkoutUndo } from './history.js';
+import { commitDurableSnapshot, expandStoredHead, initializeDurableStorage, migrateDurableStorage, eraseWorkoutDatabase } from './database.js';
 import { translateText } from '../core/i18n.js';
 import { validatePerformanceExtensions } from '../core/watchkeeping.js';
 import { validateBodyMetrics } from '../core/body-metrics.js';
@@ -466,6 +467,12 @@ let storageConflict;
 let recovering;
 let recoveryChoices;
 let headStamp;
+const resetKey = 'seagym_reset_epoch';
+let resetEpoch, resetting = false;
+function staleReset() {
+  return resetting || resetEpoch?.startsWith('pending:') || localStorage.getItem(resetKey) !== resetEpoch;
+}
+function savedManifest(text) { headStamp = text; }
 function _initializeStorage69() {
   dataLineage = uid();
   dataRevision = 0;
@@ -489,10 +496,22 @@ function storageKeys() {
 }
 function writeSnapshot() {
   if (recovering) return true;
-  const head = load(CURRENT_KEY, null);
-  if (head && head.writerId !== TAB_ID && JSON.stringify(head) !== headStamp) {
-    storageConflict = true;
+  // Compare the stored manifest before resolving any IndexedDB references.
+  let head;
+  try {
+    if (staleReset()) {
+      storageConflict = true;
+      storageError = 'Local reset in progress or completed. Reload this page before continuing.';
+      return false;
+    }
+    const text = localStorage.getItem(CURRENT_KEY);
+    head = JSON.parse(text);
+    if (text !== headStamp) storageConflict = true;
+  } catch {
+    storageError = 'Cannot read saved data. Export JSON before reloading.';
+    return false;
   }
+
   const at = Date.now();
   if (storageConflict && state.session) {
     pauseWork();
@@ -520,9 +539,9 @@ function writeSnapshot() {
       storageError = 'Another tab saved newer data. This tab is preserved separately. Export it or reload the current saved data before continuing.';
       return false;
     }
-    commitDurableSnapshot(raw);
+    commitDurableSnapshot(raw, {expectedHead: headStamp, onSaved: savedManifest});
     dataRevision = nextRevision;
-    headStamp = JSON.stringify(raw);
+
     pruneRedundantBranches(raw);
     storageError = '';
     return true;
@@ -553,12 +572,14 @@ function pruneRedundantBranches(head) {
   }
 }
 async function reloadCurrentData() {
+  if (staleReset()) return window.location.reload();
   await initializeDurableStorage();
   recoverStorage();
   persistAll();
   render();
 }
 function recoverChoice(index) {
+  if (staleReset() || localStorage.getItem(CURRENT_KEY) !== headStamp) return;
   const c = recoveryChoices[index];
   if (!c) return;
   if (!confirm(translateText('Restore this separate unfinished workout? Current work is preserved in a local recovery branch. Export first if you want a portable copy.'))) return;
@@ -574,7 +595,7 @@ function recoverChoice(index) {
   const head = load(CURRENT_KEY, null);
   dataRevision = Number(head?.revision) || dataRevision;
   dataLineage = head?.lineageId || dataLineage;
-  headStamp = JSON.stringify(head);
+  headStamp = localStorage.getItem(CURRENT_KEY);
   upgradeActiveTimers();
   initTiming(state.session);
   persistAll();
@@ -596,9 +617,10 @@ function resetStorageV5() {
 }
 function _initializeStorage70() {
   window.addEventListener('storage', e => {
-    if (e.key === CURRENT_KEY) {
-      const head = load(CURRENT_KEY, null);
-      if (head && head.writerId !== TAB_ID && JSON.stringify(head) !== headStamp) {
+    if (e.key === CURRENT_KEY || e.key === resetKey || e.key == null) {
+      let changed = true;
+      try { changed = staleReset() || localStorage.getItem(CURRENT_KEY) !== headStamp; } catch {}
+      if (changed) {
         storageConflict = true;
         storageError = 'Another tab saved newer data. Export this tab or reload saved data before continuing.';
         render();
@@ -613,6 +635,11 @@ function recoverStorage() {
     recovering = true;
     state.replacementDialog = null;
     state.weightConfirmation = null;
+    let initialHead;
+    try {
+      resetEpoch = localStorage.getItem(resetKey);
+      initialHead = localStorage.getItem(CURRENT_KEY);
+    } catch {}
     const candidates = [];
     let rejected = 0;
     for (const key of storageKeys()) {
@@ -689,9 +716,9 @@ function recoverStorage() {
       state.route = state.session ? state.session.endedAt ? 'summary' : 'checkin' : 'checkin';
       state.notice = state.session ? 'Recovered ' + sessionLifecycle(state.session) + ' workout · ' + new Date(state.session.updatedAt || winner.time).toLocaleString() + '. Check the session before resuming.' : retained ? `Recovered ${retained} additional saved workout(s) from local snapshots.` : '';
     } else if (rejected) state.notice = 'Some local snapshots could not be validated. Import your latest JSON backup to recover missing data.';
-    headStamp = JSON.stringify(load(CURRENT_KEY, null));
-    dataRevision = Math.max(dataRevision, Number(load(CURRENT_KEY, null)?.revision) || 0);
-    storageConflict = false;
+    headStamp = initialHead;
+    dataRevision = Math.max(dataRevision, Number(authoritative?.revision) || 0);
+    storageConflict = initialHead === undefined || (initialHead !== null && !authoritative);
     recovering = false;
     upgradeActiveTimers();
     initTiming(state.session);
@@ -954,7 +981,7 @@ function beginImportedState(raw, data = validateImport(raw)) {
   const head = load(CURRENT_KEY, null);
   dataRevision = Number(head?.revision) || dataRevision;
   dataLineage = uid();
-  headStamp = JSON.stringify(head);
+  headStamp = localStorage.getItem(CURRENT_KEY);
   storageConflict = false;
   recoveryChoices = [];
   state.addDialog = null;
@@ -984,7 +1011,7 @@ function importReviewText(data) {
   return `Import this SeaGym backup? It contains ${data.history.length} saved workouts, ` + `${data.gymProfiles.length} vessel profiles and ${data.session ? 'one active session' : 'no active session'}. ` + `This replaces the current data; it does not merge workouts. ` + `${changed ? `${changed} same-ID workout(s) differ: the imported records will replace the local records. ` : ''}` + `${missing ? `${missing} local saved workout(s) are absent from this backup and will no longer be in History. ` : ''}` + `${state.session ? 'The current unfinished workout will also be replaced. ' : ''}` + 'Export the current data first if you want to keep a separate copy.';
 }
 function importBackup(raw, data, reviewedHead) {
-  if (localStorage.getItem(CURRENT_KEY) !== reviewedHead) {
+  if (staleReset() || localStorage.getItem(CURRENT_KEY) !== reviewedHead) {
     throw Error('Another tab changed the saved data. Review the current data before importing again.');
   }
   const previous = {
@@ -999,7 +1026,7 @@ function importBackup(raw, data, reviewedHead) {
     recoveryChoices,
     storageError
   };
-  let serialized, committed;
+  let committed;
   try {
     retainedEnvelope = {
       ...copyBackupJSON(raw),
@@ -1024,11 +1051,11 @@ function importBackup(raw, data, reviewedHead) {
     committed = snapshot();
     committed.conflictBranch = false;
     validateImport(committed);
-    serialized = JSON.stringify(committed);
-    if (localStorage.getItem(CURRENT_KEY) !== reviewedHead) {
+
+    if (staleReset() || localStorage.getItem(CURRENT_KEY) !== reviewedHead) {
       throw Error('Another tab changed the saved data. Import was not applied.');
     }
-    commitDurableSnapshot(committed, { replaceBlocked: true });
+    commitDurableSnapshot(committed, { replaceBlocked: true, expectedHead: reviewedHead, onSaved: savedManifest });
   } catch (error) {
     for (const key of Object.keys(state)) delete state[key];
     Object.assign(state, previous.state);
@@ -1043,14 +1070,39 @@ function importBackup(raw, data, reviewedHead) {
     storageError = previous.storageError;
     throw Error('Import was not saved; your previous data remain active. ' + (String(error.message).includes('Another tab') ? error.message : 'Browser storage may be unavailable or full. Export your current data before retrying.'));
   }
-  headStamp = serialized;
+
   storageError = '';
   state.notice = 'Backup imported and saved.';
   return true;
 }
-function resetAllData() {
+async function resetAllData() {
+  if (resetting) return false;
+  resetting = true;
+  const token = uid();
+  try {
+    // Keep the reset fence across reloads on failure. Old tabs must never
+    // recreate deleted sessions, even as conflict branches.
+    localStorage.setItem(resetKey, 'pending:' + token);
+    await eraseWorkoutDatabase();
+    if (localStorage.getItem(resetKey) !== 'pending:' + token) throw Error('Concurrent reset');
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (key?.startsWith('seagym_') && key !== resetKey) localStorage.removeItem(key);
+    }
+    localStorage.setItem(resetKey, token);
+    resetEpoch = token;
+  } catch {
+    storageError = 'Reset incomplete. Close other tabs and retry Reset before continuing.';
+    resetting = false;
+    render();
+    return false;
+  }
   resetStorageV5();
-  resetDurableRecovery();
+  clearWorkoutUndo();
+  state.addDialog = null;
+  state.profileEdit = false;
+  state.weightConfirmation = null;
+  resetting = false;
   retainedEnvelope = {};
   retainedData = {};
   state.replacementDialog = null;
@@ -1078,14 +1130,12 @@ function resetAllData() {
   state.inventoryZone = 'gym';
   state.route = 'checkin';
   state.notice = 'All SeaGym data was reset.';
-  for (const key of Object.values(STORE_KEYS).concat(['seagym_v010d_snapshot', 'seagym_v010c_snapshot', 'seagym_v010_snapshot', 'seagym_v009_snapshot'])) {
-    try {
-      localStorage.removeItem(key);
-    } catch {}
-  }
-  persistAll();
+  const saved = persistAll();
+  if (!saved) state.notice = storageError;
   render();
   window.scrollTo(0, 0);
+  if (saved) window.location?.reload?.();
+  return saved;
 }
 function clearRecoveryChoices() {
   recoveryChoices = [];
@@ -1096,6 +1146,6 @@ export { STORE_KEYS, _initializeStorage0, SNAPSHOT_KEY, _initializeStorage1, loa
 export async function prepareDurableStorage() { await initializeDurableStorage(); }
 export async function migrateCurrentStorage() {
   const raw = snapshot(); validateImport(raw);
-  await migrateDurableStorage(raw, storageKeys());
-  headStamp = JSON.stringify(load(CURRENT_KEY, null));
+  if (storageConflict || staleReset() || localStorage.getItem(CURRENT_KEY) !== headStamp) return;
+  await migrateDurableStorage(raw, storageKeys(), savedManifest);
 }

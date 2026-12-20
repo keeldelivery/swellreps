@@ -1,33 +1,7 @@
-# SeaGym0.1.0 — локальная приёмка19.12.2026
+# Storage audit · 0.1.1 · 20.12.2026
 
-Сборка `fb0abb7677f3b857`. **369/369** текущих регрессионных проверок;23 suite завершились успешно, включая отдельный source audit. Итог: `tests/results/QA_results.json`. Source audit подтверждает повторяемость сборки,417ID,347Master-записей,100защищённых старых записей и отсутствие личных fixtures в dist. Baseline0.0.23: 44 исходных файлов сверены с сохранённым manifest, изменений нет.
+Reviewed the 0.1.0 storage findings against the source at 6e955f6. Replayed the same two-VM scenario with simulated flush. Before the patch the stale tab committed and removed the foreign reference. After the patch it reported conflict, refused the write and preserved both references. Reset left zero pending objects and no Undo. Migration now rejects a competing manifest after asynchronous reads.
 
-Native0.1:17/17групп, включая216комбинаций итоговых планов, контроль возврата/дозы/сторон/морской матрицы и восстановления отдыха. Storage8/8: транзакции, readback, quota/abort, повреждённый manifest, явный импорт с сохранением оригинальных байтов и reset. Аналитический экспорт1/1; языковые пакеты3/3. Это проверки программного поведения, не доказательство физиологической точности.
+Full npm test on build 1bea9fc5b70be30a passed 376/376 groups. Seven additions cover stale events and missed events, external removal/read failure, reset/reopen and isolation, in-flight flush, aborted reset and retry, migration race and staging race. Two existing native tests now recover after deliberately clearing mock storage. Their original assertions remain in place.
 
-В настоящем Chromium на итоговом билде:8проверок IndexedDB/миграции/перезагрузки/отказа finish PASS. UI: разрешённое обновление тестовой PWA сохранило историю; проверены карточка/инструкции/опора вUK и узкая ширина320. В предыдущем билде с теми же UI/CSS проверены EN320/390,RU390,UK320; Log Set при общей паузе продолжает тренировку и начинает отдых, skip rest переводит к следующему упражнению. Открытие инструкции не меняет положение поля в документе. Детали и точные границы: `docs/evidence/v0.1.0-browser-verification.json`.
-
-## Закрытие аудитаA01–A12
-
-| Пункт | Реализация / доказательство |
-|---|---|
-|A01|CabinCore5/10/15 и legacy20/45/60 валидируются; повреждённая активная сессия не уничтожает валидную историю. Native/storage tests.|
-|A02|Единая окончательная цель; manual5 остаётся5; историческая подсказка не подменяет ввод. Native tests.|
-|A03|Readiness/return применяются после подбора объёма; poor rest не даёт новый весовой рекорд. Native216вариантов.|
-|A04|Неполные стороны/удалённые подходы не сокращают отдых; полные серии продолжают его обучать.|
-|A05/A06|Один атомарный manifest и отдельные объекты; проверяемая миграция; отказ finish сохраняет активную тренировку и после reload. Native+real IndexedDB.|
-|A07|Возврат по паттерну, сохранение рабочей способности и фазы;14/28/90дней — продуктовые defaults.|
-|A08|Требовательная разминка ограничена90/45сек по readiness.|
-|A09|StandingSideCrunch учитывает core+legs независимо от роли cardio.|
-|A10|Явная утверждённая auto/manualsea-policy, Caution не превращается в пустой список. Независимый fixture.|
-|A11|Pool учитывает readiness и strictbudget; полная многосессионная персонализация бассейна не заявлена.|
-|A12|Arms selector согласован с extension/grip.|
-
-## Границы
-
-Физический Android, погасший экран, энергосбережение, звук/вибрация и производительность слабого телефона — **NOT RUN**. Проверки в `Android_Checklist_RU.md`. Браузерный размер журнала остаётся ограничен при отсутствии IndexedDB. Архив миграции и неиспользуемые объекты IndexedDB пока не очищаются автоматически.
-
-Удалены15проверенно неиспользуемых функций (`docs/evidence/v0.1.0-removed-functions.json`); код новых модулей оформлен отдельно. Большие старые модули и циклические зависимости ещё требуют постепенного рефакторинга. Нет заявления «лишнего кода больше нет».
-
-Регистрация, delta-sync, автоматическая retention и обучение общей модели не включены. Неизвестные интервалы не становятся точным темпом или физиологической усталостью. В0.1.0 удалены неработающие фильтры отсутствующих editing/loggingDelay значений; устойчивое estimated-замедление требует трёх независимых сессий.
-
-GitHub, productionNetlify и серверные данные этой приёмкой не изменялись. ZIP — frontend; backend обновляется из исходников. Сохраните переносимый JSON0.0.23 до перехода.
+Node VM and native modules use simulated storage and asynchronous IndexedDB doubles. Browser startup blocked by sandbox socket restrictions. Physical Android not run. Verify real two-tab behavior and offline restart on a disposable profile before relying on concurrent editing. The comparison and localStorage write remain separate operations. Simultaneous writes are not fully serialized. Older open app versions do not observe the reset marker. Interrupted resets may require retry. Full-history validation remains expensive. No changes to workout prescription or deletion retention policy.

@@ -1,0 +1,172 @@
+{
+  "version": "0.1.1",
+  "build": "1bea9fc5b70be30a",
+  "date": "2026-12-20",
+  "source": ".",
+  "netlifyZip": "releases/0.1.1/SeaGym_v0.1.1_Netlify.zip",
+  "netlifyZipSHA256": "f6ea672654bd583911321d9533dd7e4f4e0f066470d0d4d0b18109d4fd042597",
+  "tests": "376/376, including 20 native and 12 database",
+  "schemaVersion": 4,
+  "runtimeExerciseIds": 417,
+  "netlify": "Git CD from main. Verify production separately.",
+  "suites": [
+    {
+      "suite": "v12-tests.cjs",
+      "passed": 31,
+      "total": 31,
+      "environment": "Node VM, simulated DOM/time/storage; not browser or physical Android"
+    },
+    {
+      "suite": "v13-tests.cjs",
+      "passed": 23,
+      "total": 23,
+      "environment": "Node VM / simulated DOM, clocks and storage; not Android or browser rendering"
+    },
+    {
+      "suite": "v13-1-tests.cjs",
+      "passed": 17,
+      "total": 17,
+      "environment": "Node VM simulated DOM/time/storage; not physical Android or real browser"
+    },
+    {
+      "suite": "v14-tests.cjs",
+      "passed": 4,
+      "total": 4,
+      "environment": "Node VM simulated DOM/time/storage; not a rendering browser or physical Android"
+    },
+    {
+      "suite": "v15-native.test.mjs",
+      "passed": 23,
+      "total": 23,
+      "environment": "Actual production native ES module graph; simulated DOM, storage, clock and audio. Not physical Android."
+    },
+    {
+      "suite": "v15-1-native.test.mjs",
+      "passed": 15,
+      "total": 15,
+      "environment": "Actual production native ES modules; simulated DOM/time/storage/audio; not physical Android"
+    },
+    {
+      "suite": "v16-native.test.mjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Production native modules; simulated DOM/time/storage/audio, NOT physical Android"
+    },
+    {
+      "suite": "v17-native.test.mjs",
+      "passed": 29,
+      "total": 29,
+      "environment": "Pure statistics plus production native modules in simulated DOM/time/storage; NOT physical Android"
+    },
+    {
+      "suite": "v18-native.test.mjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Production native modules with simulated DOM/time/storage/audio; NOT physical Android"
+    },
+    {
+      "suite": "v19-native.test.mjs",
+      "passed": 19,
+      "total": 19,
+      "environment": "Production native modules with simulated DOM/time/storage/network, NOT Android"
+    },
+    {
+      "suite": "v20-native.test.mjs",
+      "passed": 19,
+      "total": 19,
+      "environment": "Production native modules; simulated DOM/time/storage and synthetic histories; NOT physiological validation or physical Android"
+    },
+    {
+      "suite": "v21-native.test.mjs",
+      "passed": 16,
+      "total": 16,
+      "environment": "Production native modules; simulated DOM/time/storage; NOT physical Android"
+    },
+    {
+      "suite": "v22-native.test.mjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Production native modules and Request/Response; simulated DOM/clock/storage/network, NOT live Netlify or Android"
+    },
+    {
+      "suite": "v23-native.test.mjs",
+      "passed": 18,
+      "total": 18,
+      "environment": "Native production modules and mock private Blobs; simulated DOM/clock"
+    },
+    {
+      "suite": "server-export.test.mjs",
+      "passed": 13,
+      "total": 13,
+      "environment": "Real Request/Response/crypto; simulated Netlify Blobs, NOT live service"
+    },
+    {
+      "suite": "web-flows.cjs",
+      "passed": 12,
+      "total": 12,
+      "environment": "Node VM / lxml simulated DOM and clocks; not physical Android"
+    },
+    {
+      "suite": "native-modules.test.mjs",
+      "passed": 7,
+      "total": 7,
+      "environment": "Actual compiled production native ES module graph and PWA client imported by Node, simulated DOM/registration/storage; not a browser"
+    },
+    {
+      "suite": "pwa.test.mjs",
+      "passed": 22,
+      "total": 22,
+      "environment": "Service worker production code in Node VM with real Request/Response, simulated CacheStorage and clients; not a browser"
+    },
+    {
+      "suite": "v1-native.test.mjs",
+      "passed": 20,
+      "total": 20,
+      "environment": "Production native modules with simulated DOM/time/localStorage; IndexedDB/browser evidence separate"
+    },
+    {
+      "suite": "database.test.mjs",
+      "passed": 12,
+      "total": 12,
+      "environment": "Asynchronous transaction/failure double; not real browser IndexedDB"
+    },
+    {
+      "suite": "analytics-export.test.mjs",
+      "passed": 1,
+      "total": 1,
+      "environment": "Pure whitelist export; synthetic privacy markers"
+    },
+    {
+      "suite": "language-packs.test.mjs",
+      "passed": 3,
+      "total": 3,
+      "environment": "Isolated real Node build and imported locale module; no browser"
+    }
+  ],
+  "race": {
+    "environment": "Two independent VM production graphs, shared localStorage; IDB flush simulated; actual registered storage-event handler invoked after flush",
+    "before": [
+      "synthetic-new-tab-B",
+      "qa-history-01"
+    ],
+    "after": [
+      "synthetic-new-tab-B",
+      "qa-history-01"
+    ],
+    "aLoadNull": true,
+    "aCommit": false,
+    "aConflict": true,
+    "lostBReference": false,
+    "originalRetained": true
+  },
+  "reset": {
+    "deleted": true,
+    "historyAfterResetBeforeUndo": 0,
+    "pendingHistoryObjectsAfterReset": 0,
+    "undoAvailableAfterReset": false,
+    "undoSucceededAfterReset": false,
+    "historyAfterUndo": 0
+  },
+  "browser": false,
+  "android": false
+}

@@ -1,28 +1,16 @@
 {
-  "version": "0.1.0",
-  "build": "fb0abb7677f3b857",
-  "status": "published",
+  "version": "0.1.1",
+  "build": "1bea9fc5b70be30a",
   "date": "2026-12-20",
-  "published": true,
-  "codeCommit": "9f40a73d0fe4d76eee1a683fa989abc7e1301ee7",
-  "github": "main; publication receipt in docs/evidence/v0.1.0-publication.json",
-  "netlify": {
-    "state": "ready",
-    "deployId": "6b27345109b6a9f2267f3f34",
-    "commit": "9f40a73d0fe4d76eee1a683fa989abc7e1301ee7",
-    "liveBuildVerified": true,
-    "functionsDeployed": [
-      "workout-backups"
-    ]
-  },
-  "physicalAndroid": "NOT RUN",
-  "tests": {
-    "passed": 369,
-    "total": 369,
-    "nativeV1": 17,
-    "storage": 8
-  },
+  "source": ".",
+  "netlifyZip": "releases/0.1.1/SeaGym_v0.1.1_Netlify.zip",
+  "netlifyZipSHA256": "f6ea672654bd583911321d9533dd7e4f4e0f066470d0d4d0b18109d4fd042597",
+  "tests": "376/376, including 20 native and 12 database",
   "schemaVersion": 4,
-  "exerciseIds": 417,
-  "masterRows": 347
+  "runtimeExerciseIds": 417,
+  "netlify": "Git CD from main. Verify production separately.",
+  "status": "verified build",
+  "physicalAndroid": "NOT RUN",
+  "browser": "NOT RUN",
+  "parent": "6e955f60c58c8ffa802e66d10d719acc84590fdc"
 }

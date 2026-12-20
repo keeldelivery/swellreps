@@ -1,12 +1,12 @@
 {
-  "version": "0.1.0",
-  "build": "fb0abb7677f3b857",
+  "version": "0.1.1",
+  "build": "1bea9fc5b70be30a",
   "date": "2026-12-20",
   "source": ".",
-  "netlifyZip": "releases/0.1.0/SeaGym_v0.1.0_Netlify.zip",
-  "netlifyZipSHA256": "0cd19db692c8b53109c514ad9fa8cdcbef97eade076eb0477941099aea2fda0f",
-  "tests": "369/369; v1native17/17; database8/8",
-  "netlify": "GitCD from main; verify deploy commit/build before calling production updated",
+  "netlifyZip": "releases/0.1.1/SeaGym_v0.1.1_Netlify.zip",
+  "netlifyZipSHA256": "f6ea672654bd583911321d9533dd7e4f4e0f066470d0d4d0b18109d4fd042597",
+  "tests": "376/376, including 20 native and 12 database",
   "schemaVersion": 4,
-  "runtimeExerciseIds": 417
+  "runtimeExerciseIds": 417,
+  "netlify": "Git CD from main. Verify production separately."
 }
