@@ -247,6 +247,10 @@ function refreshPrediction(s) {
   if(s.durationFidelity){s.durationFidelity.initialPlannedSec??=s.durationFidelity.plannedSec;s.durationFidelity.plannedSec=s.prediction.totalSec;s.durationFidelity.met=s.prediction.totalSec>=s.durationFidelity.preferredMinSec&&s.prediction.totalSec<=s.durationFidelity.preferredMaxSec;}
 }
 function muscleWeights(ex) {
+  if(ex.id==='SG-0211')return {core:1,glutes:.55,shoulders:.4};
+  if(ex.id==='SG-0166')return {arms:1,shoulders:.2,core:.15};
+  if(ex.deepRail)return {[ex.muscleGroup]:1,shoulders:.25,arms:.2};
+
   if(ex.muscleGroup==='core'&&replacementMeta(ex).pattern==='cardio')return {core:1,legs:.4};
   if(ex.id==='SG-0218')return {legs:1,glutes:.6,chest:.7,shoulders:.5,arms:.4,core:.5};
   if(['deck_burpee','SG-0217'].includes(ex.id))return {legs:.8,glutes:.5,chest:.6,shoulders:.5,arms:.4,core:.5};
@@ -801,7 +805,7 @@ function fitDuration(s) {
     hi = s.durationTargetMin * 60,
     low = c.energy === 'low',
     assessment = recoveryAssessment(c),
-    blocked = c.painToday || healthRestrictionPresent(s) || assessment.level === 'high' || ['moderate', 'rough'].includes(c.seaState),
+    blocked = c.painToday || healthRestrictionPresent(s) || assessment.level !== 'standard' || ['moderate', 'rough'].includes(c.seaState),
     changes = [];
   if (!blocked) {
     const floorLimited=low&&['cabin','bridge'].includes(c.zone);
@@ -828,6 +832,8 @@ function fitDuration(s) {
       const total=flatSequence(s).reduce((sum,x)=>sum+x.we.targetSets,0);
       return total>=5 && regionLoad('lower')/total>.45;
     };
+    const calfMissing=!(rollingWorkload(state.history).windows[14].patterns.calf>0);
+    const overdueCalf=e=>calfMissing&&replacementMeta(e).pattern==='calf'?1:0;
     let guard = 0;
     while (predictedDuration(s).totalSec < lo && guard++ < 60) {
       let grew = false;
@@ -844,7 +850,7 @@ function fitDuration(s) {
       }
       if (grew) continue;
       if (s.blocks.main.length + s.blocks.core.length >= (s.durationTargetMin >= 45 ? 14 : 10)) break;
-      const ex = pool.filter(e => !(floorLimited&&e.position==='floor'&&flatSequence(s).filter(x=>x.ex.position==='floor').length>=3) && !(isAbdominal(e)&&flatSequence(s).filter(x=>isAbdominal(x.ex)).length>=2) && !(coreFamily(e)==='plank'&&flatSequence(s).some(x=>coreFamily(x.ex)==='plank')) && !seen.has(selectionFamily(e)) && flatSequence(s).filter(x => replacementMeta(x.ex).pattern === replacementMeta(e).pattern).length < 2 && !(lowerBodyOverloaded() && region(e)==='lower')).sort((a,b)=>regionLoad(region(a))-regionLoad(region(b)) || localFatigue(a,assessment)-localFatigue(b,assessment) || EXERCISES.indexOf(a)-EXERCISES.indexOf(b))[0];
+      const ex = pool.filter(e => !(floorLimited&&e.position==='floor'&&flatSequence(s).filter(x=>x.ex.position==='floor').length>=3) && !(isAbdominal(e)&&flatSequence(s).filter(x=>isAbdominal(x.ex)).length>=2) && !(coreFamily(e)==='plank'&&flatSequence(s).some(x=>coreFamily(x.ex)==='plank')) && !seen.has(selectionFamily(e)) && flatSequence(s).filter(x => replacementMeta(x.ex).pattern === replacementMeta(e).pattern).length < 2 && !(lowerBodyOverloaded() && region(e)==='lower')).sort((a,b)=>overdueCalf(b)-overdueCalf(a)||regionLoad(region(a))-regionLoad(region(b)) || localFatigue(a,assessment)-localFatigue(b,assessment) || EXERCISES.indexOf(a)-EXERCISES.indexOf(b))[0];
       if (!ex) break;
       seen.add(selectionFamily(ex));
       const w = goalDose(makeExtraPlan(ex, s, 1),ex,s.profileSnapshot,c,assessment.level);
@@ -944,7 +950,10 @@ function generateWorkout(p, g, c, duration) {
     function rank(e) {
       const m = replacementMeta(e),
         sore = Object.keys(muscleWeights(e)).some(x => recovery.sore.includes(x));
-      return environmentPenalty(e, c) + (recent.get(m.variant) || 0) + localFatigue(e, recovery) * 3 + (sore ? 20 : 0) + (recovery.level === 'high' || recovery.level === 'moderate' ? m.difficulty * 5 : 0) + (recovery.level === 'high' && usesWeightedEquipment(e) ? 20 : 0);
+      const fatigue=c.energy==='low'||['poor','interrupted'].includes(c.restQuality);
+      const balance=c.seaState!=='calm'&&/standing|single.leg|lunge/i.test(e.name)?9:0;
+      const impact=fatigue&&(e.environment?.impact==='high'||/jump|burpee|sprint/i.test(e.name))?45:0;
+      return balance + impact + (fatigue&&e.id==='ex_bicycle_crunch'?18:0) + environmentPenalty(e, c) + (recent.get(m.variant) || 0) + localFatigue(e, recovery) * 3 + (sore ? 20 : 0) + (recovery.level === 'high' || recovery.level === 'moderate' ? m.difficulty * 5 : 0) + (recovery.level === 'high' && usesWeightedEquipment(e) ? 20 : 0);
     }
     function pick(pattern) {
       const matches = {
@@ -1083,7 +1092,7 @@ function generateWorkout(p, g, c, duration) {
     const trend=durationTrend(c,g);s.durationTrend=trend;
     if(c.durationMode==='strict'&&trend.factor<1)for(const w of s.blocks.main)if(w.targetSets>1)w.targetSets=Math.max(1,w.targetSets-1);
     fitDuration(s);
-    if(c.durationMode==='strict'&&trend.factor>1&&predictedDuration(s).totalSec<duration*60){const w=s.blocks.main.find(w=>w.targetSets<4&&!w.performanceHold&&!w.recentWorkAdjustment);if(w){w.targetSets++;if(predictedDuration(s).totalSec>duration*60)w.targetSets--;}}
+    if(recovery.level==='standard'&&c.durationMode==='strict'&&trend.factor>1&&predictedDuration(s).totalSec<duration*60){const w=s.blocks.main.find(w=>w.targetSets<4&&!w.performanceHold&&!w.recentWorkAdjustment);if(w){w.targetSets++;if(predictedDuration(s).totalSec>duration*60)w.targetSets--;}}
     s.blocks.main=orderMainMovements(s.blocks.main);
     s.composition={model:'history-balanced-2',roles:roles,selectionSeed,workload:weeklyWork};
     // Duration balancing may append extra rows after the initial rest pass.

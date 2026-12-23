@@ -27,13 +27,16 @@ export function coreSuitability(ex,profile,recovery){
  return Math.abs(difficulty-3)*3+(knee?10:0)+localFatigue(ex,recovery)*3;
 }
 export function orderMainMovements(rows){
- const pending=[...rows],out=[];
+ const outside=w=>{const e=findExercise(w.exerciseId);return !/hang|machine/i.test(e.name)&&e.equipmentRequired.some(k=>['pull_up_bar','dip_bars','parallel_bars'].includes(k));};
+ const out=rows.filter(outside),pending=rows.filter(w=>!outside(w));
+
  const region=w=>{const r=adaptiveRole(findExercise(w.exerciseId));return ['squat','hinge'].includes(r)?'lower':r;};
  while(pending.length){
   const prior=out.length?region(out.at(-1)):null,counts={};
   pending.forEach(w=>{const key=region(w);counts[key]=(counts[key]||0)+1;});
   const choices=pending.map((w,i)=>({i,region:region(w)})).filter(x=>x.region!==prior);
-  choices.sort((a,b)=>counts[b.region]-counts[a.region]||a.i-b.i);
+  const isolation=i=>/triceps|kickback/i.test(findExercise(pending[i].exerciseId).name)?1:0;
+  choices.sort((a,b)=>isolation(a.i)-isolation(b.i)||counts[b.region]-counts[a.region]||a.i-b.i);
   out.push(pending.splice(choices[0]?.i??0,1)[0]);
  }
  return out;
@@ -60,7 +63,7 @@ export function applyRecentWorkDose(plan,ex,checkin){
    const shareSupport=supported(ex)&&supported(other);
    if(!direct&&!shareSupport)continue;
    const count=prior.actualSets.filter(a=>a.completed&&!a.skipped).length;
-   overlap+=count*(direct?1:.4)*Math.pow(.5,age/30);
+   overlap+=count*(direct?Math.max(...primary.map(m=>weights[m]||0)):.4)*Math.pow(.5,age/30);
   }
  }
  if(overlap>=2){

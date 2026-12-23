@@ -53,7 +53,9 @@ function applyWorkingProgression(w,ex,g,c){
  const allPrescribed=!(prior.setChanges||[]).some(x=>x.action==='manual_remove_set')&&logs.length>=Math.max(1,prior.originalPrescription?.targetSets??prior.targetSets)&&logs.every(l=>amount(l)>=(w.targetDurationSec?(l.targetDurationSec??prior.targetDurationSec??achieved):(l.targetReps??prior.targetReps??achieved)));
  const stable=recent.length>=2&&recent.slice(0,2).every(x=>x.logs.length>=Math.max(1,x.w.targetSets)&&x.s.feedback?.difficulty!=='too_hard'&&x.logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg)&&Math.min(...x.logs.map(amount))>=achieved);
  // Clock classification is not evidence of muscular failure. Manual/reported work is valid.
- const ready=!tired&&c.restQuality!=='interrupted'&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
+ const comparable=x=>x.s.dailyCheckIn?.seaState===c.seaState&&x.s.feedback?.difficulty!=='too_hard'&&(x.s.feedback?.seaChange??'same')==='same'&&x.logs.length>=x.w.targetSets&&x.logs.every(l=>l.actualWeightKg===last.actualWeightKg&&amount(l)>=achieved);
+ const motionReady=!c.seaState||c.seaState==='calm'||(rows.length>=3&&rows.slice(0,3).every(comparable));
+ const ready=motionReady&&!tired&&c.restQuality!=='interrupted'&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
  let target=achieved,reason='Use your recorded working level; no extra progression step';
  if(ready&&allPrescribed){
   const step=w.targetDurationSec?5:(easy&&state.profile.fitnessLevel!=='beginner'?2:1);
@@ -67,7 +69,11 @@ function applyWorkingProgression(w,ex,g,c){
  if(ready&&stable&&allPrescribed&&!w.targetDurationSec&&achieved>=20&&workingSets<4){workingSets++;w.targetReps=w.entryReps=achieved;reason='Add a set at your recorded working level';}
  if(ready&&stable&&allPrescribed&&last.actualWeightKg>0&&ex.equipmentRequired.includes('fixed_dumbbells')){
   const next=g.dumbbellWeightsKg.filter(n=>n>last.actualWeightKg&&n<=last.actualWeightKg*1.15).sort((a,b)=>a-b)[0];
-  if(next){w.suggestedWeightKg=w.entryWeightKg=next;w.suggestedWeightText=`${next} kg per dumbbell · next confirmed size`;w.targetReps=w.entryReps=Math.max(4,Math.round(achieved));reason='Next confirmed weight; keep your recorded reps';}
+  // Use the earliest repeatable working load rather than a single trial set.
+  const weights=rows.slice().reverse().filter(x=>x.logs.length>=2).map(x=>x.logs.at(-1).actualWeightKg).filter(k=>k>0);
+  const base=weights.find((k,i)=>weights[i+1]===k)||last.actualWeightKg;
+  const confirmations=Math.min(5,2+Math.floor(Math.max(0,last.actualWeightKg/base-1)*2));
+  if(next&&rows.length>=confirmations&&(confirmations===2||rows.slice(0,confirmations).every(comparable))){w.suggestedWeightKg=w.entryWeightKg=next;w.suggestedWeightText=`${next} kg per dumbbell · next confirmed size`;w.targetReps=w.entryReps=Math.max(4,Math.round(achieved));reason='Next confirmed weight; keep your recorded reps';}
  }
  if(ex.id==='SG-0338'&&ready&&stable&&allPrescribed&&Number.isFinite(last.actualWeightKg)&&last.actualWeightKg>=0&&achieved>=12){
   const cap=last.actualWeightKg===0?2.5:last.actualWeightKg+Math.max(1.25,last.actualWeightKg*.15);

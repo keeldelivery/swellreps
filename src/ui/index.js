@@ -28,7 +28,7 @@ import { EQUIPMENT_LIST, EXERCISES, EXTRA_FIELDS, SHORT_LABELS, findExercise } f
 import { DEFAULT_PROFILE, LABELS, ZONES, activeGymProfile, resetDailyCheckin, state, zoneEquipment } from '../core/index.js';
 import { availableLanguages, localizedInstruction, t, locale, setLocale, localizeUI, translateText } from '../core/i18n.js';
 import { CURRENT_KEY, load, clearRecoveryChoices, exportJSON, importBackup, importReviewText, persistAll, recoverChoice, recoveryChoices, reloadCurrentData, resetAllData, retainedData, storageConflict, storageContextText, storageError, validateImport } from '../storage/index.js';
-import { propagateReps, REPLACEMENT_REASONS, REPLACEMENT_SETUP, activeTimerInfo, adjustSetTarget, setTimerValue, setSetTarget, addCoreOption, appendManual, applyReplacement, changeSets, closeAddExercise, closeReplacement, confirmReplacementSetup, currentPlayerItem, currentSet, editWorkoutPlan, finishSession, flatSequence, hydrateLoggedDraft, libraryCandidates, libraryContext, libraryMode, libraryState, libraryMuscleContext, libraryVisible, logSet, manualControls, manualEditable, manualOptions, measuredTotals, moveTo, needsWork, nextTimerSide, openAddExercise, openReplacement, parseActualTime, partialActivity, pauseSession, pauseWork, propagateWeight, remaining, reorderCurrent, replacementConstraints, replacementFallback, replacementGym, replacementPlayerNotice, resolvedSetup, restAction, resumeSession, rowDraft, saveEditedSet, saveReplacementEquipment, selectLibraryExercise, sessionLifecycle, sessionSeconds, settleTimers, skipExercise, soundEnabled, soundToggle, startWorkout, stats, statusOf, syncTiming, timerAction, timerDisplay, timerText, useLibrarySelection, workoutFullyPerformed } from '../sessions/index.js';
+import { pauseClock, resumeClock, propagateReps, REPLACEMENT_REASONS, REPLACEMENT_SETUP, activeTimerInfo, adjustSetTarget, setTimerValue, setSetTarget, addCoreOption, appendManual, applyReplacement, changeSets, closeAddExercise, closeReplacement, confirmReplacementSetup, currentPlayerItem, currentSet, editWorkoutPlan, finishSession, flatSequence, hydrateLoggedDraft, libraryCandidates, libraryContext, libraryMode, libraryState, libraryMuscleContext, libraryVisible, logSet, manualControls, manualEditable, manualOptions, measuredTotals, moveTo, needsWork, nextTimerSide, openAddExercise, openReplacement, parseActualTime, partialActivity, pauseSession, pauseWork, propagateWeight, remaining, reorderCurrent, replacementConstraints, replacementFallback, replacementGym, replacementPlayerNotice, resolvedSetup, restAction, resumeSession, rowDraft, saveEditedSet, saveReplacementEquipment, selectLibraryExercise, sessionLifecycle, sessionSeconds, settleTimers, skipExercise, soundEnabled, soundToggle, startWorkout, stats, statusOf, syncTiming, timerAction, timerDisplay, timerText, useLibrarySelection, workoutFullyPerformed } from '../sessions/index.js';
 import { muscleWeights, effectiveSetup, averageSpeed, coreCovered, coreRepairOptions, exerciseAllowed, finalized, healthRestrictionPresent, makeExtraPlan, refreshPrediction, replacementTarget, roundKg, targetText, usesWeightedEquipment } from '../engine/index.js';
 
 function esc(x) {
@@ -149,6 +149,13 @@ function go(route) {
   window.scrollTo(0, 0);
 }
 function render() {
+  if(document.documentElement?.dataset)document.documentElement.dataset.theme=(poolRead('theme')||'system')==='system'?(window.matchMedia?.('(prefers-color-scheme: light)').matches?'light':'dark'):poolRead('theme');
+  if(poolRead('reset_epoch')?.startsWith('pending:')){
+   const root=document.getElementById('app');
+   root.innerHTML='<main><h2>'+poolCopy('Reset interrupted','Скидання перервано','Сброс прерван')+'</h2><button id="retry-reset" class="btn btn-primary">'+poolCopy('Retry erasing local data','Повторити видалення локальних даних','Повторить удаление локальных данных')+'</button></main>';
+   document.getElementById('retry-reset').onclick=async()=>{if(confirm(poolCopy('Erase all remaining local data?','Видалити решту даних?','Удалить все оставшиеся данные?'))&&await resetAllData())location.reload();};
+   return;
+  }
   if(state.notice?.startsWith('Unfinished workout discarded.'))state.notice='';
   const scrollY=window.scrollY||0,modalScroll=document.querySelector('.modal-card')?.scrollTop||0,detailsOpen=[...document.querySelectorAll('details[id]')].filter(d=>!d.getAttribute('id').startsWith('set-')).map(d=>[d.getAttribute('id'),d.open]);
   if(state.route==='checkin')resetDailyCheckin();
@@ -202,7 +209,7 @@ function checkinCompactField(label, key, values, current) {
   return `<div class="ci-field"><div class="section-title">${label}</div><div class="chip-group" data-check="${key}">${values.map(([v, l]) => chip(String(v), l, String(current) === String(v))).join('')}</div></div>`;
 }
 function normalDuration(value){return [20,45,60].reduce((best,n)=>Math.abs(n-value)<Math.abs(best-value)?n:best,20)}
-function renderCheckin(){const c=state.checkinDraft;if(c.zone==='pool')c.workoutMode='normal';c.duration=c.workoutMode==='cabin_core'?([5,10,15].includes(c.duration)?c.duration:10):normalDuration(c.duration??state.profile.preferredDuration);const g=activeGymProfile(),s=state.session;return `${storageRecoveryHTML()}${renderWeightReminder()}<div class="ci-head"><h2>${esc(t('home.title'))}</h2><p>${esc(t('home.ready'))}</p></div>${s?'<div class="ci-session"><div><b>'+ (s.endedAt?'Workout ready to save':'Workout in progress')+'</b><p>'+esc(s.title)+' · '+stats(s).sets+' sets logged</p></div><button class="btn btn-primary btn-sm" data-action="resume-session">'+(s.endedAt?'Review & Save':'Resume Workout')+'</button><details class="saved-options"><summary>Workout options</summary><button class="btn btn-ghost btn-sm" data-action="discard-session">Discard unfinished workout</button></details></div>':''}<div class="card checkin-form">${checkinCompactField(t('field.zone'),'zone',c.workoutMode==='cabin_core'?[['cabin',ZONES.cabin]]:[['gym','Ship Gym'],['cabin','Cabin/Bridge'],['deck','Deck'],['pool','Pool']],c.zone==='bridge'?'cabin':c.zone)}${checkinCompactField(t('field.sea'),'seaState',Object.entries(LABELS.seaState),c.seaState)}${checkinCompactField(t('field.energy'),'energy',Object.entries(LABELS.energy),c.energy)}${checkinCompactField(t('field.duration'),'duration',(c.workoutMode==='cabin_core'?[[5,'5 min'],[10,'10 min'],[15,'15 min']]:[[20,'20 min'],[45,'45 min'],[60,'60 min']]),c.duration)}<details id="readiness-options" class="duration-details" ${state.readinessOpen?'open':''}><summary>Workout options & readiness</summary>${c.zone!=='pool'?checkinCompactField('Session type','workoutMode',[['normal','Full workout'],['cabin_core','Cabin Core']],c.workoutMode||'normal'):''}${checkinCompactField('Soreness','soreness',Object.entries(LABELS.soreness),c.soreness)}${checkinCompactField('Pain today','painToday',[['false','No'],['true','Yes']],c.painToday)}${checkinCompactField('Duration preference','durationMode',[['target','Target (approx.)'],['strict','Strict limit']],c.durationMode||state.profile.durationMode||'target')}${checkinCompactField('Recent rest','restQuality',[['not_reported','Not reported'],['rested','Rested'],['interrupted','Interrupted'],['poor','Poor']],c.restQuality||'not_reported')}</details></div>${c.painToday?'<p class="safety-note">Pain reported. Rest or gentle movement; do not work through pain.</p>':''}${c.zone==='pool'?poolOptionsHTML(c):environmentNote(c)}<button class="btn btn-primary" data-action="generate-workout" ${s?'disabled':''}>${esc(t('action.generate'))}</button>${dataControls()}`}
+function renderCheckin(){if(state.poolIntro)return poolIntro();const c=state.checkinDraft;if(c.zone==='pool')c.workoutMode='normal';c.duration=c.workoutMode==='cabin_core'?([5,10,15].includes(c.duration)?c.duration:10):normalDuration(c.duration??state.profile.preferredDuration);const g=activeGymProfile(),s=state.session;return `${storageRecoveryHTML()}${renderWeightReminder()}<div class="ci-head"><h2>${esc(t('home.title'))}</h2><p>${esc(t('home.ready'))}</p></div>${s?'<div class="ci-session"><div><b>'+ (s.endedAt?'Workout ready to save':'Workout in progress')+'</b><p>'+esc(s.title)+' · '+stats(s).sets+' sets logged</p></div><button class="btn btn-primary btn-sm" data-action="resume-session">'+(s.endedAt?'Review & Save':'Resume Workout')+'</button><details class="saved-options"><summary>Workout options</summary><button class="btn btn-ghost btn-sm" data-action="discard-session">Discard unfinished workout</button></details></div>':''}<div class="card checkin-form">${checkinCompactField(t('field.zone'),'zone',c.workoutMode==='cabin_core'?[['cabin',ZONES.cabin]]:[['gym','Ship Gym'],['cabin','Cabin/Bridge'],['deck','Deck'],['pool','Pool']],c.zone==='bridge'?'cabin':c.zone)}${checkinCompactField(t('field.sea'),'seaState',Object.entries(LABELS.seaState),c.seaState)}${checkinCompactField(t('field.energy'),'energy',Object.entries(LABELS.energy),c.energy)}${checkinCompactField(t('field.duration'),'duration',(c.workoutMode==='cabin_core'?[[5,'5 min'],[10,'10 min'],[15,'15 min']]:[[20,'20 min'],[45,'45 min'],[60,'60 min']]),c.duration)}<details id="readiness-options" class="duration-details" ${state.readinessOpen?'open':''}><summary>Workout options & readiness</summary>${c.zone!=='pool'?checkinCompactField('Session type','workoutMode',[['normal','Full workout'],['cabin_core','Cabin Core']],c.workoutMode||'normal'):''}${checkinCompactField('Soreness','soreness',Object.entries(LABELS.soreness),c.soreness)}${c.painToday?checkinCompactField('Pain today','painToday',[['false','No'],['true','Yes']],c.painToday):''}${checkinCompactField('Duration preference','durationMode',[['target','Target (approx.)'],['strict','Strict limit']],c.durationMode||state.profile.durationMode||'target')}${checkinCompactField('Recent rest','restQuality',[['not_reported','Not reported'],['rested','Rested'],['interrupted','Interrupted'],['poor','Poor']],c.restQuality||'not_reported')}</details></div>${c.painToday?'<p class="safety-note">Pain reported. Rest or gentle movement; do not work through pain.</p>':''}${c.zone==='pool'?poolOptionsHTML(c):environmentNote(c)}<button class="btn btn-primary" data-action="generate-workout" ${s||c.zone==='pool'&&!['calm','slight'].includes(c.seaState)?'disabled':''}>${esc(t('action.generate'))}</button>${dataControls()}`}
 function renderGymProfile() {
   const g = activeGymProfile(),
     z = state.inventoryZone==='bridge'?'cabin':state.inventoryZone,
@@ -231,13 +238,14 @@ function renderGymProfile() {
    </div>
  </div>
  ${(g.customEquipment || []).filter(e => e.zone === z).map(e => `<p class="small">${esc(e.name)} · recorded for review; no automatic exercise assigned.</p>`).join('')}
- <div class="inventory-card"><label for="pool-footing"><input id="pool-footing" type="checkbox" ${g.poolStandingFooting===true?'checked':''}> Pool has a suitable area where you can stand on the bottom</label></div>${ezInventoryHTML(g)}<button class="btn btn-primary" style="margin-top:14px" data-action="confirm-gym">Save & Continue →</button>`;
+${ezInventoryHTML(g)}<button class="btn btn-primary" style="margin-top:14px" data-action="confirm-gym">Save & Continue →</button>`;
 }
 function renderPlayer() {
   const s = state.session;
   if (!s) return renderCheckin();
   if(!flatSequence(s).length)return '<div class="notice">No suitable exercises for these conditions.</div><button class="btn btn-secondary" data-action="go-checkin">Back</button>';
   refreshPrediction(s);
+  if(s.poolRun&&!storageConflict)return poolScreen(s);
   if(state.playerView==='plan')return renderWorkoutOverview(s);
   const seq = flatSequence(s),
     {
@@ -295,7 +303,11 @@ function renderHistory() {
  return `<article class="card history-card"><header class="history-heading"><div><span class="small">${esc(date)} · ${esc(ZONES[s.dailyCheckIn.zone]||'Workout')}</span><h3>${groups.length?groups.map(x=>esc(translateText(x))).join(' · '):'Workout'}</h3></div><details class="history-menu"><summary aria-label="Workout actions">⋮</summary><button class="btn btn-danger btn-sm" data-action="delete-workout" data-id="${esc(s.id)}">Delete workout</button></details></header><div class="history-metrics"><span><b>${formatTime(s.elapsedSec??sessionSeconds(s))}</b><small>Duration</small></span><span><b>${a.completed}/${a.total}</b><small>Exercises</small></span><span><b>${a.sets}</b><small>Sets</small></span></div><p class="history-exercises">${rows.slice(0,3).map(x=>esc(exerciseDisplayName(x.ex))).join(' · ')}${rows.length>3?' · +'+(rows.length-3):''}</p>${s.feedback?.notes?'<p class="instruction">'+esc(s.feedback.notes)+'</p>':''}<details><summary>View logged results</summary>${historyRows(s)}<details><summary>Duration comparison</summary>${durationFeedbackHTML(s)}</details>${performanceHistoryHTML(s)}</details></article>`;
  }).join(''):'<div class="empty-state">No history yet. Finish and save a workout to see it here.</div>'}</div>${state.history.length>historyLimit?'<button class="btn btn-secondary" data-history-more>More workouts</button>':''}`;
 }
-function poolOptionsHTML(c){return `<section class="pool-options"><div class="field"><label>Pool session</label>${activeGymProfile().poolStandingFooting!==true&&c.poolMode!=='swim'?'<p class="notice">Aqua fitness requires a suitable standing area. Set pool conditions in Equipment.</p>':''}${checkinCompactField('Activity','poolMode',[['aqua','Aqua fitness'],['swim','Swim intervals']],c.poolMode||'aqua')}</div><p class="small">Open pool, calm conditions and normal supervision. Aqua fitness requires waist-to-chest-deep water with secure footing and an accessible edge. Swim only if confident; no breath-holding challenges.</p></section>`;}
+function poolOptionsHTML(c){
+ const blocked=!['calm','slight'].includes(c.seaState);
+ return '<section class="pool-options">'+checkinCompactField('Activity','poolMode',[['aqua','Aqua fitness'],['swim','Swim intervals']],c.poolMode||'aqua')+
+ '<p class="'+(blocked?'notice':'small')+'">'+(blocked?poolCopy('Pool requires calm or slight seas.','Басейн доступний за штилю або незначного хвилювання.','Бассейн доступен при штиле или небольшом волнении.'):poolCopy('Open supervised pool only. Rail and flotation belt for deep aqua.','Лише відкритий басейн під наглядом. На глибині для вправ потрібні поручень і пояс плавучості.','Только открытый бассейн под наблюдением. Для аквафитнеса на глубине нужны поручень и пояс плавучести.'))+'</p></section>';
+}
 
 function dataControls() {
   return `${state.route==='history'?'':'<div class="section-title">Portable workout data</div>'}<div class="card data-controls">${state.route==='history'?'':'<p class="small">JSON includes profile, equipment, History and the current session with unsaved entries and timers. '+esc(storageContextText())+'</p>'}<div class="btn-row"><button class="btn btn-secondary btn-sm" data-action="export-json">Export JSON</button><button class="btn btn-ghost btn-sm" data-action="import-json">Import JSON</button></div>${state.profile&&load('seagym_server_export_enabled',false)?'<button class="btn btn-ghost server-export-open" data-action="export-server">Export JSON to server</button>':''}<input type="file" id="import-file" accept="application/json,.json" class="hidden" aria-label="Import SeaGym JSON"></div>`;
@@ -581,6 +593,13 @@ function bindEvents() {
       return;
     }
     state.notice = '';
+    if(a==='confirm-overrun'){
+      const t=rowDraft(currentPlayerItem().we,n).timer;
+      if(t?.stage==='ready')setTimerValue(n,Math.min(3600,Math.round((t.completedMs+Math.max(0,Date.now()-t.deadline))/1000)));
+      return;
+    }
+    if(poolAction(a))return;
+    if(a==='generate-workout'&&state.checkinDraft.zone==='pool'&&['calm','slight'].includes(state.checkinDraft.seaState)&&!state.checkinDraft.painToday&&!poolRead('pool_intro')){state.poolIntro=true;render();window.scrollTo(0,0);return;}
     if (handlePlanAction(a, el) || handleV7Action(a, el, n) || handleV6Action(a, el, n) || handleV5Action(a, el, n)) return;
     if(a==='export-server'){interruptPerformanceWindow(state.session);serverExportOpen=true;render();return;}
     if(a==='delete-workout'){if(deleteSavedWorkout(el.dataset.id))state.notice='Workout deleted.';render();return;}
@@ -1117,7 +1136,7 @@ function renderSet(we, ex, n) {
  const current=currentSet(we)===n&&!we.skipped,target=d.targetDurationSec??we.targetDurationSec;
  const scope=log?(log.perSide??['reps_per_side','both_sides_total_seconds'].includes(log.countScope)):ex.perSide;
  const weight=usesWeightedEquipment(ex),extras=visibleExtras(ex).filter(f=>f.key!=='speedKmh'&&f.key!=='speed');
- const timeValue=log?(d.timeText??formatTime(Number(d.seconds)||0)):(current&&timer?timerDisplay(timer):formatTime(target));
+ const timeValue=log?(d.timeText??formatTime(Number(d.seconds)||0)):(d.stoppedAtZero?'00:00':current&&timer?timerDisplay(timer):formatTime(target));
  const trash='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  return `<section id="set-${esc(we.instanceId)}-${n}" aria-label="Set ${n}" class="set-row ${timed&&extras.length?'cardio-set':''} ${log?'done logged-set':''} ${current?'current':''}" data-set="${n}" ${current?'aria-current="step"':''}>
  <div class="set-row-head" tabindex="-1"><span class="set-row-number" aria-label="${log?'Recorded set':'Set'} ${n}">${log?'✓':n}</span><span class="sr-only">${current?'Current set ':''}${n}/${we.targetSets}</span>${log?'<span class="sr-only" id="logged-summary-'+n+'">'+esc(log.actualDurationSec!=null?formatTime(log.actualDurationSec):log.actualReps+' reps')+'</span>':''}</div>
@@ -1127,16 +1146,17 @@ function renderSet(we, ex, n) {
  ${extras.map(f=>`<div class="num-field"><label for="extra-${n}-${f.key}">${f.label}</label><input id="extra-${n}-${f.key}" type="number" min="0" step="${f.step}" data-extra="${f.key}" data-n="${n}" value="${esc(unitOut(d.extras?.[f.key]??f.default??'',f.key==='distanceKm'?'distance':f.key==='speedKmh'?'speed':'none'))}"></div>`).join('')}
  ${log?`<span class="edit-status sr-only" id="edit-status-${n}" role="status"></span>`:''}</div>
  <button class="set-delete" data-action="${log?'delete-logged-set':'remove-set'}" data-n="${n}" aria-label="Remove set" title="Remove set" ${!log&&we.targetSets<=1?'disabled':''}>${trash}</button>
- ${!log&&current&&(timed||ex.tempoPhases)?`<div class="set-clock-controls">
+ ${!log&&current&&ex.id!=='SG-0005'&&(timed||ex.tempoPhases)?`<div class="set-clock-controls">
  ${timed?`<button class="btn btn-secondary" data-action="adjust-target" data-delta="-5" data-n="${n}" aria-label="Reduce target by five seconds">−5s</button>`:`<span class="tempo-clock mono" data-timer-value="${n}">${timer?timerDisplay(timer):formatTime(we.targetReps*ex.tempoPhases.reduce((a,p)=>a+p.seconds,0))}</span>`}
  <button class="btn btn-secondary" data-action="${timed&&ex.perSide&&timer?.stage==='ready'&&timer.side===0?'timer-next-side':'timer-toggle'}" data-n="${n}">${timed&&ex.perSide&&timer?.stage==='ready'&&timer.side===0?'Next side':`<span class="sr-only">${timer?.running?'Pause':timer?.stage==='ready'?'Repeat timer':timer?'Resume':'Start'}</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="${timer?.running?'M6 4h4v16H6zm8 0h4v16h-4z':'M7 4v16l13-8z'}"/></svg>`}</button>
  ${timed?`<button class="btn btn-secondary" data-action="adjust-target" data-delta="5" data-n="${n}" aria-label="Add five seconds to target">+5s</button>`:''}
+ ${timer?.stage==='ready'&&!ex.perSide&&!d.actualTimeEdited&&ex.equipmentRequired.includes('stationary_bike')?`<button class="btn btn-secondary" data-action="confirm-overrun" data-n="${n}">${poolCopy('I pedalled until now','Крутив педалі до цієї миті','Крутил педали до этого момента')}</button>`:''}
  <div class="timer-label" data-timer-label="${n}">${esc(translateText(timerText(timer,ex)))}</div></div>`:''}</section>`;
 }
 
 function instructionHTML(ex){
  const content=localizedInstruction(ex.id,instructionContent(ex));if(!content)return `<p class="instruction" lang="en">${esc(ex.technique)}</p>`;
- return `<section class="exercise-instructions" lang="${localizedInstruction(ex.id,null)?esc(locale()):'en'}" data-no-translate><ol>${[content.setup,...content.steps].map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><p class="instruction">${content.cues.map(esc).join(' ')}</p><p class="counting-note">${esc(translateText(ex.continuousWarmup?'Use the displayed total time; no repetition count is required.':ex.perSide?(ex.defaultDurationSec?'Complete the displayed time on each side; use Next side before logging both sides.':'Complete the displayed repetitions on each side. One movement on one side counts once for that side.'):ex.defaultDurationSec?'Use the displayed total time; no repetition count is required.':content.counting))}</p><p class="instruction">${esc(content.breathing)}</p></section>`;
+ return `<section class="exercise-instructions" lang="${localizedInstruction(ex.id,null)?esc(locale()):'en'}" data-no-translate><ol>${[...new Set([content.setup,...content.steps,...content.cues].filter(Boolean))].map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><p class="counting-note">${esc(translateText(ex.continuousWarmup?'Use the displayed total time; no repetition count is required.':ex.perSide?(ex.defaultDurationSec?'Complete the displayed time on each side; use Next side before logging both sides.':'Complete the displayed repetitions on each side. One movement on one side counts once for that side.'):ex.defaultDurationSec?'Use the displayed total time; no repetition count is required.':content.counting))}</p><p class="instruction">${esc(content.breathing)}</p></section>`;
 }
 function languageControl(){const tester=state.profile?`<label class="server-export-setting"><input type="checkbox" id="enable-server-export" ${load('seagym_server_export_enabled',false)?'checked':''}> Enable tester server export</label>`:'';return `${tester}<div class="language-control"><label for="ui-language">Language</label><select id="ui-language">${availableLanguages().map(p=>'<option value="'+esc(p.code)+'" '+(locale()===p.code?'selected':'')+'>'+esc(p.nativeName)+'</option>').join('')}</select></div>`;}
 
@@ -1309,7 +1329,7 @@ function environmentNote(c) {
 }
 function renderWorkoutOverview(s){
  state.planOpen=true;
- return `<div class="session-bar"><div><span class="mono" id="session-time">${formatTime(sessionSeconds(s))}</span> · ${s.clock.runningSince==null?'Paused':'Session time'}<div class="small" id="plan-estimate">${planEstimateText(s)}</div></div><button class="btn btn-ghost btn-sm" data-action="pause-session">${s.clock.runningSince==null?'Resume':'Pause'}</button><button class="icon-btn" data-action="exit-player" aria-label="Save and leave workout">✕</button></div>${s.notice?'<div class="notice" role="status">'+esc(s.notice)+'</div>':''}${workoutPlanHTML(s)}${flatSequence(s).some(x=>needsWork(x.we))?'<button class="btn btn-primary" data-action="plan-return">Continue active exercise</button>':''}<button class="btn btn-ghost" data-action="finish-session">Finish workout</button>`;
+ return `<div class="session-bar"><div><span class="mono" id="session-time">${formatTime(sessionSeconds(s))}</span> · ${s.clock.runningSince==null?'Paused':'Session time'}<div class="small" id="plan-estimate">${planEstimateText(s)}</div></div><button class="btn btn-ghost btn-sm" data-action="pause-session">${s.clock.runningSince==null?'Resume':'Pause'}</button><button class="icon-btn" data-action="exit-player" aria-label="Save and leave workout">✕</button></div>${s.notice?'<div class="notice" role="status">'+esc(s.notice)+'</div>':''}${workoutPlanHTML(s)}${s.dailyCheckIn.zone==='pool'&&!s.activeTimer&&!s.rest&&poolSchedule(s).length>1?poolButton('start',poolCopy('Start Pool Mode','Почати Pool Mode','Начать Pool Mode')):flatSequence(s).some(x=>needsWork(x.we))?'<button class="btn btn-primary" data-action="plan-return">Continue active exercise</button>':''}<button class="btn btn-ghost" data-action="finish-session">Finish workout</button>`;
 }
 function workoutPlanHTML(s) {
  const rows=flatSequence(s);
@@ -1363,7 +1383,7 @@ function handlePlanAction(a, el) {
 }
 function renderProfileReadOnly() {
   const p = state.profile;
-  return `<h2>Profile</h2>${languageControl()}<button class="btn btn-primary" data-action="edit-profile">Edit Profile</button><button class="btn btn-secondary btn-sm" data-action="sound-toggle">Sound countdown: ${soundEnabled ? 'ON 🔊' : 'OFF 🔇'}</button><div class="card">${['role', 'activityLevel', 'fitnessLevel', 'goal'].map(k => `<div class="list-row"><div class="lr-label">${esc({
+  return `<h2>Profile</h2>${languageControl()}${themeOptions()}<button class="btn btn-primary" data-action="edit-profile">Edit Profile</button><button class="btn btn-secondary btn-sm" data-action="sound-toggle">Sound countdown: ${soundEnabled ? 'ON 🔊' : 'OFF 🔇'}</button><div class="card">${['role', 'activityLevel', 'fitnessLevel', 'goal'].map(k => `<div class="list-row"><div class="lr-label">${esc({
     role: 'Role',
     activityLevel: 'Typical workday',
     fitnessLevel: 'Fitness',
@@ -1386,3 +1406,107 @@ function performanceHistoryHTML(s){
  const insights=ids.map(id=>({ex:findExercise(id),insight:exerciseTimingInsight(state.history.filter(h=>(h.endedAt||0)<=(s.endedAt||0)),id,{gymId:s.gymProfileSnapshot.id,now:s.endedAt})})).filter(x=>x.insight.status!=='insufficient');
  return `<details class="performance-history"><summary>Performance observations</summary><p class="small">${observations.length} set observations · rest-to-log intervals are estimates, including possible preparation or logging delay.</p>${insights.map(x=>'<p><b>'+esc(x.ex?.name||'Exercise')+'</b>: '+esc(x.insight.reason)+'</p>').join('')||'<p class="small">Not enough comparable timing evidence. Progression uses recorded repetitions and loads.</p>'}${contextPatterns.map(p=>'<p class="small">Comparable intervals differ around '+esc(p.context.replaceAll('_',' '))+'. This is an association with recorded clock/planned watch context, not a cause or fatigue measurement.</p>').join('')}${s.watchContext?.kind&&s.watchContext.kind!=='unknown'?'<p class="small">Planned watch context: '+esc(s.watchContext.kind.replaceAll('_',' '))+'. This is not a sleep or fatigue measurement.</p>':''}</details>`;
 }
+
+// Pool playback uses absolute deadlines. Only explicitly confirmed intervals become logs.
+function poolCopy(en,uk,ru){return locale()==='uk'?uk:locale()==='ru'?ru:en;}
+function poolRead(key){try{return localStorage.getItem('seagym_'+key)}catch{return null}}
+function poolWrite(key,value){try{localStorage.setItem('seagym_'+key,value)}catch{}}
+function themeOptions(){
+ const current=poolRead('theme')||'system';
+ return '<div class="chip-group">'+['system','light','dark'].map((v,i)=>'<button class="chip" aria-pressed="'+(v===current)+'" data-action="theme-'+v+'">'+poolCopy(['System','Light','Dark'][i],['Системна','Світла','Темна'][i],['Системная','Светлая','Тёмная'][i])+'</button>').join('')+'</div>';
+}
+function poolSchedule(s){
+ const phases=[{kind:'prep',sec:30}];
+ flatSequence(s).forEach(({we},i)=>{
+  if(we.skipped||we.replacedBy)return;
+  for(let n=1;n<=we.targetSets;n++){
+   if(we.actualSets.some(l=>l.setNumber===n))continue;
+   const prev=phases.at(-1);
+   if(prev.kind==='work'){
+    const row=flatSequence(s)[prev.i].we;
+    const sec=prev.i===i?row.restBetweenSetsSec:row.restBetweenExercisesSec;
+    if(sec>0)phases.push({kind:'rest',sec});
+   }
+   phases.push({kind:'work',sec:we.targetDurationSec,i,n});
+  }
+ });
+ return phases;
+}
+function poolButton(action,label){return '<button class="btn btn-primary" data-action="pool-'+action+'">'+esc(label)+'</button>';}
+function poolIntro(){
+ return '<section class="card"><h2>Pool Mode</h2><p>'+poolCopy('Intervals change automatically. Review the plan and place your phone where you can see it before starting.','Вправи й відпочинок змінюються автоматично. Перегляньте план і встановіть телефон так, щоб бачити екран.','Упражнения и отдых переключаются автоматически. Изучи план и установи телефон так, чтобы видеть экран.')+'</p>'+poolButton('agree',poolCopy('Agree','Згоден','Согласен'))+poolButton('back',poolCopy('Back','Назад','Назад'))+'</section>';
+}
+function poolLeft(p){return Math.max(0,Math.ceil((p.paused?p.left:p.until-Date.now())/1000));}
+function poolScreen(s){
+ const p=s.poolRun,seq=flatSequence(s),item=p.steps[p.at];
+ const name=x=>x.kind==='work'?exerciseDisplayName(seq[x.i].ex):x.kind==='rest'?poolCopy('Rest','Відпочинок','Отдых'):poolCopy('Ready','Підготовка','Подготовка');
+ if(!item)return '<h2>'+poolCopy('Confirm completed seconds · 0 to skip','Підтвердіть секунди · 0 щоб пропустити','Подтверди секунды · 0 для пропуска')+'</h2>'+p.steps.slice(0,p.at).map((x,k)=>x.kind==='work'?'<label>'+esc(name(x))+' · '+x.n+'<input type="number" min="0" max="3600" id="pool-sec-'+k+'" value="'+x.sec+'"></label>':'').join('')+poolButton('save',poolCopy('Confirm and finish','Підтвердити й завершити','Подтвердить и завершить'));
+ const next=p.steps[p.at+1],left=poolLeft(p);
+ return '<section id="pool-display" data-no-translate class="'+(left<=5?'soon':item.kind)+'"><b>POOL · '+(p.at+1)+' / '+p.steps.length+'</b><strong>'+esc(name(item))+'</strong><output id="pool-clock" class="'+(left>=60?'long':'')+'">'+(left<60?left:formatTime(left).replace(/^0/,''))+'</output><div>'+poolCopy('Next','Далі','Далее')+' · '+(next?esc(name(next))+' · '+next.sec+' s':'✓')+'</div><small id="pool-power"></small>'+poolButton('toggle',p.paused?poolCopy('Resume','Далі','Продолжить'):poolCopy('Pause','Пауза','Пауза'))+(p.paused?poolButton('end',poolCopy('End early','Завершити','Завершить')):'')+'</section>';
+}
+function poolAction(a){
+ if(a.startsWith('theme-')){poolWrite('theme',a.slice(6));render();return true;}
+ if(!a.startsWith('pool-'))return false;
+ if(a==='pool-back'||a==='pool-agree'){
+  state.poolIntro=false;
+  if(a==='pool-agree'){poolWrite('pool_intro','1');startWorkout();}else render();
+  return true;
+ }
+ const s=state.session,p=s.poolRun;
+ if(a==='pool-start'&&!p&&s.dailyCheckIn.zone==='pool'&&!s.activeTimer&&!s.rest){
+  const steps=poolSchedule(s);
+  if(steps.length<2||steps.some(x=>!x.sec))return true;
+  s.poolRun={steps,at:0,until:Date.now()+30000,paused:false};
+  if(!s.clock.elapsedMs)s.startedAt=Date.now();resumeClock();
+ }else if(a==='pool-toggle'&&p){
+  if(p.paused){p.until=Date.now()+p.left;resumeClock();}
+  else{p.left=Math.max(0,p.until-Date.now());pauseClock();}
+  p.paused=!p.paused;
+ }else if(a==='pool-end'&&p?.paused){p.steps.length=p.at;}
+ else if(a==='pool-save'&&p&&!p.steps[p.at]){
+  const seq=flatSequence(s),entries=[];
+  for(const [k,x] of p.steps.entries()){
+   if(x.kind!=='work')continue;
+   const v=document.getElementById('pool-sec-'+k);
+   if(!v?.value||!Number.isInteger(+v.value)||+v.value<0||+v.value>3600){v?.focus();return true;}
+   if(+v.value)entries.push([seq[x.i].we,x,+v.value]);
+  }
+  for(const [w,x,sec] of entries)w.actualSets.push({setNumber:x.n,completed:true,timestamp:Date.now(),targetDurationSec:x.sec,actualDurationSec:sec,countScope:'total',perSide:false,actualWeightKg:null,timing:{precision:'reported',source:'manual',activeSec:null}});
+  delete s.poolRun;finishSession();return true;
+ }
+ persistAll();render();return true;
+}
+let screenLock=null,lockPending=false,lockFailed=false;
+function updateScreenLock(){
+ const wanted=state.route==='player'&&state.session&&!state.session.endedAt&&!document.hidden&&!storageConflict&&(!state.session.poolRun||!!state.session.poolRun.steps[state.session.poolRun.at]);
+ if(!wanted){screenLock?.release?.().catch(()=>{});screenLock=null;lockFailed=false;return;}
+ if(!screenLock&&!lockPending&&!lockFailed){
+  lockPending=true;
+  Promise.resolve().then(()=>navigator.wakeLock.request('screen')).then(lock=>{
+   screenLock=lock;
+   lock.addEventListener('release',()=>{if(screenLock===lock){screenLock=null;lockFailed=!document.hidden;}});
+  }).catch(()=>{lockFailed=true;}).finally(()=>{lockPending=false;});
+ }
+ const warning=document.getElementById('pool-power');
+ if(warning)warning.textContent=lockFailed?poolCopy('Screen may sleep','Екран може згаснути','Экран может погаснуть'):'';
+}
+function poolTick(){
+ updateScreenLock();
+ const s=state.session,p=s?.poolRun;
+ if(!p||p.paused||state.route!=='player'||!p.steps[p.at]||storageConflict)return;
+ if(document.hidden||document.visibilityState==='hidden'){poolAction('pool-toggle');return;}
+ if(Date.now()-p.until>15000){
+  p.paused=true;p.left=p.steps[p.at].sec*1000;
+  pauseClock();persistAll();render();return;
+ }
+ if(Date.now()>=p.until){
+  const step=p.steps[++p.at];
+  if(step)p.until+=step.sec*1000;
+  else pauseClock();
+  persistAll();render();return;
+ }
+ const left=poolLeft(p),clock=document.getElementById('pool-clock');
+ if(clock)clock.classList?.toggle?.('long',left>=60);if(clock)clock.textContent=left<60?String(left):formatTime(left).replace(/^0/,'');
+ if(left<=5)document.getElementById('pool-display')?.classList?.add('soon');
+}
+export { poolTick, poolAction, poolSchedule };

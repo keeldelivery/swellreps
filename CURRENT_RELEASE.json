@@ -1,12 +1,12 @@
 {
-  "version": "0.1.1",
-  "build": "1bea9fc5b70be30a",
-  "date": "2026-12-20",
+  "version": "0.1.2",
+  "build": "1c4399bda3c65565",
+  "date": "2026-12-23",
   "source": ".",
-  "netlifyZip": "releases/0.1.1/SeaGym_v0.1.1_Netlify.zip",
-  "netlifyZipSHA256": "f6ea672654bd583911321d9533dd7e4f4e0f066470d0d4d0b18109d4fd042597",
-  "tests": "376/376, including 20 native and 12 database",
+  "netlifyZip": "releases/0.1.2/SeaGym_v0.1.2_Netlify.zip",
+  "netlifyZipSHA256": "ff335a062f9fe54cbb5debfe80d28fb5d714e14b75b12bcb392608193994b449",
+  "tests": "376/376 + pool12.mjs PASS. Simulated only.",
   "schemaVersion": 4,
-  "runtimeExerciseIds": 417,
+  "runtimeExerciseIds": 424,
   "netlify": "Git CD from main. Verify production separately."
 }

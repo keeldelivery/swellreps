@@ -1,5 +1,5 @@
 import { clearWorkoutUndo } from './history.js';
-import { commitDurableSnapshot, expandStoredHead, initializeDurableStorage, migrateDurableStorage, eraseWorkoutDatabase } from './database.js';
+import { durableStorageInfo, commitDurableSnapshot, expandStoredHead, initializeDurableStorage, migrateDurableStorage, eraseWorkoutDatabase } from './database.js';
 import { translateText } from '../core/i18n.js';
 import { validatePerformanceExtensions } from '../core/watchkeeping.js';
 import { validateBodyMetrics } from '../core/body-metrics.js';
@@ -84,6 +84,7 @@ function applyPersistentData(data) {
   for (const key of ['profile', 'gymProfiles', 'activeGymId', 'history', 'session', 'checkinDraft']) if (Object.hasOwn(data, key)) state[key] = data[key];
 }
 function exportJSON() {
+  if(staleReset()||durableStorageInfo().blocked){state.notice='Incomplete history. Full export unavailable.';render();return;}
   settleTimers();
   updateTimerDraft(activeTimerInfo());
   persistAll();
@@ -333,6 +334,20 @@ function validateBaselineImport(raw) {
   const p = profile(d.profile),
     history = d.history.map(workout),
     session = d.session === null ? null : workout(d.session);
+  for(const saved of [...d.history,d.session]){
+    const run=saved?.poolRun;
+    if(run==null)continue;
+    if(saved!==d.session||saved.dailyCheckIn.zone!=='pool'||!Array.isArray(run.steps)||run.steps.length>3000||!Number.isInteger(run.at)||run.at<0||run.at>run.steps.length||typeof run.paused!=='boolean'||!Number.isFinite(run.until)||run.paused&&!Number.isFinite(run.left))fail('Invalid pool timer');
+    const seq=['warmup','main','core','cooldown'].flatMap(k=>saved.blocks[k]||[]);
+    const seen=new Set();
+    for(const x of run.steps){
+      if(!['prep','work','rest'].includes(x?.kind)||!Number.isInteger(x.sec)||x.sec<1||x.sec>3600)fail('Invalid interval');
+      if(x.kind!=='work')continue;
+      const row=seq[x.i],key=x.i+'-'+x.n;
+      if(!Number.isInteger(x.i)||!row||!Number.isInteger(x.n)||x.n<1||x.n>row.targetSets||seen.has(key)||row.actualSets.some(l=>l.setNumber===x.n))fail('Invalid interval index');
+      seen.add(key);
+    }
+  }
   if (!p && (history.length || session)) fail('Workout data requires a user profile.');
   if (new Set(history.map(s => s.id)).size !== history.length || session && history.some(h => h.id === session.id)) fail('Duplicate workout IDs.');
   return {

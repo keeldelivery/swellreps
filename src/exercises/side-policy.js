@@ -3,6 +3,9 @@ const PER_SIDE_IDS=new Set(["SG-0156","ex_hammer_curl", "SG-0153", "SG-0166", "S
 function applySidePolicy(exercises) {
  for(const ex of exercises){
   if(ex.id==='SG-0117'){ex.defaultReps=null;ex.defaultDurationSec=20;ex.defaultSets=2;ex.equipmentRequired=['bodyweight','hang_support'];ex.seaStateAllowed=['calm','slight','moderate'];if(ex.catalog){ex.catalog.setting='Gym/Deck';ex.catalog.seaRules={...ex.catalog.seaRules,calm:'Yes',slight:'Caution',moderate:'Caution',rough:'No'};}ex.shipSafety='Use a suitable fixed hanging support with room to release and land. Actual vessel motion and secure grip matter; stop if control is lost.';if(ex.environment)ex.environment.compatibleShipStructures=['hang_support'];}
+  if(ex.id==='SG-0211')PER_SIDE_IDS.add(ex.id);
+  if(ex.id==='SG-0177'){ex.defaultDurationSec=null;ex.defaultReps=8;ex.perSide=true;}
+  if(ex.id==='SG-0233')ex.generationDisabled=true;
   ex.legacyPerSide=!!ex.perSide;
   if(PER_SIDE_IDS.has(ex.id)){
    ex.perSide=true;

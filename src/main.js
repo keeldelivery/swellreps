@@ -7,18 +7,43 @@ import { initializeApplication } from './bootstrap.js';
 import { state } from './core/index.js';
 import { recoverStorage, persistAll, prepareDurableStorage, migrateCurrentStorage } from './storage/index.js';
 import { initTiming, settleTimers, heartbeat } from './sessions/index.js';
-import { render } from './ui/index.js';
+import { render, poolTick } from './ui/index.js';
 import { registerPWA } from './pwa/client.js';
+// One writer per origin, including migrations and reset. The browser releases
+// this lock automatically when this document closes.
+async function writerAvailable(){
+ if(!globalThis.navigator?.locks?.request)return true;
+ return new Promise(resolve=>{
+  navigator.locks.request('seagym-writer',{ifAvailable:true},lock=>{
+   resolve(!!lock);
+   if(lock)return new Promise(done=>window.addEventListener('pagehide',()=>done(),{once:true}));
+  }).catch(()=>resolve(false));
+ });
+}
+if(await writerAvailable()){
+window.addEventListener?.('pageshow',event=>{if(event.persisted)location.reload();});
 initializeApplication();
 initializePoolExercises();
 initializeEnvironmentMetadata();
 applySidePolicy(EXERCISES);applyExerciseInstructions(EXERCISES);
 try { await prepareDurableStorage(); } catch (error) { state.notice = error.message; }
 recoverStorage();
+const restored=state.session?.poolRun;
+if(restored&&!restored.paused&&restored.steps[restored.at]){
+ restored.paused=true;
+ restored.left=Math.max(0,Math.min(restored.steps[restored.at].sec*1000,restored.until-Date.now()));
+ state.session.clock.runningSince=null;
+}
 try { await migrateCurrentStorage(); } catch (error) { state.notice = error.message; }
 initTiming(state.session);
 persistAll();
 settleTimers();
 render();
-setInterval(heartbeat,200);
+setInterval(()=>{poolTick();if(!state.session?.poolRun)heartbeat();},200);
+document.addEventListener('visibilitychange',poolTick);
 registerPWA();
+window.matchMedia?.('(prefers-color-scheme: light)').addEventListener?.('change',()=>render());
+}else{
+ const el=document.getElementById('app');
+ el.textContent='SeaGym · Close the other workout tab, then reload. / Закрийте іншу вкладку й оновіть сторінку. / Закройте другую вкладку и обновите страницу.';
+}

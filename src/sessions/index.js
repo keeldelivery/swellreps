@@ -269,7 +269,7 @@ function skipExercise() {
 }
 function startWorkout() {
  delete state.planReturnId;
- if(state.checkinDraft.zone==='pool'&&(state.checkinDraft.seaState!=='calm'||state.checkinDraft.painToday)){state.notice='Pool sessions require calm conditions and an open pool. Choose a dry training zone today.';render();return;}
+ if(state.checkinDraft.zone==='pool'&&(!['calm','slight'].includes(state.checkinDraft.seaState)||state.checkinDraft.painToday)){state.notice='Pool sessions require calm conditions and an open pool. Choose a dry training zone today.';render();return;}
  if(state.updateLocked){state.notice='Installing update. Please wait a moment before starting a workout.';render();return;}
   if (state.session) {
     state.notice = 'A workout is already saved. Resume it or finish and save it before generating another.';
@@ -291,6 +291,7 @@ function startWorkout() {
     render();
     return;
   }
+  if(state.session.dailyCheckIn.zone==='pool')pauseClock();
   state.route = 'player';
   state.playerView='plan';state.planOpen=true;
   persistAll();
@@ -767,6 +768,7 @@ function timerAction(n, action) {
     setNumber: n
   };
   if (!d.timer) {
+    delete d.stoppedAtZero;
     const timed = !!item.we.targetDurationSec,
       repsMode = !timed && !item.ex.tempoPhases,
       total = timed ? (d.targetDurationSec ?? item.we.targetDurationSec) * (item.ex.perSide ? 2 : 1) : repsMode ? 3600 : Number(d.reps || item.we.targetReps) * (item.ex.tempoPhases?.reduce((a,p)=>a+p.seconds,0)||6);
@@ -865,6 +867,11 @@ function actualTimeInputValue(seconds){return String(Math.floor(seconds/60)).pad
 function adjustSetTarget(n, delta) {
   const we=currentPlayerItem()?.we;if(!we)return;
   const d=rowDraft(we,n);
+  if(delta<0 && d.timer?.stage==='work' && remaining(d.timer)<=-delta*1000){
+    timerAction(n,'reset');
+    d.stoppedAtZero=true;
+    persistAll();render();return true;
+  }
   if(d.timer?.stage==='ready'){const prior=(d.timer.sideDurationsMs||[]).reduce((a,b)=>a+b,0)/1000;return setTimerValue(n,Math.max(1,Math.min(3600,(d.timer.reportedSideSec??Math.round(timerElapsed(d.timer)/1000-prior))+delta)));}
   return setSetTarget(n,Math.max(5,Math.min(3600,(d.targetDurationSec??we.targetDurationSec)+delta)));
 }
@@ -1855,7 +1862,7 @@ function libraryCandidates(mode) {
     source = mode === 'replace' ? replacementTarget(d) : null,
     assessment = recoveryAssessment(c),
     used = new Set(flatSequence(s).filter(x => !x.we.skipped && !x.we.replacedBy).map(x => replacementMeta(x.ex).variant));
-  return EXERCISES.filter(ex=>(!!ex.aquatic===(c.zone==='pool'))&&(!source||ex.id!==source.ex.id)).map(ex => {
+  return EXERCISES.filter(ex=>!ex.legacyPool&&ex.id!=='SG-0233'&&(!!ex.aquatic===(c.zone==='pool'))&&(!source||ex.id!==source.ex.id)).map(ex => {
     const problems = replacementProblems(ex, g, c, d.reason || 'preference', s),
       similarity = source ? movementSimilarity(source.ex, ex) : null,
       manualHard = problems.hard.filter(reason=>!/^Equipment not enabled here:/.test(reason)&&!/^No known dumbbell weights/.test(reason)&&!/^Empty-bar weight unverified/.test(reason));
