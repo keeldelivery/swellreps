@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),{spawnSync}=require('child_process');
 const root=path.resolve(__dirname,'..'),out=path.join(__dirname,'results');
-const suites=['pool12.mjs','v12-tests.cjs','v13-tests.cjs','v13-1-tests.cjs','v14-tests.cjs','v15-native.test.mjs','v15-1-native.test.mjs','v16-native.test.mjs','v17-native.test.mjs','v18-native.test.mjs','v19-native.test.mjs','v20-native.test.mjs','v21-native.test.mjs','v22-native.test.mjs','v23-native.test.mjs','server-export.test.mjs','web-flows.cjs','native-modules.test.mjs','pwa.test.mjs','v1-native.test.mjs','database.test.mjs','analytics-export.test.mjs','language-packs.test.mjs','source-audit.cjs'];
+const suites=['reset13.mjs','dosing13.mjs','restart13.mjs','patch13.mjs','recovery-start.mjs','pool12.mjs','v12-tests.cjs','v13-tests.cjs','v13-1-tests.cjs','v14-tests.cjs','v15-native.test.mjs','v15-1-native.test.mjs','v16-native.test.mjs','v17-native.test.mjs','v18-native.test.mjs','v19-native.test.mjs','v20-native.test.mjs','v21-native.test.mjs','v22-native.test.mjs','v23-native.test.mjs','server-export.test.mjs','web-flows.cjs','native-modules.test.mjs','pwa.test.mjs','v1-native.test.mjs','database.test.mjs','analytics-export.test.mjs','language-packs.test.mjs','source-audit.cjs'];
 (async()=>{
  const reports=[];let failed=false;
  for(const file of suites){

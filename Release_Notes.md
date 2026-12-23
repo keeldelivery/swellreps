@@ -1,9 +1,10 @@
-# SeaGym / SwellReps 0.1.2 · 23.12.2026
+# SeaGym 0.1.3 · 23 December 2026
 
-Перед обновлением экспортируйте JSON и закройте старые вкладки. Schema 4 сохранена. Старые версии не знают новых водных упражнений. Для отката используйте резервную копию до обновления.
+Export your workout JSON before updating. Close other tabs and reopen online. Keep site data intact. If loading fails, retry first. Restoring a backup replaces current data.
 
-## Бассейн
-В открытом бассейне при Calm или Slight доступны интервалы плавания и упражнения у поручня. Условия на месте и правила судна имеют приоритет. Для глубоководной программы предусмотрен пояс плавучести. Не занимайтесь в одиночку. Сначала просмотрите упражнения. Кнопка Start Pool Mode запускает подготовку на 30 секунд, далее работа и отдых сменяются автоматически. После окончания проверьте секунды каждого интервала, пропущенные отметьте нулём. При уходе приложения в фон проверьте паузу. При первом испытании проверьте видимость телефона и удержание экрана.
+- Recovery screen for unavailable history, lock retry, and explicit confirmation of interrupted pool intervals.
+- Battery icons, compact player navigation and equipment controls, higher contrast and next-set targets. Zero indicates no added weight.
+- Split rope warm-ups, revised pull selection and rest, separate pool and land doses, conservative timing estimates from comparable manual logs and optional extra walking on deck.
+- Schema 4 and all 424 exercise identifiers retained. No server migration.
 
-## Другие изменения
-В профиле доступны системная, тёмная и светлая темы. Кнопка −5 с обнуляет остаток до пяти секунд без переноса сокращения в следующий подход. У велотренажёра можно подтвердить продолжение после сигнала. Боковая планка с поворотом и Crab Reach считаются на сторону в новых планах. В Tempo Squat остаётся счёт повторов. Настройка боли скрыта, прежнюю активную отметку можно сбросить. Улучшены порядок силовых движений и подбор при усталости и качке.
+Check offline restart, screen lock, audio and system bars on your device. See QA_Report.md. Keep your pre-update export for rollback to 0.1.2.

@@ -1435,7 +1435,7 @@ function resumeSession() {
       s.timing.pausedWallMs += Math.max(0, Date.now() - s.timing.pauseStartedWallAt);
       delete s.timing.pauseStartedWallAt;
     }
-    resumeClock();
+    if(!s.poolRun)resumeClock();
     if (state.session.rest && !state.session.rest.running) {
       const r = state.session.rest;
       r.running = true;

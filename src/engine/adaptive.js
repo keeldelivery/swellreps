@@ -58,7 +58,7 @@ export function applyRecentWorkDose(plan,ex,checkin){
   const age=(Date.now()-(session.endedAt||session.completedAt||Date.parse(session.date)))/3600000;
   if(!finalized(session)||age<0||age>30)continue;
   for(const prior of Object.values(session.blocks||{}).flat()){
-   const other=findExercise(prior.exerciseId);if(!other)continue;
+   const other=findExercise(prior.exerciseId);if(!other||other.aquatic)continue;
    const weights=muscleWeights(other),direct=primary.some(m=>(weights[m]||0)>=.5);
    const shareSupport=supported(ex)&&supported(other);
    if(!direct&&!shareSupport)continue;

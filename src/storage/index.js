@@ -84,7 +84,7 @@ function applyPersistentData(data) {
   for (const key of ['profile', 'gymProfiles', 'activeGymId', 'history', 'session', 'checkinDraft']) if (Object.hasOwn(data, key)) state[key] = data[key];
 }
 function exportJSON() {
-  if(staleReset()||durableStorageInfo().blocked){state.notice='Incomplete history. Full export unavailable.';render();return;}
+  if(unreadableHead||staleReset()||durableStorageInfo().blocked){state.notice='Incomplete history. Full export unavailable.';render();return;}
   settleTimers();
   updateTimerDraft(activeTimerInfo());
   persistAll();
@@ -342,6 +342,7 @@ function validateBaselineImport(raw) {
     const seen=new Set();
     for(const x of run.steps){
       if(!['prep','work','rest'].includes(x?.kind)||!Number.isInteger(x.sec)||x.sec<1||x.sec>3600)fail('Invalid interval');
+      if(x.reported!=null&&(!Number.isInteger(x.reported)||x.reported<0||x.reported>3600))fail('Invalid interval seconds');
       if(x.kind!=='work')continue;
       const row=seq[x.i],key=x.i+'-'+x.n;
       if(!Number.isInteger(x.i)||!row||!Number.isInteger(x.n)||x.n<1||x.n>row.targetSets||seen.has(key)||row.actualSets.some(l=>l.setNumber===x.n))fail('Invalid interval index');
@@ -479,6 +480,8 @@ let dataLineage;
 let dataRevision;
 let dataUpdatedAt;
 let storageConflict;
+let unreadableHead = false;
+export function needsRecovery() { return unreadableHead; }
 let recovering;
 let recoveryChoices;
 let headStamp;
@@ -510,6 +513,7 @@ function storageKeys() {
   return [...new Set(keys)];
 }
 function writeSnapshot() {
+  if (unreadableHead) return false;
   if (recovering) return true;
   // Compare the stored manifest before resolving any IndexedDB references.
   let head;
@@ -588,7 +592,12 @@ function pruneRedundantBranches(head) {
 }
 async function reloadCurrentData() {
   if (staleReset()) return window.location.reload();
-  await initializeDurableStorage();
+  try { await initializeDurableStorage(); }
+  catch (error) {
+    state.notice = error.message;
+    render();
+    return false;
+  }
   recoverStorage();
   persistAll();
   render();
@@ -733,7 +742,8 @@ function recoverStorage() {
     } else if (rejected) state.notice = 'Some local snapshots could not be validated. Import your latest JSON backup to recover missing data.';
     headStamp = initialHead;
     dataRevision = Math.max(dataRevision, Number(authoritative?.revision) || 0);
-    storageConflict = initialHead === undefined || (initialHead !== null && !authoritative);
+    unreadableHead = initialHead === undefined || (initialHead !== null && !authoritative) || durableStorageInfo().blocked;
+    storageConflict = unreadableHead;
     recovering = false;
     upgradeActiveTimers();
     initTiming(state.session);
@@ -1026,6 +1036,8 @@ function importReviewText(data) {
   return `Import this SeaGym backup? It contains ${data.history.length} saved workouts, ` + `${data.gymProfiles.length} vessel profiles and ${data.session ? 'one active session' : 'no active session'}. ` + `This replaces the current data; it does not merge workouts. ` + `${changed ? `${changed} same-ID workout(s) differ: the imported records will replace the local records. ` : ''}` + `${missing ? `${missing} local saved workout(s) are absent from this backup and will no longer be in History. ` : ''}` + `${state.session ? 'The current unfinished workout will also be replaced. ' : ''}` + 'Export the current data first if you want to keep a separate copy.';
 }
 function importBackup(raw, data, reviewedHead) {
+  if (unreadableHead && (reviewedHead !== headStamp || !data.profile || !data.history.length && !data.session))
+    throw Error('Reload and select a complete backup with a profile and workout data.');
   if (staleReset() || localStorage.getItem(CURRENT_KEY) !== reviewedHead) {
     throw Error('Another tab changed the saved data. Review the current data before importing again.');
   }
@@ -1070,7 +1082,7 @@ function importBackup(raw, data, reviewedHead) {
     if (staleReset() || localStorage.getItem(CURRENT_KEY) !== reviewedHead) {
       throw Error('Another tab changed the saved data. Import was not applied.');
     }
-    commitDurableSnapshot(committed, { replaceBlocked: true, expectedHead: reviewedHead, onSaved: savedManifest });
+    commitDurableSnapshot(committed, { replaceBlocked: true, preserveOriginal: unreadableHead, expectedHead: reviewedHead, onSaved: savedManifest });
   } catch (error) {
     for (const key of Object.keys(state)) delete state[key];
     Object.assign(state, previous.state);
@@ -1087,6 +1099,7 @@ function importBackup(raw, data, reviewedHead) {
   }
 
   storageError = '';
+  unreadableHead = false;
   state.notice = 'Backup imported and saved.';
   return true;
 }

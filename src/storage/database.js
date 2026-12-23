@@ -23,11 +23,13 @@ const object = key => {
 };
 export function expandStoredHead(raw) {
   if (raw?.storageFormat !== FORMAT) return raw;
+  let missing=0;
   const history = raw.historyRefs.map(ref => {
     const item = object(ref.key);
-    if (!item || item.id !== ref.id) throw Error('A saved workout is unavailable. Keep your backup before resetting storage.');
+    if (!item || item.id !== ref.id) missing++;
     return item;
   });
+  if(missing)throw Object.assign(Error('A saved workout is unavailable.'),{missing});
   const {
     storageFormat,
     historyRefs,
@@ -110,9 +112,9 @@ export async function eraseWorkoutDatabase() {
   }
   resetDurableRecovery();
 }
-export function commitDurableSnapshot(raw, { replaceBlocked = false, expectedHead = localStorage.getItem(HEAD), onSaved } = {}) {
+export function commitDurableSnapshot(raw, { replaceBlocked = false, preserveOriginal = false, expectedHead = localStorage.getItem(HEAD), onSaved } = {}) {
   if (blocked && !replaceBlocked) throw Error('History recovery is incomplete; export a backup before making changes.');
-  if (blocked) {
+  if (blocked || preserveOriginal) {
     // Explicit validated import may recover a broken manifest; retain its exact bytes.
     const original = localStorage.getItem(HEAD);
     if (original != null) {

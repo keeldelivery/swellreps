@@ -1,0 +1,18 @@
+import fs from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url),{createHarness}=require('./legacy/dom-harness.cjs');
+const h=createHarness(new Map([['seagym_reset_epoch','pending:test'],['seagym_pool_checkpoint','test']])),originalDate=globalThis.Date;Object.assign(globalThis,{document:h.doc,window:h.context.window,localStorage:h.context.localStorage,confirm:()=>true,Date:h.context.Date});Object.defineProperty(globalThis,'navigator',{value:{},configurable:true});const interval=globalThis.setInterval;globalThis.setInterval=()=>0;
+const info=JSON.parse(fs.readFileSync('dist/build-info.json'));const load=n=>import(new URL('../dist/'+info.assets.find(x=>new RegExp('/'+n+'\\.[a-f0-9]{16}\\.js$').test(x)),import.meta.url));
+await load('main');const c=await load('core-index'),e=await load('engine-index'),s=await load('sessions-index'),u=await load('ui-index'),db=await load('exercises-index'),storage=await load('storage-index'),i18n=await load('core-i18n');
+let reloaded=false;
+globalThis.location={reload(){reloaded=true}};
+assert.match(document.html,/retry-reset/);
+storage.exportJSON();
+assert.match(c.state.notice,/Incomplete history/);
+assert.equal(localStorage.getItem('seagym_reset_epoch'),'pending:test');
+await document.getElementById('retry-reset').onclick();
+assert(reloaded);
+assert(!localStorage.getItem('seagym_reset_epoch').startsWith('pending:'));
+assert.equal(localStorage.getItem('seagym_pool_checkpoint'),null);
+const database=await load('storage-database');
+assert.throws(()=>database.expandStoredHead({storageFormat:'seagym-objects-1',historyRefs:[{key:'lost1',id:'1'},{key:'lost2',id:'2'}]}),err=>err.missing===2);
+console.log('PASS pending reset UI retry, export fence and missing history count');

@@ -34,6 +34,8 @@ export function rollingWorkload(history, now = Date.now(), gymId = null) {
           if (!(amount > 0 && expected > 0)) continue;
           const cardio = pattern === 'cardio' || plan.doseMode === 'warmup_continuous';
           if(log.actualDurationSec>0){if(block==='warmup')window.warmupMinutes+=log.actualDurationSec/60;if(pattern==='cardio'){window.cardioMinutes+=log.actualDurationSec/60;if(block!=='warmup')window.conditioningMinutes+=log.actualDurationSec/60;}}
+          // Do not count rail intervals as strength sets on land.
+          if(ex.aquatic&&pattern!=='cardio')continue;
           const dose = Math.min(1.5, amount / expected) * (cardio ? Math.min(1, amount / 180) : 1) * (block === 'warmup' ? .25 : block === 'cooldown' ? .15 : 1);
           window.patterns[pattern] = (window.patterns[pattern] || 0) + dose;
         }

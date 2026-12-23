@@ -31,7 +31,7 @@ const restored=storage.validateImport(storage.snapshot()).session;
 assert.equal(restored.poolRun.at,p.at);
 const invalid=structuredClone(storage.snapshot());invalid.data.session.poolRun.steps[1].i=999;
 assert.throws(()=>storage.validateImport(invalid));
-tick(120000);assert(p.paused);await h.click('[data-action="pool-toggle"]');
+tick(120000);assert(p.paused && p.uncertain);assert(document.getElementById('pool-fact'));await h.click('[data-action="pool-repeat"]');await h.click('[data-action="pool-toggle"]');
 for(let count=0;p.at<p.steps.length&&count<100;count++)tick(p.until-Date.now());
 assert.equal(p.at,p.steps.length);
 assert(s.flatSequence(app).every(x=>!x.we.actualSets.length));

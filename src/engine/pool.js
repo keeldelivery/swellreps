@@ -1,3 +1,17 @@
+import { state } from '../core/index.js';
+import { finalized } from './history-utils.js';
+function swimIntervals(duration,reduced){
+ const budget=Math.max(1,Math.floor((duration*60-240)/(reduced?165:180)));
+ const latest=state.history.filter(s=>finalized(s)&&s.dailyCheckIn?.poolMode==='swim'&&s.dailyCheckIn.zone==='pool')
+  .sort((a,b)=>b.endedAt-a.endedAt)[0];
+ const start=Math.min(5,budget);
+ if(!latest)return start;
+ const confirmed=latest.blocks.main.filter(w=>w.exerciseId==='sg19_pool_swim')
+  .flatMap(w=>w.actualSets).reduce((sum,a)=>sum+(a.completed&&!a.skipped&&a.actualDurationSec>0?Math.min(120,a.actualDurationSec):0),0);
+ if(!confirmed)return start;
+ const step=!reduced&&['good','too_easy'].includes(latest.feedback?.difficulty)&&latest.feedback?.pain==='no'&&!latest.feedback?.interrupted?1:0;
+ return Math.max(1,Math.min(budget,Math.floor(confirmed/120)+step));
+}
 import { initTiming } from '../sessions/index.js';
 import { captureLocalContext, watchContext } from '../core/watchkeeping.js';
 import { uid } from '../core/index.js';
@@ -10,7 +24,7 @@ function makePoolWorkout(profile,gym,checkin,duration){
 
  const sets=duration<=20?2:duration<=45?4:5,seconds=gentle?45:duration<=20?60:duration<=45?75:90;
  const make=(slug,n,sec,rest=30)=>({instanceId:uid(),exerciseId:'sg19_pool_'+slug,perSide:false,targetSets:n,targetReps:null,targetDurationSec:sec,restBetweenSetsSec:rest,restBetweenExercisesSec:45,suggestedWeightKg:null,suggestedWeightText:'',loadPlan:null,actualSets:[],drafts:{},skipped:false,doseMode:'dynamic_timed'});
- if(allowed){if(swimming){s.blocks.warmup=[make('swim',1,120,60)];s.blocks.main=[make('swim',Math.max(1,Math.floor((duration*60-240)/(reduced?165:180))),reduced?90:120,reduced?75:60)];}else{s.blocks.warmup=[make('rail_march',1,90)];
+ if(allowed){if(swimming){s.blocks.warmup=[make('swim',1,120,60)];s.blocks.main=[make('swim',swimIntervals(duration,reduced),reduced?90:120,reduced?75:60)];}else{s.blocks.warmup=[make('rail_march',1,90)];
  const order=gentle?['curl','knees','open','cycle','march']:profile.goal==='weight_loss'?['cycle','open','flutter','curl','ski']:['knees','curl','ski','open','flutter'];
  s.blocks.main=order.map(slug=>make('rail_'+slug,sets,seconds,gentle?45:30));}}
  refreshPrediction(s);

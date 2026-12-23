@@ -12,6 +12,8 @@ function personalRest(plan, ex, c) {
   if(session.gymProfileSnapshot?.id!==state.activeGymId||restZone(session.dailyCheckIn?.zone)!==restZone(c.zone)||session.dailyCheckIn?.seaState!==c.seaState||session.dailyCheckIn?.energy!==c.energy||session.feedback?.pain==='yes'||session.feedback?.interrupted||session.feedback?.seaChange&&session.feedback.seaChange!=='same'||interruptionHeavy(session)||Date.now()-(session.endedAt||session.completedAt)>90*86400000)continue;
   const works=Object.values(session.blocks||{}).flat().filter(w=>{const source=findExercise(w.exerciseId);return source&&replacementMeta(source).variant===replacementMeta(ex).variant&&!!w.targetDurationSec===!!plan.targetDurationSec&&Math.abs((w.targetReps||w.targetDurationSec)-(plan.targetReps||plan.targetDurationSec))<=Math.max(2,(plan.targetReps||plan.targetDurationSec)*.25)&&w.actualSets?.some(l=>l.completed&&!l.skipped)&&((median(w.actualSets.filter(l=>l.completed&&!l.skipped).map(l=>l.actualWeightKg??0))??w.suggestedWeightKg??0)===(plan.entryWeightKg??plan.suggestedWeightKg??0));});
   if(!works.length)continue;
+  if(ex.id==='deck_stairs'&&(session.feedback?.difficulty==='too_hard'||works.some(w=>!retainedPrescription(w))||
+    session.blocks.main.some(w=>w.targetReps&&w.actualSets.some(a=>a.skipped||a.actualReps<w.targetReps))))continue;
   const groups=new Map();
   for(const seg of session.timing?.segments||[]){
    if(seg.kind!=='rest_sets'||!seg.restId||seg.precision!=='measured'||!works.some(w=>w.exerciseId===seg.exerciseId)||!(seg.toMs>=seg.fromMs))continue;
@@ -28,7 +30,8 @@ function personalRest(plan, ex, c) {
  if(clean.length<3)return null;
  const typical=median(clean.map(x=>x.seconds)),base=plan.baseRestBetweenSetsSec??plan.restBetweenSetsSec;
  const factor=clean.length>=6?.75:.5;
- const seconds=Math.round(Math.max(20,base*.8,Math.min(240,base*(1-factor)+typical*factor)));
+ const stairs=ex.id==='deck_stairs'&&typical<base&&c.energy!=='low'&&c.restQuality!=='poor'&&c.restQuality!=='interrupted';
+ const seconds=stairs?Math.min(base,Math.max(30,base-5*Math.min(3,clean.length-2),Math.ceil(typical/5)*5)):Math.round(Math.max(20,base*.8,Math.min(240,base*(1-factor)+typical*factor)));
  return {model:'personal-rest-2',seconds,typicalSeconds:typical,samples:clean.length,sessionIds:clean.map(x=>x.id),baseline:base};
 }
 function retainPersonalRest(plan){
