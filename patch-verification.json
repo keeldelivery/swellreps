@@ -1,12 +1,13 @@
 {
-  "version": "0.1.3",
-  "build": "889db749e59221b6",
-  "date": "2026-12-23",
+  "version": "0.1.4",
+  "build": "6a30c73b65dfcd79",
+  "date": "2026-12-24",
+  "status": "GitHub release",
   "source": ".",
-  "netlifyZip": "releases/0.1.3/SeaGym_v0.1.3_Netlify.zip",
-  "netlifyZipSHA256": "99a8c453ea8f8c43d93da0a951659dd59b1fa99bd3699a6e91c7558cbe2a97be",
-  "tests": "376/376 + recovery-start, pool12, patch13, restart13, reset13, dosing13 PASS in simulated environment",
+  "netlifyZip": "releases/0.1.4/SeaGym_v0.1.4_Netlify.zip",
+  "netlifyZipSHA256": "2e4972117607fdea80f39a2c92a78192be7bb67da911a1779036a49a4b066828",
+  "tests": "376/376 plus targeted Node suites passed",
   "schemaVersion": 4,
   "runtimeExerciseIds": 424,
-  "netlify": "Git CD from main. Verify production separately."
+  "netlify": "GitHub only. Production deploy skipped."
 }

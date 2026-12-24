@@ -1,5 +1,3 @@
-# SeaGym 0.1.3 · 889db749e59221b6
+# SeaGym 0.1.4 · 6a30c73b65dfcd79
 
-Node 22 simulated DOM, storage and time. 376/376 counted checks passed. Additional checks passed for recovery, reset, pool restart across two processes, rest policy, writer lock, workout extension and dosing. Source audit verified reproducible output. Physical Android, real browser concurrency, offline PWA upgrade, Wake Lock and actual pool use remain unverified.
-
-Preserve the original export. The application build uses npm ci and npm run build. Manual Netlify ZIP contains the static distribution. Production functions deploy from Git.
+Local candidate. Node regression 376/376. Additional checks passed for installation, writer retry, recovery, timer controls, backup grouping, pool timing and progression. The 200 reload test uses simulated IndexedDB. Physical Android, real concurrent windows, offline upgrade, Wake Lock and pool operation remain unverified.

@@ -52,10 +52,15 @@ function _initializeStorage33() {
   oldSnapshot = null;
   migratingLegacy = false;
 }
+// Portable backup grouping only. Never use it as an access token or a local conflict key.
+function backupGroup(raw) {
+  return [raw?.backupGroupId,raw?.lineageId].find(id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,200}$/.test(id));
+}
 function snapshot() {
   return {
     ...retainedEnvelope,
     schemaVersion: 4,
+    backupGroupId: backupGroup(retainedEnvelope) || dataLineage,
     lineageId: dataLineage,
     revision: dataRevision,
     updatedAt: dataUpdatedAt,
@@ -626,7 +631,7 @@ function recoverChoice(index) {
   render();
 }
 function storageContextText() {
-  return `Local recovery ID ${dataLineage.slice(-8)}. Recovery works only inside this browser's storage context. Different downloaded files, content:// links, browsers or devices can have isolated storage. Export the latest JSON before moving; import it explicitly in the new copy. Other tabs cannot silently overwrite this tab's unsaved work.`;
+  return `Backup ID ${(backupGroup(retainedEnvelope)||dataLineage).slice(-8)}. JSON keeps this ID. Separate browser storage does not sync. Before switching, export your latest JSON. Import only if needed. It replaces local history.`;
 }
 function resetStorageV5() {
   for (const key of storageKeys()) try {
@@ -1057,6 +1062,7 @@ function importBackup(raw, data, reviewedHead) {
   try {
     retainedEnvelope = {
       ...copyBackupJSON(raw),
+      backupGroupId: backupGroup(raw),
       conflictBranch: false
     };
     retainedData = data;

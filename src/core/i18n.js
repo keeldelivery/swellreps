@@ -26,7 +26,7 @@ function translateText(value){
  const format=(key,values={})=>Object.entries(values).reduce((out,[k,v])=>out.replaceAll('{'+k+'}',String(v)),messages[key]||key);
  const rules=[
  [/^JSON includes profile, equipment, History and the current session[\s\S]*$/,()=>format('backup.explanation')],
- [/^Local recovery ID ([\s\S]*?)\. Recovery works[\s\S]*$/,m=>format('recovery.explanation',{id:m[1]})],
+ [/^Backup ID ([\s\S]*?)\. JSON keeps[\s\S]*$/,m=>format('recovery.explanation',{id:m[1]})],
  [/^(Enable|Disable) (.+)$/,m=>format(m[1]+' {name}',{name:translateText(m[2])})],
  [/^Log set (\d+)$/,m=>format('Log set {n}',{n:m[1]})],
  [/^Drag (.+) to reorder$/,m=>format('Drag {name} to reorder',{name:translateText(m[1])})],

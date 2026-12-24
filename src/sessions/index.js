@@ -684,6 +684,8 @@ function heartbeat() {
       const v = document.querySelector(`[data-timer-value="${n}"]`),
         l = document.querySelector(`[data-timer-label="${n}"]`);
       if (v) {if(typeof v.value!=='undefined'){if(document.activeElement!==v&&v.dataset.editing!=='true')v.value=timerDisplay(t).padStart(5,'0');}else v.textContent=timerDisplay(t);}
+      const readout=document.querySelector(`[data-work-clock="${n}"]`);
+      if(readout)readout.textContent=timerDisplay(t);
       if (l) l.textContent = translateText(timerText(t, item.ex));
       if (t.running && t.stage === 'work') {
         const input = document.getElementById('actual-' + n);

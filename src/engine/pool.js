@@ -10,7 +10,7 @@ function swimIntervals(duration,reduced){
   .flatMap(w=>w.actualSets).reduce((sum,a)=>sum+(a.completed&&!a.skipped&&a.actualDurationSec>0?Math.min(120,a.actualDurationSec):0),0);
  if(!confirmed)return start;
  const step=!reduced&&['good','too_easy'].includes(latest.feedback?.difficulty)&&latest.feedback?.pain==='no'&&!latest.feedback?.interrupted?1:0;
- return Math.max(1,Math.min(budget,Math.floor(confirmed/120)+step));
+ return Math.max(1,Math.min(budget,Math.floor((confirmed+step*120)/(reduced?90:120))));
 }
 import { initTiming } from '../sessions/index.js';
 import { captureLocalContext, watchContext } from '../core/watchkeeping.js';
@@ -27,6 +27,8 @@ function makePoolWorkout(profile,gym,checkin,duration){
  if(allowed){if(swimming){s.blocks.warmup=[make('swim',1,120,60)];s.blocks.main=[make('swim',swimIntervals(duration,reduced),reduced?90:120,reduced?75:60)];}else{s.blocks.warmup=[make('rail_march',1,90)];
  const order=gentle?['curl','knees','open','cycle','march']:profile.goal==='weight_loss'?['cycle','open','flutter','curl','ski']:['knees','curl','ski','open','flutter'];
  s.blocks.main=order.map(slug=>make('rail_'+slug,sets,seconds,gentle?45:30));}}
+ // Cooldown is intentionally outside the main volume used by swimIntervals.
+ if(allowed)s.blocks.cooldown=[make(swimming?'swim':'rail_march',1,60)];
  refreshPrediction(s);
  if(s.durationMode==='strict'){
   let guard=0;

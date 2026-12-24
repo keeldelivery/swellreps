@@ -65,7 +65,7 @@ function applyWorkingProgression(w,ex,g,c){
   target++;reason='One more repetition after comparable supported work';
  }
  if(ready&&allPrescribed){
-  const step=w.targetDurationSec?(ex.id==='deck_jog'&&stable?30:5):(easy&&state.profile.fitnessLevel!=='beginner'?2:1);
+  const step=w.targetDurationSec?(ex.id==='deck_jog'&&stable?Math.min(30,Math.max(5,5*Math.floor(target/25))):5):(easy&&state.profile.fitnessLevel!=='beginner'?2:1);
   target+=step;reason='Progress from your recorded working level';
  }
  if(tired){target=Math.max(w.targetDurationSec?5:1,Math.floor(achieved*.8));reason='Lighter session; your working level is retained';}

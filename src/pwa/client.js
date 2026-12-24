@@ -3,12 +3,18 @@ import { state } from '../core/index.js';
 import { persistAll, storageError, storageConflict } from '../storage/index.js';
 import { hasUnfinishedWork } from './policy.js';
 export const RELEASE = '__BUILD_ID__';
+let installedHere=false;
 let registration, installPrompt, lockTimer;
 function saveBeforeUpdate(){persistAll();return !storageError&&!storageConflict;}
 function showStatus(message='') {
   const host=document.getElementById('pwa-status');if(!host)return;
   host.replaceChildren();
   const label=document.createElement('span');label.textContent=message||(navigator.onLine?((registration&&!navigator.serviceWorker.controller&&!registration.active)?'Preparing offline access…':''):(navigator.serviceWorker?.controller?'Offline — workouts stay on this device.':'Offline in this page only — reopen online to finish offline setup.'));host.append(label);
+  if(installedHere&&!storageError&&!storageConflict){
+    const notice=document.createElement('strong');
+    notice.textContent=translateText(hasUnfinishedWork(state)?'SeaGym installed. Finish and save your workout before closing this tab. Then open the app while online.':'SeaGym installed. Close this browser tab, then open SeaGym from your home screen while online.');
+    host.append(notice);
+  }
   if(registration?.waiting){
     const active=hasUnfinishedWork(state),button=document.createElement('button');button.type='button';button.className='btn btn-secondary btn-sm';button.textContent=active?'Update available — install after workout':'Update available — install';button.disabled=active||Boolean(state.updateLocked);button.onclick=()=>requestUpdate();host.append(button);
     const check=document.createElement('button');check.type='button';check.className='btn btn-ghost btn-sm';check.textContent='Check again';check.onclick=()=>showStatus();host.append(check);
@@ -52,7 +58,7 @@ export async function registerPWA(){
     window.addEventListener('online',()=>{showStatus();registration.update().catch(()=>{})});
     window.addEventListener('offline',()=>showStatus());
     window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;showStatus()});
-    window.addEventListener('appinstalled',()=>{installPrompt=null;showStatus('SeaGym installed. Open it once online before relying on offline use.')});
+    window.addEventListener('appinstalled',()=>{installPrompt=null;installedHere=true;showStatus()});
     document.addEventListener('click',()=>queueMicrotask(()=>showStatus()));
     document.addEventListener('change',()=>queueMicrotask(()=>showStatus()));
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')showStatus()});

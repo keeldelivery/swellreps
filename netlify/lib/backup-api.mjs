@@ -10,6 +10,11 @@ function backupDataIdentity(raw){return canonicalBackup({identityVersion:1,app:r
 
 function backupResponse(status,value){return Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});}
 function backupAuth(request,secret){if(typeof secret!=='string'||secret.length<32)return false;const supplied=request.headers.get('authorization')||'';const expected='Bearer '+secret;return timingSafeEqual(createHash('sha256').update(supplied).digest(),createHash('sha256').update(expected).digest());}
+// The portable group is metadata only. Keep upload checks and deduplication scoped to the local lineage.
+function participantHash(raw){
+ const group=typeof raw.backupGroupId==='string'&&/^[a-zA-Z0-9_-]{1,200}$/.test(raw.backupGroupId)?raw.backupGroupId:raw.lineageId;
+ return createHash('sha256').update(group).digest('hex');
+}
 function validBackupShape(raw){return raw&&raw.app==='SeaGym'&&raw.schemaVersion===4&&typeof raw.lineageId==='string'&&raw.lineageId.length>0&&raw.lineageId.length<=200&&Number.isSafeInteger(raw.revision)&&raw.revision>=0&&raw.data&&Array.isArray(raw.data.history)&&raw.data.history.length<=10000&&Array.isArray(raw.data.gymProfiles)&&raw.data.gymProfiles.length<=100&&raw.data.history.every(s=>s&&typeof s.id==='string'&&s.id.length<=200&&s.blocks&&typeof s.blocks==='object');}
 function createBackupHandler({getStore,env}){
  return async function(request){
@@ -48,7 +53,7 @@ function createBackupHandler({getStore,env}){
    if(request.headers.get('x-seagym-backup-version')!=='2'){
     const key=createHash('sha256').update(text).digest('hex')+'.json';
     if(store.list&&(!store.get||!await store.get(key,{type:'arrayBuffer'}))){let count=0;const max=Math.max(1,Math.min(10000,Number(env('SEAGYM_BACKUP_MAX_FILES'))||1000));for await(const page of store.list({paginate:true})){count+=page.blobs.length;if(count>=max)return backupResponse(507,{error:'storage_quota'});}}
-    await store.set(key,text,{onlyIfNew:true,metadata:{appVersion:String(raw.appVersion||'').slice(0,40),uploadedAt:new Date().toISOString(),participant:createHash('sha256').update(raw.lineageId).digest('hex'),bytes}});
+    await store.set(key,text,{onlyIfNew:true,metadata:{appVersion:String(raw.appVersion||'').slice(0,40),uploadedAt:new Date().toISOString(),participant:participantHash(raw),bytes}});
     return backupResponse(201,{receipt:key,bytes});
    }
    const hash=createHash('sha256').update(backupDataIdentity(raw)).digest('hex'),key=hash+'.json.gz';
@@ -58,7 +63,7 @@ function createBackupHandler({getStore,env}){
    const maxFiles=Math.max(1,Math.min(10000,Number(env('SEAGYM_BACKUP_MAX_FILES'))||1000));let count=0;
    for await(const page of store.list({paginate:true})){count+=page.blobs.length;if(count>=maxFiles)return backupResponse(507,{error:'storage_quota'});}
    const packed=gzipSync(Buffer.from(text));
-   await store.set(key,packed,{onlyIfNew:true,metadata:{identityVersion:1,encoding:'gzip',appVersion:String(raw.appVersion||'').slice(0,40),uploadedAt:new Date().toISOString(),participant:createHash('sha256').update(raw.lineageId).digest('hex'),bytes:Buffer.byteLength(text),storedBytes:packed.length}});
+   await store.set(key,packed,{onlyIfNew:true,metadata:{identityVersion:1,encoding:'gzip',appVersion:String(raw.appVersion||'').slice(0,40),uploadedAt:new Date().toISOString(),participant:participantHash(raw),bytes:Buffer.byteLength(text),storedBytes:packed.length}});
    return backupResponse(201,{receipt:key,bytes,storedBytes:packed.length,duplicate:false});
   }catch{return backupResponse(503,{error:'storage_unavailable'});}
  };

@@ -647,6 +647,7 @@ function movementAllowed(ex, g, c, forReplacement = false) {
     const eq = zoneEquipment(g, c.zone);
     if (!equipmentForExercise(e,g,c).every(x => eq.includes(x))) return false;
     if (c.seaState === 'rough'&&!seaPolicy) return e.id.startsWith('r_') && e.equipmentRequired.every(x => ['bodyweight', 'low_bar'].includes(x));
+    if(e.id==='r_lowrow'&&c.zone==='deck'&&c.seaState==='calm')return true;
     if (e.id.startsWith('r_') && !(e.replacementInQuieterSeas&&(forReplacement||c.zone==='deck'&&e.position==='supported'))) return false;
     if (!seaPolicy&&!e.seaStateAllowed.includes(c.seaState) && !(c.seaState === 'slight' && e.seaStateAllowed.includes('calm'))) return false;
     if (!seaPolicy&&c.seaState === 'moderate' && (e.position === 'standing' || e.position === 'hanging'&&e.id!=='SG-0117')) return false;
@@ -799,7 +800,7 @@ function _initializeEngine86() {
     60: [52, 60]
   };
 }
-function repeatedArmWork(weekly,ex){
+export function repeatedArmWork(weekly,ex){
  const week=weekly.windows[7].patterns;
  return replacementMeta(ex).pattern==='elbow_extension'&&week.elbow_extension>=8&&
    (week.horizontal_push||0)+(week.vertical_push||0)>=6;
@@ -962,7 +963,7 @@ function generateWorkout(p, g, c, duration) {
       learning = createTimingContext(c),
       selectionSeed=Number.isInteger(c.selectionSeed)?c.selectionSeed>>>0:Math.floor(Math.random()*4294967296);
     const tie=e=>{let n=selectionSeed;for(const ch of replacementMeta(e).variant)n=Math.imul(n^ch.charCodeAt(0),16777619)>>>0;return (n/4294967296)*3};
-    const pool = EXERCISES.filter(e => !e.generationDisabled && e.catalog?.status!=='Exclude' && (!e.catalog?.imported||replacementMeta(e).difficulty<=(p.fitnessLevel==='beginner'?3:4)) && (c.seaState==='rough'||replacementMeta(e).pattern!=='breathing') && !(c.energy === 'low' && ['deck_run', 'deck_jump', 'deck_burpee'].includes(e.id)) && exerciseAllowed(e, g, c) && !c.painToday && (!e.equipmentRequired.includes('fixed_dumbbells') || g.dumbbellWeightsKg.length));
+    const pool = EXERCISES.filter(e => !repeatedArmWork(weeklyWork,e) && !e.generationDisabled && e.catalog?.status!=='Exclude' && (!e.catalog?.imported||replacementMeta(e).difficulty<=(p.fitnessLevel==='beginner'?3:4)) && (c.seaState==='rough'||replacementMeta(e).pattern!=='breathing') && !(c.energy === 'low' && ['deck_run', 'deck_jump', 'deck_burpee'].includes(e.id)) && exerciseAllowed(e, g, c) && !c.painToday && (!e.equipmentRequired.includes('fixed_dumbbells') || g.dumbbellWeightsKg.length));
     const recent = new Map();
     state.history.filter(finalized).sort((a, b) => (b.completedAt ?? b.endedAt) - (a.completedAt ?? a.endedAt)).slice(0, 5).forEach((s, i) => flatSequence(s).forEach(({
       we
@@ -991,7 +992,7 @@ function generateWorkout(p, g, c, duration) {
       };
       const represented = new Set(pool.filter(e => used.has(selectionFamily(e))).map(e => replacementMeta(e).pattern));
       const score = e => rank(e) + (pattern==='pull'?((weeklyWork.windows[14].patterns[replacementMeta(e).pattern]||0)+(weeklyWork.windows[7].patterns[replacementMeta(e).pattern]||0)*4):0) + (pattern==='core'?coreSuitability(e,p,recovery)*3:0) + (!pattern && represented.has(replacementMeta(e).pattern) ? 100 : 0);
-      const choices = pool.filter(e => !(pattern==='arms'&&repeatedArmWork(weeklyWork,e)) && !(pattern==='core'&&p.fitnessLevel!=='beginner'&&recovery.level==='standard'&&/knee.*plank|plank.*knee/i.test(e.name)) && !used.has(selectionFamily(e)) && (!pattern || (matches[pattern] || [pattern]).includes(replacementMeta(e).pattern)));
+      const choices = pool.filter(e => !(pattern==='core'&&p.fitnessLevel!=='beginner'&&recovery.level==='standard'&&/knee.*plank|plank.*knee/i.test(e.name)) && !used.has(selectionFamily(e)) && (!pattern || (matches[pattern] || [pattern]).includes(replacementMeta(e).pattern)));
       choices.sort((a, b) => score(a) - score(b) + tie(a)-tie(b) || EXERCISES.indexOf(a) - EXERCISES.indexOf(b));
       const e = choices[0];
       if (e) used.add(selectionFamily(e));
