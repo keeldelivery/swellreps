@@ -31,7 +31,7 @@ async function exportBackupToServer(token,{fetcher=globalThis.fetch,signal,autom
   let result;try{result=await response.json();}catch{throw Error('Server export is not available on this deployment.');}
   if(!response.ok){const messages={json_required:'This deployment needs the updated backup handler before it can accept compressed uploads.',unauthorized:'The server did not accept this upload.',server_not_configured:'Server export has not been configured yet.',storage_unavailable:'Server storage is temporarily unavailable.',backup_too_large:'Backup exceeds the server limit. Export a local JSON instead.',invalid_backup:'The server could not accept this backup.',storage_quota:'Server backup storage is full. Your local history is unchanged.',invalid_compression:'The server could not read the compressed backup.',invalid_participant:'The server could not identify this backup.'};throw Error(messages[result.error]||(response.status===429?'Too many attempts. Please try again later.':'Upload failed. Your local history is unchanged.'));}
   if(typeof result.receipt!=='string'||!/^[a-f0-9]{64}\.json(?:\.gz)?$/.test(result.receipt))throw Error('The server did not confirm receipt. Your local history is unchanged.');
-  recordServerExport({state:'received',successAt:Date.now(),receipt:result.receipt,message:null});serverRetryBody=serverRetryData=null;
+  recordServerExport({state:'received',sentIds:JSON.parse(body).data.history.map(x=>x.id),successAt:Date.now(),receipt:result.receipt,message:null});serverRetryBody=serverRetryData=null;
   return result;
  }catch(error){
   const unknown=error.name==='AbortError'||error instanceof TypeError;

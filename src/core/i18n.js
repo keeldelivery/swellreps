@@ -79,6 +79,9 @@ function localizeUI(root){
 }
 export { t, locale, setLocale, translateText, localizeUI, localizationInfo };
 
-function availableLanguages(){return Object.values(LANGUAGE_PACKS).sort((a,b)=>['en','uk','ru'].indexOf(a.code)-['en','uk','ru'].indexOf(b.code)).map(p=>({code:p.code,nativeName:p.nativeName}));}
+function availableLanguages(){const nav=globalThis.navigator;
+ const preferred=[...(nav?.languages||[]),nav?.language].filter(Boolean).map(x=>x.toLowerCase().split('-')[0]).find(x=>Object.hasOwn(LANGUAGE_PACKS,x));
+ const rank=x=>x.code==='en'?0:x.code===preferred?1:2;
+ return Object.values(LANGUAGE_PACKS).sort((a,b)=>rank(a)-rank(b)||a.nativeName.localeCompare(b.nativeName)).map(p=>({code:p.code,nativeName:p.nativeName}));}
 function localizedInstruction(id,fallback){return LANGUAGE_PACKS[activeLocale]?.exercises?.[id]||fallback;}
 export { availableLanguages, localizedInstruction };

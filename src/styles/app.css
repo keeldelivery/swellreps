@@ -723,3 +723,20 @@ input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)
  .bottomnav{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
  #app:has(.bottomnav){padding-bottom:calc(154px + env(safe-area-inset-bottom))}
 }
+
+#pool-display{padding-top:max(1vh,env(safe-area-inset-top));justify-content:flex-start;gap:2vh;padding-bottom:max(12vh,env(safe-area-inset-bottom))}
+#pool-display output{flex:none}
+#pool-display .pool-actions{display:flex;gap:16px;width:min(100%,440px);margin-top:auto}
+#pool-display .pool-actions button{flex:1;flex-direction:column;display:flex;align-items:center;justify-content:center;min-height:76px;font-size:clamp(14px,4vw,19px);padding:8px}
+.pool-actions svg{width:38px;height:38px}
+.pool-actions button:disabled{opacity:.48}
+.pool-review article label,.pool-review .card label{display:flex;align-items:center;gap:10px;margin-top:10px}
+.pool-review input,.pool-review select{margin-left:auto;width:45%;min-height:44px}
+.pool-review{padding-bottom:96px}
+.workout-end{gap:16px}
+.duration-feedback{clear:both;margin-block:16px;overflow-wrap:anywhere}
+.duration-feedback .list-row{gap:12px;flex-wrap:wrap;height:auto}
+.set-clock-controls [data-action="adjust-target"]{border:2px solid currentColor;font-size:1.12rem;font-weight:750;min-height:48px}
+.player-exercise .btn-row:has([data-bridge-mode]){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:12px}
+[data-bridge-mode]{min-height:48px;font-weight:700}
+[data-bridge-mode][aria-pressed=true]{background:#00665c;color:white;border-color:#00665c}

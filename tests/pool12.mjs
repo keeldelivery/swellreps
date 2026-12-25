@@ -24,7 +24,7 @@ await h.click('[data-action="generate-workout"]');await h.click('[data-action="p
 const app=c.state.session;assert(app);assert.equal(app.clock.runningSince,null);
 await h.click('[data-action="pool-start"]');const p=app.poolRun;assert(p);
 const tick=ms=>{h.clock.now+=ms;u.poolTick()};
-tick(30000);assert.equal(p.at,1);tick(1500);await h.click('[data-action="pool-toggle"]');tick(100000);assert.equal(p.at,1);
+tick(30000);assert.equal(p.at,0);tick(30000);assert.equal(p.at,1);tick(1500);await h.click('[data-action="pool-toggle"]');tick(100000);assert.equal(p.at,1);
 await h.click('[data-action="pool-toggle"]');
 storage.validateImport(storage.snapshot());
 const restored=storage.validateImport(storage.snapshot()).session;

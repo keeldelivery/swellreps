@@ -1,12 +1,17 @@
 import { subscribeServerExport, exportBackupToServer, lastServerExport, serverExportStatus } from '../storage/server-export.js';
-import { translateText } from '../core/i18n.js';
+import { state } from '../core/index.js';
+import { locale, translateText } from '../core/i18n.js';
 function serverExportHTML(){return `<div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="server-export-title"><section class="modal-card server-export"><header class="inv-modal-head"><h2 id="server-export-title">Export JSON to server</h2><button type="button" class="icon-btn" data-server-close aria-label="Close">×</button></header><p>The backup includes your profile, weight, equipment, saved workouts and the current session. Upload it only if you want to share it with the project owner for testing.</p><p class="small">Kept until the project owner deletes it. Testing only; no shared model training.</p><p data-server-status role="status" aria-live="polite" tabindex="-1"></p><button class="btn btn-primary" data-server-submit>Upload backup</button></section></div>`;}
 let serverExportCleanup=null;
 function bindServerExport(close){
  serverExportCleanup?.();
  const status=document.querySelector('[data-server-status]'),submit=document.querySelector('[data-server-submit]');if(!status||!submit)return;
  let disposed=false,abort=null,timeout=null;
- const show=value=>{if(!disposed)status.textContent=translateText(value);};
+ const show=value=>{if(!disposed){
+  const last=lastServerExport();
+  const fresh=last?.state==='received'&&state.history.some(x=>!last.sentIds?.includes(x.id));
+  status.textContent=fresh?({ru:'Готово к отправке',uk:'Готово до надсилання'}[locale()]||'Ready to send'):translateText(value);
+ }};
  const previous=lastServerExport();
  show(previous?.state==='received'?'Backup received. Thank you for helping test SeaGym.':previous?.state==='uploading'?'The last upload has no confirmed result. You can retry.':previous?.message||'Ready to upload.');
  const leave=()=>{unsubscribe();disposed=true;abort?.abort();clearTimeout(timeout);document.removeEventListener('keydown',keys);close();queueMicrotask(()=>document.querySelector('[data-action=export-server]')?.focus({preventScroll:true}));};

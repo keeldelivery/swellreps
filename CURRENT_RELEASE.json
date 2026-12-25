@@ -1,13 +1,14 @@
 {
-  "version": "0.1.4",
-  "build": "6a30c73b65dfcd79",
-  "date": "2026-12-24",
+  "version": "0.1.5",
+  "build": "d0f6c25c2f3478a3",
+  "date": "2026-12-25",
   "status": "GitHub release",
-  "source": ".",
-  "netlifyZip": "releases/0.1.4/SeaGym_v0.1.4_Netlify.zip",
-  "netlifyZipSHA256": "2e4972117607fdea80f39a2c92a78192be7bb67da911a1779036a49a4b066828",
-  "tests": "376/376 plus targeted Node suites passed",
   "schemaVersion": 4,
-  "runtimeExerciseIds": 424,
-  "netlify": "GitHub only. Production deploy skipped."
+  "source": ".",
+  "netlifyZip": "releases/0.1.5/SeaGym_v0.1.5_Netlify.zip",
+  "netlifyZipSHA256": "31a85ba65be51397d5fd890f99277d9697106353673e78f736470305f2155287",
+  "tests": "381/381, plus flow15 (48 pool schedules, transition and receipt), import 29 sessions and 482 sets",
+  "browser": "blocked, physical Android pending",
+  "netlify": "Git CD from main. Verify production separately.",
+  "runtimeExerciseIds": 424
 }

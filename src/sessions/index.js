@@ -20,9 +20,15 @@ function exerciseForPlan(we) {
   return ex ? {...ex,continuousWarmup:we.doseMode==='warmup_continuous',perSide:we.perSide ?? ex.legacyPerSide ?? ex.perSide,defaultDurationSec:we.doseMode==='dynamic_timed'?we.targetDurationSec:ex.defaultDurationSec} : ex;
 }
 export function switchBridgeMode(mode){
- const item=currentPlayerItem();if(!item?.ex.supportsTimedMovement||!['reps','time'].includes(mode))return;
+ const item=currentPlayerItem();if(!item||!(item.ex.supportsTimedMovement||item.ex.id==='SG-0039')||!['reps','hold','time'].includes(mode))return;
  const w=item.we;if(w.actualSets.length||Object.values(w.drafts||{}).some(d=>d.timer))return;
- if(mode==='time'){w.doseMode='dynamic_timed';w.targetDurationSec=30;w.targetReps=null;}else{delete w.doseMode;w.targetReps=12;w.targetDurationSec=null;}
+ if(mode==='hold'||mode==='reps'&&w.exerciseId==='SG-0039'){
+  const id=mode==='hold'?'SG-0039':'SG-0038';
+  if(w.exerciseId===id)return;
+  const alt=makeExtraPlan(findExercise(id),state.session,w.targetSets);
+  for(const key of ['progression','doseMode','lastResult','entryReps','entryWeightKg','originalPrescription','suggestedWeightText','restLearning'])delete w[key];
+  Object.assign(w,alt,{instanceId:w.instanceId,exerciseId:id,targetSets:w.targetSets,targetDurationSec:mode==='hold'?(alt.targetDurationSec||30):null,targetReps:mode==='hold'?null:(alt.targetReps||12)});
+ }else if(mode==='time'){w.doseMode='dynamic_timed';w.targetDurationSec=30;w.targetReps=null;}else{delete w.doseMode;w.targetReps=12;w.targetDurationSec=null;}
  w.drafts={};refreshPrediction(state.session);persistAll();render();
 }
 
@@ -244,8 +250,12 @@ function finishSession() {
   // Unanswered feedback is unknown, never an invented "Just Right" or "No pain".
   s.feedback = {...s.feedbackDraft};
   state.history = [s, ...state.history.filter(x=>x.id!==s.id)];
+  const previousDraft=state.checkinDraft;
   state.session = null;
+  state.checkinDraft={zone:'deck',seaState:'calm',workoutMode:'normal'};
+  resetDailyCheckin(true);
   if (!persistAll()) {
+    state.checkinDraft=previousDraft;
     state.history = historyBefore; state.session = before;
     state.session.notice = 'Workout could not be saved. Your workout is retained; free storage or export a backup, then try again.';
     render(); return;
@@ -602,7 +612,16 @@ function syncTiming(s = state.session) {
   };
   const info = activeTimerInfo(s),
     r = s.rest;
-  if (state.replacementDialog) next.context = 'replacement';else if (r?.measurement) next = {
+  const run=s.poolRun,step=run?.steps[run.at];
+  if(step){
+    const prev=run.steps[run.at-1],after=run.steps[run.at+1];
+    const row=step.kind==='work'?step:prev;
+    const we=row&&flatSequence(s)[row.i]?.we;
+    next=run.uncertain?{kind:'waiting',context:'timer_unverified'}:
+      step.kind==='prep'?{kind:'preparation',context:'pool'}:
+      {kind:step.kind==='work'?'work':prev?.i===after?.i?'rest_sets':'rest_exercises',
+       instanceId:we?.instanceId,exerciseId:we?.exerciseId,setNumber:row?.n,context:'pool',precision:'measured'};
+  }else if (state.replacementDialog) next.context = 'replacement';else if (r?.measurement) next = {
     kind: r.measurement.kind,
     ...r.measurement,
     restId: r.measurement.id
@@ -924,7 +943,7 @@ function lastActualResult(ex, g, c) {
   const variant = replacementMeta(ex).variant;
   const past = state.history.filter(s => finalized(s) && s.feedback?.pain !== 'yes' && s.gymProfileSnapshot?.id === g.id && s.dailyCheckIn?.zone === c.zone).sort((a, b) => trainingAt(b) - trainingAt(a));
   for (const s of past) {
-    const candidates = flatSequence(s).filter(x => replacementMeta(x.ex).variant === variant && x.ex.equipmentRequired.slice().sort().join() === ex.equipmentRequired.slice().sort().join());
+    const candidates = flatSequence(s).filter(x => !['warmup','cooldown'].includes(x.block)&&x.we.doseMode!=='warmup_continuous'&&replacementMeta(x.ex).variant === variant && x.ex.equipmentRequired.slice().sort().join() === ex.equipmentRequired.slice().sort().join());
     const logs = candidates.flatMap(({
       we
     }) => we.actualSets.filter(l => validActualLog(l, we) && l.countScope === (ex.perSide ? we.targetDurationSec ? 'both_sides_total_seconds' : 'reps_per_side' : 'total')).map(log => ({
@@ -1704,6 +1723,8 @@ function appendManual() {
  if(!old){s.blocks.cooldown.push(w);const rows=flatSequence(s),afterId=d.atEnd?rows.at(-2)?.we.instanceId:d.afterInstanceId,beforeId=d.atEnd?null:d.beforeInstanceId;insertAtContext(s,w,beforeId,afterId);}
  delete s.endedAt;delete s.elapsedSec;if(wasEnded)resumeClock();
  const after=flatSequence(s);
+ const previous=after[after.findIndex(x=>x.we===w)-1]?.we;
+ if(!old&&previous&&!s.rest&&!needsWork(previous))w.noTransitionFrom=previous.instanceId;
  s.playerIndex=Math.max(0,after.findIndex(x=>x.we.instanceId===(activeId?currentId:d.keepCurrentId||w.instanceId)));
  if(s.activeTimer&&activeId)s.activeTimer.exerciseIndex=after.findIndex(x=>x.we.instanceId===activeId);
  if(s.rest&&restId)s.rest.nextIndex=after.findIndex(x=>x.we.instanceId===(d.beforeInstanceId===restId?w.instanceId:restId));

@@ -14,6 +14,6 @@ function performanceObservation(s,we,n,log,elapsedMs){
  const wall=Date.now()-w.wallMs,active=elapsedMs-w.elapsedMs,clock=observationMonotonic();let drift=clock.timeOrigin!==w.timeOrigin;
  if(clock.timeOrigin===w.timeOrigin&&clock.monotonicMs!=null&&w.monotonicMs!=null)drift=Math.abs(wall-(clock.monotonicMs-w.monotonicMs))>3000;
  const interrupted=w.interrupted||drift||wall<0||active<0||Math.abs(wall-active)>3000;
- return {...base,source:w.source,confidence:interrupted?'interrupted':'estimated',intervalSec:wall>=0&&wall<=86400000?wall/1000:null,reasons:interrupted?[drift?'Device clock changed or monotonic clock continuity lost':'Paused, backgrounded or interrupted window']:['Includes preparation and possible logging delay; not measured muscular work']};
+ return {...base,instanceId:w.instanceId,setNumber:n,startMs:w.elapsedMs,endMs:elapsedMs,source:w.source,confidence:interrupted?'interrupted':'estimated',intervalSec:wall>=0&&wall<=86400000?wall/1000:null,reasons:interrupted?[drift?'Device clock changed or monotonic clock continuity lost':'Paused, backgrounded or interrupted window']:['Includes preparation and possible logging delay; not measured muscular work']};
 }
 export { beginPerformanceWindow, interruptPerformanceWindow, performanceObservation };

@@ -13,7 +13,7 @@ function fresh(id='SG-0174',sets=3){c.state.profile={...c.DEFAULT_PROFILE,fitnes
 if(fromChild){
  const workout=c.state.session;
  assert(workout.poolRun.uncertain&&workout.poolRun.paused);
- assert.equal(workout.clock.elapsedMs,35000);
+ assert.equal(workout.clock.elapsedMs,65000);
  assert.equal(workout.clock.runningSince,null);
  s.resumeSession();
  assert.equal(workout.clock.runningSince,null);
@@ -32,7 +32,7 @@ await h.click('[data-action="pool-back"]');assert(!c.state.session);
 await h.click('[data-action="generate-workout"]');await h.click('[data-action="pool-agree"]');
 const app=c.state.session;assert(app);assert.equal(app.clock.runningSince,null);
 await h.click('[data-action="pool-start"]');const p=app.poolRun;assert(p);
- h.clock.now+=30000;u.poolTick();
+ h.clock.now+=60000;u.poolTick();
  h.clock.now+=5000;u.poolTick();
  assert.equal(p.steps[1].sec,90);
  const dir=fs.mkdtempSync('/tmp/sea13-test-');
@@ -42,5 +42,5 @@ await h.click('[data-action="pool-start"]');const p=app.poolRun;assert(p);
   const child=spawnSync(process.execPath,[fileURLToPath(import.meta.url),'restore',file],{encoding:'utf8',timeout:15000});
   assert.equal(child.status,0,child.stderr||String(child.error));
  }finally{fs.rmSync(dir,{recursive:true});}
- console.log('PASS two-process restart, 35 seconds retained, explicit confirmation');
+ console.log('PASS two-process restart, 65 seconds retained, explicit confirmation');
 }
