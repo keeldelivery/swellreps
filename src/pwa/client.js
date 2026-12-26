@@ -16,10 +16,20 @@ function showStatus(message='') {
     host.append(notice);
   }
   if(registration?.waiting){
-    const active=hasUnfinishedWork(state),button=document.createElement('button');button.type='button';button.className='btn btn-secondary btn-sm';button.textContent=active?'Update available — install after workout':'Update available — install';button.disabled=active||Boolean(state.updateLocked);button.onclick=()=>requestUpdate();host.append(button);
-    const check=document.createElement('button');check.type='button';check.className='btn btn-ghost btn-sm';check.textContent='Check again';check.onclick=()=>showStatus();host.append(check);
+    const active=hasUnfinishedWork(state);
+    if(!message)label.textContent=active?'Update available — install after workout':'Update available';
+    if(!active){
+      const button=document.createElement('button');
+      button.type='button';button.className='btn btn-primary btn-sm';
+      button.textContent='Install';button.disabled=Boolean(state.updateLocked);
+      button.onclick=()=>requestUpdate();host.append(button);
+    }
+  }else if(installPrompt){const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent='Install SeaGym';button.onclick=async()=>{await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;showStatus()};host.append(button)}
+  if(message&&!registration&&!hasUnfinishedWork(state)&&'serviceWorker' in navigator){
+    const retry=document.createElement('button');
+    retry.type='button';retry.className='btn btn-secondary btn-sm';retry.textContent='Check again';
+    retry.onclick=()=>{if(!hasUnfinishedWork(state)&&saveBeforeUpdate())location.reload()};host.append(retry);
   }
-  if(installPrompt){const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent='Install SeaGym';button.onclick=async()=>{await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;showStatus()};host.append(button)}
   for(const el of [label,...host.querySelectorAll?.('button')||[]])el.textContent=translateText(el.textContent);
   host.hidden=!host.textContent;
 }

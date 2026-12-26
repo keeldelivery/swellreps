@@ -312,10 +312,24 @@ function renderSummary() {
 // Never assume a body mass or use a later weigh-in for an earlier session.
 export function historyEnergy(s,metrics,sets){
  const date=new Date(s.date),seconds=Number(s.elapsedSec??sessionSeconds(s));
- if(!sets||s.poolRun||s.dailyCheckIn?.zone==='pool'||!Number.isFinite(date.getTime())||!Number.isFinite(seconds)||seconds<=0)return null;
+ if(!sets||s.poolRun||!Number.isFinite(date.getTime())||!Number.isFinite(seconds)||seconds<=0)return null;
  const day=localDayKey(date);
  const kg=weightSeries(metrics).filter(m=>m.date<=day).at(-1)?.kg;
- return kg>0?Math.round(3.5*kg*seconds/3600):null;
+ if(!(kg>0))return null;
+ if(s.dailyCheckIn?.zone!=='pool')return Math.round(3.5*kg*seconds/3600);
+ // Gross energy during recorded work only. 2024 Adult Compendium, water activities.
+ let active=0,metSeconds=0;
+ for(const w of Object.values(s.blocks||{}).flat()){
+  const met=w.exerciseId==='sg19_pool_swim'?5.8:w.exerciseId==='sg19_pool_rail_march'?2.5:
+   w.exerciseId?.startsWith('sg19_pool_rail_')?5.5:null;
+  for(const a of w.actualSets||[]){
+   if(!a.completed||a.skipped)continue;
+   if(!met||!Number.isFinite(a.actualDurationSec)||a.actualDurationSec<=0)return null;
+   active+=a.actualDurationSec;
+   metSeconds+=met*a.actualDurationSec;
+  }
+ }
+ return active>0&&active<=seconds?Math.round(kg*metSeconds/3600):null;
 }
 export function closeHistoryMenus(event){
  if(event.type==='keydown'&&event.key!=='Escape')return;

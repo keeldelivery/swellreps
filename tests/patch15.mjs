@@ -55,4 +55,38 @@ assert.equal(guarded.progression.reason,'Unconfirmed single-set increase');asser
 c.state.history=[observed(22,1),observed(20,2)];
 assert(e.makeExtraPlan(db.findExercise('SG-0244'),base,1).targetReps>=20);
 console.log('PASS isolated spike and comparable baseline');
-fs.writeFileSync('tests/results/patch15.mjs.json',JSON.stringify({passed:5,total:5}));
+
+// Reuse the real saved pool session and imported history fixture above.
+const metrics={measurements:[{date:'2020-01-01',kg:80}]};
+assert.equal(u.historyEnergy(app,metrics,7),Math.round(80*(450*5.5+60*2.5)/3600));
+const swim={date:app.date,elapsedSec:900,dailyCheckIn:{zone:'pool'},blocks:{main:[{exerciseId:'sg19_pool_swim',actualSets:[{completed:true,actualDurationSec:600},{skipped:true,actualDurationSec:60}]}]}};
+assert.equal(u.historyEnergy(swim,metrics,1),77);
+assert.equal(u.historyEnergy({...swim,elapsedSec:30},metrics,1),null);
+assert.equal(u.historyEnergy(swim,null,1),null);
+assert.equal(u.historyEnergy({...swim,blocks:{}},metrics,1),null);
+console.log('PASS active pool intervals only');
+const bridge=fresh('SG-0038',3),today=c.state.session;
+function work(day,target,actual=target,poor=false){
+ const sample=observed(actual,day);
+ sample.dailyCheckIn={...today.dailyCheckIn,restQuality:poor?'poor':'not_reported'};
+ sample.blocks.main=[{...bridge,targetReps:target,actualSets:Array.from({length:3},(_,i)=>({completed:true,setNumber:i+1,actualReps:actual,targetReps:target,actualWeightKg:0,countScope:'total',timestamp:sample.endedAt}))}];
+ return sample;
+}
+const manual=()=>e.makeExtraPlan(db.findExercise('SG-0038'),today,3).targetReps;
+c.state.history=[work(5,15)];
+assert.equal(manual(),16);
+c.state.history.unshift(work(3,12,12,true));
+assert.equal(manual(),15);
+c.state.history.push(work(7,15));
+assert.equal(manual(),15);
+c.state.history[0]=work(3,12,10,true);
+assert.equal(manual(),10);
+console.log('PASS recovery hold and missed prescription');
+for(const [n,step] of [[2,0],[3,5],[6,10],[9,15]])assert.equal(e.transitionReduction(75,Array(n).fill(55)),step);
+assert.equal(e.transitionReduction(75,[70,70,70,70,70,70]),5);
+assert.equal(e.transitionReduction(75,[0,60,55]),0);
+const rests=end=>[1,2,3,4,5,6].map(()=>({timing:{segments:[{kind:'rest_sets',restId:'x',precision:'measured',restEnd:end,baseRestSec:40,fromMs:0,toMs:60000}]}}));
+assert.equal(e.restObservation({},'rest_sets',rests('skipped')).value,1);
+assert(e.restObservation({},'rest_sets',rests('completed')).value>1);
+console.log('PASS transition steps and skipped rests');
+fs.writeFileSync('tests/results/patch15.mjs.json',JSON.stringify({passed:8,total:8}));

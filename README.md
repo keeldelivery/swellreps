@@ -1,4 +1,4 @@
-# SeaGym / SwellReps 0.1.5
+# SeaGym / SwellReps 0.1.6
 
 Offline-first maritime fitness PWA with equipment/zone/sea-state selection, recorded-work progression and temporary return dosing after breaks. English, Ukrainian and Russian; canonical SI storage with US display units.
 

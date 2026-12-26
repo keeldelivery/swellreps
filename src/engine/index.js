@@ -1,3 +1,4 @@
+import { retainedPrescription } from './work-dose.js';
 import { rollingWorkload } from './workload.js';
 import { ownerSeaPolicy } from '../exercises/sea-policy.js';
 import { returnAssessment, applyReturnDose } from './return.js';
@@ -208,7 +209,7 @@ function restObservation(c, kind, history = reliableHistory(c)) {
         end: false
       });
       group.ms += seg.toMs - seg.fromMs;
-      group.end ||= ['completed', 'skipped'].includes(seg.restEnd);
+      group.end ||= seg.restEnd === 'completed';
     }
     const ratios = [...groups.values()].filter(x => x.end && x.base > 0 && x.ms > 0).map(x => x.ms / 1000 / x.base);
     if (ratios.length) values.push(median(ratios));
@@ -943,6 +944,14 @@ function exerciseRestPolicy(plan, ex, c, p) {
  plan.restBetweenExercisesSec=Math.max(plan.restBetweenExercisesSec,between+15,cardio?120:90);
  return plan;
 }
+export function transitionReduction(base,seconds){
+ // Three additional independent sessions per step, with recent support.
+ for(const step of [15,10,5]){
+  const n=3*step/5;
+  if(seconds.length>=n&&seconds.slice(0,n).every((sec,i)=>sec>=20&&sec<=base-step+5*Math.floor(i/3)))return step;
+ }
+ return 0;
+}
 function generateWorkout(p, g, c, duration) {
   const weeklyWork=rollingWorkload(state.history);
   const setup = effectiveSetup(g,c);
@@ -1149,16 +1158,17 @@ function generateWorkout(p, g, c, duration) {
       if(!light(ex)||!light(next.ex)||we.restLearning?.seconds>60||we.restBetweenSetsSec>60||c.painToday||recovery.level==='high')continue;
       const overlap=ex.muscleGroup===next.ex.muscleGroup;
       const base=block==='warmup'||walking?60:overlap||replacementMeta(ex).pattern==='cardio'?90:75;
-      const observations=[];
+      const observations=new Map();
       for(const prior of learning.history||[]){
+        if(recovery.level!=='standard'||prior.dailyCheckIn.restQuality==='poor'||prior.gymProfileSnapshot?.id!==g.id||observations.has(prior.id))continue;
         const list=flatSequence(prior),at=list.findIndex(x=>x.ex.id===ex.id);
-        if(at<0||list[at+1]?.ex.id!==next.ex.id||prior.dailyCheckIn.energy!==c.energy||!list[at+1].we.actualSets.some(a=>a.completed&&!a.skipped))continue;
+        if(at<0||list[at+1]?.ex.id!==next.ex.id||prior.dailyCheckIn.energy!==c.energy||!retainedPrescription(list[at+1].we)||!list[at+1].we.actualSets.length)continue;
         const segments=prior.timing.segments.filter(x=>x.instanceId===list[at].we.instanceId&&x.kind==='rest_exercises'&&x.precision==='measured');
-        if(segments.length===1&&segments[0].restEnd==='completed')observations.push((segments[0].toMs-segments[0].fromMs)/1000);
+        if(segments.length===1&&segments[0].restEnd==='completed')observations.set(prior.id,(segments[0].toMs-segments[0].fromMs)/1000);
       }
-      const step=observations.length>=3&&observations.slice(0,3).every(sec=>sec>0&&sec<=base-5)?5:0;
+      const step=transitionReduction(base,[...observations.values()]);
       const sec=Math.min(we.restBetweenExercisesSec,Math.max(we.restBetweenSetsSec+15,base-step));
-      we.transitionDecision={before:we.restBetweenExercisesSec,observations:observations.length,seconds:sec,next:next.we.exerciseId,reason:block==='warmup'?'warmup':walking?'walk':overlap?'same_group':'bodyweight'};
+      we.transitionDecision={before:we.restBetweenExercisesSec,observations:observations.size,seconds:sec,next:next.we.exerciseId,reason:block==='warmup'?'warmup':walking?'walk':overlap?'same_group':'bodyweight'};
       we.restBetweenExercisesSec=sec;
     }
     s.returnContext=returnAssessment();

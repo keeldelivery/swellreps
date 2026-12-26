@@ -53,7 +53,20 @@ function applyWorkingProgression(w,ex,g,c){
   w.progression={model:'working-level-3',samples:recent.length,workingTarget:w.targetReps,workingSets:prior.targetSets,reason:'Unconfirmed single-set increase',priorSession:s.id};
   return w;
  }
- const achieved=repeated.length>=3?Math.max(observedLevel(rows[0]),repeated[1]):observedLevel(rows[0]);if(!Number.isFinite(achieved)||achieved<=0)return w;
+ const latest=observedLevel(rows[0]);
+ const poor=s.dailyCheckIn?.restQuality==='poor';
+ // A completed lighter prescription confirms only that dose. Keep the last
+ // comparable normal day without awarding a rep, a set or a heavier weight.
+ const normal=poor&&rows.slice(1).find(x=>x.s.dailyCheckIn?.restQuality!=='poor');
+ const prescribed=prior.targetDurationSec??prior.targetReps;
+ const hold=normal&&normal.w.exerciseId===prior.exerciseId&&(s.completedAt??s.endedAt)-(normal.s.completedAt??normal.s.endedAt)<=90*86400000&&prescribed>0&&prescribed<observedLevel(normal)&&
+  normal.s.dailyCheckIn?.seaState===s.dailyCheckIn?.seaState&&
+  [normal,rows[0]].every(x=>x.s.feedback?.difficulty!=='too_hard'&&!x.s.feedback?.interrupted&&
+   x.logs.length>=Math.max(x===normal?2:1,x.w.originalPrescription?.targetSets??x.w.targetSets)&&
+   !x.w.setChanges?.some(change=>change.action==='manual_remove_set')&&
+   x.logs.every(l=>(l.actualWeightKg??0)===(last.actualWeightKg??0)&&amount(l)>=(x.w.targetDurationSec??x.w.targetReps)));
+ const achieved=poor?(hold?observedLevel(normal):latest):repeated.length>=3?Math.max(latest,repeated[1]):latest;
+ if(!Number.isFinite(achieved)||achieved<=0)return w;
  const sore=c.soreness&&c.soreness!=='none'&&(c.soreness==='full_body'||(c.soreness==='upper_body'?['chest','back','shoulders','arms','upper_back','biceps','triceps'].includes(ex.muscleGroup):c.soreness==='lower_body'?['legs','glutes','quads','hamstrings','calves'].includes(ex.muscleGroup):ex.muscleGroup===c.soreness));
  const tired=observed.slice(0,2).length===2&&observed.slice(0,2).every(x=>x.s.feedback?.difficulty==='too_hard')||c.energy==='low'||c.restQuality==='poor'||c.painToday||sore;
  const sameLoad=logs.every(l=>last.actualWeightKg==null||l.actualWeightKg===last.actualWeightKg);
@@ -66,9 +79,9 @@ function applyWorkingProgression(w,ex,g,c){
    !['vertical_push','vertical_pull'].includes(replacementMeta(ex).pattern)&&
    !ex.perSide&&comparable(rows[0])&&rows.filter(comparable).length>=2;
  const motionReady=!c.seaState||c.seaState==='calm'||(rows.length>=3&&rows.slice(0,3).every(comparable));
- const ready=motionReady&&!tired&&c.restQuality!=='interrupted'&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
- let target=achieved,reason='Use your recorded working level; no extra progression step';
- if(!motionReady&&supportedRep&&allPrescribed&&!tired&&c.restQuality!=='interrupted'&&sameLoad){
+ const ready=!poor&&motionReady&&!tired&&c.restQuality!=='interrupted'&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
+ let target=achieved,reason=hold?'Repeat the working level before reduced recovery work':'Use your recorded working level; no extra progression step';
+ if(!poor&&!motionReady&&supportedRep&&allPrescribed&&!tired&&c.restQuality!=='interrupted'&&sameLoad){
   target++;reason='One more repetition after comparable supported work';
  }
  if(ready&&allPrescribed){

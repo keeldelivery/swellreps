@@ -1,12 +1,7 @@
-# SeaGym 0.1.5 · GitHub release · 25 December 2026
+# SeaGym 0.1.6 · Local candidate · 26 December 2026
 
-Deployment is tracked separately on Netlify. Backups retain schema 4.
-
-- Pool Mode starts with 60 seconds of preparation. The clock is at the top. Pause to skip an interval or end early. Review completed intervals by exercise, adjust seconds and optionally record difficulty and pain.
-- Pool timing distinguishes preparation, work, rest between sets and rest between exercises. A timer records elapsed time. Completed work still requires review.
-- Finishing a workout clears temporary check-in choices. Language, profile and equipment remain saved. English stays first and a supported browser preference follows when applicable.
-- The upload acknowledgement tracks the workout IDs included in the submitted snapshot. A later completed workout makes the next copy ready to send.
-- The plan accounts for adjacent bodyweight movements. Adding a movement after the previous exercise ended without rest no longer adds a fictional rest interval. Manual estimates use matching time windows. Legacy ambiguous intervals stay unclassified.
-- Warm-ups and cooldowns are separated from working progression. A single large increase in repetitions is checked against prior comparable work. Bridge reps and holds use separate movements. Squat reach instructions explain total reps and limited headroom.
-
-Before deployment, test the installed PWA update, screen lock, background audio and wet-screen controls on Android. Use the source tree for Functions deployments. The static ZIP contains only the web client.
+- The update banner follows the selected theme. A waiting update offers one install action when there is no open workout. An older client still renders its own banner when installing this release.
+- After fully completing a lighter poor-rest day, the next ordinary prescription can reuse a comparable working level without an extra progression step. Incomplete reduced work does not qualify.
+- Lightweight transitions can shorten by 5 seconds per three qualifying sessions, up to 15 seconds, subject to the existing floor. Skips do not train the general duration forecast or transitions. Repeated measured shortening between sets remains eligible for personal rest when work is retained.
+- Pool history estimates gross kcal during completed intervals only. Uses weight recorded on or before the session date. Missing or inconsistent records show a dash. Assumptions from [2024 Adult Compendium](https://pacompendium.com/water-activities/) include slow recreational swimming (5.8 MET), general water exercise (5.5) and light walking (2.5). These are proxies for the available movements. Land estimates still use total session time.
+- Backup schema 4, exercise IDs and the recent rest field are unchanged. A new workout makes the backup ready to send. Editing an existing workout under its original ID does not trigger this status.

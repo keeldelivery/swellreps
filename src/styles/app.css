@@ -438,7 +438,9 @@ input[type=number]{width:100%}.set-log-btn{grid-column:1/-1;min-height:44px}.num
 /* Web/PWA: keyboard focus, touch targets and compact secondary controls. */
 button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3AAFD9;outline-offset:3px}
 button,summary,select{min-height:44px}.plan-move{display:flex;align-items:center;gap:8px}.plan-move select{max-width:90px}.plan-move label{margin:0}.player-details{margin:10px 0}.player-details summary{display:flex;align-items:center;color:var(--accent,#2DD4BF)}
-#pwa-status:not([hidden]){display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 16px;background:#13243B;color:#E8F1F8;font-size:13px}#pwa-status .btn{width:auto;margin:0}#pwa-status[hidden]{display:none}#pwa-status:empty{display:none}
+#pwa-status:not([hidden]):not(:empty){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;padding:6px 12px;background:var(--surface);color:var(--text);border-bottom:1px solid var(--line-hi);font-size:.9rem;overflow-wrap:anywhere}
+#pwa-status span:empty,#pwa-status[hidden],#pwa-status:empty{display:none}
+#pwa-status .btn{width:auto;max-width:100%;min-height:44px;margin:0;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:430px){.plan-move{flex-wrap:wrap}.checkin-form .chip-group{gap:6px}.player-details .instruction{font-size:14px}}
 
 button{min-width:44px}.nav-item{border:0;background:transparent;font:inherit}.topbar .icon-btn{border:0;background:transparent;color:inherit}

@@ -1,10 +1,16 @@
 {
-  "version": "0.1.0",
-  "date": "2026-12-19T17:06:21.765Z",
+  "version": "0.1.6",
+  "date": "2026-12-26T05:08:32.046Z",
   "success": true,
-  "passed": 369,
-  "total": 369,
+  "passed": 384,
+  "total": 384,
   "suites": [
+    {
+      "suite": "patch15.mjs",
+      "passed": 8,
+      "total": 8,
+      "environment": "Node simulated DOM/time/storage"
+    },
     {
       "suite": "v12-tests.cjs",
       "passed": 31,
@@ -115,14 +121,14 @@
     },
     {
       "suite": "v1-native.test.mjs",
-      "passed": 17,
-      "total": 17,
+      "passed": 20,
+      "total": 20,
       "environment": "Production native modules with simulated DOM/time/localStorage; IndexedDB/browser evidence separate"
     },
     {
       "suite": "database.test.mjs",
-      "passed": 8,
-      "total": 8,
+      "passed": 12,
+      "total": 12,
       "environment": "Asynchronous transaction/failure double; not real browser IndexedDB"
     },
     {
