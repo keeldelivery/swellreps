@@ -1,7 +1,10 @@
-# SeaGym 0.1.6 · Local candidate · 26 December 2026
+# SwellReps 0.2.0 · кандидат
 
-- The update banner follows the selected theme. A waiting update offers one install action when there is no open workout. An older client still renders its own banner when installing this release.
-- After fully completing a lighter poor-rest day, the next ordinary prescription can reuse a comparable working level without an extra progression step. Incomplete reduced work does not qualify.
-- Lightweight transitions can shorten by 5 seconds per three qualifying sessions, up to 15 seconds, subject to the existing floor. Skips do not train the general duration forecast or transitions. Repeated measured shortening between sets remains eligible for personal rest when work is retained.
-- Pool history estimates gross kcal during completed intervals only. Uses weight recorded on or before the session date. Missing or inconsistent records show a dash. Assumptions from [2024 Adult Compendium](https://pacompendium.com/water-activities/) include slow recreational swimming (5.8 MET), general water exercise (5.5) and light walking (2.5). These are proxies for the available movements. Land estimates still use total session time.
-- Backup schema 4, exercise IDs and the recent rest field are unchanged. A new workout makes the backup ready to send. Editing an existing workout under its original ID does not trigger this status.
+- Видимый бренд, PWA и имена новых резервных копий — SwellReps. Старые данные и schema4 совместимы.
+- Подбор длительности учитывает окончательные переходы при каждой оценке; причина результата соответствует итоговому прогнозу.
+- После одного частичного poor-дня подтверждённый рабочий уровень хранится отдельно от сниженного назначения и факта. Возврат к базе требует подтверждения; повторный спад и отрицательные сигналы не игнорируются.
+- Native ES modules разделены по ответственности; циклов импортов нет, порядок инициализации сохранён в одном manifest.
+- Интегрированы подготовленные RU/UK, выделение темы и кнопок ±5 с; убраны лишние абзацы под выбором места, сохранены предупреждения.
+- 28-дневное окно кардио — описательная информация; разминка отдельно, обязательной квоты нет.
+
+Карта модулей, независимая проверка и ограничения: docs/development/0.2.0/REVIEW_GUIDE_RU.md. Итоги автоматизации: QA_Report.md. Браузер/Android не считаются проверенными по результатам Node. Main, production и Drive этим кандидатом не обновлены.

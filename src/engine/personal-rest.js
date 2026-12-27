@@ -1,5 +1,5 @@
 import { retainedPrescription } from './work-dose.js';
-import { state } from '../core/index.js';
+import { state } from '../core/model.js';
 import { findExercise, replacementMeta } from '../exercises/index.js';
 import { finalized, interruptionHeavy, median } from './history-utils.js';
 // One vote per independent session. No inferred breathlessness or new questionnaire.

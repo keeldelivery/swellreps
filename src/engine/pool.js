@@ -1,4 +1,4 @@
-import { state } from '../core/index.js';
+import { state } from '../core/model.js';
 import { finalized } from './history-utils.js';
 function swimIntervals(duration,reduced){
  const budget=Math.max(1,Math.floor((duration*60-240)/(reduced?165:180)));
@@ -12,10 +12,11 @@ function swimIntervals(duration,reduced){
  const step=!reduced&&['good','too_easy'].includes(latest.feedback?.difficulty)&&latest.feedback?.pain==='no'&&!latest.feedback?.interrupted?1:0;
  return Math.max(1,Math.min(budget,Math.floor((confirmed+step*120)/(reduced?90:120))));
 }
-import { initTiming } from '../sessions/index.js';
+import { initTiming } from '../sessions/timing.js';
 import { captureLocalContext, watchContext } from '../core/watchkeeping.js';
-import { uid } from '../core/index.js';
-import { recoveryAssessment, refreshPrediction } from './index.js';
+import { uid } from '../core/model.js';
+import { recoveryAssessment } from './rules.js';
+import { refreshPrediction } from './timing.js';
 function makePoolWorkout(profile,gym,checkin,duration){
  const swimming=checkin.poolMode==='swim',allowed=['calm','slight'].includes(checkin.seaState)&&!checkin.painToday;
  const s={buildId:'__BUILD_ID__',id:uid(),version:'__APP_VERSION__',title:swimming?'Pool · swimming':'Pool · aqua fitness',date:new Date().toISOString(),startedAt:Date.now(),durationTargetMin:duration,durationMode:checkin.durationMode||'target',initialConditions:{zone:'pool',seaState:checkin.seaState},profileSnapshot:{...profile},gymProfileSnapshot:JSON.parse(JSON.stringify(gym)),dailyCheckIn:{...checkin,workoutMode:'normal',poolMode:swimming?'swim':'aqua'},workoutMode:'normal',blocks:{warmup:[],main:[],core:[],cooldown:[]},clock:{elapsedMs:0,runningSince:Date.now()},playerIndex:0,rest:null,activeTimer:null,feedbackDraft:{difficulty:null,seaChange:'same',pain:null,notes:''},completed:false,replacements:[],replacementConstraints:{},recovery:{...recoveryAssessment(checkin),model:'readiness-1'}};

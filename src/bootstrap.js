@@ -1,8 +1,8 @@
 import * as storage from './storage/index.js';
 import * as core from './core/index.js';
-import * as ui from './ui/index.js';
 import * as exercises from './exercises/index.js';
 import * as sessions from './sessions/index.js';
+import * as ui from './ui/index.js';
 import * as engine from './engine/index.js';
 export function initializeApplication(){
   storage._initializeStorage0();

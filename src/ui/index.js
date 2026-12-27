@@ -1,18 +1,17 @@
+import { imperialUnits, unitOut, unitIn, catalogueWeightIn, inventoryDraftValues, offerUnknownWeight, visibleExtras, loggedSummary, partialHTML, exerciseDisplayName } from './presentation.js';
+import { esc, formatTime, shortLabel, equipmentName } from './format.js';
+import { EQUIPMENT_UI, _initializeUi45, INVENTORY_GROUPS, _initializeUi46, INVENTORY_PRESETS, _initializeUi47, serializePlateText, compactList, compactPlates, ensureWeightDraft, editorTitle, openInventoryEditor, closeInventoryEditor, toggleInventoryChoice, stepPlate, addCustomInventoryWeight, applyInventoryEditor, equipmentCard, renderInventoryEditor, weightsDraft, captureWeights, saveWeights, ezInventoryHTML, saveEZ } from './inventory.js';
+import { poolCopy, poolRead, poolWrite, themeOptions, poolSchedule, poolButton, poolIntro, poolLeft, poolScreen, poolAction, screenLock, lockPending, lockFailed, updateScreenLock, poolTick } from './pool.js';
 import { weightSeries } from '../core/body-metrics.js';
-import { localDayKey } from '../core/index.js';
-import { markPoolClock, savePoolCheckpoint, clearPoolCheckpoint, interruptPool } from '../sessions/pool-recovery.js';
-function imperialUnits(){return state.profile?.units==='lb';}
-function unitOut(value,kind='weight'){return displayUnitValue(value,kind,imperialUnits());}
-function unitIn(value,kind='weight'){return canonicalUnitValue(value,kind,imperialUnits());}
-function catalogueWeightIn(value,known=[]){const n=Number(value);return known.find(kg=>Number(unitOut(kg))===n)??unitIn(value);}
-function inventoryDraftValues(d,kind){
- const g=activeGymProfile();
- if(kind==='plates')return d.plates.split('\n').flatMap(line=>{const m=line.trim().match(/^(\d+(?:\.\d+)?)\s*[x×]\s*(\d+)$/i);if(!m)return [];const kg=catalogueWeightIn(m[1],g.plates.map(x=>x.kg));return kg>0&&kg<=100&&+m[2]>=1&&+m[2]<=100?[{kg,count:+m[2]}]:[];});
- const known=kind==='db'?g.dumbbellWeightsKg:g.barbellWeightsKg;
- return [...new Set(String(kind==='db'?d.db:d.bars).split(/[,;\n]+/).map(v=>catalogueWeightIn(v.trim(),known)).filter(n=>Number.isFinite(n)&&n>0&&n<=500))].sort((a,b)=>a-b);
-}
+import { localDayKey } from '../core/model.js';
+
+
+
+
+
+
 function applyUnitLabels(root){if(!imperialUnits()||!root?.querySelectorAll)return;for(const el of root.querySelectorAll('*')){if(el.closest?.('[data-no-translate],textarea,input'))continue;for(const n of el.childNodes||[])if(n.nodeType===3)n.nodeValue=unitDisplayText(n.nodeValue,true);}}
-import { displayUnitValue, canonicalUnitValue, unitDisplayText } from '../core/units.js';
+import { unitDisplayText } from '../core/units.js';
 const PROFILE_ROLES=[['Master','Master'],['ChiefOfficer','Chief Officer / Chief Engineer'],['DeckOfficer','Deck / Engine Officer'],['DeckRating','Deck / Engine Rating'],['Catering','Galley'],['Cadet','Cadet']];
 function roleOptions(value){const list=[...PROFILE_ROLES];if(!list.some(([id])=>id===value)&&LABELS.role[value])list.push([value,LABELS.role[value]]);return list;}
 function exerciseInfoHTML(ex){return `<div class="exercise-info-actions rest-info-actions">${[['how','How to',instructionHTML(ex)],['muscles','Target muscles',targetMusclesHTML(ex)]].map(([id,label,content])=>`<details data-info-exercise="${esc(ex.id)}" data-info-kind="${id}" class="exercise-info ${id==='how'?'rest-preview':'rest-muscles'}"><summary>${esc(translateText(label))}</summary><div class="exercise-info-panel" role="dialog" aria-modal="true" tabindex="-1" aria-label="${esc(translateText(label))}"><header><h3>${esc(translateText(label))}</h3><button type="button" class="icon-btn" data-info-close aria-label="Close">×</button></header>${content}</div></details>`).join('')}</div>`;}
@@ -26,37 +25,33 @@ import { exerciseTimingInsight, performanceSamples, watchTimingInsights } from '
 import { switchBridgeMode } from '../sessions/index.js';
 import { renderBodyMetrics, bindBodyMetrics, renderWeightReminder } from './body-metrics.js';
 import { instructionContent } from '../exercises/instructions.js';
-/* SeaGym v__APP_VERSION__ — ui; native ES module. */
-import { EQUIPMENT_LIST, EXERCISES, EXTRA_FIELDS, SHORT_LABELS, findExercise } from '../exercises/index.js';
-import { DEFAULT_PROFILE, LABELS, ZONES, activeGymProfile, resetDailyCheckin, state, zoneEquipment } from '../core/index.js';
+/* SwellReps v__APP_VERSION__ — ui; native ES module. */
+import { EQUIPMENT_LIST, findExercise } from '../exercises/index.js';
+import { DEFAULT_PROFILE, LABELS, ZONES, activeGymProfile, resetDailyCheckin, state, zoneEquipment } from '../core/model.js';
 import { availableLanguages, localizedInstruction, t, locale, setLocale, localizeUI, translateText } from '../core/i18n.js';
-import { needsRecovery, CURRENT_KEY, load, clearRecoveryChoices, exportJSON, importBackup, importReviewText, persistAll, recoverChoice, recoveryChoices, reloadCurrentData, resetAllData, retainedData, storageConflict, storageContextText, storageError, validateImport } from '../storage/index.js';
-import { countdownBeep, unlockAudio, pauseClock, resumeClock, propagateReps, REPLACEMENT_REASONS, REPLACEMENT_SETUP, activeTimerInfo, adjustSetTarget, setTimerValue, setSetTarget, addCoreOption, appendManual, applyReplacement, changeSets, closeAddExercise, closeReplacement, confirmReplacementSetup, currentPlayerItem, currentSet, editWorkoutPlan, finishSession, flatSequence, hydrateLoggedDraft, libraryCandidates, libraryContext, libraryMode, libraryState, libraryMuscleContext, libraryVisible, logSet, manualControls, manualEditable, manualOptions, measuredTotals, moveTo, needsWork, nextTimerSide, openAddExercise, openReplacement, parseActualTime, partialActivity, pauseSession, pauseWork, propagateWeight, remaining, reorderCurrent, replacementConstraints, replacementFallback, replacementGym, replacementPlayerNotice, resolvedSetup, restAction, resumeSession, rowDraft, saveEditedSet, saveReplacementEquipment, selectLibraryExercise, sessionLifecycle, sessionSeconds, settleTimers, skipExercise, soundEnabled, soundToggle, startWorkout, stats, statusOf, syncTiming, timerAction, timerDisplay, timerText, useLibrarySelection, workoutFullyPerformed } from '../sessions/index.js';
-import { muscleWeights, effectiveSetup, averageSpeed, coreCovered, coreRepairOptions, exerciseAllowed, finalized, healthRestrictionPresent, makeExtraPlan, refreshPrediction, replacementTarget, roundKg, targetText, usesWeightedEquipment } from '../engine/index.js';
+import { needsRecovery, CURRENT_KEY, load, clearRecoveryChoices, importBackup, importReviewText, persistAll, recoverChoice, recoveryChoices, reloadCurrentData, resetAllData, retainedData, storageConflict, storageContextText, storageError } from '../storage/repository.js';
+import { exportJSON } from '../storage/export.js';
+import { validateImport } from '../storage/validation.js';
+import { propagateReps, adjustSetTarget, setTimerValue, addCoreOption, appendManual, applyReplacement, changeSets, closeAddExercise, closeReplacement, confirmReplacementSetup, currentPlayerItem, editWorkoutPlan, finishSession, hydrateLoggedDraft, libraryCandidates, libraryContext, libraryMode, libraryState, libraryMuscleContext, libraryVisible, logSet, manualControls, manualEditable, manualOptions, moveTo, nextTimerSide, openAddExercise, openReplacement, parseActualTime, pauseSession, propagateWeight, reorderCurrent, replacementConstraints, replacementFallback, resolvedSetup, restAction, resumeSession, saveEditedSet, saveReplacementEquipment, selectLibraryExercise, settleTimers, skipExercise, soundEnabled, soundToggle, startWorkout, stats, timerAction, timerDisplay, timerText, useLibrarySelection } from '../sessions/index.js';
+import { activeTimerInfo, measuredTotals, pauseWork, remaining, rowDraft, sessionLifecycle, sessionSeconds, syncTiming } from '../sessions/timing.js';
+import { REPLACEMENT_REASONS, needsWork, replacementGym, workoutFullyPerformed } from '../sessions/records.js';
+import { currentSet, flatSequence, statusOf } from '../sessions/model.js';
+import { muscleWeights, exerciseAllowed, healthRestrictionPresent, usesWeightedEquipment } from '../engine/rules.js';
+import { averageSpeed, coreCovered, coreRepairOptions, replacementTarget, targetText } from '../engine/index.js';
+import { makeExtraPlan } from '../engine/prescription.js';
+import { roundKg } from '../engine/numbers.js';
+import { refreshPrediction } from '../engine/timing.js';
 
-function esc(x) {
-  return String(x ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[c]);
-}
-function formatTime(sec) {
-  sec = Math.max(0, Math.floor(Number(sec) || 0));
-  return `${String(Math.floor(sec / 60)).padStart(2,'0')}:${String(sec % 60).padStart(2, '0')}`;
-}
-function shortLabel(ex) {
-  return ex ? SHORT_LABELS[ex.id] || ex.name : 'Unknown';
-}
+
+
+
 function topbar() {
   return `
   <div class="topbar">
     <div class="brand">
       <div class="brand-mark"></div>
       <div>
-        <div class="brand-name">SeaGym</div>
+        <div class="brand-name">SwellReps</div>
         <div class="brand-sub">v__APP_VERSION__ · ${esc(t('app.tagline'))}</div>
       </div>
     </div>
@@ -356,177 +351,30 @@ function poolOptionsHTML(c){
 }
 
 function dataControls() {
-  return `${state.route==='history'?'':'<div class="section-title">Portable workout data</div>'}<div class="card data-controls">${state.route==='history'?'':'<p class="small">JSON includes profile, equipment, History and the current session with unsaved entries and timers. '+esc(storageContextText())+'</p>'}<div class="btn-row"><button class="btn btn-secondary btn-sm" data-action="export-json">Export JSON</button><button class="btn btn-ghost btn-sm" data-action="import-json">Import JSON</button></div>${state.profile&&load('seagym_server_export_enabled',false)?'<button class="btn btn-ghost server-export-open" data-action="export-server">Export JSON to server</button>':''}<input type="file" id="import-file" accept="application/json,.json" class="hidden" aria-label="Import SeaGym JSON"></div>`;
-}
-let EQUIPMENT_UI;
-function _initializeUi45() {
-  EQUIPMENT_UI = {
-    bodyweight: ['◯', 'Always available for bodyweight training'],
-    exercise_mat: ['▤', 'Floor training and mobility'],
-    fixed_rail: ['≡', 'Fixed steel handrail'],
-    low_bar: ['↧', 'Low fixed bar for inclined rows'],
-    homemade_equipment: ['⚒', 'Verified welded onboard equipment'],
-    resistance_bands: ['≈', 'Optional elastic resistance'],
-    pull_up_bar: ['⊓', 'Fixed pull-up bar'],
-    dip_bars: ['∩', 'Fixed dip station'],
-    fixed_dumbbells: ['◆', 'Measured fixed dumbbells'],
-    adjustable_dumbbells: ['◈', 'Adjustable dumbbells'],
-    homemade_dumbbells: ['⬡', 'Measured welded dumbbells'],
-    barbell: ['━', 'Measured empty bar'],
-    weight_plates: ['◎', 'Known plates and quantities'],
-    bench: ['▰', 'Flat bench'],
-    adjustable_bench: ['▱', 'Adjustable bench'],
-    multigym: ['▣', 'Fixed-path strength station'],
-    cable_machine: ['⋮', 'Cable resistance station'],
-    smith_machine: ['╫', 'Guided barbell machine'],
-    treadmill: ['⇄', 'Walking / running station'],
-    bike_or_elliptical: ['◍', 'Seated / supported cardio'],
-    rowing_machine: ['≋', 'Cardio rowing machine'],
-    fixed_step: ['▇', 'Fixed low step'],
-    suspension_trainer: ['⌁', 'TRX / Suspension trainer']
-  };
-}
-let INVENTORY_GROUPS;
-function _initializeUi46() {
-  INVENTORY_GROUPS = [{
-    title: 'Bodyweight & support',
-    items: ['bodyweight', 'exercise_mat', 'fixed_rail', 'low_bar', 'fixed_step', 'pull_up_bar', 'dip_bars', 'resistance_bands', 'suspension_trainer']
-  }, {
-    title: 'Free weights',
-    items: ['fixed_dumbbells', 'adjustable_dumbbells', 'homemade_dumbbells', 'barbell', 'weight_plates', 'bench', 'adjustable_bench', 'homemade_equipment']
-  }, {
-    title: 'Machines & cardio',
-    items: ['multigym', 'cable_machine', 'smith_machine', 'treadmill', 'stationary_bike', 'elliptical_trainer', 'rowing_machine']
-  }];
-}
-let INVENTORY_PRESETS;
-function _initializeUi47() {
-  INVENTORY_PRESETS = {
-    db: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 7.5, 8, 9, 10, 12, 15, 18, 20, 22, 24, 26, 30],
-    bars: [5, 7.5, 10, 12, 15, 18, 20, 24, 25, 30],
-    plates: [0.5, 1, 1.25, 2, 2.5, 3, 3.5, 4, 5, 10, 15, 20, 25]
-  };
+  return `${state.route==='history'?'':'<div class="section-title">Portable workout data</div>'}<div class="card data-controls">${state.route==='history'?'':'<p class="small">JSON includes profile, equipment, History and the current session with unsaved entries and timers. '+esc(storageContextText())+'</p>'}<div class="btn-row"><button class="btn btn-secondary btn-sm" data-action="export-json">Export JSON</button><button class="btn btn-ghost btn-sm" data-action="import-json">Import JSON</button></div>${state.profile&&load('seagym_server_export_enabled',false)?'<button class="btn btn-ghost server-export-open" data-action="export-server">Export JSON to server</button>':''}<input type="file" id="import-file" accept="application/json,.json" class="hidden" aria-label="Import SwellReps JSON"></div>`;
 }
 
 
-function serializePlateText(a) {
-  return a.filter(x => x.count > 0).sort((a, b) => a.kg - b.kg).map(x => `${x.kg} x ${x.count}`).join('\n');
-}
-function compactList(a, empty = 'Not set yet') {
-  return a.length ? a.map(x => `${x} kg`).join(' · ') : empty;
-}
-function compactPlates(a) {
-  return a.length ? a.map(x => `${x.kg} kg × ${x.count}`).join(' · ') : 'Not set yet';
-}
-function ensureWeightDraft() {
-  const g = activeGymProfile();
-  state.weightDraft ||= {};
-  if (!state.weightDraft[g.id]) state.weightDraft[g.id] = {
-    db: g.dumbbellWeightsKg.map(n=>unitOut(n)).join(', '),
-    bars: g.barbellWeightsKg.map(n=>unitOut(n)).join(', '),
-    plates: g.plates.map(p => unitOut(p.kg) + ' x ' + p.count).join('\n')
-  };
-  return state.weightDraft[g.id];
-}
-function editorTitle(kind) {
-  return {
-    db: 'Select Dumbbells',
-    bars: 'Select Bars',
-    plates: 'Select Weight Plates'
-  }[kind] || 'Edit Equipment';
-}
-function openInventoryEditor(kind) {
-  if (!['db', 'bars', 'plates'].includes(kind)) return;
-  const d = ensureWeightDraft();
-  state.inventoryEditor = kind;
-  state.inventoryEditorDraft = {
-    type: kind,
-    values: inventoryDraftValues(d,kind)
-  };
-  render();
-}
-function closeInventoryEditor() {
-  state.inventoryEditor = null;
-  state.inventoryEditorDraft = null;
-  render();
-}
-function toggleInventoryChoice(n) {
-  const sc = document.querySelector('.inventory-modal')?.scrollTop || 0;
-  const e = state.inventoryEditorDraft;
-  if (!e || !Number.isFinite(n) || n <= 0) return;
-  e.values = e.values.includes(n) ? e.values.filter(x => x !== n) : [...e.values, n].sort((a, b) => a - b);
-  render();
-  const modal = document.querySelector('.inventory-modal');
-  if (modal) modal.scrollTop = sc;
-}
-function stepPlate(kg, delta) {
-  const sc = document.querySelector('.inventory-modal')?.scrollTop || 0;
-  const e = state.inventoryEditorDraft;
-  if (!e || e.type !== 'plates' || !Number.isFinite(kg)) return;
-  const a = e.values;
-  let entry = a.find(x => x.kg === kg);
-  if (!entry && delta > 0) a.push({
-    kg,
-    count: 1
-  });else if (entry) entry.count = Math.min(100, Math.max(0, entry.count + delta));
-  e.values = a.filter(x => x.count > 0).sort((a, b) => a.kg - b.kg);
-  render();
-  const modal = document.querySelector('.inventory-modal');
-  if (modal) modal.scrollTop = sc;
-}
-function addCustomInventoryWeight() {
-  const e = state.inventoryEditorDraft;
-  if (!e) return;
-  const input = document.getElementById('custom-weight'),
-    n = unitIn(input?.value);
-  if (!Number.isFinite(n) || n <= 0 || n > (e.type === 'plates' ? 100 : 500) || !imperialUnits()&&Math.round(n * 100) !== n * 100) {
-    const message = document.getElementById('custom-weight-feedback');
-    if (message) message.textContent = 'Enter a valid weight in kg (maximum two decimals).';
-    return;
-  }
-  if (e.type === 'plates') stepPlate(n, 1);else toggleInventoryChoice(n);
-}
-function applyInventoryEditor() {
-  const e = state.inventoryEditorDraft;
-  if (!e) return;
-  const d = ensureWeightDraft();
-  if (e.type === 'db') d.db = e.values.map(n=>unitOut(n)).join(', ');else if (e.type === 'bars') d.bars = e.values.map(n=>unitOut(n)).join(', ');else d.plates = serializePlateText(e.values.map(p=>({...p,kg:unitOut(p.kg)})));
-  state.inventoryEditor = null;
-  state.inventoryEditorDraft = null;
-  render();
-}
-function equipmentCard(id, label, enabled, locked) {
-  const [symbol, desc] = EQUIPMENT_UI[id] || ['◦', 'Equipment'];
-  return `<div class="inventory-eq ${locked ? 'locked' : ''}" title="${esc(desc)}">
-  <div class="eq-top"><div class="eq-icon" aria-hidden="true">${symbol}</div><div class="eq-name">${esc(label)}</div></div>
-  <button type="button" class="eq-toggle ${enabled ? 'active' : ''}" data-eq="${esc(id)}" aria-pressed="${enabled}" aria-label="${enabled ? 'Disable' : 'Enable'} ${esc(label)}" ${locked ? 'disabled' : ''}>${locked ? 'Always' : enabled ? 'Enabled' : 'Off'}</button>
- </div>`;
-}
-function renderInventoryEditor() {
-  const e = state.inventoryEditorDraft;
-  if (!e) return '';
-  const presets = INVENTORY_PRESETS[e.type];
-  let body = '';
-  if (e.type === 'plates') {
-    const sizes = [...new Set([...presets, ...e.values.map(x => x.kg)])].sort((a, b) => a - b);
-    body = `<div class="plate-editor">${sizes.map(kg => {
-      const n = e.values.find(x => x.kg === kg)?.count || 0;
-      return `<div class="plate-row"><div class="plate-label">${kg} kg<span>individual plates</span></div><button class="stepper" data-action="plate-step" data-kg="${kg}" data-delta="-1" aria-label="Remove one ${kg} kg plate">−</button><div class="plate-count">${n}</div><button class="stepper" data-action="plate-step" data-kg="${kg}" data-delta="1" aria-label="Add one ${kg} kg plate">+</button></div>`;
-    }).join('')}</div><div class="inv-selected">${esc(compactPlates(e.values))}</div>`;
-  } else {
-    const sizes = [...new Set([...presets, ...e.values])].sort((a, b) => a - b);
-    body = `<div class="option-grid">${sizes.map(n => `<button class="option-pill ${e.values.includes(n) ? 'active' : ''}" data-action="inventory-toggle" data-value="${n}" aria-pressed="${e.values.includes(n)}">${n} kg ${e.values.includes(n) ? '✓' : ''}</button>`).join('')}</div><div class="inv-selected">${esc(compactList(e.values))}</div>`;
-  }
-  return `<div class="inventory-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inventory-title"><div class="inventory-modal">
-  <div class="inv-modal-head"><div><div class="section-title" style="margin:0 0 4px">Vessel weight catalogue</div><h3 id="inventory-title">${editorTitle(e.type)}</h3><p class="small">${e.type === 'db' ? 'Weight of ONE dumbbell, not a pair.' : e.type === 'bars' ? 'Only measured empty-bar weights.' : 'Count individual weight plates, not pairs.'}</p></div><button class="inv-close" data-action="close-editor" aria-label="Close selector">×</button></div>
-  ${body}
-  <div class="inventory-custom"><label for="custom-weight" class="small">Add custom weight (kg)</label><div class="btn-row"><input id="custom-weight" type="number" inputmode="decimal" step="0.25" min="0.25" placeholder="e.g. 17.5" aria-label="Custom weight in kilograms"><button class="btn btn-secondary btn-sm" data-action="custom-weight">＋ Add</button></div><div id="custom-weight-feedback" class="small" role="status"></div></div>
-  <div class="inv-actions"><button class="btn btn-ghost" data-action="close-editor">Cancel</button><button class="btn btn-primary" data-action="apply-editor">Apply</button></div>
- </div></div>`;
-}
-function equipmentName(id) {
-  return EQUIPMENT_LIST.find(e => e[0] === id)?.[1] || id;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function retiredSetHTML(we, ex) {
   return `<div class="notice">Replaced after ${we.actualSets.length} of ${we.targetSets} planned sets. These original results are retained.</div>` + we.actualSets.map(x => `<div class="set-row done"><b>Set ${x.setNumber} · Recorded</b><p class="small">${x.actualDurationSec != null ? formatTime(x.actualDurationSec) + ' actual time' : x.actualReps + ' reps' + (x.countScope === 'reps_per_side' ? ' per side' : ' total')}${x.actualWeightKg != null ? ' · ' + roundKg(x.actualWeightKg) + ' kg' : ''}</p></div>`).join('');
 }
@@ -564,63 +412,9 @@ function bindReplacementEvents() {
     d.notes = e.target.value;
   });
 }
-function weightsDraft(g) {
-  state.weightDraft ||= {};
-  return state.weightDraft[g.id] || {
-    db: g.dumbbellWeightsKg.map(n=>unitOut(n)).join(', '),
-    bars: g.barbellWeightsKg.map(n=>unitOut(n)).join(', '),
-    plates: g.plates.map(p => unitOut(p.kg) + ' x ' + p.count).join('\n')
-  };
-}
-function captureWeights() {
-  const g = activeGymProfile();
-  if (!document.getElementById('db-weights')) return;
-  state.weightDraft ||= {};
-  state.weightDraft[g.id] = {
-    db: document.getElementById('db-weights').value,
-    bars: document.getElementById('bar-weights').value,
-    plates: document.getElementById('plates').value
-  };
-}
-function saveWeights() {
-  captureWeights();
-  const g = activeGymProfile(),
-    d = weightsDraft(g);
-  try {
-    function sizes(s,known) {
-      if (!s.trim()) return [];
-      const a = s.split(/[,;\n]+/).map(x => {
-        if (!/^\s*\d+(\.\d{1,2})?\s*$/.test(x)) throw Error('Use comma-separated sizes and a dot for decimals.');
-        return catalogueWeightIn(x,known);
-      });
-      if (a.length > 40 || a.some(n => n <= 0 || n > 500)) throw Error('Weights must be between 0.01 and 500 kg, with at most 2 decimal places.');
-      return [...new Set(a)].sort((a, b) => a - b);
-    }
-    const db = sizes(d.db,g.dumbbellWeightsKg),
-      bars = sizes(d.bars,g.barbellWeightsKg),
-      plates = [];
-    for (const line of d.plates.split('\n').filter(x => x.trim())) {
-      const m = line.trim().match(/^(\d+(?:\.\d{1,2})?)\s*[x×]\s*(\d+)$/i);
-      if (!m || +m[1] <= 0 || unitIn(m[1]) > 100 || +m[2] > 100 || +m[2] < 1) throw Error('Plates: enter one size per line, e.g. 2.5 x 4. Count individual plates (1–100).');
-      if (plates.some(p => p.kg === catalogueWeightIn(m[1],g.plates.map(x=>x.kg)))) throw Error('Combine duplicate plate sizes into one line.');
-      plates.push({
-        kg: catalogueWeightIn(m[1],g.plates.map(x=>x.kg)),
-        count: +m[2]
-      });
-    }
-    if (plates.length > 30) throw Error('Use at most 30 plate sizes.');
-    g.dumbbellWeightsKg = db;
-    g.barbellWeightsKg = bars;
-    g.plates = plates;
-    persistAll();
-    state.notice = 'Weight catalogue saved.';
-    return true;
-  } catch (e) {
-    state.notice = e.message;
-    render();
-    return false;
-  }
-}
+
+
+
 function bindEvents() {
   document.querySelectorAll('[data-bridge-mode]').forEach(el=>el.addEventListener('click',()=>switchBridgeMode(el.dataset.bridgeMode))); 
   bindBodyMetrics();
@@ -723,7 +517,7 @@ function bindEvents() {
     } else if (a === 'save-feedback') {
       if (state.session) finishSession();
       else go('history');
-    } else if (a === 'reset-app' && confirm(translateText('Erase ALL SeaGym data on this device, including saved workouts and equipment? Export JSON first to keep a copy.'))) {
+    } else if (a === 'reset-app' && confirm(translateText('Erase ALL SwellReps data on this device, including saved workouts and equipment? Export JSON first to keep a copy.'))) {
       resetAllData();
     }
   }));
@@ -884,15 +678,7 @@ function lastResultHTML(we, ex) {
   if (!r) return '';
   return `<details class="duration-details"><summary>Last performed: ${r.actualReps != null ? r.actualReps + ' reps' + (r.countScope === 'reps_per_side' ? ' / side' : '') : formatTime(r.actualDurationSec)}${r.actualWeightKg != null ? ' · ' + r.actualWeightKg + ' kg' : ''}</summary><p class="small">${esc(new Date(r.date).toLocaleDateString())} · Actual saved result, separate from today's recommended ${esc(targetText(we, ex))}. ${esc(we.suggestedWeightText || '')}</p></details>`;
 }
-function offerUnknownWeight(we, ex, weight) {
-  if (!ex.equipmentRequired.includes('fixed_dumbbells') || !(weight > 0)) return;
-  const g = replacementGym();
-  if (!g.dumbbellWeightsKg.some(x => Math.abs(x - weight) < .001)) state.weightConfirmation = {
-    kg: weight,
-    gymId: g.id,
-    exerciseId: ex.id
-  };
-}
+
 
 function confirmLoggedWeight() {
   const w = state.weightConfirmation,
@@ -959,15 +745,9 @@ function bindV5Inputs() {
     persistAll();
   }));
 }
-function visibleExtras(ex) {
-  return (EXTRA_FIELDS[ex.id] || []);
-}
-function loggedSummary(log, ex) {
-  return `✓ Set ${log.setNumber} · ${log.actualDurationSec != null ? formatTime(log.actualDurationSec) : log.actualReps + ' reps' + (log.countScope === 'reps_per_side' ? ' per side' : ' total')}${log.actualWeightKg != null ? ' · ' + log.actualWeightKg + ' kg' + (ex.equipmentRequired.includes('fixed_dumbbells') ? ' / dumbbell' : ex.equipmentRequired.some(q => ['barbell', 'ez_curl_bar'].includes(q)) ? ' total' : ' stack') : ''}`;
-}
-function partialHTML(e) {
-  return partialActivity(e).map(p => `<p class="small">Interrupted / partially completed: Set ${p.setNumber} · ${formatTime(p.actualDurationSec)}${p.sidesCompleted === 1 && findExercise(e.originalExerciseId)?.perSide ? ' · one side' : ''} · ${esc(p.provenance.precision)} (${esc(p.provenance.source.replaceAll('_', ' '))}). Not logged as a completed set.</p>`).join('');
-}
+
+
+
 function replacementAuditHTML(s) {
  const events=s.replacements||[];
  if(!events.length)return '';
@@ -990,34 +770,8 @@ function historyRows(s) {
   }) => we.actualSets.map(l => `<p class="small">${esc(exerciseDisplayName(ex))}: ${l.distanceKm != null ? l.distanceKm + ' km' : 'Distance not recorded'} · ${l.inclinePercent != null ? l.inclinePercent + '% incline' : 'Incline not recorded'}${averageSpeed(l) != null ? ' · Average ' + averageSpeed(l) + ' km/h (compare similar duration and incline)' : ''}</p>`).join('')).join('');
 }
 
-function ezInventoryHTML(g) {
-  return `<details class="card"><summary>EZ Curl Bar · independent catalogue</summary><label for="ez-bars">Empty EZ bar weights kg (comma separated)</label><input id="ez-bars" value="${esc((g.ezBarWeightsKg || []).map(n=>unitOut(n)).join(', '))}" placeholder="e.g. 8"><label for="ez-plates">Compatible individual plates only · kg x count</label><textarea id="ez-plates" placeholder="2.5 x 2">${esc((g.ezPlates || []).map(p => unitOut(p.kg) + ' x ' + p.count).join('\n'))}</textarea><button class="btn btn-secondary" data-action="save-ez">Save EZ catalogue</button><p class="small">Straight bar changes belong in Bars → Edit. Historical actual loads are never changed by catalogue edits.</p></details>`;
-}
-function saveEZ() {
-  const g=activeGymProfile();
-  try {
-    const text = document.getElementById('ez-bars').value,
-      weights = text.trim() ? text.split(/[,;\n]/).map(s => catalogueWeightIn(s.trim(),g.ezBarWeightsKg||[])) : [];
-    if (weights.length > 40 || weights.some(n => !Number.isFinite(n) || n <= 0 || n > 500)) throw Error('Use actual empty EZ bar weights from 0.01 to 500 kg.');
-    const plates = document.getElementById('ez-plates').value.split('\n').filter(s => s.trim()).map(s => {
-      const m = s.trim().match(/^(\d+(?:\.\d{1,2})?)\s*[x×]\s*(\d+)$/i);
-      if (!m || +m[1] <= 0 || unitIn(m[1]) > 100 || +m[2] < 1 || +m[2] > 100) throw Error('Plates use kg x individual count.');
-      return {
-        kg: catalogueWeightIn(m[1],(g.ezPlates||[]).map(x=>x.kg)),
-        count: +m[2]
-      };
-    });
-    if (plates.length > 30 || new Set(plates.map(p => p.kg)).size !== plates.length) throw Error('Use unique plate sizes.');
-    activeGymProfile().ezBarWeightsKg = [...new Set(weights)].sort((a, b) => a - b);
-    activeGymProfile().ezPlates = plates;
-    state.notice = 'EZ catalogue saved.';
-    persistAll();
-    render();
-  } catch (e) {
-    state.notice = e.message;
-    render();
-  }
-}
+
+
 function renderProfile() {
   const p = state.profile;
   if (!state.profileEdit) return renderProfileReadOnly();
@@ -1177,13 +931,7 @@ function bindV6Inputs() {
     persistAll();
   }));
 }
-function exerciseDisplayName(ex){
- if(locale()!=='en')return localizedInstruction(ex.id,null)?.name||ex.name;
- if(['SG-0234','SG-0235','ex_treadmill_walk'].includes(ex.id))return 'Treadmill Walk';
- if(ex.equipmentRequired.includes('fixed_dumbbells')&&!/dumbbell/i.test(ex.name))return 'Dumbbell '+ex.name;
- if(ex.equipmentRequired.includes('barbell')&&!/barbell/i.test(ex.name))return 'Barbell '+ex.name;
- return ex.name;
-}
+
 function loadSummary(we,ex){
  if(ex.optionalExternalLoad)return (we.entryWeightKg??we.suggestedWeightKg??0)>0?(we.entryWeightKg??we.suggestedWeightKg)+' kg additional TOTAL':'Bodyweight';
  if(!usesWeightedEquipment(ex))return '';
@@ -1401,7 +1149,8 @@ function bindData() {
   });
 }
 function environmentNote(c) {
-  return c.zone === 'deck' ? '<p class="small">Deck at sea: clear authorized route, dry footing and stable motion. Stop if conditions change. Use ship stairs and rails only when available; use only available, suitable equipment.</p>' : c.zone === 'cabin' ? '<p class="small">Cabin/Bridge: limited space and neighbours. Quiet, low-impact movements come first.</p>' : '';
+  return c.zone === 'deck' && ['moderate','rough'].includes(c.seaState)
+    ? '<p class="safety-note">'+poolCopy('Stop if motion or footing becomes unsafe.','Зупиніться, якщо хитавиця або опора стають небезпечними.','Остановитесь, если качка или опора становятся небезопасными.')+'</p>' : '';
 }
 export function canExtendWalk(s){
  return !!s&&!s.endedAt&&!s.rest&&!s.activeTimer&&s.dailyCheckIn.zone==='deck'&&s.profileSnapshot.goal==='weight_loss'&&
@@ -1492,166 +1241,21 @@ function performanceHistoryHTML(s){
 }
 
 // Pool playback uses absolute deadlines. Only explicitly confirmed intervals become logs.
-function poolCopy(en,uk,ru){return locale()==='uk'?uk:locale()==='ru'?ru:en;}
-function poolRead(key){try{return localStorage.getItem('seagym_'+key)}catch{return null}}
-function poolWrite(key,value){try{localStorage.setItem('seagym_'+key,value)}catch{}}
-function themeOptions(){
- const current=poolRead('theme')||'system';
- return '<div class="chip-group theme-options">'+['system','light','dark'].map((v,i)=>'<button class="chip" aria-pressed="'+(v===current)+'" data-action="theme-'+v+'">'+poolCopy(['System','Light','Dark'][i],['Системна','Світла','Темна'][i],['Системная','Светлая','Тёмная'][i])+'</button>').join('')+'</div>';
-}
-function poolSchedule(s){
- const phases=[{kind:'prep',sec:60}];
- flatSequence(s).forEach(({we},i)=>{
-  if(we.skipped||we.replacedBy)return;
-  for(let n=1;n<=we.targetSets;n++){
-   if(we.actualSets.some(l=>l.setNumber===n))continue;
-   const prev=phases.at(-1);
-   if(prev.kind==='work'){
-    const row=flatSequence(s)[prev.i].we;
-    const sec=prev.i===i?row.restBetweenSetsSec:row.restBetweenExercisesSec;
-    if(sec>0)phases.push({kind:'rest',sec});
-   }
-   phases.push({kind:'work',sec:we.targetDurationSec,i,n});
-  }
- });
- return phases;
-}
-function poolButton(action,label){return '<button class="btn btn-primary" data-action="pool-'+action+'">'+esc(label)+'</button>';}
-function poolIntro(){
- return '<section class="card"><h2>Pool Mode</h2><p>'+poolCopy('Intervals change automatically. Review the plan and place your phone where you can see it before starting.','Вправи й відпочинок змінюються автоматично. Перегляньте план і встановіть телефон так, щоб бачити екран.','Упражнения и отдых переключаются автоматически. Изучи план и установи телефон так, чтобы видеть экран.')+'</p>'+poolButton('agree',poolCopy('Agree','Згоден','Согласен'))+poolButton('back',poolCopy('Back','Назад','Назад'))+'</section>';
-}
-function poolLeft(p){return Math.max(0,Math.ceil((p.paused?p.left:p.until-Date.now())/1000));}
-function poolScreen(s){
- const p=s.poolRun,seq=flatSequence(s),item=p.steps[p.at];
- const name=x=>x.kind==='work'?((s.blocks.cooldown?.includes(seq[x.i].we)?poolCopy('Cool down · easy pace','Заминка · повільно','Заминка · лёгкий темп')+' · ':'')+exerciseDisplayName(seq[x.i].ex)):x.kind==='rest'?poolCopy('Rest','Відпочинок','Отдых'):poolCopy('Ready','Підготовка','Подготовка');
- if(item&&p.uncertain)return `<section class="card"><h2>${esc(name(item))}</h2>
- <p>${poolCopy('Interrupted interval. Enter only completed seconds.','Інтервал перервано. Вкажіть фактичні секунди.','Интервал прерван. Укажи фактически выполненные секунды.')}</p>
- <label>${poolCopy('Seconds','Секунди','Секунды')}<input type="number" id="pool-fact" min="1" max="3600" inputmode="numeric" required></label>
- ${poolButton('actual',poolCopy('Use actual time','Врахувати час','Учесть время'))}
- ${poolButton('repeat',poolCopy('Repeat interval','Повторити інтервал','Повторить интервал'))}
- ${poolButton('skip',poolCopy('Skip','Пропустити','Пропустить'))}</section>`;
- const copy=poolCopy;
- if(!item){
-  const groups=new Map();
-  p.steps.slice(0,p.at).forEach((x,k)=>{
-   if(x.kind!=='work')return;
-   if(!groups.has(x.i))groups.set(x.i,[]);
-   groups.get(x.i).push(`<label>${copy('Set','Підхід','Подход')} ${x.n}<input inputmode="numeric" type="number" min="0" max="3600" id="pool-sec-${k}" value="${x.reported??x.sec}">${copy('s','с','с')}</label>`);
-  });
-  return `<section class="pool-review"><h2>${copy('Review workout','Перевір тренування','Проверь тренировку')}</h2>
-  <p>${copy('Edit seconds if needed. Enter 0 to skip.','Зміни секунди за потреби. 0 — пропуск.','При необходимости измени время в секундах. 0 — пропуск.')}</p>
-  ${[...groups].map(([i,rows])=>`<article class="card"><h3>${esc(name({kind:'work',i}))}</h3>${rows.join('')}</article>`).join('')}
-  <div class="card"><label>${copy("How did it feel?","Як відчуття?","Как нагрузка?")}<select id="pool-difficulty"><option value="">—</option><option value="too_easy">Too Easy</option><option value="good">Just Right</option><option value="too_hard">Too Hard</option></select></label>
-  <label>${copy("Any pain?","Був біль?","Была боль?")}<select id="pool-pain"><option value="">—</option><option value="no">No</option><option value="yes">Yes</option></select></label></div>
-  ${poolButton('save',copy('Finish workout','Завершити тренування','Закончить тренировку'))}</section>`;
- }
- const next=p.steps[p.at+1],left=poolLeft(p);
- const action=(id,label,icon,disabled=false)=>`<button class="btn" data-action="pool-${id}" aria-label="${label}" ${disabled?'disabled':''}><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="${icon}"/></svg>${label}</button>`;
- return `<section id="pool-display" data-no-translate class="${left<=5?'soon':item.kind}">
- <output id="pool-clock" class="${left>=60?'long':''}">${left<60?left:formatTime(left).replace(/^0/,'')}</output>
- <strong>${esc(name(item))}</strong>
- <div>${next?copy('Next','Далі','Далее')+' · '+esc(name(next))+' · '+next.sec+copy(' s',' с',' с'):copy('Final interval','Останній інтервал','Последний интервал')}</div>
- <small>${p.at+1} / ${p.steps.length}</small><small id="pool-power"></small>
- <div class="pool-actions">
- ${action('toggle',p.paused?copy('Resume','Продовжити','Продолжить'):copy('Pause','Пауза','Пауза'),p.paused?'M6 3v18l15-9z':'M5 4h5v16H5zM14 4h5v16h-5z')}
- ${action('forward',copy('Skip','Пропустити','Пропустить'),'M4 4v16l12-8zM17 4h3v16h-3z',!p.paused)}</div>
- ${p.paused?poolButton('end',copy('End workout','Завершити тренування','Закончить тренировку')):''}</section>`;
 
-}
-function poolAction(a){
- if(a.startsWith('theme-')){poolWrite('theme',a.slice(6));render();return true;}
- if(!a.startsWith('pool-'))return false;
- if(a==='pool-back'||a==='pool-agree'){
-  state.poolIntro=false;
-  if(a==='pool-agree'){poolWrite('pool_intro','1');startWorkout();}else render();
-  return true;
- }
- const s=state.session,p=s.poolRun;
- if(a==='pool-start'&&!p&&s.dailyCheckIn.zone==='pool'&&!s.activeTimer&&!s.rest){
-  const steps=poolSchedule(s);
-  if(steps.length<2||steps.some(x=>!x.sec))return true;
-  clearPoolCheckpoint();unlockAudio();
-  s.poolRun={steps,at:0,until:Date.now()+steps[0].sec*1000,knownLeft:steps[0].sec*1000,paused:false};
-  if(!s.clock.elapsedMs)s.startedAt=Date.now();resumeClock();syncTiming(s);
- }else if(p?.uncertain){
-  if(a==='pool-repeat'){
-   p.left=p.steps[p.at].sec*1000;
-  }else if(a==='pool-skip'||a==='pool-actual'){
-   const input=document.getElementById('pool-fact');
-   const sec=a==='pool-skip'?0:Number(input?.value);
-   if(a==='pool-actual'&&(!Number.isInteger(sec)||sec<1||sec>3600)){input?.focus();return true;}
-   p.steps[p.at].reported=sec;
-   p.at++;
-   p.left=(p.steps[p.at]?.sec||0)*1000;
-  }else return true;
-  p.uncertain=false;
-  clearPoolCheckpoint();
- }else if(a==='pool-toggle'&&p){
-  if(p.paused){p.until=Date.now()+p.left;p.knownLeft=p.left;resumeClock();}
-  else{p.left=Math.max(0,p.until-Date.now());pauseClock();}
-  p.paused=!p.paused;syncTiming(s);
- }else if(a==='pool-forward'&&p?.paused&&p.steps[p.at]){
-  const current=p.steps[p.at];
-  if(current.kind==='work')current.reported=0;
-  p.at++;
-  p.left=(p.steps[p.at]?.sec||0)*1000;
-  p.knownLeft=p.left;
-  syncTiming(s);
- }else if(a==='pool-end'&&p?.paused){p.steps.length=p.at;}
- else if(a==='pool-save'&&p&&!p.steps[p.at]){
-  const seq=flatSequence(s),entries=[];
-  for(const [k,x] of p.steps.entries()){
-   if(x.kind!=='work')continue;
-   const v=document.getElementById('pool-sec-'+k);
-   if(!v?.value||!Number.isInteger(+v.value)||+v.value<0||+v.value>3600){v?.focus();return true;}
-   if(+v.value)entries.push([seq[x.i].we,x,+v.value]);
-  }
-  for(const [w,x,sec] of entries)w.actualSets.push({setNumber:x.n,completed:true,timestamp:Date.now(),targetDurationSec:x.sec,actualDurationSec:sec,countScope:'total',perSide:false,actualWeightKg:null,timing:{precision:'reported',source:'manual',activeSec:null}});
-  for(const key of ['difficulty','pain']){
-   const value=document.getElementById('pool-'+key)?.value;
-   if(value)s.feedbackDraft[key]=value;
-  }
-  const savedRun=s.poolRun;
-  delete s.poolRun;finishSession();
-  if(state.session){state.session.poolRun=savedRun;for(const [w] of entries){const row=flatSequence(state.session).find(x=>x.we.instanceId===w.instanceId);row.we.actualSets.pop();}}
-  else clearPoolCheckpoint();
-  return true;
- }
- persistAll();render();return true;
-}
-let screenLock=null,lockPending=false,lockFailed=false;
-function updateScreenLock(){
- const wanted=state.route==='player'&&state.session&&!state.session.endedAt&&!document.hidden&&!storageConflict&&(!state.session.poolRun||!!state.session.poolRun.steps[state.session.poolRun.at]);
- if(!wanted){screenLock?.release?.().catch(()=>{});screenLock=null;lockFailed=false;return;}
- if(!screenLock&&!lockPending&&!lockFailed){
-  lockPending=true;
-  Promise.resolve().then(()=>navigator.wakeLock.request('screen')).then(lock=>{
-   screenLock=lock;
-   lock.addEventListener('release',()=>{if(screenLock===lock){screenLock=null;lockFailed=!document.hidden;}});
-  }).catch(()=>{lockFailed=true;}).finally(()=>{lockPending=false;});
- }
- const warning=document.getElementById('pool-power');
- if(warning)warning.textContent=lockFailed?poolCopy('Screen may sleep','Екран може згаснути','Экран может погаснуть'):'';
-}
-function poolTick(){
- updateScreenLock();
- const s=state.session,p=s?.poolRun;
- if(!p||p.paused||state.route!=='player'||!p.steps[p.at]||storageConflict)return;
- if(document.hidden||document.visibilityState==='hidden'||Date.now()-p.until>15000){
-  if(Date.now()<p.until)markPoolClock(s);
-  interruptPool(s);persistAll();render();return;
- }
- if(Date.now()>=p.until){
-  const step=p.steps[++p.at];
-  if(step){p.until+=step.sec*1000;markPoolClock(s);syncTiming(s);}
 
-  else pauseClock();
-  persistAll();render();return;
- }
- savePoolCheckpoint(s);
- const left=poolLeft(p),clock=document.getElementById('pool-clock');
- if(left<=3&&clock&&clock.textContent!==String(left))countdownBeep(false);
- if(clock)clock.classList?.toggle?.('long',left>=60);if(clock)clock.textContent=left<60?String(left):formatTime(left).replace(/^0/,'');
- if(left<=5)document.getElementById('pool-display')?.classList?.add('soon');
-}
+
+
+
+
+
+
+
+
+
+
+
 export { poolTick, poolAction, poolSchedule };
+
+export { poolCopy, poolRead, poolWrite, themeOptions, poolButton, poolIntro, poolLeft, poolScreen, screenLock, lockPending, lockFailed, updateScreenLock, exerciseDisplayName };
+
+export { unitOut, inventoryDraftValues, unitIn, imperialUnits, catalogueWeightIn };

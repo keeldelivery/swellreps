@@ -1,6 +1,11 @@
 {
   "code": "en",
   "nativeName": "English",
-  "messages": {},
+  "messages": {
+    "Repeat the reduced prescription; prior working level is retained": "Repeat the reduced prescription; prior working level is retained",
+    "Plan exceeds the preferred duration; review the remaining work.": "Plan exceeds the preferred duration; review the remaining work.",
+    "Expected a SwellReps or legacy SeaGym JSON backup with schemaVersion 1.": "Expected a SwellReps or legacy SeaGym JSON backup with schemaVersion 1.",
+    "Expected a SwellReps or legacy SeaGym JSON backup with schemaVersion 1, 2, 3 or 4.": "Expected a SwellReps or legacy SeaGym JSON backup with schemaVersion 1, 2, 3 or 4."
+  },
   "exercises": {}
 }

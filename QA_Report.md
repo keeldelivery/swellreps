@@ -1,7 +1,28 @@
-# SeaGym 0.1.6 · 2d8d243c88867978
+# SwellReps 0.2.0 · проверка кандидата · 27.12.2026
 
-Release checks. Run npm run build and npm test. See tests/results/QA_results.json for the complete suite. Additional checks use node tests/flow15.mjs for 48 pool combinations, before/after append and a delayed server receipt. The private import check uses node tests/replay15-local.mjs PATH_TO_BACKUP. No private backup is included.
+Код: `0e3b0d96ab31751738e65a62a23f0688b50f21ca`. Build: `7398ed9ccfb867cd`, 71 production-файл. Node 22.22.1, npm 9.2.0. Главная версия остаётся 0.1.6.
 
-Playwright could not launch Vivaldi in the restricted environment. Mobile layout, actual sound and wake lock, physical wet-screen input and offline installation remain unverified. No production requests or deployments were needed.
+| Проверка | Результат | Среда / объём |
+|---|---|---|
+| `npm run build` | PASS | native ES modules, hashes, registry/bootstrap, VM adapter |
+| `npm test` | PASS | 36 suite processes; 1198/1198 отчётных групп |
+| `node tests/duration20.cjs` | PASS | 768 сценариев, включены в npm test |
+| `node tests/progression20.cjs` | PASS | 14 сценариев, включены в npm test |
+| `node tests/integration20.test.mjs` | PASS | 27 групп: native/VM, API 0.1.6, локали, PWA, граф |
+| `node tests/balance20.cjs` | PASS | 5 групп, в том числе 16 планов тяги, 14/28-дневное кардио |
+| `node tests/compatibility20.cjs ../seagym-web-v0.1.6` | PASS | 2 направления schema4, ID/оборудование/actualSets и reload |
+| `node tests/flow15.mjs` | PASS | 48 комбинаций бассейна, переходы и отложенная квитанция |
+| Механическая декомпозиция | PASS | 144/144 планов на 229b3d8 против 0.1.6; ещё 144/144 после удаления циклов против 0ba7088 |
+| Статический граф | PASS | 0 циклов; размеры/API в architecture-after.json |
+| Настоящий браузер | NOT RUN / blocked | EPERM в sandbox; разрешённый Vivaldi/Playwright повтор дошёл до открытия приложения и timeout 120 s, 0 завершённых проверок |
+| Физический Android / реальное offline-обновление | NOT RUN | Не заменяется Node-проверками |
 
-26 December 2026. Local build 2d8d243c88867978 passed 384/384 regression groups and a deterministic rebuild. The update banner was checked in simulated RU/UK/EN DOMs with and without an open session. The additional 48 pool schedules passed. Schema 4 replay validated 29 workouts and 482 sets. That export contained no pool workouts. Pool estimates used a simulated saved workout and a swim fixture. Synthetic generated and manually added exercises both returned 15 after a reduced 12 following 15. No external uploads.
+1198 — число групп с числовым отчётом, не число отдельных assertions. Некоторые исторические suite дают только exit status. Все 36 процессов завершились успешно. machine-readable результаты: docs/development/0.2.0/QA_results.json; подробные локальные логи и матрицы — project-memory/artifacts/0.2.0-final в рабочей SeaApps.
+
+До исправления SR-019 новая матрица дала 640/768 PASS: 128 ложных сообщений об успехе, включая 64 обычных плана с недобором. После исправления 768/768. Исходный fixture 0.1.6 не заменён; baseline-differences.json показывает ожидаемые изменения.
+
+Первый общий интеграционный прогон: 1191/1194 FAIL. Причины: потерянные re-export при переносе и старое ожидание имени SeaGym_* backup. Все потерянные публичные экспорты восстановлены; добавлена проверка API шести модулей; имя ожидается SwellReps_*, payload остаётся SeaGym/schema4. Повторный общий прогон на зафиксированном коде: 1198/1198 PASS.
+
+Открыто: визуальная приёмка RU/UK/EN и тем, 320–430 px, физические ±5 с/бассейн/Wake Lock/звук/фон, настоящие две вкладки и старый клиент при обновлении, аппаратный сбой, независимый семантический аудит остальных переводов и полное внешнее ревью. Оценка бассейновых ккал остаётся приблизительной; Node-проверки не превращают её в измерение. Не считать кандидата опубликованным или медицински валидированным.
+
+Дополнительная проверка выявила систематическое заполнение лишь до нижней границы диапазона (около 39/45 и 53/60 минут). Исправлено в 0e3b0d9: для целей 45/60 подбор стремится к цели минус 60 секунд, сохраняя ограничения. Матрица 768/768 PASS; в 128 обычных сценариях максимальный недобор 101 секунда. Средние прогнозы стандартного оборудования без истории: 44:27 и 59:28. Распределение — duration-distribution.json. Это прогноз модели, не измеренное время человека.

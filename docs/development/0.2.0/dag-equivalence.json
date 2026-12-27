@@ -1,0 +1,6 @@
+{
+  "reference": "0ba7088",
+  "cases": 144,
+  "passed": 144,
+  "scope": "All plan fields captured by architecture-baseline.cjs; fixed clock, seeds 0–7, 3 zones, 20/45/60, target/strict"
+}

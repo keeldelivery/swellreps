@@ -1,3 +1,4 @@
+import { registerRenderer } from './ui/refresh.js';
 import { translateText } from './core/i18n.js';
 import { interruptPool } from './sessions/pool-recovery.js';
 import { initializePoolExercises } from './exercises/pool.js';
@@ -6,10 +7,12 @@ import { applyExerciseInstructions } from './exercises/instructions.js';
 import { EXERCISES } from './exercises/index.js';
 import { initializeEnvironmentMetadata } from './exercises/environment.js';
 import { initializeApplication } from './bootstrap.js';
-import { state } from './core/index.js';
-import { recoverStorage, persistAll, prepareDurableStorage, migrateCurrentStorage } from './storage/index.js';
-import { initTiming, settleTimers, heartbeat } from './sessions/index.js';
-import { render, poolTick } from './ui/index.js';
+import { state } from './core/model.js';
+import { recoverStorage, persistAll, prepareDurableStorage, migrateCurrentStorage } from './storage/repository.js';
+import { initTiming } from './sessions/timing.js';
+import { settleTimers, heartbeat } from './sessions/index.js';
+import { render } from './ui/index.js';
+import { poolTick } from './ui/pool.js';
 import { registerPWA } from './pwa/client.js';
 // One writer per origin, including migrations and reset. The browser releases
 // this lock automatically when this document closes.
@@ -25,6 +28,7 @@ export async function writerAvailable(){
 const writer=await writerAvailable().catch(()=>null);
 if(writer){
 window.addEventListener?.('pageshow',event=>{if(event.persisted)location.reload();});
+registerRenderer(render);
 initializeApplication();
 initializePoolExercises();
 initializeEnvironmentMetadata();
@@ -46,7 +50,7 @@ window.matchMedia?.('(prefers-color-scheme: light)').addEventListener?.('change'
  const panel=document.createElement('main');
  panel.setAttribute('role','alert');
  const message=document.createElement('p');
- message.textContent=translateText(writer===null?'Storage lock unavailable. Please retry.':'SeaGym is already open. Close the other SeaGym tab or window, then tap Retry. If you just installed the app, close the browser tab you installed it from.');
+ message.textContent=translateText(writer===null?'Storage lock unavailable. Please retry.':'SwellReps is already open. Close the other SwellReps tab or window, then tap Retry. If you just installed the app, close the browser tab you installed it from.');
  panel.appendChild(message);
  const retry=document.createElement('button');
  retry.className='btn btn-primary';

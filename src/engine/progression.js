@@ -1,7 +1,7 @@
 import { exerciseTimingInsight } from './performance.js';
 import { equivalentWorkingIds } from './adaptive.js';
-import { finalized } from './index.js';
-import { state } from '../core/index.js';
+import { finalized } from './history-utils.js';
+import { state } from '../core/model.js';
 import { findExercise, replacementMeta } from '../exercises/index.js';
 function progressRows(ex,g,c,plan){
  const matching=state.history.filter(s=>finalized(s)&&s.feedback?.pain!=='yes'&&s.gymProfileSnapshot?.id===g.id).sort((a,b)=>(b.completedAt||b.endedAt||Date.parse(b.date))-(a.completedAt||a.endedAt||Date.parse(a.date)));
@@ -55,17 +55,17 @@ function applyWorkingProgression(w,ex,g,c){
  }
  const latest=observedLevel(rows[0]);
  const poor=s.dailyCheckIn?.restQuality==='poor';
- // A completed lighter prescription confirms only that dose. Keep the last
- // comparable normal day without awarding a rep, a set or a heavier weight.
- const normal=poor&&rows.slice(1).find(x=>x.s.dailyCheckIn?.restQuality!=='poor');
+ // One reduced day does not erase capability. A second reduction or an
+ // adverse signal requires fresh evidence instead of searching past it.
+ const normal=poor&&rows[1]?.s.dailyCheckIn?.restQuality!=='poor'?rows[1]:null;
  const prescribed=prior.targetDurationSec??prior.targetReps;
- const hold=normal&&normal.w.exerciseId===prior.exerciseId&&(s.completedAt??s.endedAt)-(normal.s.completedAt??normal.s.endedAt)<=90*86400000&&prescribed>0&&prescribed<observedLevel(normal)&&
-  normal.s.dailyCheckIn?.seaState===s.dailyCheckIn?.seaState&&
-  [normal,rows[0]].every(x=>x.s.feedback?.difficulty!=='too_hard'&&!x.s.feedback?.interrupted&&
-   x.logs.length>=Math.max(x===normal?2:1,x.w.originalPrescription?.targetSets??x.w.targetSets)&&
-   !x.w.setChanges?.some(change=>change.action==='manual_remove_set')&&
-   x.logs.every(l=>(l.actualWeightKg??0)===(last.actualWeightKg??0)&&amount(l)>=(x.w.targetDurationSec??x.w.targetReps)));
- const achieved=poor?(hold?observedLevel(normal):latest):repeated.length>=3?Math.max(latest,repeated[1]):latest;
+ const complete=x=>!x.w.setChanges?.some(change=>change.action==='manual_remove_set')&&x.logs.length>=Math.max(1,x.w.originalPrescription?.targetSets??x.w.targetSets)&&x.logs.every(l=>amount(l)>=(x.w.targetDurationSec??x.w.targetReps));
+ const compatible=x=>x&&x.w.exerciseId===prior.exerciseId&&Date.now()-(x.s.completedAt??x.s.endedAt)<=90*86400000&&x.s.dailyCheckIn?.seaState===s.dailyCheckIn?.seaState&&x.s.feedback?.difficulty!=='too_hard'&&x.s.feedback?.pain!=='yes'&&!x.s.feedback?.interrupted&&x.logs.every(l=>(l.actualWeightKg??0)===(last.actualWeightKg??0));
+ const hold=compatible(normal)&&compatible(rows[0])&&normal.logs.length>=2&&complete(normal)&&prescribed>0&&prescribed<observedLevel(normal);
+ const carried=prior.progression?.retainedWorkingLevel;
+ const carriedSource=carried&&rows.slice(1).find(x=>x.s.id===carried.sessionId);
+ const restore=!poor&&compatible(carriedSource)&&complete(carriedSource)&&carriedSource.logs.length>=2&&carried.target===observedLevel(carriedSource)&&complete(rows[0])&&compatible(rows[0])&&Date.now()-carried.at<=90*86400000&&carried.seaState===c.seaState&&carried.weightKg===(last.actualWeightKg??0)&&carried.target>latest;
+ const achieved=hold?observedLevel(normal):restore?carried.target:poor?latest:repeated.length>=3?Math.max(latest,repeated[1]):latest;
  if(!Number.isFinite(achieved)||achieved<=0)return w;
  const sore=c.soreness&&c.soreness!=='none'&&(c.soreness==='full_body'||(c.soreness==='upper_body'?['chest','back','shoulders','arms','upper_back','biceps','triceps'].includes(ex.muscleGroup):c.soreness==='lower_body'?['legs','glutes','quads','hamstrings','calves'].includes(ex.muscleGroup):ex.muscleGroup===c.soreness));
  const tired=observed.slice(0,2).length===2&&observed.slice(0,2).every(x=>x.s.feedback?.difficulty==='too_hard')||c.energy==='low'||c.restQuality==='poor'||c.painToday||sore;
@@ -79,8 +79,8 @@ function applyWorkingProgression(w,ex,g,c){
    !['vertical_push','vertical_pull'].includes(replacementMeta(ex).pattern)&&
    !ex.perSide&&comparable(rows[0])&&rows.filter(comparable).length>=2;
  const motionReady=!c.seaState||c.seaState==='calm'||(rows.length>=3&&rows.slice(0,3).every(comparable));
- const ready=!poor&&motionReady&&!tired&&c.restQuality!=='interrupted'&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
- let target=achieved,reason=hold?'Repeat the working level before reduced recovery work':'Use your recorded working level; no extra progression step';
+ const ready=!poor&&!restore&&motionReady&&!tired&&c.restQuality!=='interrupted'&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
+ let target=hold&&!complete(rows[0])?Math.min(achieved,prescribed):achieved,reason=hold&&!complete(rows[0])?'Repeat the reduced prescription; prior working level is retained':hold||restore?'Repeat the working level before reduced recovery work':'Use your recorded working level; no extra progression step';
  if(!poor&&!motionReady&&supportedRep&&allPrescribed&&!tired&&c.restQuality!=='interrupted'&&sameLoad){
   target++;reason='One more repetition after comparable supported work';
  }
@@ -108,7 +108,7 @@ function applyWorkingProgression(w,ex,g,c){
   if(next!=null){w.suggestedWeightKg=w.entryWeightKg=next;w.suggestedWeightText=next+' kg additional TOTAL';w.targetReps=w.entryReps=achieved;reason='Small additional-load step after repeated completed work';}
  }
 
- w.progression={model:'working-level-3',samples:recent.length,workingTarget:achieved,workingSets,workingWeightKg:last.actualWeightKg??null,reason,priorSession:s.id,fullPrescription:allPrescribed};return w;
+ w.progression={model:'working-level-3',samples:recent.length,workingTarget:achieved,workingSets,workingWeightKg:last.actualWeightKg??null,reason,priorSession:s.id,fullPrescription:allPrescribed,...(hold&&!complete(rows[0])?{retainedWorkingLevel:{sessionId:normal.s.id,target:achieved,sets:normal.logs.length,weightKg:last.actualWeightKg??0,seaState:s.dailyCheckIn?.seaState,at:normal.s.completedAt??normal.s.endedAt}}:{})};return w;
 }
 export function durationTrend(c,g){
  const rows=state.history.filter(s=>(s.finished||s.completed)&&/^0\.(?:0\.(?:1[2-9]|[2-9]\d)|[1-9]\d*\.\d+)(?:\.\d+)?$/.test(s.version||'')&&s.gymProfileSnapshot?.id===g.id&&s.dailyCheckIn?.energy===c.energy&&s.profileSnapshot?.goal===state.profile.goal&&s.feedback?.pain!=='yes'&&!s.feedback?.interrupted&&s.elapsedSec>0&&s.initialPrediction?.totalSec>0&&Object.values(s.blocks).flat().every(w=>w.origin!=='manual_addition'&&!w.skipped&&!w.replacedBy&&w.actualSets.length>=w.targetSets)).sort((a,b)=>(b.endedAt||0)-(a.endedAt||0)).slice(0,6);

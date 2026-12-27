@@ -1,18 +1,16 @@
 {
-  "name": "seagym-web",
-  "version": "0.1.6",
+  "name": "swellreps-web",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "SeaGym modular offline PWA for Netlify; native ES modules, dependency-free Node build",
+  "description": "SwellReps modular offline PWA for Netlify; native ES modules, dependency-free Node build",
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs",
     "test": "node tests/run-current.cjs",
     "test:legacy": "node tests/run-all.cjs",
     "test:pwa": "node tests/pwa.test.mjs",
-    "test:browser": "node tests/browser.mjs",
-    "build:standalone": "node scripts/build.mjs && node scripts/standalone.mjs",
-    "test:standalone": "node scripts/standalone.mjs && node tests/standalone.cjs"
+    "test:browser": "node tests/browser.mjs"
   },
   "engines": {
     "node": ">=22"

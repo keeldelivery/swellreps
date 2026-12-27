@@ -1,0 +1,19 @@
+{
+  "status": "NOT RUN / blocked",
+  "completedChecks": 0,
+  "physicalAndroid": false,
+  "attempts": [
+    {
+      "scope": "sandbox local preview",
+      "result": "EPERM binding 127.0.0.1:4173"
+    },
+    {
+      "scope": "allowed local Vivaldi/Playwright isolated profile",
+      "result": "stalled; only own confirmed test/server processes terminated"
+    },
+    {
+      "scope": "allowed retry with stage logging and timeout",
+      "result": "reached opening app; timeout exit 124 after 120 seconds; no viewport/offline assertions completed"
+    }
+  ]
+}

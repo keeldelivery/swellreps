@@ -2,6 +2,11 @@ import fs from 'node:fs';import path from 'node:path';import crypto from 'node:c
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const appVersion=JSON.parse(fs.readFileSync(root+'/package.json','utf8')).version;
 function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)])}
+// One ordered initialization manifest for native modules and the VM test adapter.
+const initialization=JSON.parse(fs.readFileSync(root+'/src/initialization.json'));
+const domains=[...new Set(initialization.map(x=>x.domain))];
+if(new Set(initialization.map(x=>x.name)).size!==initialization.length)throw Error('Duplicate initializer');
+fs.writeFileSync(root+'/src/bootstrap.js',domains.map(d=>`import * as ${d} from './${d}/index.js';`).join('\n')+'\nexport function initializeApplication(){\n'+initialization.map(x=>`  ${x.domain}.${x.name}();`).join('\n')+'\n}\n');
 const languagePacks={};
 for(const file of files(root+'/src/locales').filter(p=>p.endsWith('.json')).sort()){
  const pack=JSON.parse(fs.readFileSync(file,'utf8'));
@@ -23,8 +28,8 @@ let html=fs.readFileSync(root+'/index.html','utf8').replaceAll('__APP_VERSION__'
 fs.writeFileSync(out+'/index.html',html);
 const shell=['./','./index.html',...files(out).filter(p=>!p.endsWith('/_headers')&&!p.endsWith('/_redirects')&&!p.endsWith('/index.html')).map(p=>'./'+path.relative(out,p).replaceAll('\\','/'))];
 const worker=fs.readFileSync(root+'/src/pwa/worker.js','utf8').replaceAll('__BUILD_ID__',id).replaceAll('__APP_VERSION__',appVersion).replace('__PRECACHE__',JSON.stringify(shell));new vm.Script(worker);fs.writeFileSync(out+'/sw.js',worker);
-fs.writeFileSync(out+'/build-info.json',JSON.stringify({app:'SeaGym',version:appVersion,release:id,assets:shell,sha256:Object.fromEntries(files(out).map(p=>[path.relative(out,p),crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')]))},null,2));
+fs.writeFileSync(out+'/build-info.json',JSON.stringify({app:'SwellReps',version:appVersion,release:id,assets:shell,sha256:Object.fromEntries(files(out).map(p=>[path.relative(out,p),crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')]))},null,2));
 // VM compatibility adapter generated from the same native modules; never deployed.
 fs.mkdirSync(root+'/.qa',{recursive:true});const flat=[...modules].sort((a,b)=>Number(b.endsWith('/language-registry.js'))-Number(a.endsWith('/language-registry.js'))).filter(p=>!p.includes('/pwa/')&&!p.endsWith('/main.js')&&!p.endsWith('/bootstrap.js')).map(p=>fs.readFileSync(p,'utf8').replaceAll('__APP_VERSION__',appVersion).replace(/^import .*?;\n/gm,'').replace(/^export \{[^}]+\};?\s*$/gm,'').replace(/^export (?=async function |function |const |let )/gm,'')).join('\n');
-const initialization=JSON.parse(fs.readFileSync(root+'/src/initialization.json'));const runtime=flat+'\n'+initialization.map(x=>x.name+'();').join('\n')+'\ninitializePoolExercises();initializeEnvironmentMetadata();applySidePolicy(EXERCISES);applyExerciseInstructions(EXERCISES);\nrecoverStorage();initTiming(state.session);persistAll();settleTimers();render();setInterval(heartbeat,200);';new vm.Script(runtime);fs.writeFileSync(root+'/.qa/runtime.js',runtime);fs.writeFileSync(root+'/.qa/runtime.html','<style>'+fs.readFileSync(root+'/src/styles/app.css','utf8')+'</style><script>'+runtime+'</script>');
-console.log('SeaGym v'+appVersion+' release '+id+' → dist ('+files(out).length+' files)');
+const runtime=flat+'\n'+initialization.map(x=>x.name+'();').join('\n')+'\ninitializePoolExercises();initializeEnvironmentMetadata();applySidePolicy(EXERCISES);applyExerciseInstructions(EXERCISES);\nregisterRenderer(render);recoverStorage();initTiming(state.session);persistAll();settleTimers();render();setInterval(heartbeat,200);';new vm.Script(runtime);fs.writeFileSync(root+'/.qa/runtime.js',runtime);fs.writeFileSync(root+'/.qa/runtime.html','<style>'+fs.readFileSync(root+'/src/styles/app.css','utf8')+'</style><script>'+runtime+'</script>');
+console.log('SwellReps v'+appVersion+' release '+id+' → dist ('+files(out).length+' files)');

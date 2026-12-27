@@ -1,7 +1,7 @@
 import { initializeCalisthenics } from './calisthenics.js';
 import { initializeConditioning } from './conditioning.js';
 import { initializeMasterCatalog } from './catalog.js';
-import { muscleWeights } from '../engine/index.js';
+import { muscleWeights } from '../engine/rules.js';
 import { EXERCISES, REPLACEMENT_META, EQUIPMENT_LIST } from './index.js';
 export function initializeEnvironmentMetadata(){
   if(!EQUIPMENT_LIST.some(([id])=>id==='hang_support'))EQUIPMENT_LIST.push(['hang_support','Suitable support for hanging (not necessarily pull-ups)']);

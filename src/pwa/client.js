@@ -1,6 +1,6 @@
 import { translateText } from '../core/i18n.js';
-import { state } from '../core/index.js';
-import { persistAll, storageError, storageConflict } from '../storage/index.js';
+import { state } from '../core/model.js';
+import { persistAll, storageError, storageConflict } from '../storage/repository.js';
 import { hasUnfinishedWork } from './policy.js';
 export const RELEASE = '__BUILD_ID__';
 let installedHere=false;
@@ -12,7 +12,7 @@ function showStatus(message='') {
   const label=document.createElement('span');label.textContent=message||(navigator.onLine?((registration&&!navigator.serviceWorker.controller&&!registration.active)?'Preparing offline access…':''):(navigator.serviceWorker?.controller?'Offline — workouts stay on this device.':'Offline in this page only — reopen online to finish offline setup.'));host.append(label);
   if(installedHere&&!storageError&&!storageConflict){
     const notice=document.createElement('strong');
-    notice.textContent=translateText(hasUnfinishedWork(state)?'SeaGym installed. Finish and save your workout before closing this tab. Then open the app while online.':'SeaGym installed. Close this browser tab, then open SeaGym from your home screen while online.');
+    notice.textContent=translateText(hasUnfinishedWork(state)?'SwellReps installed. Finish and save your workout before closing this tab. Then open the app while online.':'SwellReps installed. Close this browser tab, then open SwellReps from your home screen while online.');
     host.append(notice);
   }
   if(registration?.waiting){
@@ -24,7 +24,7 @@ function showStatus(message='') {
       button.textContent='Install';button.disabled=Boolean(state.updateLocked);
       button.onclick=()=>requestUpdate();host.append(button);
     }
-  }else if(installPrompt){const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent='Install SeaGym';button.onclick=async()=>{await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;showStatus()};host.append(button)}
+  }else if(installPrompt){const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent='Install SwellReps';button.onclick=async()=>{await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;showStatus()};host.append(button)}
   if(message&&!registration&&!hasUnfinishedWork(state)&&'serviceWorker' in navigator){
     const retry=document.createElement('button');
     retry.type='button';retry.className='btn btn-secondary btn-sm';retry.textContent='Check again';
@@ -52,7 +52,7 @@ export async function registerPWA(){
         const allowed=!hasUnfinishedWork(state)&&saveBeforeUpdate();
         if(allowed){state.updateLocked=true;clearTimeout(lockTimer);lockTimer=setTimeout(releaseLock,8000)}
         event.source?.postMessage({type:'UPDATE_VOTE',token:m.token,allowed,release:RELEASE});
-      }else if(m.type==='UPDATE_BLOCKED'){releaseLock();showStatus('Update waiting: another SeaGym tab has unfinished work or did not respond.');}
+      }else if(m.type==='UPDATE_BLOCKED'){releaseLock();showStatus('Update waiting: another SwellReps tab has unfinished work or did not respond.');}
       else if(m.type==='VERSION_QUERY')event.source?.postMessage({type:'VERSION_REPLY',token:m.token,release:RELEASE});
     });
     navigator.serviceWorker.addEventListener('controllerchange',()=>{

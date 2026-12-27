@@ -1,7 +1,7 @@
 import { rollingWorkload } from './workload.js';
-import { state } from '../core/index.js';
+import { state } from '../core/model.js';
 import { replacementMeta, findExercise } from '../exercises/index.js';
-import { muscleWeights, localFatigue } from './index.js';
+import { muscleWeights, localFatigue } from './rules.js';
 import { finalized, hasLearningWork } from './history-utils.js';
 const ADAPTIVE_ROLES={push:['horizontal_push','vertical_push'],pull:['horizontal_pull','vertical_pull'],squat:['knee_dominant','knee_hold','step'],hinge:['hip_hinge','hip_extension'],core:['anti_extension','anti_rotation','lateral_stability','trunk_flexion','trunk_rotation'],arms:['elbow_flexion','elbow_extension','grip_hang'],cardio:['cardio']};
 export function adaptiveRole(ex){if(!ex)return 'other';return Object.keys(ADAPTIVE_ROLES).find(k=>ADAPTIVE_ROLES[k].includes(replacementMeta(ex).pattern))||'other';}

@@ -80,7 +80,8 @@ assert.equal(manual(),15);
 c.state.history.push(work(7,15));
 assert.equal(manual(),15);
 c.state.history[0]=work(3,12,10,true);
-assert.equal(manual(),10);
+// 0.2.0: repeat the assigned reduced dose, retaining capability separately.
+assert.equal(manual(),12);
 console.log('PASS recovery hold and missed prescription');
 for(const [n,step] of [[2,0],[3,5],[6,10],[9,15]])assert.equal(e.transitionReduction(75,Array(n).fill(55)),step);
 assert.equal(e.transitionReduction(75,[70,70,70,70,70,70]),5);

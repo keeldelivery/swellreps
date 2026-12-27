@@ -1,4 +1,4 @@
-import { state } from '../core/index.js';
+import { state } from '../core/model.js';
 import { finalized, hasLearningWork } from './history-utils.js';
 import { retainedPrescription } from './work-dose.js';
 import { findExercise, replacementMeta } from '../exercises/index.js';

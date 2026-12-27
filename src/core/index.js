@@ -1,91 +1,21 @@
-/* SeaGym v0.0.11 — core; native ES module. */
+import { uid, LABELS, _initializeCore2, ZONES, _initializeCore3, DEFAULT_PROFILE, _initializeCore4, STANDARD_SHIP_GYM, _initializeCore5, normalizeGym, state, initializeState, activeGymProfile, zoneEquipment, migrateMetricDrafts, bounded, localDayKey, resetDailyCheckin } from './model.js';
+/* SwellReps v0.0.11 — core; native ES module. */
 import { CORE_DETAILS, CURATED_V5, DECK_EXERCISES, EQUIPMENT_LIST, EXERCISES, EXTRA_FIELDS, EXTRA_MASTER, EXTRA_TEACHING, MASTER_SELECTION, REPLACEMENT_META, ROUGH_EXERCISES, SIDES_TIME, SIDE_REPS, TEACHING, findExercise } from '../exercises/index.js';
-import { STORE_KEYS, applyPersistentData, load, migratingLegacy, oldSnapshot } from '../storage/index.js';
-import { REPLACEMENT_GROUPS, REPLACEMENT_SETUP, flatSequence, normalizeSession } from '../sessions/index.js';
-import { roundKg } from '../engine/index.js';
-import { INVENTORY_GROUPS } from '../ui/index.js';
+import { STORE_KEYS, applyPersistentData, load, migratingLegacy, oldSnapshot } from '../storage/repository.js';
+import { REPLACEMENT_GROUPS, REPLACEMENT_SETUP, normalizeSession } from '../sessions/records.js';
 
-function uid() {
-  return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
-}
-let LABELS;
-function _initializeCore2() {
-  LABELS = {
-    role: {
-      Master: 'Master',
-      ChiefOfficer: 'Chief Officer',
-      ChiefEngineer: 'Chief Engineer',
-      Crew: 'Crew'
-    },
-    activityLevel: {
-      mostly_sitting: 'Mostly sitting',
-      mostly_standing: 'Mostly standing / active watch'
-    },
-    fitnessLevel: {
-      beginner: 'Beginner',
-      intermediate: 'Intermediate',
-      advanced: 'Advanced'
-    },
-    goal: {
-      weight_loss: 'Weight loss',
-      general_fitness: 'General fitness',
-      strength: 'Strength'
-    },
-    seaState: {
-      calm: 'Calm',
-      slight: 'Slight',
-      moderate: 'Moderate',
-      rough: 'Rough'
-    },
-    energy: {
-      low: 'Low',
-      normal: 'Normal',
-      high: 'High'
-    },
-    soreness: {
-      none: 'None',
-      upper_body: 'Upper body',
-      lower_body: 'Lower body',
-      back: 'Back',
-      shoulders: 'Shoulders',
-      knees: 'Knees'
-    }
-  };
-}
-let ZONES;
-function _initializeCore3() {
-  ZONES = {
-    gym: 'Ship Gym',
-    cabin: 'Cabin',
-    bridge: 'Bridge',
-    deck: 'Deck (at sea)',
-    pool: 'Pool'
-  };
-}
-let DEFAULT_PROFILE;
-function _initializeCore4() {
-  DEFAULT_PROFILE = {
-    role: 'Master',
-    activityLevel: 'mostly_sitting',
-    fitnessLevel: 'beginner',
-    goal: 'general_fitness',
-    preferredDuration: 20,
-    units: 'kg',
-    activeGymProfileId: 'standard_ship_gym',
-    healthLimitations: 'none'
-  };
-}
-let STANDARD_SHIP_GYM;
-function _initializeCore5() {
-  STANDARD_SHIP_GYM = {
-    id: 'standard_ship_gym',
-    name: 'Standard Ship Gym',
-    type: 'vessel',
-    equipment: ['bodyweight', 'exercise_mat', 'fixed_rail', 'fixed_dumbbells', 'bench', 'multigym', 'treadmill'],
-    dumbbellWeightsKg: [4, 6, 8, 10, 12, 15, 18, 20],
-    notes: ''
-  };
-}
+
+import { INVENTORY_GROUPS } from '../ui/inventory.js';
+
+
+
+
+
+
+
+
+
+
 function _initializeCore9() {
   MASTER_SELECTION.push(['SG-0204', 'Slow Mountain Climber', 'core', 'core', 'bodyweight', 'floor', false, 8], ['SG-0207', 'Bear Plank Hold', 'core', 'core', 'bodyweight', 'floor', true, 20]);
 }
@@ -165,56 +95,9 @@ function _initializeCore30() {
     e.seaStateAllowed = ['calm', 'slight', 'moderate', 'rough'];
   }
 }
-function normalizeGym(g) {
-  return {
-    ...g,
-    equipment: [...new Set(['bodyweight', ...(g.equipment || [])])],
-    zoneEquipment: {
-      gym: [...new Set(['bodyweight', ...(g.zoneEquipment?.gym || g.equipment || [])])],
-      cabin: ['bodyweight', ...(g.zoneEquipment?.cabin || []).filter(e => e !== 'bodyweight')],
-      bridge: ['bodyweight', ...(g.zoneEquipment?.bridge || []).filter(e => e !== 'bodyweight')],
-      deck: ['bodyweight', ...(g.zoneEquipment?.deck || ['fixed_step']).filter(e => e !== 'bodyweight')]
-    },
-    dumbbellWeightsKg: g.dumbbellWeightsKg || [2, 3, 5, 6, 8, 10, 12, 15, 18, 20],
-    barbellWeightsKg: g.barbellWeightsKg || [],
-    plates: g.plates || []
-  };
-}
-let state;
-function _initializeCore34() {
-  state = {
-    route: 'checkin',
-    profile: load(STORE_KEYS.profile, null),
-    gymProfiles: load(STORE_KEYS.gymProfiles, [{
-      ...STANDARD_SHIP_GYM,
-      dumbbellWeightsKg: [2, 3, 5, 6, 8, 10, 12, 15, 18, 20]
-    }]),
-    activeGymId: load(STORE_KEYS.activeGym, 'standard_ship_gym'),
-    history: load(STORE_KEYS.history, []),
-    session: load(STORE_KEYS.session, null),
-    onboardDraft: {
-      ...DEFAULT_PROFILE
-    },
-    checkinDraft: {
-      seaState: 'calm',
-      zone: 'deck',
-      energy: 'normal',
-      soreness: 'none',
-      painToday: false,
-      duration: 30
-    },
-    feedbackDraft: {
-      difficulty: 'good',
-      seaChange: 'same',
-      pain: 'no',
-      notes: ''
-    },
-    inventoryZone: 'gym',
-    inventoryEditor: null,
-    inventoryEditorDraft: null,
-    notice: ''
-  };
-}
+
+
+
 function _initializeCore35() {
   if (oldSnapshot && [1, 2, 3].includes(oldSnapshot.schemaVersion) && oldSnapshot.data) {
     applyPersistentData(oldSnapshot.data);
@@ -238,23 +121,9 @@ function _initializeCore39() {
 function _initializeCore40() {
   if (state.session) state.route = state.session.endedAt ? 'summary' : 'player';else if (['player', 'summary', 'exerciseDetail'].includes(state.route)) state.route = 'checkin';
 }
-function activeGymProfile() {
-  return state.gymProfiles.find(g => g.id === state.activeGymId) || state.gymProfiles[0];
-}
-function zoneEquipment(g, z) {
-  const zones=['cabin','bridge'].includes(z)?['cabin','bridge']:[z];
-  const eq=['bodyweight','band_anchor',...zones.flatMap(zone=>g.zoneEquipment[zone]||[])];
-  if(eq.includes('pull_up_bar'))eq.push('hang_support');
-  return [...new Set(eq)];
-}
-function migrateMetricDrafts(data) {
-  if (!data.profile) return;
-  if (data.profile.units === 'lb' && data.profile.unitStorage!=='si-1') for (const s of [...(data.history || []), ...(data.session ? [data.session] : [])]) for (const {
-    we
-  } of flatSequence(s)) for (const d of Object.values(we.drafts || {})) if (d.weight !== '' && Number.isFinite(Number(d.weight))) d.weight = String(roundKg(Number(d.weight) / 2.20462));
-  if(data.profile.unitStorage!=='si-1')data.profile.units = 'kg';
-  data.profile.unitStorage='si-1';
-}
+
+
+
 function _initializeCore52() {
   for (const [pattern, difficulty, variant, ids] of REPLACEMENT_GROUPS) for (const id of ids) REPLACEMENT_META.set(id, {
     pattern,
@@ -262,9 +131,7 @@ function _initializeCore52() {
     variant
   });
 }
-function bounded(n, lo, hi) {
-  return Math.max(lo, Math.min(hi, n));
-}
+
 function _initializeCore57() {
   for (const e of CURATED_V5) {
     EXERCISES.push(e);
@@ -437,12 +304,8 @@ function _initializeCore88() {
 
 export { uid, LABELS, _initializeCore2, ZONES, _initializeCore3, DEFAULT_PROFILE, _initializeCore4, STANDARD_SHIP_GYM, _initializeCore5, _initializeCore9, _initializeCore13, _initializeCore14, _initializeCore17, _initializeCore22, _initializeCore23, _initializeCore24, _initializeCore25, _initializeCore26, _initializeCore27, _initializeCore28, _initializeCore29, _initializeCore30, normalizeGym, state, _initializeCore34, _initializeCore35, _initializeCore36, _initializeCore37, _initializeCore38, _initializeCore39, _initializeCore40, activeGymProfile, zoneEquipment, migrateMetricDrafts, _initializeCore52, bounded, _initializeCore57, _initializeCore58, _initializeCore59, _initializeCore60, _initializeCore61, _initializeCore62, _initializeCore63, _initializeCore64, _initializeCore65, _initializeCore76, _initializeCore77, _initializeCore78, _initializeCore79, _initializeCore80, _initializeCore81, _initializeCore82, _initializeCore83, _initializeCore84, _initializeCore85, _initializeCore88 };
 
-function localDayKey(now=new Date()) { return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`; }
-function resetDailyCheckin(force=false) {
- const today=localDayKey();
- if(!force&&state.checkinDraft?.checkinDay===today)return false;
- const prior=state.checkinDraft||{};
- state.checkinDraft={...prior,checkinDay:today,energy:'normal',soreness:'none',painToday:false,restQuality:'not_reported',duration:[20,45,60].includes(state.profile?.preferredDuration)?state.profile.preferredDuration:20};
- state.readinessOpen=false;return true;
-}
+
+
 export { localDayKey, resetDailyCheckin };
+
+function _initializeCore34(){ initializeState(load, STORE_KEYS); }

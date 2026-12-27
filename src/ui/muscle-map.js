@@ -1,5 +1,5 @@
-import { recentLoad } from '../engine/index.js';
-import { state } from '../core/index.js';
+import { recentLoad } from '../engine/rules.js';
+import { state } from '../core/model.js';
 import { translateText } from '../core/i18n.js';
 // Local vector artwork: shared silhouette and mirrored muscle regions, no remote assets.
 function muscleFigure(back,colour){

@@ -742,3 +742,7 @@ input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)
 .player-exercise .btn-row:has([data-bridge-mode]){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:12px}
 [data-bridge-mode]{min-height:48px;font-weight:700}
 [data-bridge-mode][aria-pressed=true]{background:#00665c;color:white;border-color:#00665c}
+
+/* Selected theme and time adjustments remain visible in both palettes. */
+.theme-options .chip[aria-pressed=true]{background:var(--accent);color:var(--on-action);border:2px solid var(--text)}
+button[data-action=adjust-target]{min-width:56px;min-height:44px;border:1px solid var(--line-hi);background:var(--surface-hi);color:var(--text)}

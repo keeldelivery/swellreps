@@ -1,0 +1,130 @@
+{
+  "scope": "Current runtime/build/backend only; tests/fixtures and historical docs retain original version names; original release folders untouched",
+  "files": [
+    {
+      "path": "src/main.js",
+      "occurrences": 2,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "src/core/i18n.js",
+      "occurrences": 3,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "src/core/language-registry.js",
+      "occurrences": 12,
+      "reason": "Generated copy of localized/catalog data; see source exceptions"
+    },
+    {
+      "path": "src/styles/app.css",
+      "occurrences": 3,
+      "reason": "Historical CSS provenance comments"
+    },
+    {
+      "path": "src/pwa/worker.js",
+      "occurrences": 2,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "src/locales/uk.json",
+      "occurrences": 4,
+      "reason": "Legacy backup format/error explanation; schema4 compatibility"
+    },
+    {
+      "path": "src/locales/en.json",
+      "occurrences": 4,
+      "reason": "Legacy backup format/error explanation; schema4 compatibility"
+    },
+    {
+      "path": "src/locales/ru.json",
+      "occurrences": 4,
+      "reason": "Legacy backup format/error explanation; schema4 compatibility"
+    },
+    {
+      "path": "src/exercises/index.js",
+      "occurrences": 31,
+      "reason": "Historical exercise provenance and stable IDs"
+    },
+    {
+      "path": "src/exercises/environment.js",
+      "occurrences": 1,
+      "reason": "Historical exercise provenance and stable IDs"
+    },
+    {
+      "path": "src/exercises/calisthenics.js",
+      "occurrences": 4,
+      "reason": "Historical exercise provenance and stable IDs"
+    },
+    {
+      "path": "src/exercises/pool.js",
+      "occurrences": 1,
+      "reason": "Historical exercise provenance and stable IDs"
+    },
+    {
+      "path": "src/exercises/conditioning.js",
+      "occurrences": 1,
+      "reason": "Historical exercise provenance and stable IDs"
+    },
+    {
+      "path": "src/exercises/master-data.js",
+      "occurrences": 185,
+      "reason": "Historical exercise provenance and stable IDs"
+    },
+    {
+      "path": "src/sessions/index.js",
+      "occurrences": 2,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "src/sessions/pool-recovery.js",
+      "occurrences": 1,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "src/storage/validation.js",
+      "occurrences": 3,
+      "reason": "Legacy backup format/error explanation; schema4 compatibility"
+    },
+    {
+      "path": "src/storage/repository.js",
+      "occurrences": 30,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "src/storage/server-export.js",
+      "occurrences": 3,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "src/storage/history.js",
+      "occurrences": 3,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "src/storage/database.js",
+      "occurrences": 8,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "src/ui/index.js",
+      "occurrences": 3,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "src/ui/pool.js",
+      "occurrences": 2,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    },
+    {
+      "path": "scripts/analytics-export.mjs",
+      "occurrences": 4,
+      "reason": "Legacy backup format/error explanation; schema4 compatibility"
+    },
+    {
+      "path": "netlify/lib/backup-api.mjs",
+      "occurrences": 5,
+      "reason": "Persisted keys, cache/lock/protocol identity or legacy environment alias"
+    }
+  ]
+}
