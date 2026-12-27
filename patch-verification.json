@@ -1,13 +1,14 @@
 {
-  "version": "0.1.6",
-  "build": "2d8d243c88867978",
-  "date": "2026-12-26",
-  "status": "Local candidate",
+  "version": "0.2.0",
+  "build": "7398ed9ccfb867cd",
+  "date": "2026-12-27",
+  "status": "Release authorized; check Netlify deployment state separately",
   "schemaVersion": 4,
   "source": ".",
-  "netlifyZip": "../SeaGym_v0.1.6_Netlify.zip",
-  "netlifyZipSHA256": "7aa6e9483c2f392d228d0f2b4befeaf4ae7a971346f5c3e465416e517a6cb51f",
-  "tests": "384/384 + 48 pool schedules, transitions, receipt, schema 4 replay (29 sessions, 482 sets)",
-  "browser": "blocked, Android not run",
-  "deployed": false
+  "testedCode": "0e3b0d96ab31751738e65a62a23f0688b50f21ca",
+  "tests": "1198/1198 Node groups; 768 duration cases; 2 schema4 directions; 71/71 reproducible build files",
+  "browser": "NOT RUN / blocked",
+  "physicalAndroid": "NOT RUN",
+  "historicalReleasePackages": "Removed from current tree; local archives retained",
+  "releaseEvidence": "docs/development/0.2.0/QA_results.json"
 }
