@@ -1,6 +1,7 @@
+import { BACKUP_TRANSPORT_BYTES, BACKUP_DECODED_BYTES, BACKUP_HISTORY_LIMIT } from '../../src/core/backup-limits.js';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { timingSafeEqual, createHash } from 'node:crypto';
-const MAX_BACKUP_BYTES=4*1024*1024;
+const MAX_BACKUP_BYTES=BACKUP_TRANSPORT_BYTES;
 function canonicalBackup(value){
  if(Array.isArray(value))return '['+value.map(canonicalBackup).join(',')+']';
  if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonicalBackup(value[k])).join(',')+'}';
@@ -15,7 +16,7 @@ function participantHash(raw){
  const group=typeof raw.backupGroupId==='string'&&/^[a-zA-Z0-9_-]{1,200}$/.test(raw.backupGroupId)?raw.backupGroupId:raw.lineageId;
  return createHash('sha256').update(group).digest('hex');
 }
-function validBackupShape(raw){return raw&&raw.app==='SeaGym'&&raw.schemaVersion===4&&typeof raw.lineageId==='string'&&raw.lineageId.length>0&&raw.lineageId.length<=200&&Number.isSafeInteger(raw.revision)&&raw.revision>=0&&raw.data&&Array.isArray(raw.data.history)&&raw.data.history.length<=10000&&Array.isArray(raw.data.gymProfiles)&&raw.data.gymProfiles.length<=100&&raw.data.history.every(s=>s&&typeof s.id==='string'&&s.id.length<=200&&s.blocks&&typeof s.blocks==='object');}
+function validBackupShape(raw){return raw&&raw.app==='SeaGym'&&raw.schemaVersion===4&&typeof raw.lineageId==='string'&&raw.lineageId.length>0&&raw.lineageId.length<=200&&Number.isSafeInteger(raw.revision)&&raw.revision>=0&&raw.data&&Array.isArray(raw.data.history)&&raw.data.history.length<=BACKUP_HISTORY_LIMIT&&Array.isArray(raw.data.gymProfiles)&&raw.data.gymProfiles.length<=100&&raw.data.history.every(s=>s&&typeof s.id==='string'&&s.id.length<=200&&s.blocks&&typeof s.blocks==='object');}
 function createBackupHandler({getStore,env}){
  return async function(request){
   const method=request.method;if(!['POST','GET','DELETE'].includes(method))return backupResponse(405,{error:'method_not_allowed'});
@@ -35,7 +36,7 @@ function createBackupHandler({getStore,env}){
    }
    if(method==='GET'){
     const key=requestURL.searchParams.get('key');
-    if(key){if(!/^[a-f0-9]{64}\.json(?:\.gz)?$/.test(key))return backupResponse(400,{error:'invalid_key'});const value=await store.get(key,{type:key.endsWith('.gz')?'arrayBuffer':'json'});if(!value)return backupResponse(404,{error:'not_found'});return backupResponse(200,key.endsWith('.gz')?JSON.parse(gunzipSync(Buffer.from(value),{maxOutputLength:MAX_BACKUP_BYTES}).toString('utf8')):value);}
+    if(key){if(!/^[a-f0-9]{64}\.json(?:\.gz)?$/.test(key))return backupResponse(400,{error:'invalid_key'});const value=await store.get(key,{type:key.endsWith('.gz')?'arrayBuffer':'json'});if(!value)return backupResponse(404,{error:'not_found'});return backupResponse(200,key.endsWith('.gz')?JSON.parse(gunzipSync(Buffer.from(value),{maxOutputLength:BACKUP_DECODED_BYTES}).toString('utf8')):value);}
     // Bounded pagination avoids downloading every tester backup for a list request.
     const after=requestURL.searchParams.get('after')||'';if(after&&!/^[a-f0-9]{64}\.json(?:\.gz)?$/.test(after))return backupResponse(400,{error:'invalid_cursor'});
     const entries=[];for await(const page of store.list({paginate:true})){for(const blob of page.blobs){if(blob.key>after)entries.push({key:blob.key});if(entries.length>=100)break;}if(entries.length>=100)break;}
@@ -45,8 +46,8 @@ function createBackupHandler({getStore,env}){
    const length=Number(request.headers.get('content-length'));if(Number.isFinite(length)&&length>MAX_BACKUP_BYTES)return backupResponse(413,{error:'backup_too_large'});
    const reader=request.body?.getReader();if(!reader)return backupResponse(400,{error:'empty_backup'});const chunks=[];let bytes=0;
    while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>MAX_BACKUP_BYTES){await reader.cancel();return backupResponse(413,{error:'backup_too_large'});}chunks.push(Buffer.from(value));}
-   let text;try{const input=Buffer.concat(chunks);text=(/^application\/gzip/i.test(request.headers.get('content-type')||'')?gunzipSync(input,{maxOutputLength:MAX_BACKUP_BYTES}):input).toString('utf8');}catch{return backupResponse(400,{error:'invalid_compression'});}
-   if(Buffer.byteLength(text)>MAX_BACKUP_BYTES)return backupResponse(413,{error:'backup_too_large'});
+   let text;try{const input=Buffer.concat(chunks);text=(/^application\/gzip/i.test(request.headers.get('content-type')||'')?gunzipSync(input,{maxOutputLength:BACKUP_DECODED_BYTES}):input).toString('utf8');}catch{return backupResponse(400,{error:'invalid_compression'});}
+   if(Buffer.byteLength(text)>BACKUP_DECODED_BYTES)return backupResponse(413,{error:'backup_too_large'});
    let raw;try{raw=JSON.parse(text);}catch{return backupResponse(400,{error:'invalid_json'});}
    if(!validBackupShape(raw))return backupResponse(400,{error:'invalid_backup'});
    if(automatic&&request.headers.get('x-seagym-participant')!==raw.lineageId)return backupResponse(400,{error:'invalid_participant'});

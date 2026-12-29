@@ -7,5 +7,72 @@
     "Expected a SwellReps or legacy SeaGym JSON backup with schemaVersion 1.": "Expected a SwellReps or legacy SeaGym JSON backup with schemaVersion 1.",
     "Expected a SwellReps or legacy SeaGym JSON backup with schemaVersion 1, 2, 3 or 4.": "Expected a SwellReps or legacy SeaGym JSON backup with schemaVersion 1, 2, 3 or 4."
   },
-  "exercises": {}
+  "exercises": {
+    "deck_ladder_climb": {
+      "name": "Vertical Ladder Ascent and Descent",
+      "setup": "Choose a consistent reachable rung level on an authorized fixed ladder.",
+      "steps": [
+        "Climb one rung at a time, keeping secure hand contact.",
+        "Descend under control to the starting position."
+      ],
+      "cues": [
+        "Keep the same height for comparable results.",
+        "Do not jump down or add a reach that releases a hand."
+      ],
+      "counting": "One complete ascent and descent is one repetition.",
+      "breathing": "Breathe steadily."
+    },
+    "sr21_band_triceps_one_arm": {
+      "name": "Seated One-Arm Band Triceps Extension",
+      "setup": "Sit upright. Hold one end of the band behind your back with the lower hand. Hold the other end above your head with the working hand.",
+      "steps": [
+        "Keep the lower hand still as the anchor. Straighten the upper elbow without moving the upper arm.",
+        "Bend the working elbow slowly. Complete the target on this side, then switch arms."
+      ],
+      "cues": [
+        "Do not wrap the band around your neck."
+      ],
+      "counting": "One extension and return is one repetition on that side.",
+      "breathing": "Breathe steadily."
+    },
+    "SG-0264": {
+      "name": "Half-Kneeling Front-Hip Stretch",
+      "setup": "Kneel on one knee, with the other foot flat in front of you. Use a mat if available.",
+      "steps": [
+        "Keep the trunk upright and gently tuck the pelvis.",
+        "Move the pelvis slightly forward until a mild stretch is felt at the front of the rear hip. Hold, then switch sides."
+      ],
+      "cues": [
+        "Do not arch the lower back or bounce."
+      ],
+      "counting": "Hold for the displayed time on each side.",
+      "breathing": "Breathe steadily."
+    },
+    "SG-0065": {
+      "name": "Narrow-Hand Push-Up (Triangle Hands)",
+      "setup": "Start in a high plank with hands close together beneath your chest, thumbs and index fingers forming a diamond if comfortable.",
+      "steps": [
+        "Lower your chest by bending the elbows close to your body.",
+        "Press back up."
+      ],
+      "cues": [
+        "Keep wrists comfortable; do not force your hands together if that position hurts."
+      ],
+      "breathing": "Breathe out during the harder part and breathe in as you return; keep breathing rather than straining with a held breath.",
+      "counting": "One complete movement out and back to the starting position is one rep."
+    },
+    "SG-0165": {
+      "name": "Band Overhead Triceps Extension – Seated",
+      "setup": "Sit upright. Hold one end of the band behind your back with the lower hand. Hold the other end above your head with the working hand.",
+      "steps": [
+        "Keep the lower hand still as the anchor. Straighten the upper elbow without moving the upper arm.",
+        "Bend the working elbow slowly. Complete the target on this side, then switch arms."
+      ],
+      "cues": [
+        "Do not wrap the band around your neck."
+      ],
+      "breathing": "Breathe steadily.",
+      "counting": "Legacy record: repetitions were stored without a side. For new sided work choose the one-arm version."
+    }
+  }
 }

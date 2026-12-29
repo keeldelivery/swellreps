@@ -15,7 +15,7 @@ function poolWrite(key,value){try{localStorage.setItem('seagym_'+key,value)}catc
 function themeOptions(){
  const current=poolRead('theme')||'system';
  const effective=window.matchMedia?.('(prefers-color-scheme: light)')?.matches?'light':'dark';
- return '<div class="field-label">'+poolCopy('Theme','Тема','Тема')+'</div><div class="chip-group theme-options">'+['system','light','dark'].map((v,i)=>'<button class="chip" aria-pressed="'+(v===current)+'" data-action="theme-'+v+'">'+poolCopy(['System','Light','Dark'][i],['Системна','Світла','Темна'][i],['Системная','Светлая','Тёмная'][i])+'</button>').join('')+'</div>'+(current==='system'?'<p class="small">'+poolCopy('Current theme: ','Поточна тема: ','Текущая тема: ')+(effective==='light'?poolCopy('Light','Світла','Светлая'):poolCopy('Dark','Темна','Тёмная'))+'</p>':'');
+ return '<div class="field-label">'+poolCopy('Theme','Тема','Тема')+'</div><div class="chip-group theme-options">'+['system','light','dark'].map((v,i)=>'<button class="chip" aria-pressed="'+(v===current)+'" data-action="theme-'+v+'">'+poolCopy(['System','Light','Dark'][i],['Системна','Світла','Темна'][i],['Системная','Светлая','Тёмная'][i])+'</button>').join('')+'</div>';
 }
 function poolSchedule(s){
  const phases=[{kind:'prep',sec:60}];

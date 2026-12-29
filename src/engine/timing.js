@@ -114,7 +114,7 @@ function restObservation(c, kind, history = reliableHistory(c)) {
       let group = groups.get(seg.restId);
       if (!group) groups.set(seg.restId, group = {
         ms: 0,
-        base: seg.baseRestSec,
+        base: seg.plannedRestSec ?? seg.baseRestSec,
         end: false
       });
       group.ms += seg.toMs - seg.fromMs;

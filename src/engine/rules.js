@@ -242,19 +242,25 @@ function reducedLoad(ex, we, g) {
     const choices = g.dumbbellWeightsKg.filter(x => x <= target);
     const kg = choices.length ? Math.max(...choices) : Math.min(...g.dumbbellWeightsKg);
     if (Number.isFinite(kg)) {
-      we.suggestedWeightKg = kg;
+      we.suggestedWeightKg = we.entryWeightKg = kg;
       we.suggestedWeightText = `Recovery suggestion: ${kg} kg per dumbbell; reduce reps if needed.`;
     }
-  } else if (ex.equipmentRequired.includes('barbell')) {
-    const plan = barLoad(g, target);
+  } else if (ex.equipmentRequired.includes('barbell')||ex.equipmentRequired.includes('ez_curl_bar')) {
+    const catalogue=ex.equipmentRequired.includes('ez_curl_bar')?{...g,barbellWeightsKg:g.ezBarWeightsKg||[],plates:g.ezPlates||[]}:g;
+    const plan = barLoad(catalogue, target);
     if (plan) {
-      we.suggestedWeightKg = plan.total;
+      we.suggestedWeightKg = we.entryWeightKg = plan.total;
       we.loadPlan = plan;
       we.suggestedWeightText = `Recovery suggestion: ${plan.total} kg TOTAL = ${plan.bar} kg bar + ${plan.plates.length ? plan.plates.join(' + ') + ' kg' : 'no plates'} EACH SIDE.`;
-    }
+    }else{we.suggestedWeightKg=we.entryWeightKg=null;delete we.loadPlan;we.suggestedWeightText='Choose a lighter available load.';}
+  } else if(g.machineStepsKg?.[ex.id]>0){
+    const step=g.machineStepsKg[ex.id],kg=Math.floor((target+1e-8)/step)*step;
+    we.suggestedWeightKg=we.entryWeightKg=kg>0?Math.round(kg*100)/100:null;
+    we.suggestedWeightText='Choose the lighter available stack position.';
   } else {
-    we.suggestedWeightKg = null;
-    we.suggestedWeightText = 'Recovery suggestion: choose a lighter verified machine setting.';
+    we.suggestedWeightKg = we.entryWeightKg = null;
+    delete we.loadPlan;
+    we.suggestedWeightText = 'Choose a lighter available load.';
   }
 }
 function isAbdominal(ex) {
@@ -277,7 +283,8 @@ function effectiveSetup(g,c){
 }
 function lowStandingHeadroom(ex,g,c){
  const standing=ex.position==='standing'&&!/seated|kneel|lying/i.test(ex.name)&&(replacementMeta(ex).pattern==='vertical_push'||/overhead/i.test(ex.name));
- const height=c.zone==='deck'?null:2.03;
+ const saved=g.zoneCeilingHeightM?.[c.zone];
+ const height=c.zone==='deck'?null:(Number.isFinite(saved)?saved:2.03);
  return standing&&height!=null&&height<2.6;
 }
 function equipmentForExercise(ex,g,c){
@@ -289,6 +296,7 @@ function assessExercise(ex,g,c,reason='preference',s=state.session){
  const hard=[];
  if(reason==='pain'||c.painToday||c.painReported||healthRestrictionPresent(s))hard.push('pain or health restriction: rest or skip');
  if(ex.generationDisabled&&ex.id!=='ex_treadmill_walk')hard.push('legacy machine type is unspecified; choose a confirmed machine');
+ if(ex.id==='deck_ladder_climb'&&missingEquipment.includes('fixed_vertical_ladder'))hard.push('Enable a fixed vertical ladder in equipment first.');
  if(missingEquipment.length)hard.push('Equipment not enabled here: '+missingEquipment.map(equipmentName).join(', '));
  const context={...c,setup}, gym={...g,zoneEquipment:{...g.zoneEquipment,[c.zone]:[...new Set([...equipment,...equipmentForExercise(ex,g,c).filter(q=>!unavailable.includes(q))])]}};
  if(!movementAllowed(ex,gym,context,true))hard.push('Movement is not suitable for the current sea state or location');
@@ -308,6 +316,9 @@ function usesWeightedEquipment(e) {
   }(e) || e.equipmentRequired.includes('ez_curl_bar') || !!e.catalog?.loadKind;
 }
 function movementAllowed(ex, g, c, forReplacement = false) {
+  if(!Array.isArray(ex.seaStateAllowed))return false;
+  if(ex.trainingZones&&!ex.trainingZones.includes(c.zone))return false;
+  if(ex.manualOnly&&!forReplacement)return false;
   const seaPolicy=ownerSeaPolicy(ex.id,forReplacement);
   if(seaPolicy&&!seaPolicy.includes(c.seaState))return false;
   if(!seaPolicy&&!forReplacement&&/^no/i.test(ex.catalog?.seaRules?.[c.seaState]||''))return false;

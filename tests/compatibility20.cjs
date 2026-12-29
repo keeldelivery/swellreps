@@ -3,8 +3,8 @@ const previous=path.resolve(process.argv[2]||'../seagym-web-v0.1.6');
 assert(fs.existsSync(previous+'/.qa/runtime.html'),'Build the previous version first; pass its root as argument');
 const current=require('./legacy/dom-harness.cjs').createHarness(new Map(),{now:Date.parse('2026-12-27T12:00:00Z')});
 const old=require(previous+'/tests/legacy/dom-harness.cjs').createHarness(new Map(),{now:Date.parse('2026-12-27T12:00:00Z')});
-const results=[];
-for(const [name,source,target] of [['0.1.6 → 0.2.0',old,current],['0.2.0 → 0.1.6 rollback',current,old]]){
+const results=[];const oldVersion=JSON.parse(fs.readFileSync(previous+'/package.json')).version,currentVersion=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../package.json'))).version;
+for(const [name,source,target] of [[oldVersion+' → '+currentVersion,old,current],[currentVersion+' → '+oldVersion+' rollback',current,old]]){
  source.run(`state.profile={...DEFAULT_PROFILE};state.history=[];state.session=generateWorkout(state.profile,activeGymProfile(),{...state.checkinDraft,zone:'cabin',duration:20,selectionSeed:3},20);state.session.playerIndex=0;state.route='player';const first20=flatSequence(state.session)[0].we;rowDraft(first20,1).seconds='20';logSet(1);`);
  const raw=JSON.parse(source.run('JSON.stringify(snapshot())'));assert.equal(raw.app,'SeaGym');assert.equal(raw.schemaVersion,4);target.context.import20=raw;
  const data=JSON.parse(target.run('JSON.stringify(validateImport(import20))'));

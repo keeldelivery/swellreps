@@ -36,10 +36,10 @@ let INVENTORY_GROUPS;
 function _initializeUi46() {
   INVENTORY_GROUPS = [{
     title: 'Bodyweight & support',
-    items: ['bodyweight', 'exercise_mat', 'fixed_rail', 'low_bar', 'fixed_step', 'pull_up_bar', 'dip_bars', 'resistance_bands', 'suspension_trainer']
+    items: ['bodyweight', 'exercise_mat', 'fixed_rail', 'low_bar', 'fixed_step', 'pull_up_bar', 'dip_bars', 'resistance_bands', 'suspension_trainer', 'fixed_vertical_ladder']
   }, {
     title: 'Free weights',
-    items: ['fixed_dumbbells', 'adjustable_dumbbells', 'homemade_dumbbells', 'barbell', 'weight_plates', 'bench', 'adjustable_bench', 'homemade_equipment']
+    items: ['fixed_dumbbells', 'adjustable_dumbbells', 'barbell', 'weight_plates', 'bench', 'adjustable_bench']
   }, {
     title: 'Machines & cardio',
     items: ['multigym', 'cable_machine', 'smith_machine', 'treadmill', 'stationary_bike', 'elliptical_trainer', 'rowing_machine']
@@ -226,7 +226,7 @@ function saveWeights() {
   }
 }
 function ezInventoryHTML(g) {
-  return `<details class="card"><summary>EZ Curl Bar · independent catalogue</summary><label for="ez-bars">Empty EZ bar weights kg (comma separated)</label><input id="ez-bars" value="${esc((g.ezBarWeightsKg || []).map(n=>unitOut(n)).join(', '))}" placeholder="e.g. 8"><label for="ez-plates">Compatible individual plates only · kg x count</label><textarea id="ez-plates" placeholder="2.5 x 2">${esc((g.ezPlates || []).map(p => unitOut(p.kg) + ' x ' + p.count).join('\n'))}</textarea><button class="btn btn-secondary" data-action="save-ez">Save EZ catalogue</button><p class="small">Straight bar changes belong in Bars → Edit. Historical actual loads are never changed by catalogue edits.</p></details>`;
+  return `<details class="card ez-inventory"><summary>EZ Curl Bar · independent catalogue</summary><label for="ez-bars">Empty EZ bar weights kg (comma separated)</label><input id="ez-bars" value="${esc((g.ezBarWeightsKg || []).map(n=>unitOut(n)).join(', '))}" placeholder="e.g. 8"><label for="ez-plates">Compatible individual plates only · kg x count</label><textarea id="ez-plates" placeholder="2.5 x 2">${esc((g.ezPlates || []).map(p => unitOut(p.kg) + ' x ' + p.count).join('\n'))}</textarea><button class="btn btn-secondary" data-action="save-ez">Save EZ catalogue</button><p class="small">Straight bar changes belong in Bars → Edit. Historical actual loads are never changed by catalogue edits.</p></details>`;
 }
 function saveEZ() {
   const g=activeGymProfile();

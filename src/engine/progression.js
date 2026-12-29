@@ -10,7 +10,7 @@ function progressRows(ex,g,c,plan){
    if(ex.perSide&&!w.targetDurationSec&&a.countScope==='total'&&ex.legacyPerSide===false)return {...a,actualReps:Math.floor(a.actualReps/2),targetReps:Math.floor((a.targetReps??w.targetReps)/2),countScope:'reps_per_side'};
    return a;
   }).filter(a=>!a.countScope||a.countScope===(ex.perSide?(w.targetDurationSec?'both_sides_total_seconds':'reps_per_side'):'total'));
-  return {s,w,logs};
+  return {s,w,logs:ex.id==='deck_ladder_climb'?logs.filter(a=>a.climbRungs===(plan.climbRungs??4)):logs};
  })).filter(x=>x.logs.length);
 }
 function relatedEquipmentCompatible(a,b){
@@ -101,6 +101,11 @@ function applyWorkingProgression(w,ex,g,c){
   const base=weights.find((k,i)=>weights[i+1]===k)||last.actualWeightKg;
   const confirmations=Math.min(5,2+Math.floor(Math.max(0,last.actualWeightKg/base-1)*2));
   if(next&&rows.length>=confirmations&&(confirmations===2||rows.slice(0,confirmations).every(comparable))){w.suggestedWeightKg=w.entryWeightKg=next;w.suggestedWeightText=`${next} kg per dumbbell · next confirmed size`;w.targetReps=w.entryReps=Math.max(4,Math.round(achieved));reason='Next confirmed weight; keep your recorded reps';}
+ }
+ const stackStep=g.machineStepsKg?.[ex.id];
+ if(stackStep>0&&ready&&stable&&allPrescribed&&sameLoad&&last.actualWeightKg>0&&achieved>=12){
+  const next=Math.round((last.actualWeightKg+stackStep)*100)/100;
+  w.suggestedWeightKg=w.entryWeightKg=next;w.targetReps=w.entryReps=achieved;reason='Next available confirmed stack position';
  }
  if(ex.id==='SG-0338'&&ready&&stable&&allPrescribed&&Number.isFinite(last.actualWeightKg)&&last.actualWeightKg>=0&&achieved>=12){
   const cap=last.actualWeightKg===0?2.5:last.actualWeightKg+Math.max(1.25,last.actualWeightKg*.15);

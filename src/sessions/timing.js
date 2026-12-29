@@ -93,11 +93,12 @@ function setTimingMeta(info) {
     exerciseId: info.ex.id,
     block: info.block,
     setNumber: info.setNumber,
+    attemptId: info.timer?.attemptId,
     precision: info.timer?.measuredFromStart ? 'measured' : 'partial'
   };
 }
 function phaseEqual(a, b) {
-  return a && a.kind === b.kind && a.instanceId === b.instanceId && a.setNumber === b.setNumber && a.restId === b.restId && a.context === b.context;
+  return a && a.kind === b.kind && a.instanceId === b.instanceId && a.setNumber === b.setNumber && a.attemptId === b.attemptId && a.restId === b.restId && a.context === b.context;
 }
 function syncTiming(s = state.session) {
   if (!s?.timing || s.endedAt) return;
@@ -244,3 +245,19 @@ function upgradeActiveTimers() {
 }
 
 export { sessionSeconds, pauseClock, activeTimerInfo, remaining, updateTimerDraft, TIMING_KINDS, _initializeSessions55, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, recordTime, sessionLifecycle, timerElapsed, pauseWork, rowDraft, upgradeActiveTimers };
+
+// Command evidence is distinct from muscular work and from the saved set result.
+function recordTimerEvent(s,action,meta={}){
+ if(!s?.timing||s.finished)return;
+ const events=s.timing.events ||= [];
+ const exercise=meta.instanceId?flatSequence(s).find(x=>x.we.instanceId===meta.instanceId)?.ex:null;
+ events.push({sequence:events.length+1,action,elapsedMs:elapsedMsAt(s),...(exercise?{exerciseId:exercise.id}:{}),...meta});
+}
+function archiveTimerAttempt(s,we,n,t,reason){
+ if(!t)return;
+ const attemptId=t.attemptId||uid();t.attemptId=attemptId;
+ const attempts=we.timerAttempts ||= [];
+ if(!attempts.some(a=>a.attemptId===attemptId))attempts.push({attemptId,setNumber:n,reason,elapsedMs:elapsedMsAt(s),
+  measuredSec:Math.floor(timerElapsed(t)/1000),interrupted:!!t.interrupted});
+}
+export { recordTimerEvent, archiveTimerAttempt };

@@ -1,8 +1,8 @@
-# Netlify — SwellReps 0.2.0
+# Netlify — SwellReps 0.2.1
 
 Перед обновлением сохраните JSON. Внутреннее хранилище0.1.0 изменено; старая страница поверх него не является безопасным откатом.
 
-Предпочтительный путь — GitCD из проверенного исходника: build `npm ci && npm run build`, publish `dist`, Functions `netlify/functions`, Node22 (см.netlify.toml). Push в подключённую main запустит деплой автоматически. Выпуск разрешён владельцем 27.12.2026; результат деплоя фиксируется отдельно.
+Предпочтительный путь — GitCD из проверенного исходника: build `npm ci && npm run build`, publish `dist`, Functions `netlify/functions`, Node22 (см.netlify.toml). Push в подключённую main запустит деплой автоматически. Выпуск разрешён владельцем 29.12.2026; результат деплоя фиксируется отдельно.
 
 ZIP содержит только содержимое dist с index.html в корне. Drop ZIP обновляет frontend, но не Functions. Для полного релиза нужен исходник через GitCD или NetlifyCLI.
 

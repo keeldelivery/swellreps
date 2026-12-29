@@ -1,10 +1,22 @@
 {
-  "version": "0.2.0",
-  "date": "2026-12-27T09:03:15.152Z",
+  "version": "0.2.1",
+  "date": "2026-12-29T09:48:49.439Z",
   "success": true,
-  "passed": 1198,
-  "total": 1198,
+  "passed": 1213,
+  "total": 1213,
   "suites": [
+    {
+      "suite": "patch21.cjs",
+      "passed": 10,
+      "total": 10,
+      "environment": "Node VM / synthetic profiles, DOM, storage and clock; 81 duration combinations within one semantic group"
+    },
+    {
+      "suite": "backup21.test.mjs",
+      "passed": 5,
+      "total": 5,
+      "environment": "Node Request/Response and isolated fake Blob store; synthetic 5+ MiB/1001-record backup; no network or owner history"
+    },
     {
       "suite": "balance20.cjs",
       "passed": 5,

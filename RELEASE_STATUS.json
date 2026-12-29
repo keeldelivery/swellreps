@@ -1,14 +1,15 @@
 {
-  "version": "0.2.0",
-  "build": "7398ed9ccfb867cd",
-  "date": "2026-12-27",
-  "status": "Release authorized; check Netlify deployment state separately",
+  "version": "0.2.1",
+  "build": "fa429543e7e1a5d0",
+  "date": "2026-12-29",
+  "status": "Publication authorized by owner on 2026-12-29; deployment verification recorded separately",
   "schemaVersion": 4,
+  "runtimeExerciseIds": 426,
+  "retainedPreviousIds": 424,
   "source": ".",
-  "testedCode": "0e3b0d96ab31751738e65a62a23f0688b50f21ca",
-  "tests": "1198/1198 Node groups; 768 duration cases; 2 schema4 directions; 71/71 reproducible build files",
-  "browser": "NOT RUN / blocked",
+  "tests": "1213/1213 Node;16/16 browser;5/5 update/offline/rollback;2/2 schema4;73/73 archive rebuild",
   "physicalAndroid": "NOT RUN",
-  "historicalReleasePackages": "Removed from current tree; local archives retained",
-  "releaseEvidence": "docs/development/0.2.0/QA_results.json"
+  "testedCode": "3d2e3cdf20aa3c823a2eea9c7687217ccb21d7b3",
+  "browser": "PASS in isolated real Chromium",
+  "releaseEvidence": "docs/development/0.2.1/QA_results.json"
 }

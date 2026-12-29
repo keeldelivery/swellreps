@@ -8,7 +8,7 @@ function fresh(id='SG-0174',sets=3){c.state.profile={...c.DEFAULT_PROFILE,fitnes
 const main=await load('main'),pool=await load('sessions-pool-recovery');
 const calf=fresh('deck_calf',1);
 calf.targetReps=15;delete calf.drafts;
-assert.match(u.nextDose(calf,db.findExercise('deck_calf'),1),/^15 × 0 /);
+assert.match(u.nextDose(calf,db.findExercise('deck_calf'),1),/^15$/);
 const dumbbell=db.findExercise('SG-0166');
 assert.match(u.nextDose({targetReps:7,drafts:{2:{reps:'5',weight:'5'}}},dumbbell,2),/^5 .*× 5 /);
 assert.equal((u.renderCheckin().match(/class="chip battery/g)||[]).length,3);

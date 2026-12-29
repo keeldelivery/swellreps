@@ -1,0 +1,40 @@
+{
+  "environment": "Real Playwright Chromium; isolated browser and temporary local dist",
+  "passed": 8,
+  "total": 8,
+  "physicalAndroid": false,
+  "results": [
+    {
+      "name": "New check-in removes strict and keeps tester export only in profile",
+      "passed": true
+    },
+    {
+      "name": "Profile height and weight save on the same row at 320 px",
+      "passed": true
+    },
+    {
+      "name": "Time rejects Cyrillic and Latin, survives deletion, and commits numeric entry",
+      "passed": true
+    },
+    {
+      "name": "Untouched future weight fields update; explicit future edits remain intact",
+      "passed": true
+    },
+    {
+      "name": "Leaving asks confirmation; cancel retains player and accept preserves paused session",
+      "passed": true
+    },
+    {
+      "name": "Deck walking uses the rest-style porthole and an updating work readout",
+      "passed": true
+    },
+    {
+      "name": "Inventory stays readable in system light/dark, including narrow screens and locales",
+      "passed": true
+    },
+    {
+      "name": "Browser has no uncaught JavaScript errors",
+      "passed": true
+    }
+  ]
+}

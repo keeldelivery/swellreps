@@ -190,6 +190,7 @@ function makeExtraPlan(ex, s, sets = 1) {
     return timingForPlan(useHistoryTarget({
       instanceId: uid(),
       exerciseId: ex.id,
+      ...(ex.climbRungs?{climbRungs:ex.climbRungs}:{}),
       perSide: !!ex.perSide,
       targetSets: sets,
       targetReps: ex.defaultReps || null,

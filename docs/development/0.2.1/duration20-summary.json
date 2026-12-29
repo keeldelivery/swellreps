@@ -1,0 +1,7 @@
+{
+  "environment": "Node VM, synthetic history; not device",
+  "total": 768,
+  "passed": 768,
+  "fullReport": "Local tests/results/duration20.json; omitted here to keep the review compact",
+  "failedRows": []
+}

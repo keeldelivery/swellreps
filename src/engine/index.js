@@ -124,8 +124,8 @@ function configureCabinCore(s, pool, duration, make) {
     w.restBetweenExercisesSec = 0;
     s.blocks.cooldown.push(w);
   }
-  if (s.recovery.level === 'standard' && s.dailyCheckIn.energy !== 'low') {
-    const cap = duration === 15 ? 4 : duration === 10 ? 3 : 2;
+  if (s.recovery.level === 'standard' || s.dailyCheckIn.energy==='low'&&recoveryAssessment(s.dailyCheckIn).score===2&&!s.dailyCheckIn.painToday&&!['moderate','rough'].includes(s.dailyCheckIn.seaState)) {
+    const cap = Math.min(s.dailyCheckIn.energy==='low'?3:4,duration === 15 ? 4 : duration === 10 ? 3 : 2);
     let guard = 0;
     while (predictedDuration(s).totalSec < duration * 54 && guard++ < 20) {
       let grew = false;
@@ -217,6 +217,7 @@ function generateWorkout(p, g, c, duration) {
       durationMode: p.durationMode || 'target',
       restQuality: 'not_reported',
       ...c,
+      durationMode: 'target',
       duration
     };
     const recovery = recoveryAssessment(c),

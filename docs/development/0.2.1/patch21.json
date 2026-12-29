@@ -1,0 +1,47 @@
+{
+  "environment": "Node VM / synthetic profiles, DOM, storage and clock; 81 duration combinations within one semantic group",
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "Energy is not a duration override: 81 ordinary plans, no inflated rest",
+      "passed": true
+    },
+    {
+      "name": "Low-only Cabin Core and aqua retain their selected time without extending initial swimming dose",
+      "passed": true
+    },
+    {
+      "name": "Side plank automatic calm; explicit manual slight/moderate",
+      "passed": true
+    },
+    {
+      "name": "Saved headroom is used, missing sea-state metadata fails closed",
+      "passed": true
+    },
+    {
+      "name": "New ladder is manual, needs its own equipment, never a generic step",
+      "passed": true
+    },
+    {
+      "name": "Triceps sided variant does not reinterpret the legacy exercise",
+      "passed": true
+    },
+    {
+      "name": "Time mask preserves separator and rejects letters, including paste payloads",
+      "passed": true
+    },
+    {
+      "name": "Restart/reset retain previous timer attempts and command context; log stays one result",
+      "passed": true
+    },
+    {
+      "name": "Rest calibration compares observations with the prescribed interval",
+      "passed": true
+    },
+    {
+      "name": "Reduction clears both entry and suggestion for an unknown stack; known steps stay available",
+      "passed": true
+    }
+  ]
+}

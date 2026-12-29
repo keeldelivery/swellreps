@@ -1,0 +1,29 @@
+{
+  "environment": "Real Playwright Chromium and service workers; actual local 0.2.0 and 0.2.1 builds, isolated browser, no production/network deployment",
+  "passed": 5,
+  "total": 5,
+  "physicalAndroid": false,
+  "limitation": "Rollback exercised only pre-upgrade IDs. An old app cannot import newly introduced exercise IDs; retain a pre-update backup and use 0.2.1 for its new exercise results.",
+  "results": [
+    {
+      "name": "Released 0.2.0 creates an isolated unfinished workout with one recorded set",
+      "passed": true
+    },
+    {
+      "name": "Actual 0.2.1 activation request receives a veto from the active 0.2.0 workout",
+      "passed": true
+    },
+    {
+      "name": "0.2.0 to 0.2.1 activation/reload preserves the finalized prescriptions/results/context (transient notice excluded)",
+      "passed": true
+    },
+    {
+      "name": "Updated 0.2.1 starts offline with all prior prescriptions/results/context",
+      "passed": true
+    },
+    {
+      "name": "Rollback to 0.2.0 preserves pre-upgrade history with no newly introduced IDs",
+      "passed": true
+    }
+  ]
+}

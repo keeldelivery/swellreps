@@ -1,0 +1,15 @@
+{
+  "environment": "Two real version VM builds, synthetic session, schema4 import/export and reload",
+  "passed": 2,
+  "total": 2,
+  "results": [
+    {
+      "name": "0.2.0 → 0.2.1",
+      "passed": true
+    },
+    {
+      "name": "0.2.1 → 0.2.0 rollback",
+      "passed": true
+    }
+  ]
+}

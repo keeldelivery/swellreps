@@ -19,7 +19,7 @@ import { recoveryAssessment } from './rules.js';
 import { refreshPrediction } from './timing.js';
 function makePoolWorkout(profile,gym,checkin,duration){
  const swimming=checkin.poolMode==='swim',allowed=['calm','slight'].includes(checkin.seaState)&&!checkin.painToday;
- const s={buildId:'__BUILD_ID__',id:uid(),version:'__APP_VERSION__',title:swimming?'Pool · swimming':'Pool · aqua fitness',date:new Date().toISOString(),startedAt:Date.now(),durationTargetMin:duration,durationMode:checkin.durationMode||'target',initialConditions:{zone:'pool',seaState:checkin.seaState},profileSnapshot:{...profile},gymProfileSnapshot:JSON.parse(JSON.stringify(gym)),dailyCheckIn:{...checkin,workoutMode:'normal',poolMode:swimming?'swim':'aqua'},workoutMode:'normal',blocks:{warmup:[],main:[],core:[],cooldown:[]},clock:{elapsedMs:0,runningSince:Date.now()},playerIndex:0,rest:null,activeTimer:null,feedbackDraft:{difficulty:null,seaChange:'same',pain:null,notes:''},completed:false,replacements:[],replacementConstraints:{},recovery:{...recoveryAssessment(checkin),model:'readiness-1'}};
+ const s={buildId:'__BUILD_ID__',id:uid(),version:'__APP_VERSION__',title:swimming?'Pool · swimming':'Pool · aqua fitness',date:new Date().toISOString(),startedAt:Date.now(),durationTargetMin:duration,durationMode:'target',initialConditions:{zone:'pool',seaState:checkin.seaState},profileSnapshot:{...profile},gymProfileSnapshot:JSON.parse(JSON.stringify(gym)),dailyCheckIn:{...checkin,durationMode:'target',workoutMode:'normal',poolMode:swimming?'swim':'aqua'},workoutMode:'normal',blocks:{warmup:[],main:[],core:[],cooldown:[]},clock:{elapsedMs:0,runningSince:Date.now()},playerIndex:0,rest:null,activeTimer:null,feedbackDraft:{difficulty:null,seaChange:'same',pain:null,notes:''},completed:false,replacements:[],replacementConstraints:{},recovery:{...recoveryAssessment(checkin),model:'readiness-1'}};
  const reduced=s.recovery.level!=='standard'||s.recovery.load.sessions>0&&s.recovery.load.muscles?.shoulders>=4;
  const gentle=reduced||checkin.seaState==='slight';
 
@@ -31,7 +31,7 @@ function makePoolWorkout(profile,gym,checkin,duration){
  // Cooldown is intentionally outside the main volume used by swimIntervals.
  if(allowed)s.blocks.cooldown=[make(swimming?'swim':'rail_march',1,60)];
  refreshPrediction(s);
- if(s.durationMode==='strict'){
+ if(s.prediction.totalSec>duration*60){
   let guard=0;
   while(s.prediction.totalSec>duration*60&&guard++<100){
    const row=s.blocks.main.find(w=>w.targetSets>1);
@@ -39,6 +39,24 @@ function makePoolWorkout(profile,gym,checkin,duration){
    refreshPrediction(s);
   }
  }
+ // Aqua low keeps the gentler interval and recovery, but can use more short
+ // rounds. Initial swimming distance remains evidence-limited, independently
+ // of a chosen time budget.
+ const lowOnly=checkin.energy==='low'&&recoveryAssessment(checkin).score===2;
+ if(allowed&&!swimming&&(s.recovery.level==='standard'||lowOnly)&&!(s.recovery.load.muscles?.shoulders>=4)){
+  const cap=Math.ceil(duration/7.5);let guard=0;
+  while(s.prediction.totalSec<duration*54&&guard++<60){
+   let grew=false;
+   for(const row of [...s.blocks.main].sort((a,b)=>a.targetSets-b.targetSets)){
+    if(row.targetSets>=cap)continue;
+    row.targetSets++;refreshPrediction(s);
+    if(s.prediction.totalSec<=duration*60){grew=true;break;}
+    row.targetSets--;refreshPrediction(s);
+   }
+   if(!grew)break;
+  }
+ }
+ if(s.prediction.totalSec<duration*50)s.recovery.reasons.push(swimming?'Swimming volume is based on confirmed intervals; the selected time is an upper planning guide.':'Shorter pool plan: current recovery or available supported work limits the session.');
  s.initialPrediction=JSON.parse(JSON.stringify(s.prediction));
  s.durationFit={fits:s.prediction.totalSec<=duration*60,limitSec:duration*60,adjustments:[]};
  s.localContext=captureLocalContext(s.startedAt);s.watchContext=watchContext(profile.performanceSettings,s.localContext);initTiming(s);

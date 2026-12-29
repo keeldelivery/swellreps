@@ -1,3 +1,4 @@
+import { recordTimerEvent, archiveTimerAttempt } from './timing.js';
 import { actualTimeInputValue } from './time-input.js';
 import { sessionSeconds, pauseClock, activeTimerInfo, remaining, updateTimerDraft, TIMING_KINDS, _initializeSessions55, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, recordTime, sessionLifecycle, timerElapsed, pauseWork, rowDraft, upgradeActiveTimers } from './timing.js';
 import { ensureWorkoutIds, REPLACEMENT_REASONS, _initializeSessions48, REPLACEMENT_SETUP, _initializeSessions49, REPLACEMENT_GROUPS, _initializeSessions50, REPLACEMENT_MUSCLES, _initializeSessions53, replacementGym, workoutFullyPerformed, plausibleMeasuredWork, stableTimingConditions, validActualLog, lastActualResult, partialActivity, needsWork, nextUnfinishedIndex, appropriatePosition, normalizeSession } from './records.js';
@@ -162,7 +163,7 @@ function startRest(seconds, nextIndex = null, nextSet = null) {
   requestRender();
 }
 function pauseSession() {
-  settleTimers();
+  settleTimers();recordTimerEvent(state.session,'session_pause');
   interruptPerformanceWindow(state.session);
   if (state.session?.timing && state.session.clock.runningSince != null) state.session.timing.pauseStartedWallAt = Date.now();
   pauseWork();
@@ -497,6 +498,7 @@ function heartbeat() {
       if (v) {if(typeof v.value!=='undefined'){if(document.activeElement!==v&&v.dataset.editing!=='true')v.value=timerDisplay(t).padStart(5,'0');}else v.textContent=timerDisplay(t);}
       const readout=document.querySelector(`[data-work-clock="${n}"]`);
       if(readout)readout.textContent=timerDisplay(t);
+      const ring=document.querySelector(`[data-work-ring="${n}"]`);if(ring)ring.style.strokeDashoffset=2*Math.PI*88*(1-(t.stage==='prepare'?1:Math.max(0,remaining(t))/Math.max(1,t.totalMs)));
       if (l) l.textContent = translateText(timerText(t, item.ex));
       if (t.running && t.stage === 'work') {
         const input = document.getElementById('actual-' + n);
@@ -530,6 +532,7 @@ function timerAction(n, action) {
   unlockAudio();
   if (action === 'reset') {
     pauseWork();
+    archiveTimerAttempt(s,item.we,n,d.timer,'reset');recordTimerEvent(s,'reset',{instanceId:item.we.instanceId,setNumber:n,attemptId:d.timer?.attemptId});
     if (s.activeTimer?.exerciseIndex === s.playerIndex && s.activeTimer?.setNumber === n) s.activeTimer = null;
     delete d.timer;
     d.seconds = '';
@@ -540,10 +543,12 @@ function timerAction(n, action) {
     return;
   }
   if (d.timer?.stage === 'ready') {
+    archiveTimerAttempt(s,item.we,n,d.timer,'restart');recordTimerEvent(s,'restart',{instanceId:item.we.instanceId,setNumber:n,attemptId:d.timer?.attemptId});
     delete d.timer;
     d.seconds = '';
   }
   if (d.timer?.running) {
+    recordTimerEvent(s,'pause',{instanceId:item.we.instanceId,setNumber:n,attemptId:d.timer.attemptId});
     pauseWork();
     persistAll();
     requestRender();
@@ -560,6 +565,7 @@ function timerAction(n, action) {
       repsMode = !timed && !item.ex.tempoPhases,
       total = timed ? (d.targetDurationSec ?? item.we.targetDurationSec) * (item.ex.perSide ? 2 : 1) : repsMode ? 3600 : Number(d.reps || item.we.targetReps) * (item.ex.tempoPhases?.reduce((a,p)=>a+p.seconds,0)||6);
     d.timer = {
+      attemptId:uid(),
       mode: repsMode ? 'reps' : 'target',
       continuous: timed,
       measuredFromStart: true,
@@ -578,6 +584,7 @@ function timerAction(n, action) {
     };
   }
   const t = d.timer;
+  t.attemptId ||= uid();recordTimerEvent(s,t.stage==='prepare'?'start':'resume',{instanceId:item.we.instanceId,setNumber:n,attemptId:t.attemptId});
   delete d.timeText;
   d.actualTimeEdited = false;
   lastPrepareBeat = null;
@@ -596,6 +603,7 @@ function setSetTarget(n, seconds, redraw=true) {
   settleTimers();
   const we=item.we,d=rowDraft(we,n);
   if(we.actualSets.some(l=>l.setNumber===n))return false;
+  recordTimerEvent(s,'edit_target',{instanceId:we.instanceId,setNumber:n,attemptId:d.timer?.attemptId,seconds});
   const before=d.targetDurationSec ?? we.targetDurationSec,change=(seconds-before)*1000;
   d.targetDurationSec=seconds;
   // Future, untouched sets follow the new prescription; earlier work stays intact.
@@ -635,6 +643,7 @@ function setTimerValue(n, seconds, redraw=true) {
   // A completed countdown is now actual-work entry. Keep the original prescription.
   if(timer?.stage==='ready'){
     if(seconds<=0)return false;
+    recordTimerEvent(state.session,'edit_actual',{instanceId:item.we.instanceId,setNumber:n,attemptId:timer.attemptId,seconds});
     const priorSides=(timer.sideDurationsMs||[]).reduce((a,b)=>a+b,0);
     const actualMs=seconds*1000;
     timer.reportedSideSec=seconds;
@@ -674,6 +683,7 @@ function nextTimerSide(n) {
   t.sideDurationsMs = [total];
   t.completedMs = total;
   t.side = 1;
+  recordTimerEvent(s,'next_side',{instanceId:info.we.instanceId,setNumber:n,attemptId:t.attemptId,side:1});
   t.stage = 'prepare';
   t.remainingMs = 3000;
   t.overrunMs = 0;
@@ -690,6 +700,7 @@ function markTimerInterruption(at = Date.now()) {
   const info = activeTimerInfo(),
     t = info?.timer;
   if (t?.running) {
+    recordTimerEvent(state.session,'interruption',{instanceId:info.we.instanceId,setNumber:info.setNumber,attemptId:t.attemptId});
     t.interrupted = true;
     trackPhase(state.session, 'waiting', {
       context: 'timer_unverified'
@@ -999,6 +1010,7 @@ function logSet(n) {
         actualReps: actual
       }),
       timing: {
+        attemptId:d.timer?.attemptId,
         source: d.timer?.measuredFromStart && timerElapsed(d.timer) > 0 ? 'set_timer' : 'manual',
         precision: !d.actualTimeEdited && !d.timer?.interrupted && d.timer?.measuredFromStart && timerElapsed(d.timer) > 0 && (!isTimed || Math.abs(timerElapsed(d.timer) / 1000 - actual) < 1) ? 'measured' : 'reported',
         activeSec: d.timer?.measuredFromStart ? Math.floor(timerElapsed(d.timer) / 1000) : null
@@ -1008,10 +1020,11 @@ function logSet(n) {
       perSide: !!ex.perSide,
       loadPlan: we.loadPlan
     };
-    if (isTimed) for (const f of visibleExtras(ex)) {
+    for (const f of visibleExtras(ex)) {
       const v = Number(d.extras?.[f.key] ?? f.default ?? '');
       if (d.extras?.[f.key] !== '' && d.extras?.[f.key] != null && Number.isFinite(v) && v >= 0 && v <= 1000) log[f.key] = v;
     }
+    recordTimerEvent(s,'log',{instanceId:we.instanceId,setNumber:n,attemptId:d.timer?.attemptId,seconds:log.actualDurationSec});
     log.performance=performanceObservation(s,we,n,log,elapsedMsAt(s));
     delete s.performanceWindow;
     if (existing) we.actualSets[we.actualSets.indexOf(existing)] = log;else we.actualSets.push(log);
@@ -1126,6 +1139,7 @@ function advanceAfterExercise(restSec = 0) {
 }
 
 function resumeSession() {
+ recordTimerEvent(state.session,'session_resume');
   appropriatePosition(state.session);
   if(!flatSequence(state.session).some(x=>needsWork(x.we)))state.playerView='plan';
   (function () {
@@ -1155,6 +1169,7 @@ function restAction(action) {
       settleTimers();
       const r = state.session?.rest;
       if (!r) return;
+      recordTimerEvent(state.session,'rest_'+action,{restId:r.measurement?.id,remainingMs:Math.max(0,remaining(r))});
       if (action === 'skip') {
         if(state.session.clock.runningSince==null)resumeSession();
         trackPhase(state.session, 'waiting', {
@@ -1220,6 +1235,7 @@ function settleTimers() {
             t.stage = 'ready';
             t.running = false;
             t.milestoneReached = true;
+            recordTimerEvent(s,'complete',{instanceId:info.we.instanceId,setNumber:info.setNumber,attemptId:t.attemptId});
             t.overrunMs = 0;
             t.overrunSince = null;
             t.remainingMs = 0;

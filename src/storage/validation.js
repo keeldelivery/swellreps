@@ -1,3 +1,4 @@
+import { BACKUP_HISTORY_LIMIT } from '../core/backup-limits.js';
 import { LABELS, ZONES } from '../core/model.js';
 import { EQUIPMENT_LIST, findExercise, EXTRA_FIELDS } from '../exercises/index.js';
 import { exerciseForPlan, flatSequence } from '../sessions/model.js';
@@ -233,7 +234,7 @@ function validateBaselineImport(raw) {
     }
     return clean;
   }
-  if (!Array.isArray(d.gymProfiles) || !d.gymProfiles.length || d.gymProfiles.length > 30 || !Array.isArray(d.history) || d.history.length > 1000) fail('Invalid backup contents.');
+  if (!Array.isArray(d.gymProfiles) || !d.gymProfiles.length || d.gymProfiles.length > 30 || !Array.isArray(d.history) || d.history.length > BACKUP_HISTORY_LIMIT) fail('Invalid backup contents.');
   const gyms = d.gymProfiles.map(gym);
   if (new Set(gyms.map(g => g.id)).size !== gyms.length || !gyms.some(g => g.id === d.activeGymId)) fail('Invalid active vessel profile.');
   const p = profile(d.profile),
@@ -407,6 +408,10 @@ function validateV5Data(raw, data) {
       if (data.checkinDraft.workoutMode != null && !['normal', 'cabin_core'].includes(data.checkinDraft.workoutMode)) fail();
       for (const s of [...data.history, ...(data.session ? [data.session] : [])]) {
         gym(s.gymProfileSnapshot);
+        if(s.timing?.events!=null){
+          if(!Array.isArray(s.timing.events)||s.timing.events.length>100000)fail();
+          for(const e of s.timing.events)if(!obj(e)||!str(e.action,40)||!Number.isInteger(e.sequence)||e.sequence<1||!num(e.elapsedMs)||e.instanceId!=null&&!str(e.instanceId,200)||e.attemptId!=null&&!str(e.attemptId,200)||e.restId!=null&&!str(e.restId,200)||e.setNumber!=null&&(!Number.isInteger(e.setNumber)||e.setNumber<1||e.setNumber>20)||e.seconds!=null&&!num(e.seconds,86400)||e.remainingMs!=null&&!num(e.remainingMs,3600000))fail();
+        }
         if (s.updatedAt != null && !num(s.updatedAt)) fail();
         if (s.workoutMode != null && !['normal', 'cabin_core'].includes(s.workoutMode)) fail();
         if (s.workoutMode === 'cabin_core' && (![5, 10, 15, 20, 45, 60].includes(s.durationTargetMin) || s.dailyCheckIn.zone !== 'cabin')) fail();
@@ -414,6 +419,10 @@ function validateV5Data(raw, data) {
         for (const {
           we
         } of flatSequence(s)) {
+          if(we.timerAttempts!=null){
+            if(!Array.isArray(we.timerAttempts)||we.timerAttempts.length>10000)fail();
+            for(const a of we.timerAttempts)if(!obj(a)||!str(a.attemptId,200)||!Number.isInteger(a.setNumber)||a.setNumber<1||a.setNumber>20||!['reset','restart'].includes(a.reason)||!num(a.elapsedMs)||!num(a.measuredSec,86400)||typeof a.interrupted!=='boolean')fail();
+          }
           if (we.lastResult) {
             const r = we.lastResult;
             if (!obj(r) || !str(r.sessionId) || !str(r.date) || !findExercise(r.exerciseId) || !['total', 'reps_per_side', 'both_sides_total_seconds'].includes(r.countScope) || !(r.actualReps == null || num(r.actualReps, 1000)) || !(r.actualDurationSec == null || num(r.actualDurationSec, 86400)) || !(r.actualWeightKg == null || num(r.actualWeightKg, 2500))) fail();
@@ -447,6 +456,7 @@ function validateV5Data(raw, data) {
       };
     function gym(g) {
       if(g.poolStandingFooting!=null&&typeof g.poolStandingFooting!=='boolean')fail();
+      if(g.machineStepsKg!=null&&(!obj(g.machineStepsKg)||Object.keys(g.machineStepsKg).length>100||Object.entries(g.machineStepsKg).some(([id,kg])=>!findExercise(id)||!validNumber(kg,100)||kg<=0)))fail();
       if(g.zoneCeilingHeightM!=null&&(!obj(g.zoneCeilingHeightM)||Object.entries(g.zoneCeilingHeightM).some(([zone,height])=>!Object.hasOwn(ZONES,zone)||!validNumber(height,10)||height<1.5)))fail();
       if (g.ezBarWeightsKg != null && (!Array.isArray(g.ezBarWeightsKg) || g.ezBarWeightsKg.length > 40 || g.ezBarWeightsKg.some(x => !validNumber(x, 500) || x === 0))) fail();
       if (g.ezPlates != null && (!Array.isArray(g.ezPlates) || g.ezPlates.length > 30 || g.ezPlates.some(p => !obj(p) || !validNumber(p.kg, 100) || p.kg === 0 || !Number.isInteger(p.count) || p.count < 1 || p.count > 100))) fail();

@@ -1,0 +1,27 @@
+{
+  "environment": "Node Request/Response and isolated fake Blob store; synthetic 5+ MiB/1001-record backup; no network or owner history",
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "name": "Compressed full backup above 4 MiB and 1000 records has an exact stored roundtrip",
+      "passed": true
+    },
+    {
+      "name": "Uncompressed transport remains bounded independently of decoded backup size",
+      "passed": true
+    },
+    {
+      "name": "Malformed gzip is rejected without a new stored backup",
+      "passed": true
+    },
+    {
+      "name": "Local validator accepts more than 1000 complete synthetic records without dropping IDs",
+      "passed": true
+    },
+    {
+      "name": "Decoded and transport limits are deliberately separate",
+      "passed": true
+    }
+  ]
+}

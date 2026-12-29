@@ -1,3 +1,4 @@
+import { BACKUP_TRANSPORT_BYTES, BACKUP_DECODED_BYTES } from '../core/backup-limits.js';
 import { snapshot, persistAll, storageConflict } from './repository.js';
 import { settleTimers } from '../sessions/index.js';
 import { activeTimerInfo, updateTimerDraft } from '../sessions/timing.js';
@@ -18,12 +19,14 @@ async function exportBackupToServer(token,{fetcher=globalThis.fetch,signal,autom
   settleTimers();updateTimerDraft(activeTimerInfo());if(!persistAll())throw Error('Local save failed. Your backup was not uploaded.');
   const raw=snapshot(),dataKey=JSON.stringify([raw.lineageId,raw.data]);
   const body=dataKey===serverRetryData&&serverRetryBody?serverRetryBody:JSON.stringify(raw);
-  if(new TextEncoder().encode(body).length>4*1024*1024)throw Error('Backup exceeds the server limit. Export a local JSON instead.');
+  if(new TextEncoder().encode(body).length>BACKUP_DECODED_BYTES)throw Error('Backup exceeds the decoded upload limit. Export a local JSON instead.');
   serverRetryData=dataKey;serverRetryBody=body;
   let uploadBody=body,compressed=false;
   if(compress&&typeof CompressionStream==='function'){
    try{const stream=new Blob([body]).stream().pipeThrough(new CompressionStream('gzip'));uploadBody=await new Response(stream).arrayBuffer();compressed=true;}catch{uploadBody=body;}
   }
+  const uploadBytes=typeof uploadBody==='string'?new TextEncoder().encode(uploadBody).length:uploadBody.byteLength;
+  if(uploadBytes>BACKUP_TRANSPORT_BYTES)throw Error('Backup exceeds the transport limit. Try compressed upload or export a local JSON.');
   signal?.throwIfAborted();
   const headers={'Content-Type':compressed?'application/gzip':'application/json'};if(compress)headers['X-SeaGym-Backup-Version']='2';
   if(automatic)headers['X-SeaGym-Participant']=raw.lineageId;else headers.Authorization='Bearer '+token;
