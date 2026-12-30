@@ -98,7 +98,7 @@ const SEA_POLICY = {
   }
 };
 export function ownerSeaPolicy(id, manual = false) {
-  if(id==='ex_side_plank')return manual?['calm','slight','moderate']:['calm'];
+  if(['ex_side_plank','SG-0175','SG-0176','SG-0177'].includes(id))return manual?['calm','slight','moderate']:['calm'];
   if(id==='deck_ladder_climb')return ['calm'];
   return SEA_POLICY[id]?.[manual ? "manual" : "automatic"] ?? null;
 }

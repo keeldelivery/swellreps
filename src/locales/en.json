@@ -73,6 +73,18 @@
       ],
       "breathing": "Breathe steadily.",
       "counting": "Legacy record: repetitions were stored without a side. For new sided work choose the one-arm version."
+    },
+    "plank_hip_rotation": {
+      "name": "Forearm Plank Hip Rotations",
+      "setup": "Support yourself on both forearms and toes, elbows under shoulders.",
+      "steps": [
+        "Slowly rotate the pelvis to lower one hip toward the floor. Return to centre and alternate sides."
+      ],
+      "cues": [
+        "Keep both forearms down and use a comfortable range without dropping the lower back."
+      ],
+      "counting": "One rotation to one side is one repetition. Returning to centre is not another repetition.",
+      "breathing": "Breathe continuously; exhale as you turn."
     }
   }
 }

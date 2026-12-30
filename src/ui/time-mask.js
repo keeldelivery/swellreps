@@ -12,6 +12,12 @@ function maskedTime(value) {
  const digits=text.padStart(4,'0');return digits.slice(0,-2)+':'+digits.slice(-2);
 }
 function bindTimeMasks(){
+ for(const el of document.querySelectorAll('input[type="number"]')){
+  el.addEventListener('keydown',event=>{if(!event.ctrlKey&&!event.metaKey&&event.key?.length===1&&!/[0-9.,]/.test(event.key))event.preventDefault();});
+  el.addEventListener('beforeinput',event=>{if(event.data&&/[^0-9.,]/.test(event.data))event.preventDefault();});
+  el.addEventListener('paste',event=>{const text=event.clipboardData?.getData('text');if(text!=null&&!/^\d*(?:[.,]\d*)?$/.test(text.trim()))event.preventDefault();});
+ }
+
  for(const el of document.querySelectorAll('[data-target-time],[data-actual-time],[data-time-text],#library-target[data-library-field="seconds"]')){
   el.setAttribute?.('inputmode','numeric');
   const notify=()=>{if(typeof Event!=='undefined')el.dispatchEvent?.(new Event('input',{bubbles:true}));};

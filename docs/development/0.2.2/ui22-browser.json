@@ -1,0 +1,181 @@
+{
+  "build": "0a0ad77570e53f4e",
+  "environment": "Real isolated Chromium / synthetic data",
+  "passed": 41,
+  "total": 41,
+  "rows": [
+    {
+      "name": "en/light/320/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/light/320/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/light/360/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/light/360/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/light/430/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/light/430/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/dark/320/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/dark/320/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/dark/360/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/dark/360/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/dark/430/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "en/dark/430/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/light/320/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/light/320/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/light/360/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/light/360/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/light/430/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/light/430/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/dark/320/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/dark/320/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/dark/360/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/dark/360/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/dark/430/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "ru/dark/430/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/light/320/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/light/320/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/light/360/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/light/360/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/light/430/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/light/430/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/dark/320/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/dark/320/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/dark/360/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/dark/360/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/dark/430/ex_curl: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "uk/dark/430/bike_easy: layout, single Log and numeric input",
+      "passed": true
+    },
+    {
+      "name": "Safety warning contrast light",
+      "passed": true,
+      "theme": "light",
+      "color": "rgb(11, 36, 55)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 15.888062100157603
+    },
+    {
+      "name": "Safety warning contrast dark",
+      "passed": true,
+      "theme": "dark",
+      "color": "rgb(244, 247, 249)",
+      "background": "rgb(14, 20, 27)",
+      "ratio": 17.203864186230636
+    },
+    {
+      "name": "Rest modal shows large timer and explicit dose",
+      "passed": true
+    },
+    {
+      "name": "Discard cancel retains session; accept deletes only active workout",
+      "passed": true
+    },
+    {
+      "name": "Offline reload does not show routine network banner",
+      "passed": true
+    }
+  ],
+  "physicalAndroid": false
+}

@@ -19,6 +19,10 @@ function _initializeEngine54() {
 function reliableHistory(c) {
   return state.history.filter(s => finalized(s) && !interruptionHeavy(s) && plausibleMeasuredWork(s) && s.feedback?.pain !== 'yes' && s.feedback?.difficulty !== 'too_hard' && s.feedback?.seaChange === 'same' && stableTimingConditions(s) && s.dailyCheckIn?.zone === c.zone && s.dailyCheckIn?.seaState === c.seaState).sort((a, b) => (b.completedAt ?? b.endedAt) - (a.completedAt ?? a.endedAt)).slice(0, 24);
 }
+// Tempo is transferable only for the same mechanics and equipment at the same sea state.
+function tempoHistory(c){
+ return state.history.filter(s=>finalized(s)&&!interruptionHeavy(s)&&plausibleMeasuredWork(s)&&stableTimingConditions(s)&&s.feedback?.pain!=='yes'&&s.feedback?.difficulty!=='too_hard'&&s.feedback?.seaChange==='same'&&s.gymProfileSnapshot?.id===state.activeGymId&&s.dailyCheckIn?.zone!=='pool'&&c.zone!=='pool'&&s.dailyCheckIn?.seaState===c.seaState).sort((a,b)=>(b.completedAt??b.endedAt)-(a.completedAt??a.endedAt)).slice(0,24);
+}
 function robustBlend(values, baseline, lo = .7, hi = 1.4) {
   const valid = values.filter(x => Number.isFinite(x) && x >= baseline * .5 && x <= baseline * 2),
     mid = median(valid);
@@ -85,7 +89,7 @@ function tempoObservation(ex, c, history = reliableHistory(c)) {
     for (const {
       we,
       ex: e
-    } of flatSequence(s)) if (replacementMeta(e).variant === replacementMeta(ex).variant) for (const log of we.actualSets) {
+    } of flatSequence(s)) if (replacementMeta(e).variant === replacementMeta(ex).variant && e.equipmentRequired.slice().sort().join()===ex.equipmentRequired.slice().sort().join()) for (const log of we.actualSets) {
       const t = log.timing, perf=log.performance;
       if(e.id===ex.id&&t?.source==='manual'&&perf?.source==='rest_to_log'&&perf.confidence==='estimated'&&
         log.completed&&!log.skipped&&!log.editedAt&&log.actualReps>0&&log.countScope===(ex.perSide?'reps_per_side':'total')&&
@@ -129,6 +133,7 @@ function createTimingContext(c) {
   const history = reliableHistory(c);
   return {
     history,
+    tempoHistory: tempoHistory(c),
     tempos: new Map(),
     restSets: restObservation(c, 'rest_sets', history),
     restExercises: restObservation(c, 'rest_exercises', history)
@@ -138,7 +143,7 @@ function timingForPlan(we, ex, c, learning = createTimingContext(c)) {
   const key = replacementMeta(ex).variant + ':' + !!ex.perSide;
   let tempo = learning.tempos.get(key);
   if (!tempo) {
-    tempo = tempoObservation(ex, c, learning.history);
+    tempo = tempoObservation(ex, c, learning.tempoHistory||learning.history);
     learning.tempos.set(key, tempo);
   }
   we.tempoSec = tempo.value;

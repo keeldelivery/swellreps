@@ -1,9 +1,9 @@
-# SwellReps 0.2.1
+# SwellReps 0.2.2
 
-Offline-first maritime fitness PWA. Release publication authorized by the owner on 2026-12-29. The deployment result is tracked separately.
+Offline workout PWA for seafarers. Native JavaScript modules, local durable storage, editable actual performance, JSON backups and a service worker. Schema4;427 exercise IDs, including all426 from0.2.1.
 
-Run `npm run build`, `npm test`, and `npm run preview`. The build itself needs only Node 22+. Netlify Functions require the locked dependencies; deploy frontend and Functions together. A static ZIP does not update Functions.
+Use Node22.22.1. Run `npm ci`, `npm run build`, `npm test`; `npm run preview` serves `dist`. Real-browser checks use an installed Playwright/Chromium via PLAYWRIGHT_MODULE and PLAYWRIGHT_EXECUTABLE; `node tests/browser.mjs` checks the basic flow, `node tests/ui22-browser.mjs` checks the patch UI. `tests/browser-update22.mjs` accepts SWELLREPS_PREVIOUS_DIST for the released0.2.1 build.
 
-Read [release notes](Release_Notes.md), [test evidence](QA_Report.md), and [data/rollback notes](docs/development/V1_Data_and_Backend_RU.md). Export a full JSON before upgrading. Schema4 and all previous exercise IDs are retained. Physical Android acceptance remains separate from Chromium automation.
+[Changes](Release_Notes.md) · [Validation and limits](QA_Report.md) · [Russian overview](README_RU.md) · [Netlify configuration](netlify.toml).
 
-Browser checks: `node tests/browser.mjs`, `node tests/browser21.mjs`, `node tests/browser-update21.mjs` with installed Playwright. Set PLAYWRIGHT_MODULE for an external module path; SWELLREPS_PREVIOUS_DIST selects the released 0.2.0 dist for the last scenario. Every browser check uses an isolated profile and temporary local files.
+The backend export remains opt-in. Do not put server secrets into the frontend. Netlify frontend/drop ZIP and function deployment are separate. Existing local data and old IDs remain intact; retain a pre-update backup when testing rollback.

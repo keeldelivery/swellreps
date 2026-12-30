@@ -7,9 +7,10 @@ function personalRest(plan, ex, c) {
  if(c.painToday||c.restQuality==='poor')return null;
  const sessions=[],seen=new Set();
  const restZone=z=>['cabin','bridge'].includes(z)?'cabin_bridge':z;
+ const transferable=ex.equipmentRequired.every(id=>['bodyweight','exercise_mat'].includes(id))&&c.seaState==='calm';
  for(const session of [...state.history].filter(finalized).sort((a,b)=>(b.endedAt||b.completedAt)-(a.endedAt||a.completedAt)).slice(0,40)){
   if(seen.has(session.id))continue;seen.add(session.id);
-  if(session.dailyCheckIn?.restQuality==='poor'||session.feedback?.difficulty==='too_hard'||session.gymProfileSnapshot?.id!==state.activeGymId||restZone(session.dailyCheckIn?.zone)!==restZone(c.zone)||session.dailyCheckIn?.seaState!==c.seaState||session.dailyCheckIn?.energy!==c.energy||session.feedback?.pain==='yes'||session.feedback?.interrupted||session.feedback?.seaChange&&session.feedback.seaChange!=='same'||interruptionHeavy(session)||Date.now()-(session.endedAt||session.completedAt)>90*86400000)continue;
+  if(session.dailyCheckIn?.restQuality==='poor'||session.feedback?.difficulty==='too_hard'||session.gymProfileSnapshot?.id!==state.activeGymId||(restZone(session.dailyCheckIn?.zone)!==restZone(c.zone)&&!(transferable&&session.dailyCheckIn?.zone!=='pool'&&c.zone!=='pool'))||session.dailyCheckIn?.seaState!==c.seaState||session.dailyCheckIn?.energy!==c.energy||session.feedback?.pain==='yes'||session.feedback?.interrupted||session.feedback?.seaChange&&session.feedback.seaChange!=='same'||interruptionHeavy(session)||Date.now()-(session.endedAt||session.completedAt)>90*86400000)continue;
   const works=Object.values(session.blocks||{}).flat().filter(w=>{const source=findExercise(w.exerciseId);return source&&replacementMeta(source).variant===replacementMeta(ex).variant&&!!w.targetDurationSec===!!plan.targetDurationSec&&Math.abs((w.targetReps||w.targetDurationSec)-(plan.targetReps||plan.targetDurationSec))<=Math.max(2,(plan.targetReps||plan.targetDurationSec)*.25)&&w.actualSets?.some(l=>l.completed&&!l.skipped)&&((median(w.actualSets.filter(l=>l.completed&&!l.skipped).map(l=>l.actualWeightKg??0))??w.suggestedWeightKg??0)===(plan.entryWeightKg??plan.suggestedWeightKg??0));});
   if(!works.length)continue;
   if(ex.id==='deck_stairs'&&(works.some(w=>!retainedPrescription(w))||

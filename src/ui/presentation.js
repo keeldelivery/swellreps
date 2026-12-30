@@ -25,7 +25,7 @@ function offerUnknownWeight(we, ex, weight) {
   };
 }
 function visibleExtras(ex) {
-  return (EXTRA_FIELDS[ex.id] || []);
+  return (EXTRA_FIELDS[ex.id] || []).map(field=>({...field,label:field.key==='distanceKm'?'Distance':/resistance/i.test(field.key)?'Resistance':field.label}));
 }
 function loggedSummary(log, ex) {
   return `✓ Set ${log.setNumber} · ${log.actualDurationSec != null ? formatTime(log.actualDurationSec) : log.actualReps + ' reps' + (log.countScope === 'reps_per_side' ? ' per side' : ' total')}${log.actualWeightKg != null ? ' · ' + log.actualWeightKg + ' kg' + (ex.equipmentRequired.includes('fixed_dumbbells') ? ' / dumbbell' : ex.equipmentRequired.some(q => ['barbell', 'ez_curl_bar'].includes(q)) ? ' total' : ' stack') : ''}`;

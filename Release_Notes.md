@@ -1,12 +1,15 @@
-# SwellReps 0.2.1 · выпуск разрешён · 29.12.2026
+# SwellReps 0.2.2 · 30 December 2026
 
-- Низкая энергия больше не отключает полезный добор длительности. Новые обычные планы используют приблизительную цель; переключатель строгого лимита удалён. Безопасность при боли, восстановлении и опасной качке сохраняется. Начальное плавание не растягивается искусственно сверх подтверждённого объёма.
-- Время вводится цифрами с сохраняемым двоеточием. Для палубной ходьбы/бега добавлен крупный круговой отсчёт в стиле отдыха; ±5 секунд оформлены кнопками.
-- Попытки и значимые команды таймера сохраняются отдельно от записанных подходов. Сброс/повторный запуск не выдаётся за ещё один выполненный подход. Калибровка отдыха сравнивает факт с назначенным интервалом.
-- Изменённый вес переносится в нетронутые будущие строки. Шаг конкретного грузоблочного тренажёра задаётся отдельно; нет общей константы 4,5 кг для всех судов. Разгрузка учитывает известные веса EZ/гантелей/блоков и согласует отображаемый вес.
-- Боковая планка автоматически допустима только при calm; slight/moderate — ручной выбор. Добавлен ручной подъём и спуск по закреплённому вертикальному трапу: calm, отдельное оборудование, один цикл вверх-вниз = повтор, высота в ступенях. Физическая приёмка упражнения ещё не проведена.
-- Добавлен отдельный односторонний вариант разгибания руки с лентой; старые результаты SG-0165 не переосмысляются. Уточнены инструкции растяжки и узкой постановки ладоней. У велотренажёра доступны нагрузка и дистанция. Учитывается сохранённая высота помещения.
-- Исправлены расположение веса и сохранения, нижние кнопки, системная тема инвентаря, поля грифов, перенос тестового экспорта вниз профиля, настройки и подтверждение выхода из занятия. Удалены согласованные технические подписи; самодельное оборудование сгруппировано без слияния его возможностей.
-- Серверный лимит 4 МиБ относится к передаваемому сжатому файлу, распакованный/локальный — 64 МиБ, предел истории — 10000. История не обрезается. Полная перестройка хранения DATA-01 остаётся для 0.3.
+Low energy and poor/interrupted sleep now reduce the prescription without automatically cancelling the selected workout duration. Fitting respects exercise eligibility, recent work and affected muscles. If available work is substantially shorter, the app refuses a misleading full workout; a smaller shortfall requires explicit consent with the offered time. Moderate-sea deck restrictions remain: the app offers another zone when a balanced plan cannot be assembled.
 
-Сборка `fa429543e7e1a5d0`, schema4; прежние 424 ID сохранены, всего 426. Проверки и ограничения: QA_Report.md. Публикация разрешена владельцем29.12; фактический результат GitHub/Netlify фиксируется отдельно. Перед обновлением сохранить полный JSON; откат старого клиента проверен для прежних ID, он не знает новые упражнения.
+Compatible performance, measured tempo and bodyweight rest can transfer between dry zones on the same vessel. A partial replacement does not erase a completed working-set baseline. Recent local work tapers beyond the old thirty-hour cutoff.
+
+The player uses compact strength rows with one Log action. Rest previews state repetitions/time/sides. Save-measurement buttons use a diskette icon; Continue/Delete share a row and deletion retains confirmation. Numeric fields reject letters/exponents; time masks preserve the separator. Cardio labels respect display units, manual controls fit narrow screens, and Open Book describes mobility targets. Removed routine network banners, technical timer notices, skipped-rest notices and the bike overrun feature; timing facts/precision remain intact.
+
+Jumping Jack is available automatically in Gym/Cabin/Deck through slight seas, manually through moderate. All side planks are automatic only in calm seas. Added manual calm-only Forearm Plank Hip Rotations: one turn to one side is one total repetition. All 426 previous IDs remain; total427. Existing schema4 and storage keys remain compatible.
+
+Startup applies the saved/system theme before main initialization; the manifest retains SwellReps identity and a neutral splash background. Existing browser installation metadata may need separate device verification.
+
+Validation: 1439/1439 Node groups (full base run plus affected final regressions),49/49 Chromium UI/offline checks,5/5 actual0.2.1→0.2.2/offline/rollback checks,2/2 existing-ID schema4 directions. Detailed strategy and limits: QA_Report.md. Personal exports/screenshots/replays are local only. No physical Android or long-term adaptation acceptance is claimed. Issue#6 remains open; Motion/HealthConnect/storage redesign remain outside this patch.
+
+Rollback: retain a pre-update JSON.0.2.1 does not know the new hip-rotation ID; rollback verification uses pre-update records only. Netlify frontend ZIP does not deploy backend functions; use the source-based deployment for functions. Hosting was not separately requested in this task.

@@ -1102,7 +1102,16 @@
     "Backup exceeds the decoded upload limit. Export a local JSON instead.": "Копия превышает предел распакованных данных для отправки. Сохраните полный JSON на устройство.",
     "Backup exceeds the transport limit. Try compressed upload or export a local JSON.": "Копия слишком велика для отправки. Попробуйте сжатие или сохраните полный JSON на устройство.",
     "JSON file is larger than 64 MiB.": "Размер JSON превышает 64 МиБ.",
-    "Next available confirmed stack position": "Следующая доступная ступень блока"
+    "Next available confirmed stack position": "Следующая доступная ступень блока",
+    "cardio": "Кардио",
+    "Distance": "Дистанция",
+    "Not selected in equipment": "Не выбрано в инвентаре",
+    "Could not prepare this workout. Your saved history is unchanged. Try another zone or adjust the available equipment.": "Не удалось подготовить тренировку. Сохранённая история не изменилась. Попробуйте другую зону или проверьте инвентарь.",
+    "There are not enough suitable movements for a full deck workout in these conditions. Choose Cabin or Gym, or wait for calmer seas.": "В этих условиях недостаточно подходящих движений для полной тренировки на палубе. Выберите каюту или зал либо дождитесь более спокойного моря.",
+    "There are not enough suitable movements for the selected duration. Check your equipment or choose another zone.": "Недостаточно подходящих движений для выбранной длительности. Проверьте инвентарь или выберите другую зону.",
+    "Save weight": "Сохранить вес",
+    "The available plan is {planned} for your {target}-minute selection. Recent work or suitable movements limit the session. Start this shorter plan?": "Доступный план — {planned} при выбранных {target} минутах. Недавняя нагрузка или набор подходящих движений ограничивают тренировку. Начать сокращённый план?",
+    "The shorter plan was not started. Choose another zone or duration.": "Сокращённый план не запущен. Выберите другую зону или длительность."
   },
   "exercises": {
     "SG-0001": {
@@ -6649,6 +6658,18 @@
       ],
       "counting": "Одно разгибание и возврат — один повтор на этой стороне.",
       "breathing": "Дышите свободно."
+    },
+    "plank_hip_rotation": {
+      "name": "Планка на предплечьях с поворотами таза",
+      "setup": "Обопритесь на оба предплечья и носки. Локти под плечами.",
+      "steps": [
+        "Медленно поверните таз и опустите одно бедро к полу. Вернитесь в центр и смените сторону."
+      ],
+      "cues": [
+        "Не отрывайте локти, не прогибайте поясницу. Двигайтесь в комфортной амплитуде."
+      ],
+      "counting": "Один поворот в одну сторону — один повтор. Возвращение в центр отдельно не считается.",
+      "breathing": "Дышите без задержки. Выдыхайте при повороте."
     }
   },
   "units": {

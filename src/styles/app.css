@@ -776,3 +776,32 @@ button[data-action=adjust-target]{min-width:56px;min-height:44px;border:1px soli
 @media(max-width:360px){.manual-fields{grid-template-columns:1fr}.manual-fields label{min-height:0}.metric-save-row{gap:8px}.metric-save-row .btn{padding-left:8px;padding-right:8px}}
 .body-metrics .metric-save-row input{margin:0;height:48px}
 .body-metrics .metric-save-row button{margin:0;min-height:48px;align-self:stretch}
+
+/* 0.2.2: compact set rows and readable controls in either effective theme. */
+.safety-note{color:var(--text);background:var(--bg-elev);border-color:var(--line-hi)}
+.safety-note.warn-note{color:var(--warn);background:var(--bg-elev)}
+.ci-session{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ci-session>div{grid-column:1/-1}.ci-session>.btn{width:100%;min-width:0}
+.manual-controls{display:grid;gap:12px;margin:18px 0}.manual-controls>.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.manual-controls .btn{white-space:normal;overflow-wrap:anywhere;min-height:48px}
+.metric-save-row{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px}
+.metric-save-row input{min-width:0;width:100%}.metric-save-row button{min-width:48px;font-size:22px}
+.set-row-fields .num-field label{min-height:0;margin-bottom:4px}
+.set-row-fields .num-field{min-width:0}.set-row-fields input{min-width:0}
+.rest-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.next-set-line{margin:6px 0 3px}.next-dose{margin:0 0 8px}
+#time-input-error:empty{display:none}
+
+.strength-sets .set-table-heading{display:grid;grid-template-columns:36px 1fr 1fr;gap:8px;padding:6px 46px 6px 8px;font-size:12px;color:var(--text-dim)}
+.strength-set{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;margin:7px 0}
+.strength-set .set-row-head{margin:0;padding:0}.strength-set .set-row-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.strength-set .set-row-fields.single-field{grid-template-columns:1fr}
+.strength-set .num-field>label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
+.strength-set.current{border-color:var(--accent);background:var(--surface-hi)}
+.strength-set .set-delete{width:36px;min-width:36px;margin:0;align-self:center}
+.strength-set .machine-step{grid-column:1/-1}.strength-set .machine-step>label{position:static;width:auto;height:auto;clip:auto}
+.player-exercise .set-tracker{margin:8px 0}.player-exercise .set-tracker .big{font-size:17px}
+
+netlify-toolbar,netlify-rum-container,#netlify-drawer{display:none!important}
+
+.cardio-set .set-row-fields .num-field>label{font-size:11px;letter-spacing:0;text-transform:none;overflow-wrap:normal;word-break:normal;line-height:1.25}

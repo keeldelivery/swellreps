@@ -1,0 +1,115 @@
+{
+  "environment": "Native built ES modules and VM; simulated DOM/storage; fixed clock",
+  "passed": 27,
+  "total": 27,
+  "results": [
+    {
+      "name": "Native/VM final plan parity 45/0",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 45/1",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 45/2",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 45/3",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 45/4",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 45/5",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 45/6",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 45/7",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 60/0",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 60/1",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 60/2",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 60/3",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 60/4",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 60/5",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 60/6",
+      "passed": true
+    },
+    {
+      "name": "Native/VM final plan parity 60/7",
+      "passed": true
+    },
+    {
+      "name": "Integrated en branding and controls",
+      "passed": true
+    },
+    {
+      "name": "Integrated ru branding and controls",
+      "passed": true
+    },
+    {
+      "name": "Integrated uk branding and controls",
+      "passed": true
+    },
+    {
+      "name": "Preserve 0.1.6 public exports: core-index",
+      "passed": true
+    },
+    {
+      "name": "Preserve 0.1.6 public exports: engine-index",
+      "passed": true
+    },
+    {
+      "name": "Preserve 0.1.6 public exports: sessions-index",
+      "passed": true
+    },
+    {
+      "name": "Preserve 0.1.6 public exports: storage-index",
+      "passed": true
+    },
+    {
+      "name": "Preserve 0.1.6 public exports: ui-index",
+      "passed": true
+    },
+    {
+      "name": "Preserve 0.1.6 public exports: storage-history",
+      "passed": true
+    },
+    {
+      "name": "Native module graph contains no import cycles",
+      "passed": true
+    },
+    {
+      "name": "PWA identity and version preserve origin scope",
+      "passed": true
+    }
+  ]
+}

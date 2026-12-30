@@ -252,7 +252,21 @@ function startWorkout() {
     requestRender();
     return;
   }
-  state.session = generateWorkout(state.profile, activeGymProfile(), state.checkinDraft, state.checkinDraft.duration);
+  try {
+    state.session = generateWorkout(state.profile, activeGymProfile(), state.checkinDraft, state.checkinDraft.duration);
+  } catch (error) {
+    state.session=null;
+    state.notice='Could not prepare this workout. Your saved history is unchanged. Try another zone or adjust the available equipment.';
+    requestRender();return;
+  }
+  const generated=flatSequence(state.session);
+  const full=state.checkinDraft.workoutMode!=='cabin_core'&&state.checkinDraft.zone!=='pool';
+  if(full&&generated.length&&state.session.prediction.totalSec<state.checkinDraft.duration*30){
+    state.session=null;
+    state.notice=state.checkinDraft.zone==='deck'?'There are not enough suitable movements for a full deck workout in these conditions. Choose Cabin or Gym, or wait for calmer seas.':'There are not enough suitable movements for the selected duration. Check your equipment or choose another zone.';
+    persistAll();requestRender();return;
+  }
+
   if (!flatSequence(state.session).length || state.session.durationMode === 'strict' && !state.session.durationFit.fits) {
     const pain = state.checkinDraft.painToday,
       tooLong = state.session.durationMode === 'strict' && !state.session.durationFit.fits;
@@ -261,6 +275,14 @@ function startWorkout() {
     persistAll();
     requestRender();
     return;
+  }
+  if(full&&state.session.durationFidelity?.met===false){
+    const message=translateText('The available plan is {planned} for your {target}-minute selection. Recent work or suitable movements limit the session. Start this shorter plan?').replace('{planned}',formatTime(state.session.prediction.totalSec)).replace('{target}',String(state.checkinDraft.duration));
+    if(!confirm(message)){
+      state.session=null;
+      state.notice='The shorter plan was not started. Choose another zone or duration.';
+      persistAll();requestRender();return;
+    }
   }
   if(state.session.dailyCheckIn.zone==='pool')pauseClock();
   state.route = 'player';
@@ -705,7 +727,7 @@ function markTimerInterruption(at = Date.now()) {
     trackPhase(state.session, 'waiting', {
       context: 'timer_unverified'
     }, elapsedMsAt(state.session, at));
-    state.session.notice = 'A set timer ran while away or without regular updates. Confirm actual work before Log; this interval will not teach exercise speed.';
+    state.session.notice = ''; // Precision remains recorded in timer/events; no technical banner in the player.
   }
 }
 function parseActualTime(value) {
@@ -1180,7 +1202,7 @@ function restAction(action) {
         if (r.nextIndex != null) state.session.playerIndex = r.nextIndex;
         state.session.rest = null;
         const ready=currentPlayerItem();if(ready){if(r.nextSet!=null)ready.we.selectedSet=r.nextSet;state.pendingSetAnchor='set-'+ready.we.instanceId+'-'+currentSet(ready.we);beginPerformanceWindow(state.session,ready.we,r.nextSet||currentSet(ready.we),Date.now(),elapsedMsAt(state.session));}
-        state.session.notice = 'Rest skipped. Start the next set when ready.';
+        state.session.notice = '';
       } else if (action === 'pause') {
         if (r.running) {
           pauseSession();
@@ -1459,7 +1481,7 @@ function timerDisplay(t) {
   }(t);
 }
 function timerText(t, ex) {
-  return t?.continuous ? t.stage === 'ready' ? t.parts === 2 && t.side === 0 ? 'Side 1 complete · Next side, or log a partial result' : '' : t.stage === 'prepare' ? t.side ? 'Switch sides · get ready' : 'Get into position' : 'Work with control' + (t.parts === 2 ? ' · side ' + (t.side + 1) + ' of 2' : '') : function (t, ex) {
+  return t?.continuous ? t.stage === 'ready' ? t.parts === 2 && t.side === 0 ? 'Side 1 complete · Next side, or log a partial result' : '' : t.stage === 'prepare' ? t.side ? 'Switch sides · get ready' : 'Get into position' : '' + (t.parts === 2 ? ' · side ' + (t.side + 1) + ' of 2' : '') : function (t, ex) {
     return ['SG-0234', 'ex_treadmill_walk'].includes(ex.id) && t?.stage === 'work' ? 'Walk at a comfortable pace; stop if footing is uncertain.' : function (t, ex) {
       if (!t) return '3-second preparation before starting';
       if (t.stage === 'prepare') return t.side ? 'Switch sides · get ready' : 'Get into position';

@@ -1102,7 +1102,16 @@
     "Backup exceeds the decoded upload limit. Export a local JSON instead.": "Копія перевищує межу розпакованих даних для надсилання. Збережіть повний JSON на пристрій.",
     "Backup exceeds the transport limit. Try compressed upload or export a local JSON.": "Копія завелика для надсилання. Спробуйте стиснення або збережіть повний JSON на пристрій.",
     "JSON file is larger than 64 MiB.": "Розмір JSON перевищує 64 МіБ.",
-    "Next available confirmed stack position": "Наступна доступна сходинка блока"
+    "Next available confirmed stack position": "Наступна доступна сходинка блока",
+    "cardio": "Кардіо",
+    "Distance": "Дистанція",
+    "Not selected in equipment": "Не вибрано в інвентарі",
+    "Could not prepare this workout. Your saved history is unchanged. Try another zone or adjust the available equipment.": "Не вдалося підготувати тренування. Збережена історія не змінилася. Спробуйте іншу зону або перевірте інвентар.",
+    "There are not enough suitable movements for a full deck workout in these conditions. Choose Cabin or Gym, or wait for calmer seas.": "У цих умовах бракує придатних вправ для повного тренування на палубі. Виберіть каюту чи зал або дочекайтеся спокійнішого моря.",
+    "There are not enough suitable movements for the selected duration. Check your equipment or choose another zone.": "Бракує придатних вправ для вибраної тривалості. Перевірте інвентар або виберіть іншу зону.",
+    "Save weight": "Зберегти вагу",
+    "The available plan is {planned} for your {target}-minute selection. Recent work or suitable movements limit the session. Start this shorter plan?": "Доступний план — {planned} за вибраних {target} хвилин. Недавнє навантаження або набір придатних рухів обмежують тренування. Почати скорочений план?",
+    "The shorter plan was not started. Choose another zone or duration.": "Скорочений план не розпочато. Виберіть іншу зону або тривалість."
   },
   "exercises": {
     "SG-0001": {
@@ -6666,6 +6675,18 @@
       ],
       "counting": "Одне розгинання і повернення — один повтор на цьому боці.",
       "breathing": "Дихайте вільно."
+    },
+    "plank_hip_rotation": {
+      "name": "Планка на передпліччях з поворотами таза",
+      "setup": "Спирайтеся на обидва передпліччя та носки. Лікті під плечима.",
+      "steps": [
+        "Повільно поверніть таз і опустіть одне стегно до підлоги. Поверніться в центр і змініть бік."
+      ],
+      "cues": [
+        "Не відривайте лікті, не прогинайте поперек. Рухайтеся в комфортній амплітуді."
+      ],
+      "counting": "Один поворот в один бік — один повтор. Центр — повернення, а не ще один повтор.",
+      "breathing": "Дихайте без затримки. Видихайте під час повороту."
     }
   },
   "units": {

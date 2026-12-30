@@ -56,19 +56,20 @@ export function applyRecentWorkDose(plan,ex,checkin){
  let overlap=0;
  for(const session of state.history){
   const age=(Date.now()-(session.endedAt||session.completedAt||Date.parse(session.date)))/3600000;
-  if(!finalized(session)||age<0||age>30)continue;
+  if(!finalized(session)||age<0||age>=72)continue;
   for(const prior of Object.values(session.blocks||{}).flat()){
    const other=findExercise(prior.exerciseId);if(!other||other.aquatic)continue;
    const weights=muscleWeights(other),direct=primary.some(m=>(weights[m]||0)>=.5);
    const shareSupport=supported(ex)&&supported(other);
    if(!direct&&!shareSupport)continue;
    const count=prior.actualSets.filter(a=>a.completed&&!a.skipped).length;
-   overlap+=count*(direct?Math.max(...primary.map(m=>weights[m]||0)):.4)*Math.pow(.5,age/30);
+   overlap+=count*(direct?Math.max(...primary.map(m=>weights[m]||0)):.4)*Math.pow(.5,age/24)*Math.min(1,(72-age)/24);
   }
  }
  if(overlap>=2){
   if(plan.targetSets>=3)plan.targetSets=Math.max(2,plan.targetSets-(overlap>=6?2:1));
-  plan.restBetweenSetsSec=Math.max(plan.restBetweenSetsSec,75)+15;
+  const blend=Math.min(1,(overlap-2)/4);
+  plan.restBetweenSetsSec=Math.round(plan.restBetweenSetsSec+(Math.max(plan.restBetweenSetsSec,90)-plan.restBetweenSetsSec)*blend);
   plan.recentWorkAdjustment={model:'local-overlap-1',overlap,workingSets:plan.progression?.workingSets??null};
  }
  return plan;

@@ -1,15 +1,32 @@
 {
-  "version": "0.2.1",
-  "build": "fa429543e7e1a5d0",
-  "date": "2026-12-29",
-  "status": "Publication authorized by owner on 2026-12-29; deployment verification recorded separately",
+  "version": "0.2.2",
+  "build": "0a0ad77570e53f4e",
+  "date": "2026-12-30",
+  "status": "GitHub release authorized by owner; hosting verification tracked separately",
   "schemaVersion": 4,
-  "runtimeExerciseIds": 426,
-  "retainedPreviousIds": 424,
+  "runtimeExerciseIds": 427,
+  "retainedPreviousIds": 426,
   "source": ".",
-  "tests": "1213/1213 Node;16/16 browser;5/5 update/offline/rollback;2/2 schema4;73/73 archive rebuild",
+  "tests": {
+    "nodeGroups": {
+      "passed": 1439,
+      "total": 1439,
+      "strategy": "Full 1437-group run plus two added patch22 regressions; affected patch22, native modules, integration, PWA and source audit rerun after the final start-consent/import change. Browser and real update/rollback evidence is separate."
+    },
+    "browser": {
+      "passed": 49,
+      "total": 49
+    },
+    "actualUpdateOfflineRollback": {
+      "passed": 5,
+      "total": 5
+    },
+    "schema4ExistingIds": {
+      "passed": 2,
+      "total": 2
+    }
+  },
   "physicalAndroid": "NOT RUN",
-  "testedCode": "3d2e3cdf20aa3c823a2eea9c7687217ccb21d7b3",
-  "browser": "PASS in isolated real Chromium",
-  "releaseEvidence": "docs/development/0.2.1/QA_results.json"
+  "longitudinalAdaptiveAcceptance": "OPEN (Issue #6)",
+  "releaseEvidence": "docs/development/0.2.2/QA_results.json"
 }

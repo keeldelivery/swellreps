@@ -88,7 +88,7 @@ function validActualLog(log, we) {
 }
 function lastActualResult(ex, g, c) {
   const variant = replacementMeta(ex).variant;
-  const past = state.history.filter(s => finalized(s) && s.feedback?.pain !== 'yes' && s.gymProfileSnapshot?.id === g.id && s.dailyCheckIn?.zone === c.zone).sort((a, b) => trainingAt(b) - trainingAt(a));
+  const past = state.history.filter(s => finalized(s) && s.feedback?.pain !== 'yes' && s.gymProfileSnapshot?.id === g.id && (s.dailyCheckIn?.zone === c.zone || s.dailyCheckIn?.zone!=='pool'&&c.zone!=='pool')).sort((a, b) => trainingAt(b) - trainingAt(a));
   for (const s of past) {
     const candidates = flatSequence(s).filter(x => !['warmup','cooldown'].includes(x.block)&&x.we.doseMode!=='warmup_continuous'&&replacementMeta(x.ex).variant === variant && x.ex.equipmentRequired.slice().sort().join() === ex.equipmentRequired.slice().sort().join());
     const logs = candidates.flatMap(({

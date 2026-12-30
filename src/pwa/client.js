@@ -9,7 +9,7 @@ function saveBeforeUpdate(){persistAll();return !storageError&&!storageConflict;
 function showStatus(message='') {
   const host=document.getElementById('pwa-status');if(!host)return;
   host.replaceChildren();
-  const label=document.createElement('span');label.textContent=message||(navigator.onLine?((registration&&!navigator.serviceWorker.controller&&!registration.active)?'Preparing offline access…':''):(navigator.serviceWorker?.controller?'Offline — workouts stay on this device.':'Offline in this page only — reopen online to finish offline setup.'));host.append(label);
+  const label=document.createElement('span');label.textContent=message;host.append(label);
   if(installedHere&&!storageError&&!storageConflict){
     const notice=document.createElement('strong');
     notice.textContent=translateText(hasUnfinishedWork(state)?'SwellReps installed. Finish and save your workout before closing this tab. Then open the app while online.':'SwellReps installed. Close this browser tab, then open SwellReps from your home screen while online.');
@@ -56,7 +56,7 @@ export async function registerPWA(){
       else if(m.type==='VERSION_QUERY')event.source?.postMessage({type:'VERSION_REPLY',token:m.token,release:RELEASE});
     });
     navigator.serviceWorker.addEventListener('controllerchange',()=>{
-      if(!hadController){hadController=true;showStatus('Offline access ready.');navigator.serviceWorker.controller?.postMessage({type:'RELEASE_READY',release:RELEASE});return;}
+      if(!hadController){hadController=true;showStatus();navigator.serviceWorker.controller?.postMessage({type:'RELEASE_READY',release:RELEASE});return;}
       // Never reload an active workout, including one opened after the update vote.
       if(hasUnfinishedWork(state)){releaseLock();showStatus('Update ready. Your current workout continues; reopen after saving.');return}
       if(saveBeforeUpdate())location.reload();

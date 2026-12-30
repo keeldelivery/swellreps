@@ -199,7 +199,7 @@ function render() {
   const modalActive = serverExportOpen || storageConflict || !!state.addDialog || !!state.replacementDialog || !!state.session?.rest && state.route === 'player' && !state.planEditing || state.route === 'gymProfile' && !!state.inventoryEditor;
   document.querySelector('main').inert = modalActive;
   document.querySelector('.topbar').inert = modalActive;
-  const nav=document.querySelector('.bottomnav');if(nav)nav.inert=!!serverExportOpen;
+  const nav=document.querySelector('.bottomnav');if(nav)nav.inert=modalActive;
   bindTimeMasks();
   bindEvents();
   bindPlanDrag();
@@ -227,7 +227,7 @@ function checkinCompactField(label, key, values, current) {
   return `<div class="ci-field"><div class="section-title">${label}</div><div class="chip-group" data-check="${key}">${values.map(([v, l]) => key==='energy'?energyChip(v,v===current):chip(String(v), l, String(current) === String(v))).join('')}</div></div>`;
 }
 function normalDuration(value){return [20,45,60].reduce((best,n)=>Math.abs(n-value)<Math.abs(best-value)?n:best,20)}
-function renderCheckin(){if(state.poolIntro)return poolIntro();const c=state.checkinDraft;if(c.zone==='pool')c.workoutMode='normal';c.duration=c.workoutMode==='cabin_core'?([5,10,15].includes(c.duration)?c.duration:10):normalDuration(c.duration??state.profile.preferredDuration);const g=activeGymProfile(),s=state.session;return `${storageRecoveryHTML()}${renderWeightReminder()}<div class="ci-head"><h2>${esc(t('home.title'))}</h2><p>${esc(t('home.ready'))}</p></div>${s?'<div class="ci-session"><div><b>'+ (s.endedAt?'Workout ready to save':'Workout in progress')+'</b><p>'+esc(s.title)+' · '+stats(s).sets+' sets logged</p></div><button class="btn btn-primary btn-sm" data-action="resume-session">'+(s.endedAt?'Review & Save':'Resume Workout')+'</button><details class="saved-options"><summary>Workout options</summary><button class="btn btn-ghost btn-sm" data-action="discard-session">Discard unfinished workout</button></details></div>':''}<div class="card checkin-form">${checkinCompactField(t('field.zone'),'zone',c.workoutMode==='cabin_core'?[['cabin',ZONES.cabin]]:[['gym','Ship Gym'],['cabin','Cabin/Bridge'],['deck','Deck'],['pool','Pool']],c.zone==='bridge'?'cabin':c.zone)}${checkinCompactField(t('field.sea'),'seaState',Object.entries(LABELS.seaState),c.seaState)}${checkinCompactField(t('field.energy'),'energy',Object.entries(LABELS.energy),c.energy)}${checkinCompactField(t('field.duration'),'duration',(c.workoutMode==='cabin_core'?[[5,'5 min'],[10,'10 min'],[15,'15 min']]:[[20,'20 min'],[45,'45 min'],[60,'60 min']]),c.duration)}<details id="readiness-options" class="duration-details" ${state.readinessOpen?'open':''}><summary>Workout options & readiness</summary>${c.zone!=='pool'?checkinCompactField('Session type','workoutMode',[['normal','Full workout'],['cabin_core','Cabin Core']],c.workoutMode||'normal'):''}${checkinCompactField('Soreness','soreness',Object.entries(LABELS.soreness),c.soreness)}${c.painToday?checkinCompactField('Pain today','painToday',[['false','No'],['true','Yes']],c.painToday):''}${checkinCompactField('Recent rest','restQuality',[['not_reported','Not reported'],['rested','Rested'],['interrupted','Interrupted'],['poor','Poor']],c.restQuality||'not_reported')}</details></div>${c.painToday?'<p class="safety-note">Pain reported. Rest or gentle movement; do not work through pain.</p>':''}${c.zone==='pool'?poolOptionsHTML(c):environmentNote(c)}<button class="btn btn-primary" data-action="generate-workout" ${s||c.zone==='pool'&&!['calm','slight'].includes(c.seaState)?'disabled':''}>${esc(t('action.generate'))}</button>${dataControls()}`}
+function renderCheckin(){if(state.poolIntro)return poolIntro();const c=state.checkinDraft;if(c.zone==='pool')c.workoutMode='normal';c.duration=c.workoutMode==='cabin_core'?([5,10,15].includes(c.duration)?c.duration:10):normalDuration(c.duration??state.profile.preferredDuration);const g=activeGymProfile(),s=state.session;return `${storageRecoveryHTML()}${renderWeightReminder()}<div class="ci-head"><h2>${esc(t('home.title'))}</h2><p>${esc(t('home.ready'))}</p></div>${s?'<div class="ci-session"><div><b>'+ (s.endedAt?'Workout ready to save':'Workout in progress')+'</b><p>'+esc(s.title)+' · '+stats(s).sets+' sets logged</p></div><button class="btn btn-primary btn-sm" data-action="resume-session">'+(s.endedAt?'Review & Save':'Continue')+'</button><button class="btn btn-secondary btn-sm" data-action="discard-session">Delete</button></div>':''}<div class="card checkin-form">${checkinCompactField(t('field.zone'),'zone',c.workoutMode==='cabin_core'?[['cabin',ZONES.cabin]]:[['gym','Ship Gym'],['cabin','Cabin/Bridge'],['deck','Deck'],['pool','Pool']],c.zone==='bridge'?'cabin':c.zone)}${checkinCompactField(t('field.sea'),'seaState',Object.entries(LABELS.seaState),c.seaState)}${checkinCompactField(t('field.energy'),'energy',Object.entries(LABELS.energy),c.energy)}${checkinCompactField(t('field.duration'),'duration',(c.workoutMode==='cabin_core'?[[5,'5 min'],[10,'10 min'],[15,'15 min']]:[[20,'20 min'],[45,'45 min'],[60,'60 min']]),c.duration)}<details id="readiness-options" class="duration-details" ${state.readinessOpen?'open':''}><summary>Workout options & readiness</summary>${c.zone!=='pool'?checkinCompactField('Session type','workoutMode',[['normal','Full workout'],['cabin_core','Cabin Core']],c.workoutMode||'normal'):''}${checkinCompactField('Soreness','soreness',Object.entries(LABELS.soreness),c.soreness)}${c.painToday?checkinCompactField('Pain today','painToday',[['false','No'],['true','Yes']],c.painToday):''}${checkinCompactField('Recent rest','restQuality',[['not_reported','Not reported'],['rested','Rested'],['interrupted','Interrupted'],['poor','Poor']],c.restQuality||'not_reported')}</details></div>${c.painToday?'<p class="safety-note">Pain reported. Rest or gentle movement; do not work through pain.</p>':''}${c.zone==='pool'?poolOptionsHTML(c):environmentNote(c)}<button class="btn btn-primary" data-action="generate-workout" ${s||c.zone==='pool'&&!['calm','slight'].includes(c.seaState)?'disabled':''}>${esc(t('action.generate'))}</button>${dataControls()}`}
 function renderGymProfile() {
   const g = activeGymProfile(),
     z = state.inventoryZone==='bridge'?'cabin':state.inventoryZone,
@@ -270,16 +270,16 @@ function renderPlayer() {
   return `<div class="session-bar"><div><span class="mono" id="session-time">${formatTime(sessionSeconds(s))}</span> · ${paused ? 'Paused' : 'Session time'}<div class="small" id="plan-estimate">${planEstimateText(s)}</div></div><button class="btn btn-ghost btn-sm" data-action="pause-session">${paused ? 'Resume' : 'Pause'}</button><button class="icon-btn" data-action="exit-player" aria-label="Save and leave workout">✕</button></div>
  <button class="btn btn-secondary btn-sm" data-action="plan-overview">← Workout Plan</button>${coreCoverageHTML(s)}
 
- ${s.notice&&!/^(Rest complete|Tempo target reached)/.test(s.notice)?`<div class="notice" role="status">${esc(s.notice)}</div>`:''}
+ ${s.notice&&!/^(Rest complete|Rest skipped|Tempo target reached|Timer|A set timer)/.test(s.notice)?`<div class="notice" role="status">${esc(s.notice)}</div>`:''}
  <div class="card player-exercise">
  <h2 class="ex-name">${esc(exerciseDisplayName(ex))}</h2>${usesWeightedEquipment(ex)?'<p class="load-summary">'+esc(loadSummary(we,ex))+'</p>':''}<p class="small">${ex.equipmentRequired.filter(id=>id!=="bodyweight").map(id => EQUIPMENT_LIST.find(e => e[0] === id)?.[1] || id).map(esc).join(' · ')}</p>
- ${(ex.supportsTimedMovement||ex.id==="SG-0039")&&!we.actualSets.length&&!Object.values(we.drafts||{}).some(d=>d.timer)?`<div class="btn-row"><button class="btn btn-secondary btn-sm" data-bridge-mode="reps" ${!we.targetDurationSec?'aria-pressed="true"':''}>${poolCopy('Reps','Повтори','Повторения')}</button><button class="btn btn-secondary btn-sm" data-bridge-mode="hold" ${ex.id==="SG-0039"?'aria-pressed="true"':''}>${poolCopy('Hold','Утримання','Удержание')}</button></div>`:''}<div class="set-tracker"><div><div class="big">${we.targetSets} ${we.targetSets === 1 ? 'set' : 'sets'}</div><div class="target-line">${targetText(we, ex)}</div></div></div>
+ ${(ex.supportsTimedMovement||ex.id==="SG-0039")&&!we.actualSets.length&&!Object.values(we.drafts||{}).some(d=>d.timer)?`<div class="btn-row"><button class="btn btn-secondary btn-sm" data-bridge-mode="reps" ${!we.targetDurationSec?'aria-pressed="true"':''}>${poolCopy('Reps','Повтори','Повторения')}</button><button class="btn btn-secondary btn-sm" data-bridge-mode="hold" ${ex.id==="SG-0039"?'aria-pressed="true"':''}>${poolCopy('Hold','Утримання','Удержание')}</button></div>`:''}<div class="set-tracker"><div><div class="big">${poolCopy(we.targetSets+' '+(we.targetSets===1?'set':'sets'),we.targetSets+' '+(we.targetSets%100>=11&&we.targetSets%100<=14?'підходів':we.targetSets%10===1?'підхід':we.targetSets%10>=2&&we.targetSets%10<=4?'підходи':'підходів'),we.targetSets+' '+(we.targetSets%100>=11&&we.targetSets%100<=14?'подходов':we.targetSets%10===1?'подход':we.targetSets%10>=2&&we.targetSets%10<=4?'подхода':'подходов'))}</div><div class="target-line">${poolCopy(targetText(we,ex),we.targetDurationSec?formatTime(we.targetDurationSec)+(ex.perSide?' на бік':' на підхід'):we.targetReps+' повт.'+(ex.perSide?' на бік':' на підхід'),we.targetDurationSec?formatTime(we.targetDurationSec)+(ex.perSide?' на сторону':' на подход'):we.targetReps+' повт.'+(ex.perSide?' на сторону':' на подход'))}</div></div></div>
  ${exerciseInfoHTML(ex)}
- ${usesWeightedEquipment(ex) ? `<div class="safety-note">${esc(we.suggestedWeightText)}</div>` : ''}
+
 
  ${we.skipped ? '<div class="notice error">Skipped. Existing logged sets are retained; this exercise is not counted as completed. Log a set to reopen it.</div>' : ''}
  ${exerciseClock(we,ex)}
- <div class="set-list">${we.replacedBy ? retiredSetHTML(we, ex) : Array.from({
+ <div class="set-list ${!we.targetDurationSec?'strength-sets':''}">${!we.targetDurationSec?'<div class="set-table-heading"><span aria-label="Set">№</span><span>Reps</span><span>'+(usesWeightedEquipment(ex)?translateText('Weight'):'')+'</span></div>':''}${we.replacedBy ? retiredSetHTML(we, ex) : Array.from({
     length: we.targetSets
   }, (_, i) => renderSet(we, ex, i + 1)).join('')}</div>
  ${!we.replacedBy ? `<button class="add-set-btn" data-action="add-set" ${we.targetSets >= 20 ? 'disabled' : ''}>＋ Add Set</button>` : ''}
@@ -440,11 +440,6 @@ function bindEvents() {
       return;
     }
     state.notice = '';
-    if(a==='confirm-overrun'){
-      const t=rowDraft(currentPlayerItem().we,n).timer;
-      if(t?.stage==='ready')setTimerValue(n,Math.min(3600,Math.round((t.completedMs+Math.max(0,Date.now()-t.deadline))/1000)));
-      return;
-    }
     if(poolAction(a))return;
     if(a==='extend-walk'&&canExtendWalk(state.session)){
       state.addDialog={exerciseId:'deck_walk',sets:1,seconds:'05:00',weight:'',atEnd:true};
@@ -672,7 +667,7 @@ function durationFeedbackHTML(s) {
   return text + '</div>';
 }
 function planEstimateText(s) {
-  return `${s.durationTargetMin} min target · ~${formatTime(s.estimatedSec)} estimated`;
+  return poolCopy(`${s.durationTargetMin} min target · ~${formatTime(s.estimatedSec)} estimated`,`${s.durationTargetMin} хв обрано · прогноз ~${formatTime(s.estimatedSec)}`,`${s.durationTargetMin} мин выбрано · прогноз ~${formatTime(s.estimatedSec)}`);
 }
 function storageRecoveryHTML() {
   return `${storageConflict ? '<div class="notice error">This tab has a separate recovery copy. <button class="btn btn-secondary btn-sm" data-action="reload-current">Reload saved data</button></div>' : ''}${recoveryChoices.length ? `<details class="duration-details"><summary>Other unfinished local copies (${recoveryChoices.length})</summary><p class="small">These are separate copies. Review and export each one before moving to another browser; a backup contains the selected current workout.</p>${recoveryChoices.slice(0, 10).map((c, i) => `<div class="card"><b>${esc(c.data.session.title)}</b><p class="small">${esc(sessionLifecycle(c.data.session))} · ${stats(c.data.session).sets} logged sets · ${esc(c.raw.appVersion)} · ${esc(new Date(c.time).toLocaleString())}<br>Session ${esc(c.data.session.id)}</p><button class="btn btn-secondary btn-sm" data-action="recover-copy" data-n="${i}">Review this separate workout</button></div>`).join('')}</details>` : ''}`;
@@ -812,6 +807,8 @@ function saveProfile() {
 function exerciseEquipmentText(ex){return ex.id==='SG-0071'?translateText('Bench or fixed ship support'):ex.equipmentRequired.map(equipmentName).join(' · ');}
 function targetMusclesHTML(ex) {
  if(ex.id==='SG-0071')return '<div data-no-translate><b>'+poolCopy('Triceps','Трицепс','Трицепс')+'</b><p>'+poolCopy('Assisting muscles include the anterior deltoid and pectoralis major.','Допомагають передня частина дельтоподібного та великий грудний м’яз.','Помогают передняя дельта и большая грудная мышца.')+'</p></div>';
+ if(ex.id==='plank_hip_rotation')return '<ul class="target-muscles"><li>'+poolCopy('Core, obliques and shoulder stabilizers','Кор, косі м’язи живота та стабілізатори плечей','Кор, косые мышцы живота и стабилизаторы плеч')+'</li></ul>';
+ if(ex.id==='SG-0257')return '<ul class="target-muscles"><li>'+poolCopy('Thoracic rotation, chest and shoulder mobility','Ротація грудного відділу, рухливість грудей і плечей','Вращение грудного отдела, подвижность груди и плеч')+'</li></ul>';
  const weights=Object.entries(muscleWeights(ex)).filter(([,w])=>w>0).sort((a,b)=>b[1]-a[1]);
  const names={chest:'Chest',back:'Back',shoulders:'Shoulders',arms:'Arms',legs:'Legs',glutes:'Glutes',core:'Core',calves:'Calves'};
  return '<ul class="target-muscles">'+weights.map(([name])=>'<li>'+esc(translateText(names[name]||name))+'</li>').join('')+'</ul>';
@@ -822,12 +819,12 @@ export function nextDose(we,ex,n){
  const qty=timed?formatTime(d.targetDurationSec??we.targetDurationSec):(d.reps||we.targetReps||'—');
  const side=ex.perSide?poolCopy(' per side',' на бік',' на сторону'):'';
  const weighted=usesWeightedEquipment(ex);
- if(!weighted)return qty+side;
+ if(!weighted)return qty+(timed?'':poolCopy(' reps',' повторів',' повторений'))+side;
  const kg=weighted?(d.weight??we.entryWeightKg??we.suggestedWeightKg):0;
  const weight=kg==null||kg===''?(ex.optionalExternalLoad?'0':'—'):unitOut(kg);
  const unit=imperialUnits()?'lb':poolCopy('kg','кг','кг');
  const scope=ex.equipmentRequired.includes('fixed_dumbbells')?poolCopy(' each',' за гантель',' на гантель'):ex.equipmentRequired.some(k=>['barbell','ez_curl_bar'].includes(k))?poolCopy(' total',' разом',' всего'):'';
- return qty+side+' × '+weight+' '+unit+scope;
+ return qty+(timed?'':poolCopy(' reps',' повторів',' повторений'))+side+' × '+weight+' '+unit+scope;
 }
 function renderRestModal() {
   const r = state.session.rest,
@@ -957,7 +954,6 @@ function exerciseClock(we,ex){
  ${timed?`<button class="btn btn-secondary" data-action="adjust-target" data-delta="-5" data-n="${n}" aria-label="Reduce target by five seconds">−5s</button>`:`<span class="tempo-clock mono" data-timer-value="${n}">${timer?timerDisplay(timer):formatTime(we.targetReps*ex.tempoPhases.reduce((a,p)=>a+p.seconds,0))}</span>`}
  <button class="btn btn-secondary" data-action="${timed&&ex.perSide&&timer?.stage==='ready'&&timer.side===0?'timer-next-side':'timer-toggle'}" data-n="${n}">${timed&&ex.perSide&&timer?.stage==='ready'&&timer.side===0?'Next side':`<span class="sr-only">${timer?.running?'Pause':timer?.stage==='ready'?'Repeat timer':timer?'Resume':'Start'}</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="${timer?.running?'M6 4h4v16H6zm8 0h4v16h-4z':'M7 4v16l13-8z'}"/></svg>`}</button>
  ${timed?`<button class="btn btn-secondary" data-action="adjust-target" data-delta="5" data-n="${n}" aria-label="Add five seconds to target">+5s</button>`:''}
- ${timer?.stage==='ready'&&!ex.perSide&&!d.actualTimeEdited&&ex.equipmentRequired.includes('stationary_bike')?`<button class="btn btn-secondary" data-action="confirm-overrun" data-n="${n}">${poolCopy('I pedalled until now','Крутив педалі до цієї миті','Крутил педали до этого момента')}</button>`:''}
  <div class="timer-label" data-timer-label="${n}">${esc(translateText(timerText(timer,ex)))}</div></div>`;
 }
 
@@ -969,7 +965,7 @@ function renderSet(we, ex, n) {
  const weight=usesWeightedEquipment(ex),extras=visibleExtras(ex).filter(f=>f.key!=='speedKmh'&&f.key!=='speed');
  const timeValue=log?(d.timeText??formatTime(Number(d.seconds)||0)):(d.stoppedAtZero?'00:00':current&&timer?timerDisplay(timer):formatTime(target));
  const trash='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- return `<section id="set-${esc(we.instanceId)}-${n}" aria-label="Set ${n}" class="set-row ${timed&&extras.length?'cardio-set':''} ${log?'done logged-set':''} ${current?'current':''}" data-set="${n}" ${current?'aria-current="step"':''}>
+ return `<section id="set-${esc(we.instanceId)}-${n}" aria-label="Set ${n}" class="set-row ${!timed?'strength-set':''} ${timed&&extras.length?'cardio-set':''} ${log?'done logged-set':''} ${current?'current':''}" data-set="${n}" ${current?'aria-current="step"':''}>
  <div class="set-row-head" tabindex="-1"><span class="set-row-number" aria-label="${log?'Recorded set':'Set'} ${n}">${log?'✓':n}</span><span class="sr-only">${current?'Current set ':''}${n}/${we.targetSets}</span>${log?'<span class="sr-only" id="logged-summary-'+n+'">'+esc(log.actualDurationSec!=null?formatTime(log.actualDurationSec):log.actualReps+' reps')+'</span>':''}</div>
  <div class="set-row-fields ${!weight&&!extras.length?'single-field':''}">
  ${timed?`<div class="num-field"><label for="${log?'actual':'target'}-${n}">${scope?(log?'Time · both sides':'Time per side'):'Time'} (MM:SS)</label><input id="${log?'actual':'target'}-${n}" class="${log?'':'timer-target-input timer-value mono'}" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{1,3}:[0-5][0-9]" ${log?'data-actual-time="'+n+'"':'data-target-time="'+n+'"'+(current?' data-timer-value="'+n+'"':'')} value="${esc(timeValue.padStart(5,'0'))}"></div>`:`<div class="num-field"><label for="actual-${n}">Reps${scope?' per side':' total'}</label><input id="actual-${n}" type="number" inputmode="numeric" min="1" step="1" data-draft="reps" data-n="${n}" value="${esc(d.reps)}"></div>`}
@@ -1036,7 +1032,7 @@ function renderLibrary(mode) {
     ex,
     hard,
     missingEquipment
-  }) => `<button class="library-exercise-row" data-action="library-select" data-exercise="${ex.id}"><span><b>${esc(exerciseDisplayName(ex))}</b><span class="small">${ex.equipmentRequired.map(equipmentName).map(esc).join(' · ')}${missingEquipment?.length ? ' · Not enabled in this zone' : ''}${hard?.length ? ' · Check suitability' : ''}</span></span><span class="library-chevron" aria-hidden="true">›</span></button>`).join('') || '<p class="notice">No available exercises match. Check your search or rest.</p>'}${rows.length > (d.libraryTab === 'best' && !d.search ? 6 : 20) && !d.showAll ? '<button class="btn btn-ghost" data-action="library-more">Show more exercises</button>' : ''}</div>${mode === 'replace' ? '<div class="replacement-footer"><button class="btn btn-ghost btn-sm" data-action="replacement-close">Cancel</button><button class="btn btn-secondary btn-sm" data-action="replacement-rest">Rest 60s</button><button class="btn btn-ghost btn-sm" data-action="replacement-skip">Skip Exercise</button></div>' : ''}`}</div></div>`;
+  }) => `<button class="library-exercise-row" data-action="library-select" data-exercise="${ex.id}"><span><b>${esc(exerciseDisplayName(ex))}</b><span class="small">${ex.equipmentRequired.map(equipmentName).map(esc).join(' · ')}${missingEquipment?.length ? ' · '+translateText('Not selected in equipment') : ''}${hard?.length ? ' · Check suitability' : ''}</span></span><span class="library-chevron" aria-hidden="true">›</span></button>`).join('') || '<p class="notice">No available exercises match. Check your search or rest.</p>'}${rows.length > (d.libraryTab === 'best' && !d.search ? 6 : 20) && !d.showAll ? '<button class="btn btn-ghost" data-action="library-more">Show more exercises</button>' : ''}</div>${mode === 'replace' ? '<div class="replacement-footer"><button class="btn btn-ghost btn-sm" data-action="replacement-close">Cancel</button><button class="btn btn-secondary btn-sm" data-action="replacement-rest">Rest 60s</button><button class="btn btn-ghost btn-sm" data-action="replacement-skip">Skip Exercise</button></div>' : ''}`}</div></div>`;
 }
 function additionLabel(d){if(d.position==='here'||!d.position)return 'Add here';if(d.position==='end')return 'Add at end';const rows=flatSequence(state.session),target=rows.find(x=>x.we.instanceId===d.afterInstanceId);return target?'Add after '+target.ex.name:'Add here';}
 function additionPositionHTML(d){const rows=flatSequence(state.session),anchor=rows.find(x=>x.we.instanceId===(d.hereBeforeInstanceId||d.hereAfterInstanceId)),hereText=d.hereAfterInstanceId?'Add here · after '+(anchor?.ex.name||'current exercise'):anchor?'Add here · before '+anchor.ex.name:'Add here',value=d.position||'here';return `<label for="addition-position">Place in workout</label><select id="addition-position"><option value="here" ${value==='here'?'selected':''}>${esc(hereText)}</option>${rows.slice(0,-1).map(x=>`<option value="after:${esc(x.we.instanceId)}" ${value==='after:'+x.we.instanceId?'selected':''}>After ${esc(x.ex.name)}</option>`).join('')}<option value="end" ${value==='end'?'selected':''}>At end</option></select>`;}

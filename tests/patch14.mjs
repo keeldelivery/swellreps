@@ -11,7 +11,7 @@ for(const n of [1,2]){
  const html=u.renderPlayer();
  assert.equal(html.match(/class="set-clock-controls"/g)?.length,1);
  assert(html.includes('data-work-clock="'+n+'"'));
- assert(html.indexOf('set-clock-controls')<html.indexOf('class="set-list"'));
+ assert(html.indexOf('set-clock-controls')<html.indexOf('class="set-list '));
  assert(!/exercise-nav|tl-step|Rest: |prev-exercise|next-exercise|meta-row/.test(html));
 }
 c.state.session.rest={nextSet:2,remainingMs:90000,total:90,running:false};

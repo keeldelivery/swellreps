@@ -1,0 +1,911 @@
+{
+  "environment": "Synthetic Node VM; full combined no-soreness duration matrix plus semantic regressions. Broader owner-history matrix is local and separate.",
+  "passed": 226,
+  "total": 226,
+  "results": [
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"gym\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"cabin\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"calm\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"low\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"normal\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"not_reported\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"rested\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"interrupted\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":20}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":45}",
+      "passed": true
+    },
+    {
+      "name": "Duration with combined readiness {\"zone\":\"deck\",\"seaState\":\"slight\",\"energy\":\"high\",\"restQuality\":\"poor\",\"duration\":60}",
+      "passed": true
+    },
+    {
+      "name": "A minute of wall push-ups cannot start a full moderate-deck workout",
+      "passed": true
+    },
+    {
+      "name": "A shorter nonempty plan needs explicit consent and cancellation preserves history",
+      "passed": true
+    },
+    {
+      "name": "All side-plank variants are automatic only in calm conditions",
+      "passed": true
+    },
+    {
+      "name": "Jumping Jack uses the owner sea policy in all three zones",
+      "passed": true
+    },
+    {
+      "name": "Hip rotations keep one total rep per side turn and are manual in calm",
+      "passed": true
+    },
+    {
+      "name": "One partial replacement does not erase a completed four-set capability",
+      "passed": true
+    },
+    {
+      "name": "Rest preview includes repetition units",
+      "passed": true
+    },
+    {
+      "name": "Same bodyweight performance, tempo and rest transfer between dry zones",
+      "passed": true
+    },
+    {
+      "name": "No overrun action or routine offline banner remains",
+      "passed": true
+    },
+    {
+      "name": "Recent-work rest no longer jumps at the old thirty-hour boundary",
+      "passed": true
+    }
+  ]
+}

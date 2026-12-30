@@ -91,7 +91,9 @@ function applyWorkingProgression(w,ex,g,c){
  if(tired){target=Math.max(w.targetDurationSec?5:1,Math.floor(achieved*.8));reason='Lighter session; your working level is retained';}
  if(ex.movementPattern==='mobility'||ex.category==='mobility'||ex.catalog?.pattern==='mobility'||/Open Book/i.test(ex.name)){target=Math.min(target,ex.perSide?10:12);reason='Controlled mobility range; no automatic strength rep progression';}
  if(w.targetReps){w.targetReps=Math.min(1000,Math.round(target));w.entryReps=w.targetReps;}else if(w.targetDurationSec)w.targetDurationSec=Math.min(3600,Math.round(target));
+ const priorComplete=observed.slice(1).find(x=>complete(x)&&x.logs.length>=2&&x.logs.every(l=>(l.actualWeightKg??0)===(last.actualWeightKg??0)));
  let workingSets=Math.max(1,logs.length);
+ if(!allPrescribed&&s.feedback?.difficulty!=='too_hard'&&priorComplete)workingSets=Math.max(workingSets,priorComplete.logs.length);
  // Add a set at a stable rep ceiling, rather than increasing reps without limit.
  if(ready&&stable&&allPrescribed&&!w.targetDurationSec&&achieved>=20&&workingSets<4){workingSets++;w.targetReps=w.entryReps=achieved;reason='Add a set at your recorded working level';}
  if(ready&&stable&&allPrescribed&&last.actualWeightKg>0&&ex.equipmentRequired.includes('fixed_dumbbells')){

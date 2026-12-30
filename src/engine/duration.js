@@ -82,20 +82,20 @@ function fitDuration(s, finalize) {
     fillTarget = s.durationTargetMin >= 45 ? hi - 60 : lo,
     low = c.energy === 'low',
     assessment = recoveryAssessment(c),
-    blocked = c.painToday || healthRestrictionPresent(s) || assessment.level === 'high' || (!low&&assessment.level !== 'standard') || (low&&assessment.score>2) || ['moderate', 'rough'].includes(c.seaState),
+    blocked = c.painToday || healthRestrictionPresent(s) || c.seaState === 'rough',
     changes = [];
   if (!blocked) {
-    const floorLimited=low&&['cabin','bridge'].includes(c.zone);
+    const floorLimited=false; // Floor position alone is not a volume limit; sea/space rules still apply.
     if(floorLimited){const floor=[...s.blocks.main,...s.blocks.core].filter(w=>findExercise(w.exerciseId)?.position==='floor');for(const w of floor.slice(3)){s.blocks.main=s.blocks.main.filter(x=>x!==w);s.blocks.core=s.blocks.core.filter(x=>x!==w);}}
     const weekly=rollingWorkload(state.history);
     const seen = new Set(flatSequence(s).map(x => selectionFamily(x.ex))),
-      pool = EXERCISES.filter(ex => !repeatedArmWork(weekly,ex) && !(s.profileSnapshot.goal==='strength'&&s.profileSnapshot.fitnessLevel!=='beginner'&&!low&&/wall.*push|push.*wall/i.test(ex.name)) && !ex.generationDisabled&&ex.id!=='SG-0235' && ['main', 'core'].includes(ex.category) && replacementMeta(ex).pattern!=='mobility' && ex.category!=='mobility' && !/mobility|stretch|breathing/i.test((ex.catalog?.sourceCategory||'')+' '+(ex.catalog?.exerciseType||'')) && exerciseAllowed(ex, g, c) && replacementMeta(ex).difficulty <= (low ? 3 : s.profileSnapshot.fitnessLevel === 'beginner' ? 3 : 4) && !assessment.sore.some(m => muscleWeights(ex)[m]) && localFatigue(ex, assessment) < 4 && (!ex.equipmentRequired.includes('fixed_dumbbells') || g.dumbbellWeightsKg.length));
+      pool = EXERCISES.filter(ex => !repeatedArmWork(weekly,ex) && !(s.profileSnapshot.goal==='strength'&&s.profileSnapshot.fitnessLevel!=='beginner'&&!low&&/wall.*push|push.*wall/i.test(ex.name)) && !ex.generationDisabled&&ex.id!=='SG-0235' && (['main', 'core'].includes(ex.category) || assessment.level!=='standard'&&replacementMeta(ex).pattern==='mobility') && exerciseAllowed(ex, g, c) && replacementMeta(ex).difficulty <= (assessment.level==='high'?2:low||s.profileSnapshot.fitnessLevel==='beginner'?3:4) && !assessment.sore.some(m => muscleWeights(ex)[m]) && localFatigue(ex, assessment) < 4 && (!ex.equipmentRequired.includes('fixed_dumbbells') || g.dumbbellWeightsKg.length));
     if (low) for (const {
       we
     } of flatSequence(s)) {
       if (we.targetReps) we.targetReps = Math.min(we.targetReps, 10);
     }
-    const cap = low ? 3 : 4;
+    const cap = low || assessment.level!=='standard' ? 3 : 4;
     const region = ex => {
       const pattern = replacementMeta(ex).pattern;
       if (['knee_dominant','knee_hold','step','hip_hinge','hip_extension','calf_raise','calf','tibialis'].includes(pattern)) return 'lower';
@@ -163,8 +163,8 @@ function fitDuration(s, finalize) {
       let guard=0;
       while(estimate().totalSec<fillTarget&&guard++<160){
         const before={sets:row.targetSets,seconds:row.targetDurationSec};
-        if(row.targetDurationSec<600)row.targetDurationSec+=30;
-        else if(row.targetSets<(low?4:3)){row.targetSets++;row.targetDurationSec=Math.ceil((before.sets*before.seconds+30)/row.targetSets/30)*30;}
+        if(row.targetDurationSec<Math.min(600,s.durationTargetMin*15))row.targetDurationSec+=30;
+        else if(row.targetSets<Math.max(1,Math.floor(s.durationTargetMin*15/600))){row.targetSets++;row.targetDurationSec=Math.ceil((before.sets*before.seconds+30)/row.targetSets/30)*30;}
         else break;
         if(estimate().totalSec>hi){row.targetSets=before.sets;row.targetDurationSec=before.seconds;break;}
       }

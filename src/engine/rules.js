@@ -324,16 +324,16 @@ function movementAllowed(ex, g, c, forReplacement = false) {
   if(!seaPolicy&&!forReplacement&&/^no/i.test(ex.catalog?.seaRules?.[c.seaState]||''))return false;
   if(!forReplacement&&lowStandingHeadroom(ex,g,c))return false;
   if(ex.id==='SG-0218'&&(c.zone!=='deck'||!['calm','slight'].includes(c.seaState)))return false;
-  if(!forReplacement&&ex.catalog&&ex.id!=='SG-0071'){if(!ex.catalog.setting.toLowerCase().includes(c.zone==='bridge'?'cabin':c.zone))return false;if(['cabin','bridge'].includes(c.zone)&&ex.catalog.impact>0&&!['SG-0204','SG-0205','SG-0227'].includes(ex.id))return false;}
+  if(!forReplacement&&ex.catalog&&ex.id!=='SG-0071'){if(!ex.catalog.setting.toLowerCase().includes(c.zone==='bridge'?'cabin':c.zone))return false;if(['cabin','bridge'].includes(c.zone)&&ex.catalog.impact>0&&!['SG-0204','SG-0205','SG-0227','SG-0229'].includes(ex.id))return false;}
 
   const setup = {
     ...(g.verifiedSetup?.[c.zone] || {}),
     ...(c.setup || {})
   };
   if (['deck_jump', 'deck_burpee', 'deck_run', 'deck_jog','deck_jacks'].includes(ex.id) && !seaPolicy && c.seaState !== 'calm') return false;
-  if (!forReplacement && c.energy === 'low' && ['deck_jump', 'deck_burpee', 'deck_run', 'deck_jacks'].includes(ex.id)) return false;
-  if (!forReplacement && c.zone === 'deck' && (ex.position === 'floor' || /plank/i.test(ex.name)) && ex.id!=='SG-0218') return false;
-  if (!forReplacement && c.zone !== 'deck' && ex.id.startsWith('deck_')) return false;
+  if (!forReplacement && c.energy === 'low' && ['deck_jump', 'deck_burpee', 'deck_run'].includes(ex.id)) return false;
+  if (!forReplacement && c.zone === 'deck' && ['moderate','rough'].includes(c.seaState) && (ex.position === 'floor' || /plank/i.test(ex.name)) && ex.id!=='SG-0218') return false;
+  if (!forReplacement && c.zone !== 'deck' && ex.id.startsWith('deck_') && ex.id!=='deck_jacks') return false;
   if (ex.id === 'SG-0247' && (!['gym', 'deck'].includes(c.zone) || !['calm','slight'].includes(c.seaState))) return false;
   if (!forReplacement && ex.equipmentRequired.includes('ez_curl_bar') && !(g.ezBarWeightsKg || []).length) return false;
   return function (e, g, c, forReplacement = false) {
