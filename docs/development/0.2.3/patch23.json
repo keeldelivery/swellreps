@@ -1,0 +1,4122 @@
+{
+  "version": "0.2.3",
+  "environment": "Sequential synthetic observations; forecasts evaluated before adding each result, no owner data or physical efficacy claims",
+  "passed": 24,
+  "total": 24,
+  "results": [
+    {
+      "name": "Precise slider values round-trip, old feedback remains unquantified",
+      "passed": true
+    },
+    {
+      "name": "Initial prescription remains immutable while edits have separate snapshots",
+      "passed": true
+    },
+    {
+      "name": "Legacy no-restrictions values do not block movement",
+      "passed": true
+    },
+    {
+      "name": "Observed interaction overhead changes new target forecasts, not muscular tempo",
+      "passed": true
+    },
+    {
+      "name": "Compatible result, tempo and rest transfer in all nine dry-zone directions",
+      "passed": true
+    },
+    {
+      "name": "Unknown and background intervals cannot train interaction overhead",
+      "passed": true
+    },
+    {
+      "name": "Duplicate, other-ship, future and old observations do not create confidence",
+      "passed": true
+    },
+    {
+      "name": "Sequential 10 sessions learn tempo 1.8 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 10 sessions learn tempo 2.4 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 10 sessions learn tempo 4 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 10 sessions learn tempo 5 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 30 sessions learn tempo 1.8 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 30 sessions learn tempo 2.4 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 30 sessions learn tempo 4 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 30 sessions learn tempo 5 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 100 sessions learn tempo 1.8 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 100 sessions learn tempo 2.4 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 100 sessions learn tempo 4 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "Sequential 100 sessions learn tempo 5 across dry zones",
+      "passed": true
+    },
+    {
+      "name": "A sustained change relearns while one extreme observation does not dominate",
+      "passed": true
+    },
+    {
+      "name": "Precise easy feedback changes only the bounded rep step after completed work",
+      "passed": true
+    },
+    {
+      "name": "Personal rest shortens with retained work, not with failed following sets",
+      "passed": true
+    },
+    {
+      "name": "Timer event budget records omissions instead of creating an unimportable array",
+      "passed": true
+    },
+    {
+      "name": "Timeline budget preserves existing evidence and marks the unknown tail",
+      "passed": true
+    }
+  ],
+  "series": [
+    {
+      "count": 10,
+      "actualTempo": 1.8,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 1.8,
+          "error": 1.2,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 1.8,
+          "error": 1.2,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 1.8,
+          "error": 1.2,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 2.7600000000000002,
+          "actual": 1.8,
+          "error": 0.9600000000000002,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 2.7600000000000002,
+          "actual": 1.8,
+          "error": 0.9600000000000002,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 2.7600000000000002,
+          "actual": 1.8,
+          "error": 0.9600000000000002,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 9
+        }
+      ],
+      "final": 2.4,
+      "initial": 3
+    },
+    {
+      "count": 10,
+      "actualTempo": 2.4,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 2.4,
+          "error": 0.6000000000000001,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 2.4,
+          "error": 0.6000000000000001,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 2.4,
+          "error": 0.6000000000000001,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 2.8800000000000003,
+          "actual": 2.4,
+          "error": 0.4800000000000004,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 2.8800000000000003,
+          "actual": 2.4,
+          "error": 0.4800000000000004,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 2.8800000000000003,
+          "actual": 2.4,
+          "error": 0.4800000000000004,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 9
+        }
+      ],
+      "final": 2.7,
+      "initial": 3
+    },
+    {
+      "count": 10,
+      "actualTempo": 4,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 4,
+          "error": 1,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 4,
+          "error": 1,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 4,
+          "error": 1,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 3.2,
+          "actual": 4,
+          "error": 0.7999999999999998,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 3.2,
+          "actual": 4,
+          "error": 0.7999999999999998,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 3.2,
+          "actual": 4,
+          "error": 0.7999999999999998,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 9
+        }
+      ],
+      "final": 3.5,
+      "initial": 3
+    },
+    {
+      "count": 10,
+      "actualTempo": 5,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 5,
+          "error": 2,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 5,
+          "error": 2,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 5,
+          "error": 2,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 3.4000000000000004,
+          "actual": 5,
+          "error": 1.5999999999999996,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 3.4000000000000004,
+          "actual": 5,
+          "error": 1.5999999999999996,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 3.4000000000000004,
+          "actual": 5,
+          "error": 1.5999999999999996,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 9
+        }
+      ],
+      "final": 4,
+      "initial": 3
+    },
+    {
+      "count": 30,
+      "actualTempo": 1.8,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 1.8,
+          "error": 1.2,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 1.8,
+          "error": 1.2,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 1.8,
+          "error": 1.2,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 2.7600000000000002,
+          "actual": 1.8,
+          "error": 0.9600000000000002,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 2.7600000000000002,
+          "actual": 1.8,
+          "error": 0.9600000000000002,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 2.7600000000000002,
+          "actual": 1.8,
+          "error": 0.9600000000000002,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 9
+        },
+        {
+          "session": 11,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 10
+        },
+        {
+          "session": 12,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 11
+        },
+        {
+          "session": 13,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 12
+        },
+        {
+          "session": 14,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 13
+        },
+        {
+          "session": 15,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 14
+        },
+        {
+          "session": 16,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 15
+        },
+        {
+          "session": 17,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 16
+        },
+        {
+          "session": 18,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 17
+        },
+        {
+          "session": 19,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 18
+        },
+        {
+          "session": 20,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 19
+        },
+        {
+          "session": 21,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 20
+        },
+        {
+          "session": 22,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 21
+        },
+        {
+          "session": 23,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 22
+        },
+        {
+          "session": 24,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 23
+        },
+        {
+          "session": 25,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 26,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 27,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 28,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 29,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 30,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        }
+      ],
+      "final": 1.8,
+      "initial": 3
+    },
+    {
+      "count": 30,
+      "actualTempo": 2.4,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 2.4,
+          "error": 0.6000000000000001,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 2.4,
+          "error": 0.6000000000000001,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 2.4,
+          "error": 0.6000000000000001,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 2.8800000000000003,
+          "actual": 2.4,
+          "error": 0.4800000000000004,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 2.8800000000000003,
+          "actual": 2.4,
+          "error": 0.4800000000000004,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 2.8800000000000003,
+          "actual": 2.4,
+          "error": 0.4800000000000004,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 9
+        },
+        {
+          "session": 11,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 10
+        },
+        {
+          "session": 12,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 11
+        },
+        {
+          "session": 13,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 12
+        },
+        {
+          "session": 14,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 13
+        },
+        {
+          "session": 15,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 14
+        },
+        {
+          "session": 16,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 15
+        },
+        {
+          "session": 17,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 16
+        },
+        {
+          "session": 18,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 17
+        },
+        {
+          "session": 19,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 18
+        },
+        {
+          "session": 20,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 19
+        },
+        {
+          "session": 21,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 20
+        },
+        {
+          "session": 22,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 21
+        },
+        {
+          "session": 23,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 22
+        },
+        {
+          "session": 24,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 23
+        },
+        {
+          "session": 25,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 26,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 27,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 28,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 29,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 30,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        }
+      ],
+      "final": 2.4,
+      "initial": 3
+    },
+    {
+      "count": 30,
+      "actualTempo": 4,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 4,
+          "error": 1,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 4,
+          "error": 1,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 4,
+          "error": 1,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 3.2,
+          "actual": 4,
+          "error": 0.7999999999999998,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 3.2,
+          "actual": 4,
+          "error": 0.7999999999999998,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 3.2,
+          "actual": 4,
+          "error": 0.7999999999999998,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 9
+        },
+        {
+          "session": 11,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 10
+        },
+        {
+          "session": 12,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 11
+        },
+        {
+          "session": 13,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 12
+        },
+        {
+          "session": 14,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 13
+        },
+        {
+          "session": 15,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 14
+        },
+        {
+          "session": 16,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 15
+        },
+        {
+          "session": 17,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 16
+        },
+        {
+          "session": 18,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 17
+        },
+        {
+          "session": 19,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 18
+        },
+        {
+          "session": 20,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 19
+        },
+        {
+          "session": 21,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 20
+        },
+        {
+          "session": 22,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 21
+        },
+        {
+          "session": 23,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 22
+        },
+        {
+          "session": 24,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 23
+        },
+        {
+          "session": 25,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 26,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 27,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 28,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 29,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 30,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        }
+      ],
+      "final": 4,
+      "initial": 3
+    },
+    {
+      "count": 30,
+      "actualTempo": 5,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 5,
+          "error": 2,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 5,
+          "error": 2,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 5,
+          "error": 2,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 3.4000000000000004,
+          "actual": 5,
+          "error": 1.5999999999999996,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 3.4000000000000004,
+          "actual": 5,
+          "error": 1.5999999999999996,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 3.4000000000000004,
+          "actual": 5,
+          "error": 1.5999999999999996,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 9
+        },
+        {
+          "session": 11,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 10
+        },
+        {
+          "session": 12,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 11
+        },
+        {
+          "session": 13,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 12
+        },
+        {
+          "session": 14,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 13
+        },
+        {
+          "session": 15,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 14
+        },
+        {
+          "session": 16,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 15
+        },
+        {
+          "session": 17,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 16
+        },
+        {
+          "session": 18,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 17
+        },
+        {
+          "session": 19,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 18
+        },
+        {
+          "session": 20,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 19
+        },
+        {
+          "session": 21,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 20
+        },
+        {
+          "session": 22,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 21
+        },
+        {
+          "session": 23,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 22
+        },
+        {
+          "session": 24,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 23
+        },
+        {
+          "session": 25,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 26,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 27,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 28,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 29,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 30,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        }
+      ],
+      "final": 5,
+      "initial": 3
+    },
+    {
+      "count": 100,
+      "actualTempo": 1.8,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 1.8,
+          "error": 1.2,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 1.8,
+          "error": 1.2,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 1.8,
+          "error": 1.2,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 2.7600000000000002,
+          "actual": 1.8,
+          "error": 0.9600000000000002,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 2.7600000000000002,
+          "actual": 1.8,
+          "error": 0.9600000000000002,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 2.7600000000000002,
+          "actual": 1.8,
+          "error": 0.9600000000000002,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 9
+        },
+        {
+          "session": 11,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 10
+        },
+        {
+          "session": 12,
+          "predicted": 2.4,
+          "actual": 1.8,
+          "error": 0.5999999999999999,
+          "samples": 11
+        },
+        {
+          "session": 13,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 12
+        },
+        {
+          "session": 14,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 13
+        },
+        {
+          "session": 15,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 14
+        },
+        {
+          "session": 16,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 15
+        },
+        {
+          "session": 17,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 16
+        },
+        {
+          "session": 18,
+          "predicted": 2.1,
+          "actual": 1.8,
+          "error": 0.30000000000000004,
+          "samples": 17
+        },
+        {
+          "session": 19,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 18
+        },
+        {
+          "session": 20,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 19
+        },
+        {
+          "session": 21,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 20
+        },
+        {
+          "session": 22,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 21
+        },
+        {
+          "session": 23,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 22
+        },
+        {
+          "session": 24,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 23
+        },
+        {
+          "session": 25,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 26,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 27,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 28,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 29,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 30,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 31,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 32,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 33,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 34,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 35,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 36,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 37,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 38,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 39,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 40,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 41,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 42,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 43,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 44,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 45,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 46,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 47,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 48,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 49,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 50,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 51,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 52,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 53,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 54,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 55,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 56,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 57,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 58,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 59,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 60,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 61,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 62,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 63,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 64,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 65,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 66,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 67,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 68,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 69,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 70,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 71,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 72,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 73,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 74,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 75,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 76,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 77,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 78,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 79,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 80,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 81,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 82,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 83,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 84,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 85,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 86,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 87,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 88,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 89,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 90,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 91,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 92,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 93,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 94,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 95,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 96,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 97,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 98,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 99,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 100,
+          "predicted": 1.8,
+          "actual": 1.8,
+          "error": 0,
+          "samples": 24
+        }
+      ],
+      "final": 1.8,
+      "initial": 3
+    },
+    {
+      "count": 100,
+      "actualTempo": 2.4,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 2.4,
+          "error": 0.6000000000000001,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 2.4,
+          "error": 0.6000000000000001,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 2.4,
+          "error": 0.6000000000000001,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 2.8800000000000003,
+          "actual": 2.4,
+          "error": 0.4800000000000004,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 2.8800000000000003,
+          "actual": 2.4,
+          "error": 0.4800000000000004,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 2.8800000000000003,
+          "actual": 2.4,
+          "error": 0.4800000000000004,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 9
+        },
+        {
+          "session": 11,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 10
+        },
+        {
+          "session": 12,
+          "predicted": 2.7,
+          "actual": 2.4,
+          "error": 0.30000000000000027,
+          "samples": 11
+        },
+        {
+          "session": 13,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 12
+        },
+        {
+          "session": 14,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 13
+        },
+        {
+          "session": 15,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 14
+        },
+        {
+          "session": 16,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 15
+        },
+        {
+          "session": 17,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 16
+        },
+        {
+          "session": 18,
+          "predicted": 2.55,
+          "actual": 2.4,
+          "error": 0.1499999999999999,
+          "samples": 17
+        },
+        {
+          "session": 19,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 18
+        },
+        {
+          "session": 20,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 19
+        },
+        {
+          "session": 21,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 20
+        },
+        {
+          "session": 22,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 21
+        },
+        {
+          "session": 23,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 22
+        },
+        {
+          "session": 24,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 23
+        },
+        {
+          "session": 25,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 26,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 27,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 28,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 29,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 30,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 31,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 32,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 33,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 34,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 35,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 36,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 37,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 38,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 39,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 40,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 41,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 42,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 43,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 44,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 45,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 46,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 47,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 48,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 49,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 50,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 51,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 52,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 53,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 54,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 55,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 56,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 57,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 58,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 59,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 60,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 61,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 62,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 63,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 64,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 65,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 66,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 67,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 68,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 69,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 70,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 71,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 72,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 73,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 74,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 75,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 76,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 77,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 78,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 79,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 80,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 81,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 82,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 83,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 84,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 85,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 86,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 87,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 88,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 89,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 90,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 91,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 92,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 93,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 94,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 95,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 96,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 97,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 98,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 99,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 100,
+          "predicted": 2.4,
+          "actual": 2.4,
+          "error": 0,
+          "samples": 24
+        }
+      ],
+      "final": 2.4,
+      "initial": 3
+    },
+    {
+      "count": 100,
+      "actualTempo": 4,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 4,
+          "error": 1,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 4,
+          "error": 1,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 4,
+          "error": 1,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 3.2,
+          "actual": 4,
+          "error": 0.7999999999999998,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 3.2,
+          "actual": 4,
+          "error": 0.7999999999999998,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 3.2,
+          "actual": 4,
+          "error": 0.7999999999999998,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 9
+        },
+        {
+          "session": 11,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 10
+        },
+        {
+          "session": 12,
+          "predicted": 3.5,
+          "actual": 4,
+          "error": 0.5,
+          "samples": 11
+        },
+        {
+          "session": 13,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 12
+        },
+        {
+          "session": 14,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 13
+        },
+        {
+          "session": 15,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 14
+        },
+        {
+          "session": 16,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 15
+        },
+        {
+          "session": 17,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 16
+        },
+        {
+          "session": 18,
+          "predicted": 3.75,
+          "actual": 4,
+          "error": 0.25,
+          "samples": 17
+        },
+        {
+          "session": 19,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 18
+        },
+        {
+          "session": 20,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 19
+        },
+        {
+          "session": 21,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 20
+        },
+        {
+          "session": 22,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 21
+        },
+        {
+          "session": 23,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 22
+        },
+        {
+          "session": 24,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 23
+        },
+        {
+          "session": 25,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 26,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 27,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 28,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 29,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 30,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 31,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 32,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 33,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 34,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 35,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 36,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 37,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 38,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 39,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 40,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 41,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 42,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 43,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 44,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 45,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 46,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 47,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 48,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 49,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 50,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 51,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 52,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 53,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 54,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 55,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 56,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 57,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 58,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 59,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 60,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 61,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 62,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 63,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 64,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 65,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 66,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 67,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 68,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 69,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 70,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 71,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 72,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 73,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 74,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 75,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 76,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 77,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 78,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 79,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 80,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 81,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 82,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 83,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 84,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 85,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 86,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 87,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 88,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 89,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 90,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 91,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 92,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 93,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 94,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 95,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 96,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 97,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 98,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 99,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 100,
+          "predicted": 4,
+          "actual": 4,
+          "error": 0,
+          "samples": 24
+        }
+      ],
+      "final": 4,
+      "initial": 3
+    },
+    {
+      "count": 100,
+      "actualTempo": 5,
+      "rows": [
+        {
+          "session": 1,
+          "predicted": 3,
+          "actual": 5,
+          "error": 2,
+          "samples": 0
+        },
+        {
+          "session": 2,
+          "predicted": 3,
+          "actual": 5,
+          "error": 2,
+          "samples": 1
+        },
+        {
+          "session": 3,
+          "predicted": 3,
+          "actual": 5,
+          "error": 2,
+          "samples": 2
+        },
+        {
+          "session": 4,
+          "predicted": 3.4000000000000004,
+          "actual": 5,
+          "error": 1.5999999999999996,
+          "samples": 3
+        },
+        {
+          "session": 5,
+          "predicted": 3.4000000000000004,
+          "actual": 5,
+          "error": 1.5999999999999996,
+          "samples": 4
+        },
+        {
+          "session": 6,
+          "predicted": 3.4000000000000004,
+          "actual": 5,
+          "error": 1.5999999999999996,
+          "samples": 5
+        },
+        {
+          "session": 7,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 6
+        },
+        {
+          "session": 8,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 7
+        },
+        {
+          "session": 9,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 8
+        },
+        {
+          "session": 10,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 9
+        },
+        {
+          "session": 11,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 10
+        },
+        {
+          "session": 12,
+          "predicted": 4,
+          "actual": 5,
+          "error": 1,
+          "samples": 11
+        },
+        {
+          "session": 13,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 12
+        },
+        {
+          "session": 14,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 13
+        },
+        {
+          "session": 15,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 14
+        },
+        {
+          "session": 16,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 15
+        },
+        {
+          "session": 17,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 16
+        },
+        {
+          "session": 18,
+          "predicted": 4.5,
+          "actual": 5,
+          "error": 0.5,
+          "samples": 17
+        },
+        {
+          "session": 19,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 18
+        },
+        {
+          "session": 20,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 19
+        },
+        {
+          "session": 21,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 20
+        },
+        {
+          "session": 22,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 21
+        },
+        {
+          "session": 23,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 22
+        },
+        {
+          "session": 24,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 23
+        },
+        {
+          "session": 25,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 26,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 27,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 28,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 29,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 30,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 31,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 32,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 33,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 34,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 35,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 36,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 37,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 38,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 39,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 40,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 41,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 42,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 43,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 44,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 45,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 46,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 47,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 48,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 49,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 50,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 51,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 52,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 53,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 54,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 55,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 56,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 57,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 58,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 59,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 60,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 61,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 62,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 63,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 64,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 65,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 66,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 67,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 68,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 69,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 70,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 71,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 72,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 73,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 74,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 75,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 76,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 77,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 78,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 79,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 80,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 81,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 82,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 83,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 84,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 85,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 86,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 87,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 88,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 89,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 90,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 91,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 92,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 93,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 94,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 95,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 96,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 97,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 98,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 99,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        },
+        {
+          "session": 100,
+          "predicted": 5,
+          "actual": 5,
+          "error": 0,
+          "samples": 24
+        }
+      ],
+      "final": 5,
+      "initial": 3
+    }
+  ]
+}

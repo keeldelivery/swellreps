@@ -1,32 +1,35 @@
 {
-  "version": "0.2.2",
-  "build": "0a0ad77570e53f4e",
+  "version": "0.2.3",
+  "build": "69d94f5fd6e5ad41",
   "date": "2026-12-30",
   "status": "GitHub release authorized by owner; hosting verification tracked separately",
   "schemaVersion": 4,
   "runtimeExerciseIds": 427,
-  "retainedPreviousIds": 426,
-  "source": ".",
+  "retainedPreviousIds": 427,
   "tests": {
-    "nodeGroups": {
-      "passed": 1439,
-      "total": 1439,
-      "strategy": "Full 1437-group run plus two added patch22 regressions; affected patch22, native modules, integration, PWA and source audit rerun after the final start-consent/import change. Browser and real update/rollback evidence is separate."
+    "node": {
+      "passed": 1464,
+      "total": 1464,
+      "unchangedBuild": true
     },
     "browser": {
-      "passed": 49,
-      "total": 49
+      "passed": 158,
+      "total": 158
     },
     "actualUpdateOfflineRollback": {
       "passed": 5,
       "total": 5
     },
-    "schema4ExistingIds": {
+    "schema4": {
       "passed": 2,
       "total": 2
-    }
+    },
+    "generationScenarios": 20736,
+    "generationExceptions": 0,
+    "disallowedExercises": 0
   },
-  "physicalAndroid": "NOT RUN",
-  "longitudinalAdaptiveAcceptance": "OPEN (Issue #6)",
-  "releaseEvidence": "docs/development/0.2.2/QA_results.json"
+  "physicalAndroid": "NOT RUN; no device attached",
+  "fieldAdaptiveAcceptance": "OPEN",
+  "evidence": "docs/development/0.2.3/QA_results.json",
+  "serverUpload": "Disabled: owner deferred server upload credential configuration on2026-12-30; local JSON export available"
 }

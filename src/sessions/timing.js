@@ -48,6 +48,7 @@ function initTiming(s) {
   const at = elapsedMsAt(s);
   s.timing = {
     version: 1,
+    contextModel:'ui-context-1',
     startedElapsedMs: at,
     segments: [],
     current: {
@@ -71,6 +72,17 @@ function trackPhase(s, kind, meta = {}, at = elapsedMsAt(s), end = {}) {
   const t = s.timing,
     cur = t.current;
   at = Math.max(cur?.fromMs ?? t.startedElapsedMs, at);
+  // Keep the existing evidence intact; reserve the final slot for an explicitly
+  // unclassified tail once the detailed timeline budget is exhausted.
+  if(t.detailsLimited||t.segments.length>=14998){
+    if(!t.detailsLimited){
+      if(cur&&at>cur.fromMs)t.segments.push({...cur,toMs:at,...end});
+      t.detailsLimited=true;t.current={kind:'waiting',fromMs:at,context:'timing_budget_exceeded',precision:'partial'};
+    }
+    if(!kind){if(t.current&&at>t.current.fromMs)t.segments.push({...t.current,toMs:at});t.current=null;}
+    return;
+  }
+
   if (cur) {
     if (at > cur.fromMs) t.segments.push({
       ...cur,
@@ -117,7 +129,7 @@ function syncTiming(s = state.session) {
       step.kind==='prep'?{kind:'preparation',context:'pool'}:
       {kind:step.kind==='work'?'work':prev?.i===after?.i?'rest_sets':'rest_exercises',
        instanceId:we?.instanceId,exerciseId:we?.exerciseId,setNumber:row?.n,context:'pool',precision:'measured'};
-  }else if (state.replacementDialog) next.context = 'replacement';else if (r?.measurement) next = {
+  }else if (state.replacementDialog||state.addDialog) next.context = 'library_search';else if (r?.measurement) next = {
     kind: r.measurement.kind,
     ...r.measurement,
     restId: r.measurement.id
@@ -128,6 +140,15 @@ function syncTiming(s = state.session) {
     kind: info.timer.stage === 'prepare' ? 'preparation' : 'work',
     ...setTimingMeta(info)
   };
+  if(next.kind==='waiting'&&['unclassified','library_search'].includes(next.context)){
+    s.timing.contextModel='ui-context-1';
+    if(typeof document!=='undefined'&&document.hidden)next.context='background';
+    else if(state.addDialog||state.replacementDialog)next.context='library_search';
+    else if(state.route==='exerciseDetail'||(typeof document!=='undefined'&&document.querySelector?.('details.exercise-info[open]')))next.context='instruction';
+    else if(state.route==='player'&&state.playerView!=='plan')next.context='exercise_screen';
+    const current=flatSequence(s)[s.playerIndex||0];if(current){next.instanceId=current.we.instanceId;next.exerciseId=current.ex.id;}
+    next.precision='measured';
+  }
   if (!phaseEqual(s.timing.current, next)) trackPhase(s, next.kind, next);
 }
 function measuredTotals(s) {
@@ -251,12 +272,14 @@ function recordTimerEvent(s,action,meta={}){
  if(!s?.timing||s.finished)return;
  const events=s.timing.events ||= [];
  const exercise=meta.instanceId?flatSequence(s).find(x=>x.we.instanceId===meta.instanceId)?.ex:null;
+ if(events.length>=100000){s.timing.omittedEvents=(s.timing.omittedEvents||0)+1;return;}
  events.push({sequence:events.length+1,action,elapsedMs:elapsedMsAt(s),...(exercise?{exerciseId:exercise.id}:{}),...meta});
 }
 function archiveTimerAttempt(s,we,n,t,reason){
  if(!t)return;
  const attemptId=t.attemptId||uid();t.attemptId=attemptId;
  const attempts=we.timerAttempts ||= [];
+ if(attempts.length>=10000){we.omittedTimerAttempts=(we.omittedTimerAttempts||0)+1;return;}
  if(!attempts.some(a=>a.attemptId===attemptId))attempts.push({attemptId,setNumber:n,reason,elapsedMs:elapsedMsAt(s),
   measuredSec:Math.floor(timerElapsed(t)/1000),interrupted:!!t.interrupted});
 }

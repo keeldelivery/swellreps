@@ -46,7 +46,7 @@ function barLoad(g, target) {
   return best;
 }
 function healthRestrictionPresent(s) {
-  return [state.profile?.healthLimitations, s?.profileSnapshot?.healthLimitations].some(x => x != null && String(x).trim() && !['none', 'no', 'no limitations'].includes(String(x).trim().toLowerCase()));
+  return [state.profile?.healthLimitations, s?.profileSnapshot?.healthLimitations].some(x => x != null && String(x).trim() && !['none', 'no', 'no limitations', 'нет', 'немає', 'нема', 'без ограничений', 'без обмежень'].includes(String(x).trim().toLowerCase()));
 }
 function movementSimilarity(a, b) {
   const x = replacementMeta(a).pattern,

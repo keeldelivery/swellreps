@@ -1,3 +1,4 @@
+import { capturePrescription } from '../sessions/prescription-history.js';
 import { lastLoggedWeightKg, suggestedLoad, useHistoryTarget, goalDose, exerciseRestPolicy, ropeDose, makeExtraPlan, finalPrescription } from './prescription.js';
 import { displayWeight, fromDisplay, barLoad, healthRestrictionPresent, movementSimilarity, muscleWeights, trainingAt, recentLoad, recoveryAssessment, localFatigue, reducedLoad, isAbdominal, coreFamily, effectiveSetup, lowStandingHeadroom, equipmentForExercise, assessExercise, replacementProblems, usesWeightedEquipment, movementAllowed, exerciseAllowed, repeatedArmWork, selectionFamily, isSmallAccessory, environmentPenalty } from './rules.js';
 import { roundKg } from './numbers.js';
@@ -391,10 +392,9 @@ function generateWorkout(p, g, c, duration) {
       if(control){const finish=make(control);finish.targetSets=1;finish.targetReps=4;finish.targetDurationSec=null;finish.perSide=true;finish.suggestedWeightKg=finish.entryWeightKg=null;finish.restBetweenSetsSec=0;finish.restBetweenExercisesSec=0;finish.coordinationFinish=true;delete finish.progression;s.blocks.cooldown.push(finish);if(predictedDuration(s).totalSec>duration*60)s.blocks.cooldown.pop();else s.functionalFinish={model:'movement-control-1',exerciseId:control.id};}
     }
     for(const {we,ex} of flatSequence(s))exerciseRestPolicy(we,ex,c,p);
-    const trend=durationTrend(c,g);s.durationTrend=trend;
-    if(c.durationMode==='strict'&&trend.factor<1)for(const w of s.blocks.main)if(w.targetSets>1)w.targetSets=Math.max(1,w.targetSets-1);
+    s.durationTrend={...learning.interactions,model:'interaction-1'};
     fitDuration(s,()=>finalizeGeneratedPlan(s,c,p,recovery,g,learning));
-    if(recovery.level==='standard'&&c.durationMode==='strict'&&trend.factor>1&&predictedDuration(s).totalSec<duration*60){const w=s.blocks.main.find(w=>w.targetSets<4&&!w.performanceHold&&!w.recentWorkAdjustment);if(w){w.targetSets++;if(predictedDuration(s).totalSec>duration*60)w.targetSets--;}}
+
     s.blocks.main=orderMainMovements(s.blocks.main);
     s.decisionLog={version:1,eligible:pool.length,excluded:EXERCISES.length-pool.length,choicesByRole,recovery:recovery.level,activity:p.activityLevel};
     s.composition={model:'history-balanced-2',roles:roles,selectionSeed,workload:weeklyWork};
@@ -409,6 +409,7 @@ function generateWorkout(p, g, c, duration) {
     refreshPrediction(s);
     if(s.durationFit)s.durationFit.fits=s.prediction.totalSec<=s.durationFit.limitSec;
     if(s.durationFidelity){s.durationFidelity.plannedSec=s.prediction.totalSec;s.durationFidelity.met=s.prediction.totalSec>=s.durationFidelity.preferredMinSec&&s.prediction.totalSec<=s.durationFidelity.preferredMaxSec;}
+    delete s.initialPrescription;delete s.prescriptionChanges;capturePrescription(s,'generated');
     s.initialPrediction = JSON.parse(JSON.stringify(s.prediction));
     s.calibration = 'Component estimate; no total-session multiplier. Measured observations require finalized comparable workouts.';
     s.localContext=captureLocalContext(s.startedAt);

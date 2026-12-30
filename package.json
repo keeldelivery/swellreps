@@ -1,6 +1,6 @@
 {
   "name": "swellreps-web",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "type": "module",
   "description": "SwellReps modular offline PWA for Netlify; native ES modules, dependency-free Node build",

@@ -1,3 +1,4 @@
+import { difficultyCategory } from '../core/feedback.js';
 import { BACKUP_HISTORY_LIMIT } from '../core/backup-limits.js';
 import { LABELS, ZONES } from '../core/model.js';
 import { EQUIPMENT_LIST, findExercise, EXTRA_FIELDS } from '../exercises/index.js';
@@ -73,7 +74,9 @@ function validateBaselineImport(raw) {
   }
   function feedback(f) {
     if (!obj(f) || !enums(f.difficulty, [null, 'too_easy', 'good', 'too_hard']) || !enums(f.seaChange, ['same', 'improved', 'worse']) || !enums(f.pain, [null, 'yes', 'no']) || !str(f.notes, 10000)) fail('Invalid workout feedback.');
+    if(f.difficultyPercent!=null&&(!int(f.difficultyPercent,0,100)||f.difficultyPercent%10!==0||f.difficulty!==difficultyCategory(f.difficultyPercent)))fail('Invalid difficulty percentage.');
     return {
+      ...(f.difficultyPercent!=null?{difficultyPercent:f.difficultyPercent}:{}),
       difficulty: f.difficulty,
       seaChange: f.seaChange,
       pain: f.pain,
@@ -318,6 +321,8 @@ function validateDurationData(data) {
     if (!obj(x) || !TIMING_KINDS.includes(x.kind) || !num(x.fromMs) || !current && (!num(x.toMs) || x.toMs < x.fromMs) || x.instanceId != null && !str(x.instanceId) || x.exerciseId != null && !findExercise(x.exerciseId) || x.setNumber != null && (!Number.isInteger(x.setNumber) || x.setNumber < 1 || x.setNumber > 20) || x.restId != null && !str(x.restId) || x.baseRestSec != null && !num(x.baseRestSec, 3600) || x.plannedRestSec != null && !num(x.plannedRestSec, 3600) || x.precision != null && !['measured', 'partial'].includes(x.precision) || x.restEnd != null && !['completed', 'skipped', 'abandoned'].includes(x.restEnd) || x.context != null && !str(x.context)) fail();
   }
   function weFields(we) {
+    if(we.omittedTimerAttempts!=null&&(!Number.isSafeInteger(we.omittedTimerAttempts)||we.omittedTimerAttempts<0))fail();
+    if(we.transitionSec!=null&&!num(we.transitionSec,120))fail();
     if (we.tempoSec != null && (!num(we.tempoSec, 20) || we.tempoSec < .5)) fail();
     if (we.timingSamples != null && (!Number.isInteger(we.timingSamples) || !num(we.timingSamples, 24))) fail();
     if (we.timingConfidence != null && !['baseline', 'cautious', 'personal', 'prescribed'].includes(we.timingConfidence)) fail();
@@ -341,10 +346,20 @@ function validateDurationData(data) {
     if (s.durationMode != null && !['target', 'strict'].includes(s.durationMode)) fail();
     if (s.prediction) prediction(s.prediction);
     if (s.initialPrediction) prediction(s.initialPrediction);
+    function prescriptionSnapshot(x,initial=false){
+      if(!obj(x)||!['generated','observed','plan_edit'].includes(x.source)||!num(x.capturedAt,8640000000000000)||!Array.isArray(x.rows)||x.rows.length>500||!initial&&!num(x.elapsedMs))fail();
+      for(const w of x.rows)if(!obj(w)||!str(w.instanceId,200)||!findExercise(w.exerciseId)||!['warmup','main','core','cooldown'].includes(w.block)||!Number.isInteger(w.targetSets)||!num(w.targetSets,20)||w.targetSets<1||w.targetReps!=null&&(!Number.isInteger(w.targetReps)||w.targetReps<1||w.targetReps>1000)||w.targetDurationSec!=null&&(!num(w.targetDurationSec,3600)||w.targetDurationSec<1)||w.weightKg!=null&&!num(w.weightKg,2000)||!num(w.restSetsSec,3600)||!num(w.restExercisesSec,3600)||typeof w.skipped!=='boolean'||w.replacedBy!=null&&!str(w.replacedBy,200))fail();
+    }
+    if(s.prescriptionChangesLimited!=null&&typeof s.prescriptionChangesLimited!=='boolean')fail();
+    if(s.initialPrescription!=null)prescriptionSnapshot(s.initialPrescription,true);
+    if(s.prescriptionChanges!=null){if(!Array.isArray(s.prescriptionChanges)||s.prescriptionChanges.length>10000)fail();for(const x of s.prescriptionChanges)prescriptionSnapshot(x);}
+
     if (s.recovery && (!obj(s.recovery) || s.recovery.model !== 'readiness-1' || !['standard', 'moderate', 'high', 'pain'].includes(s.recovery.level) || !Array.isArray(s.recovery.reasons) || s.recovery.reasons.length > 30 || s.recovery.reasons.some(x => !str(x, 1000)))) fail();
     if (s.durationFit && (!obj(s.durationFit) || !num(s.durationFit.limitSec, 10000) || typeof s.durationFit.fits !== 'boolean' || !Array.isArray(s.durationFit.adjustments) || s.durationFit.adjustments.length > 100 || s.durationFit.adjustments.some(x => !str(x)))) fail();
     if (s.timing) {
       const t = s.timing;
+      if(t.detailsLimited!=null&&typeof t.detailsLimited!=='boolean')fail();
+      if(t.contextModel!=null&&t.contextModel!=='ui-context-1'||t.omittedEvents!=null&&(!Number.isSafeInteger(t.omittedEvents)||t.omittedEvents<0))fail();
       if (!obj(t) || t.version !== 1 || !num(t.startedElapsedMs) || !num(t.pausedWallMs) || t.pauseStartedWallAt != null && !num(t.pauseStartedWallAt, 8640000000000000) || !Array.isArray(t.segments) || t.segments.length > 15000) fail();
       let end = t.startedElapsedMs;
       for (const x of t.segments) {

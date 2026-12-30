@@ -1,0 +1,64 @@
+{
+  "version": "0.0.19",
+  "environment": "Real Request/Response/crypto; simulated Netlify Blobs, NOT live service",
+  "passed": 14,
+  "total": 14,
+  "results": [
+    {
+      "name": "Missing configuration fails closed",
+      "passed": true
+    },
+    {
+      "name": "Unauthenticated writes and reads never open storage",
+      "passed": true
+    },
+    {
+      "name": "Upload-only token cannot read other tester backups",
+      "passed": true
+    },
+    {
+      "name": "Read-only token cannot write",
+      "passed": true
+    },
+    {
+      "name": "Cross-origin POST denied",
+      "passed": true
+    },
+    {
+      "name": "Invalid content types, JSON and backup shape rejected",
+      "passed": true
+    },
+    {
+      "name": "Oversized declared and streamed payloads rejected",
+      "passed": true
+    },
+    {
+      "name": "Old opt-in flag cannot enable anonymous uploads",
+      "passed": true
+    },
+    {
+      "name": "Valid schema4 upload is byte-identical, immutable and not cached",
+      "passed": true
+    },
+    {
+      "name": "Identical retry does not duplicate or overwrite a file",
+      "passed": true
+    },
+    {
+      "name": "Owner can list and retrieve exact JSON via read-only endpoint",
+      "passed": true
+    },
+    {
+      "name": "Path traversal rejected",
+      "passed": true
+    },
+    {
+      "name": "Preview uses isolated object store",
+      "passed": true
+    },
+    {
+      "name": "Storage failure is not reported as success",
+      "passed": true
+    }
+  ]
+}

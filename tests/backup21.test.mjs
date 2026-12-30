@@ -5,21 +5,21 @@ import {createBackupHandler} from '../netlify/lib/backup-api.mjs';
 import {BACKUP_TRANSPORT_BYTES,BACKUP_DECODED_BYTES} from '../src/core/backup-limits.js';
 const objects=new Map(),results=[];
 const store={get:async k=>objects.get(k)||null,set:async(k,v)=>objects.set(k,v),list:async function*(){yield {blobs:[...objects.keys()].map(key=>({key}))};}};
-const env=k=>({SEAGYM_BACKUP_READ_TOKEN:'r'.repeat(40),SEAGYM_BACKUP_UPLOAD_ENABLED:'true',CONTEXT:'test'})[k];
+const env=k=>({SEAGYM_BACKUP_UPLOAD_TOKEN:'u'.repeat(40),SEAGYM_BACKUP_READ_TOKEN:'r'.repeat(40),SEAGYM_BACKUP_UPLOAD_ENABLED:'true',CONTEXT:'test'})[k];
 const handler=createBackupHandler({getStore:()=>store,env});
 const raw={app:'SeaGym',schemaVersion:4,lineageId:'synthetic-large',revision:1,appVersion:'0.2.1',data:{history:Array.from({length:1001},(_,i)=>({id:'synthetic-'+i,blocks:{},notes:'x'.repeat(5200)})),gymProfiles:[]}};
 const text=JSON.stringify(raw),packed=gzipSync(text);
 async function check(name,fn){try{await fn();results.push({name,passed:true})}catch(error){results.push({name,passed:false,error:error.stack})}}
 await check('Compressed full backup above 4 MiB and 1000 records has an exact stored roundtrip',async()=>{
  assert(Buffer.byteLength(text)>BACKUP_TRANSPORT_BYTES);assert(packed.length<BACKUP_TRANSPORT_BYTES);
- const response=await handler(new Request('https://test.invalid/backup',{method:'POST',headers:{'content-type':'application/gzip','x-seagym-participant':raw.lineageId,'x-seagym-backup-version':'2'},body:packed}));
+ const response=await handler(new Request('https://test.invalid/backup',{method:'POST',headers:{authorization:'Bearer '+'u'.repeat(40),'content-type':'application/gzip','x-seagym-participant':raw.lineageId,'x-seagym-backup-version':'2'},body:packed}));
  assert.equal(response.status,201);const receipt=await response.json();const restored=JSON.parse(gunzipSync(objects.get(receipt.receipt)).toString());assert.deepEqual(restored,raw);assert.equal(restored.data.history.length,1001);
 });
 await check('Uncompressed transport remains bounded independently of decoded backup size',async()=>{
- const response=await handler(new Request('https://test.invalid/backup',{method:'POST',headers:{'content-type':'application/json'},body:text}));assert.equal(response.status,413);
+ const response=await handler(new Request('https://test.invalid/backup',{method:'POST',headers:{authorization:'Bearer '+'u'.repeat(40),'content-type':'application/json'},body:text}));assert.equal(response.status,413);
 });
 await check('Malformed gzip is rejected without a new stored backup',async()=>{
- const before=objects.size;const response=await handler(new Request('https://test.invalid/backup',{method:'POST',headers:{'content-type':'application/gzip'},body:'not gzip'}));assert.equal(response.status,400);assert.equal(objects.size,before);
+ const before=objects.size;const response=await handler(new Request('https://test.invalid/backup',{method:'POST',headers:{authorization:'Bearer '+'u'.repeat(40),'content-type':'application/gzip'},body:'not gzip'}));assert.equal(response.status,400);assert.equal(objects.size,before);
 });
 await check('Local validator accepts more than 1000 complete synthetic records without dropping IDs',()=>{
  const require=createRequire(import.meta.url),{createHarness}=require('./legacy/dom-harness.cjs'),h=createHarness();

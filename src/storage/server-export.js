@@ -12,7 +12,7 @@ function lastServerExport(){try{return JSON.parse(localStorage.getItem(UPLOAD_ST
 function recordServerExport(value){try{localStorage.setItem(UPLOAD_STATUS_KEY,JSON.stringify({...lastServerExport(),...value}));}catch{/* Upload receipt still remains visible if local status storage is unavailable. */}notifyServerExport();}
 async function exportBackupToServer(token,{fetcher=globalThis.fetch,signal,automatic=false,compress=false}={}){
  if(serverExportBusy)throw Error('An upload is already in progress.');
- if(!automatic&&(!token||token.length<32))throw Error('Enter the tester upload code.');
+ if(!token||token.length<32)throw Error('Enter the tester upload code.');
  if(storageConflict)throw Error('Resolve the local storage conflict before uploading.');
  serverExportBusy=true;recordServerExport({state:'uploading',attemptAt:Date.now(),message:null});
  try{
@@ -29,7 +29,7 @@ async function exportBackupToServer(token,{fetcher=globalThis.fetch,signal,autom
   if(uploadBytes>BACKUP_TRANSPORT_BYTES)throw Error('Backup exceeds the transport limit. Try compressed upload or export a local JSON.');
   signal?.throwIfAborted();
   const headers={'Content-Type':compressed?'application/gzip':'application/json'};if(compress)headers['X-SeaGym-Backup-Version']='2';
-  if(automatic)headers['X-SeaGym-Participant']=raw.lineageId;else headers.Authorization='Bearer '+token;
+  headers['X-SeaGym-Participant']=raw.lineageId;headers.Authorization='Bearer '+token;
   recordServerExport({state:'uploading'});
   const response=await fetcher('/.netlify/functions/workout-backups',{method:'POST',headers,body:uploadBody,cache:'no-store',credentials:'omit',signal});
   let result;try{result=await response.json();}catch{throw Error('Server export is not available on this deployment.');}

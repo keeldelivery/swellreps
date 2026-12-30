@@ -1,0 +1,610 @@
+{
+  "version": "0.2.3",
+  "build": "69d94f5fd6e5ad41",
+  "environment": "Isolated real Chromium, synthetic profile; no physical Android",
+  "passed": 150,
+  "total": 150,
+  "rows": [
+    {
+      "name": "continue/delete ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Checkin chip keeps focus and has no scope exception",
+      "passed": true
+    },
+    {
+      "name": "Replacement only, modal traps forward/backward keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "Legacy pool rest can enter the contrast player without losing logged work",
+      "passed": true
+    },
+    {
+      "name": "Netlify public badge has reserved space below the modal",
+      "passed": true
+    },
+    {
+      "name": "Navigation stays above the actual public badge iframe",
+      "passed": true
+    },
+    {
+      "name": "Server upload authenticates once and never persists the access code",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

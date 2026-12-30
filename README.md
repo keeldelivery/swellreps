@@ -1,9 +1,9 @@
-# SwellReps 0.2.2
+# SwellReps 0.2.3
 
-Offline workout PWA for seafarers. Native JavaScript modules, local durable storage, editable actual performance, JSON backups and a service worker. Schema4;427 exercise IDs, including all426 from0.2.1.
+Offline workout PWA for seafarers. Native JavaScript modules, durable local storage, editable actual performance, portable JSON and service-worker updates. Schema4; all427 IDs from0.2.2 retained.
 
-Use Node22.22.1. Run `npm ci`, `npm run build`, `npm test`; `npm run preview` serves `dist`. Real-browser checks use an installed Playwright/Chromium via PLAYWRIGHT_MODULE and PLAYWRIGHT_EXECUTABLE; `node tests/browser.mjs` checks the basic flow, `node tests/ui22-browser.mjs` checks the patch UI. `tests/browser-update22.mjs` accepts SWELLREPS_PREVIOUS_DIST for the released0.2.1 build.
+Node22: `npm ci`, `npm run build`, `npm test`; `npm run preview` serves `dist`. Current browser acceptance: `node tests/browser23.mjs`, using installed Playwright/Chromium through PLAYWRIGHT_MODULE and PLAYWRIGHT_EXECUTABLE. `tests/browser-update23.mjs` accepts SWELLREPS_PREVIOUS_DIST for0.2.2.
 
-[Changes](Release_Notes.md) · [Validation and limits](QA_Report.md) · [Russian overview](README_RU.md) · [Netlify configuration](netlify.toml).
+[Changes](Release_Notes.md) · [Checks and limits](QA_Report.md) · [Russian overview](README_RU.md) · [Server export](docs/development/Server_JSON_Export_RU.md).
 
-The backend export remains opt-in. Do not put server secrets into the frontend. Netlify frontend/drop ZIP and function deployment are separate. Existing local data and old IDs remain intact; retain a pre-update backup when testing rollback.
+GitHub publication was authorized by the owner on2026-12-30. Hosting verification is separate. Server upload credential configuration was deferred by the owner: server uploads are unavailable; local JSON export remains available. The frontend/drop ZIP contains static files; backend functions deploy from source/CI.

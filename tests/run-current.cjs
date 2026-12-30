@@ -1,7 +1,8 @@
 const fs=require('fs'),path=require('path'),{spawnSync}=require('child_process');
 const root=path.resolve(__dirname,'..'),out=path.join(__dirname,'results');
-const suites=['patch22.cjs','patch21.cjs','backup21.test.mjs','balance20.cjs','integration20.test.mjs','duration20.cjs','progression20.cjs','patch15.mjs','patch14.mjs','install-notice.mjs','reset13.mjs','dosing13.mjs','restart13.mjs','patch13.mjs','recovery-start.mjs','pool12.mjs','v12-tests.cjs','v13-tests.cjs','v13-1-tests.cjs','v14-tests.cjs','v15-native.test.mjs','v15-1-native.test.mjs','v16-native.test.mjs','v17-native.test.mjs','v18-native.test.mjs','v19-native.test.mjs','v20-native.test.mjs','v21-native.test.mjs','v22-native.test.mjs','v23-native.test.mjs','server-export.test.mjs','web-flows.cjs','native-modules.test.mjs','pwa.test.mjs','v1-native.test.mjs','database.test.mjs','analytics-export.test.mjs','language-packs.test.mjs','source-audit.cjs'];
+const suites=['patch23.cjs','patch22.cjs','patch21.cjs','backup21.test.mjs','balance20.cjs','integration20.test.mjs','duration20.cjs','progression20.cjs','patch15.mjs','patch14.mjs','install-notice.mjs','reset13.mjs','dosing13.mjs','restart13.mjs','patch13.mjs','recovery-start.mjs','pool12.mjs','v12-tests.cjs','v13-tests.cjs','v13-1-tests.cjs','v14-tests.cjs','v15-native.test.mjs','v15-1-native.test.mjs','v16-native.test.mjs','v17-native.test.mjs','v18-native.test.mjs','v19-native.test.mjs','v20-native.test.mjs','v21-native.test.mjs','v22-native.test.mjs','v23-native.test.mjs','server-export.test.mjs','web-flows.cjs','native-modules.test.mjs','pwa.test.mjs','v1-native.test.mjs','database.test.mjs','analytics-export.test.mjs','language-packs.test.mjs','source-audit.cjs'];
 (async()=>{
+ const buildAtStart=JSON.parse(fs.readFileSync(path.join(root,'dist/build-info.json'))).release;
  const reports=[];let failed=false;
  for(const file of suites){
   const startedAt=Date.now();
@@ -17,7 +18,9 @@ const suites=['patch22.cjs','patch21.cjs','backup21.test.mjs','balance20.cjs','i
   if(r.status===0)console.log(`${file}: PASS`);
   else if(report?.total==null)reports.push({suite:file,passed:0,total:1,environment:'Suite could not produce a current report; see its log'});
  }
- const result={version:JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version,date:new Date().toISOString(),success:!failed,passed:reports.reduce((n,r)=>n+r.passed,0),total:reports.reduce((n,r)=>n+r.total,0),suites:reports,realBrowser:false,physicalAndroid:false,scopeNote:'Current release suite covers active product requirements. The historical tests/run-all.cjs is retained unchanged as test:legacy; several cases assert superseded UI behavior (visible actual-time input, inventory-gated manual selection, checklist confirmations, and old duration options) and are not counted as current release checks.'};
+ const buildAtEnd=JSON.parse(fs.readFileSync(path.join(root,'dist/build-info.json'))).release;
+ if(buildAtStart!==buildAtEnd){failed=true;console.error('Build changed during regression run');}
+ const result={build:buildAtEnd,unchangedBuild:buildAtStart===buildAtEnd,version:JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version,date:new Date().toISOString(),success:!failed,passed:reports.reduce((n,r)=>n+r.passed,0),total:reports.reduce((n,r)=>n+r.total,0),suites:reports,realBrowser:false,physicalAndroid:false,scopeNote:'Current release suite covers active product requirements. The historical tests/run-all.cjs is retained unchanged as test:legacy; several cases assert superseded UI behavior (visible actual-time input, inventory-gated manual selection, checklist confirmations, and old duration options) and are not counted as current release checks.'};
  fs.writeFileSync(path.join(out,'QA_results.json'),JSON.stringify(result,null,2));
  console.log(`${result.passed}/${result.total} current regression groups; ${failed?'FAIL':'PASS'}. Browser viewport evidence is separate; physical Android remains pending.`);
  if(failed)process.exitCode=1;

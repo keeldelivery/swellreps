@@ -1,6 +1,7 @@
 import { locale } from '../core/i18n.js';
 import { flatSequence } from '../sessions/model.js';
-import { startWorkout, unlockAudio, resumeClock, finishSession, countdownBeep } from '../sessions/index.js';
+import { difficultySlider } from './feedback.js';
+import { startWorkout, unlockAudio, resumeClock, restAction, finishSession, countdownBeep } from '../sessions/index.js';
 import { syncTiming, pauseClock } from '../sessions/timing.js';
 import { esc, formatTime } from './format.js';
 import { exerciseDisplayName } from './presentation.js';
@@ -36,7 +37,7 @@ function poolSchedule(s){
 }
 function poolButton(action,label){return '<button class="btn btn-primary" data-action="pool-'+action+'">'+esc(label)+'</button>';}
 function poolIntro(){
- return '<section class="card"><h2>Pool Mode</h2><p>'+poolCopy('Intervals change automatically. Review the plan and place your phone where you can see it before starting.','Вправи й відпочинок змінюються автоматично. Перегляньте план і встановіть телефон так, щоб бачити екран.','Упражнения и отдых переключаются автоматически. Изучи план и установи телефон так, чтобы видеть экран.')+'</p>'+poolButton('agree',poolCopy('Agree','Згоден','Согласен'))+poolButton('back',poolCopy('Back','Назад','Назад'))+'</section>';
+ return '<section class="card"><h2 data-no-translate>'+poolCopy('Pool workout','Тренування в басейні','Тренировка в бассейне')+'</h2><p>'+poolCopy('Intervals change automatically. Review the plan and place your phone where you can see it before starting.','Вправи й відпочинок змінюються автоматично. Перегляньте план і встановіть телефон так, щоб бачити екран.','Упражнения и отдых переключаются автоматически. Изучи план и установи телефон так, чтобы видеть экран.')+'</p>'+poolButton('agree',poolCopy('Agree','Згоден','Согласен'))+poolButton('back',poolCopy('Back','Назад','Назад'))+'</section>';
 }
 function poolLeft(p){return Math.max(0,Math.ceil((p.paused?p.left:p.until-Date.now())/1000));}
 function poolScreen(s){
@@ -59,7 +60,7 @@ function poolScreen(s){
   return `<section class="pool-review"><h2>${copy('Review workout','Перевір тренування','Проверь тренировку')}</h2>
   <p>${copy('Edit seconds if needed. Enter 0 to skip.','Зміни секунди за потреби. 0 — пропуск.','При необходимости измени время в секундах. 0 — пропуск.')}</p>
   ${[...groups].map(([i,rows])=>`<article class="card"><h3>${esc(name({kind:'work',i}))}</h3>${rows.join('')}</article>`).join('')}
-  <div class="card"><label>${copy("How did it feel?","Як відчуття?","Как нагрузка?")}<select id="pool-difficulty"><option value="">—</option><option value="too_easy">Too Easy</option><option value="good">Just Right</option><option value="too_hard">Too Hard</option></select></label>
+  <div class="card">${difficultySlider(s.feedbackDraft||{})}
   <label>${copy("Any pain?","Був біль?","Была боль?")}<select id="pool-pain"><option value="">—</option><option value="no">No</option><option value="yes">Yes</option></select></label></div>
   ${poolButton('save',copy('Finish workout','Завершити тренування','Закончить тренировку'))}</section>`;
  }
@@ -85,7 +86,8 @@ function poolAction(a){
   return true;
  }
  const s=state.session,p=s.poolRun;
- if(a==='pool-start'&&!p&&s.dailyCheckIn.zone==='pool'&&!s.activeTimer&&!s.rest){
+ if(a==='pool-start'&&!p&&s.dailyCheckIn.zone==='pool'&&!s.activeTimer){
+  if(s.rest)restAction('skip');
   const steps=poolSchedule(s);
   if(steps.length<2||steps.some(x=>!x.sec))return true;
   clearPoolCheckpoint();unlockAudio();

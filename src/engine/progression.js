@@ -1,3 +1,4 @@
+import { retainedPrescription } from './work-dose.js';
 import { exerciseTimingInsight } from './performance.js';
 import { equivalentWorkingIds } from './adaptive.js';
 import { finalized } from './history-utils.js';
@@ -79,7 +80,7 @@ function applyWorkingProgression(w,ex,g,c){
    !['vertical_push','vertical_pull'].includes(replacementMeta(ex).pattern)&&
    !ex.perSide&&comparable(rows[0])&&rows.filter(comparable).length>=2;
  const motionReady=!c.seaState||c.seaState==='calm'||(rows.length>=3&&rows.slice(0,3).every(comparable));
- const ready=!poor&&!restore&&motionReady&&!tired&&c.restQuality!=='interrupted'&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy';
+ const ready=!poor&&!restore&&motionReady&&!tired&&c.restQuality!=='interrupted'&&s.feedback?.difficulty!=='too_hard'&&sameLoad&&(s.feedback?.seaChange??'same')==='same',easy=s.feedback?.difficulty==='too_easy'&&(s.feedback?.difficultyPercent==null||s.feedback.difficultyPercent<=20);
  let target=hold&&!complete(rows[0])?Math.min(achieved,prescribed):achieved,reason=hold&&!complete(rows[0])?'Repeat the reduced prescription; prior working level is retained':hold||restore?'Repeat the working level before reduced recovery work':'Use your recorded working level; no extra progression step';
  if(!poor&&!motionReady&&supportedRep&&allPrescribed&&!tired&&c.restQuality!=='interrupted'&&sameLoad){
   target++;reason='One more repetition after comparable supported work';
@@ -115,7 +116,7 @@ function applyWorkingProgression(w,ex,g,c){
   if(next!=null){w.suggestedWeightKg=w.entryWeightKg=next;w.suggestedWeightText=next+' kg additional TOTAL';w.targetReps=w.entryReps=achieved;reason='Small additional-load step after repeated completed work';}
  }
 
- w.progression={model:'working-level-3',samples:recent.length,workingTarget:achieved,workingSets,workingWeightKg:last.actualWeightKg??null,reason,priorSession:s.id,fullPrescription:allPrescribed,...(hold&&!complete(rows[0])?{retainedWorkingLevel:{sessionId:normal.s.id,target:achieved,sets:normal.logs.length,weightKg:last.actualWeightKg??0,seaState:s.dailyCheckIn?.seaState,at:normal.s.completedAt??normal.s.endedAt}}:{})};return w;
+ w.progression={model:'working-level-3',samples:recent.length,workingTarget:achieved,workingSets,workingWeightKg:last.actualWeightKg??null,...(s.feedback?.difficultyPercent!=null?{feedbackPercent:s.feedback.difficultyPercent}:{}),reason,priorSession:s.id,fullPrescription:allPrescribed,...(hold&&!complete(rows[0])?{retainedWorkingLevel:{sessionId:normal.s.id,target:achieved,sets:normal.logs.length,weightKg:last.actualWeightKg??0,seaState:s.dailyCheckIn?.seaState,at:normal.s.completedAt??normal.s.endedAt}}:{})};return w;
 }
 export function durationTrend(c,g){
  const rows=state.history.filter(s=>(s.finished||s.completed)&&/^0\.(?:0\.(?:1[2-9]|[2-9]\d)|[1-9]\d*\.\d+)(?:\.\d+)?$/.test(s.version||'')&&s.gymProfileSnapshot?.id===g.id&&s.dailyCheckIn?.energy===c.energy&&s.profileSnapshot?.goal===state.profile.goal&&s.feedback?.pain!=='yes'&&!s.feedback?.interrupted&&s.elapsedSec>0&&s.initialPrediction?.totalSec>0&&Object.values(s.blocks).flat().every(w=>w.origin!=='manual_addition'&&!w.skipped&&!w.replacedBy&&w.actualSets.length>=w.targetSets)).sort((a,b)=>(b.endedAt||0)-(a.endedAt||0)).slice(0,6);
@@ -132,7 +133,11 @@ export function applyProgression(w,ex,g,c){
   result.performanceHold=true;
   const prior=state.history.find(s=>s.id===result.progression.priorSession);
   const priorWork=Object.values(prior?.blocks||{}).flat().find(w=>w.exerciseId===ex.id);
-  if(priorWork)result.progression.workingSets=Math.min(result.progression.workingSets,Math.max(1,priorWork.actualSets.filter(a=>a.completed&&!a.skipped).length));
+  if(priorWork&&(retainedPrescription(priorWork)||result.progression.reason==='Add a set at your recorded working level')){
+   const completedSets=Math.max(1,priorWork.actualSets.filter(a=>a.completed&&!a.skipped).length);
+   result.targetSets=Math.min(result.targetSets,completedSets);
+   if(result.progression.reason==='Add a set at your recorded working level')result.progression.workingSets=Math.min(result.progression.workingSets,completedSets);
+  }
   result.targetReps=result.entryReps=Math.min(result.targetReps,result.progression.workingTarget);
   const last=result.lastResult?.actualWeightKg;
   if(last>0&&result.suggestedWeightKg>last){result.suggestedWeightKg=result.entryWeightKg=last;result.suggestedWeightText=last+' kg per dumbbell · retain recorded working load';}

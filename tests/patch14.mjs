@@ -47,12 +47,12 @@ assert.equal(storage.sameRecoveryScope(first,current),false);
 assert(storage.storageContextText().includes(raw.lineageId.slice(-8)));
 const {createBackupHandler}=await import('../netlify/lib/backup-api.mjs');
 const hashes=[];
-const handler=createBackupHandler({getStore:()=>({get:async()=>null,list:async function*(){yield {blobs:[]}},set:async(k,v,o)=>hashes.push(o.metadata.participant)}),env:k=>k==='SEAGYM_BACKUP_UPLOAD_ENABLED'?'true':k==='SEAGYM_BACKUP_READ_TOKEN'?'r'.repeat(40):''});
+const handler=createBackupHandler({getStore:()=>({get:async()=>null,list:async function*(){yield {blobs:[]}},set:async(k,v,o)=>hashes.push(o.metadata.participant)}),env:k=>k==='SEAGYM_BACKUP_UPLOAD_TOKEN'?'u'.repeat(40):k==='SEAGYM_BACKUP_UPLOAD_ENABLED'?'true':k==='SEAGYM_BACKUP_READ_TOKEN'?'r'.repeat(40):''});
 const {analyticsExport}=await import('../scripts/analytics-export.mjs');
 const participant=item=>analyticsExport({...item,data:{history:[{id:'same-workout'}]}});
 assert.deepEqual(participant(raw),participant(current));
 for(const version of ['1','2'])for(const item of [raw,first,current]){
- const res=await handler(new Request('https://example.netlify.app/.netlify/functions/workout-backups',{method:'POST',headers:{'content-type':'application/json','X-SeaGym-Participant':item.lineageId,'X-SeaGym-Backup-Version':version},body:JSON.stringify(item)}));
+ const res=await handler(new Request('https://example.netlify.app/.netlify/functions/workout-backups',{method:'POST',headers:{Authorization:'Bearer '+'u'.repeat(40),'content-type':'application/json','X-SeaGym-Participant':item.lineageId,'X-SeaGym-Backup-Version':version},body:JSON.stringify(item)}));
  assert(res.ok,await res.text());
 }
 assert.equal(hashes.length,6);assert.equal(new Set(hashes).size,1);

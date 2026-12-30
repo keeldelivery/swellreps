@@ -1,0 +1,7 @@
+{
+  "passed": 2,
+  "total": 2,
+  "ownerHistoryUnchanged": true,
+  "forward": "Existing schema4 accepted without mutation",
+  "backward": "0.2.3 optional fields accepted by0.2.2; all427 IDs retained"
+}

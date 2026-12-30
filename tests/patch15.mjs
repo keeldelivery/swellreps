@@ -24,7 +24,7 @@ tick();u.poolAction('pool-toggle');u.poolAction('pool-forward');assert.equal(p.a
 u.poolAction('pool-toggle');
 while(p.at<p.steps.length)tick();
 for(const [k,x] of p.steps.entries())if(x.kind==='work')document.getElementById('pool-sec-'+k).value=String(x.reported??x.sec);
-document.getElementById('pool-difficulty').value='good';
+document.getElementById('difficulty-percent').value='50';await document.getElementById('difficulty-percent').emit('input');
 await h.click('[data-action="pool-save"]');
 assert.equal(c.state.checkinDraft.restQuality,'not_reported');assert.equal(c.state.checkinDraft.duration,45);
 assert.equal(app.dailyCheckIn.restQuality,'poor');assert.equal(app.feedback.difficulty,'good');
