@@ -31,4 +31,4 @@ function renderMuscleMap(){
  const colour=k=>{const n=Math.max(0,load[k]||0),alpha=Math.min(.9,n/10);return n?`rgba(238,83,99,${.15+alpha*.8})`:'#505a69';};
  return `<section class="card muscle-map"><h3>${translateText('Recent muscle load')}</h3><div class="map-side">${muscleFigure(false,colour)}<p class="map-caption">${translateText('Front')}</p></div><div class="map-side">${muscleFigure(true,colour)}<p class="map-caption">${translateText('Back')}</p></div><p class="small">${translateText('Recent load · fades with time')}</p></section>`;
 }
-export { renderMuscleMap };
+export { renderMuscleMap, muscleFigure };

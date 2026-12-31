@@ -1,0 +1,11 @@
+{
+  "executedBuild": "e931f4dc44ea4798",
+  "finalBuild": "8a5f7aaca47dde0d",
+  "generationDependencyCount": 26,
+  "allGenerationDependenciesUnchanged": true,
+  "changedFingerprintFiles": [
+    "src/sessions/index.js"
+  ],
+  "changedFilesInGenerationDependencyGraph": [],
+  "note": "After the matrix, only muscle-card annotations, manual cardio entry and a legacy detail hint changed. The controller is not imported by generation; every generation dependency matches the tested source."
+}

@@ -1,0 +1,25 @@
+{
+  "baseFullRegressionBuild": "eabf3e63fe21f394",
+  "baseFullRegressionPassed": 1478,
+  "baseFullRegressionTotal": 1478,
+  "baseFullRegressionUnchangedBuild": true,
+  "finalBuild": "8a5f7aaca47dde0d",
+  "onlyRuntimeFileChangedAfterFullRun": "src/ui/index.js",
+  "change": "Replace obsolete countdown/preparation guidance in legacy bike/treadmill detail with actual-entry guidance; add shared pure cardio predicate import",
+  "previousFileSHA256": "934e2a1b7d7873ec35d02d30380d9f684edcc53634281f7518eb28ca6ee56e99",
+  "finalFileSHA256": "bdaa9fcfb673ead9b86382d6a35cd16011732a032e49d19e508e30a44b44bab3",
+  "affectedChecks": [
+    {
+      "suite": "patch24.cjs",
+      "exitCode": 0
+    },
+    {
+      "suite": "source-audit.cjs",
+      "exitCode": 0
+    },
+    {
+      "suite": "pwa.test.mjs",
+      "exitCode": 0
+    }
+  ]
+}

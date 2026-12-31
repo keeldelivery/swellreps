@@ -60,14 +60,12 @@ function poolScreen(s){
   return `<section class="pool-review"><h2>${copy('Review workout','Перевір тренування','Проверь тренировку')}</h2>
   <p>${copy('Edit seconds if needed. Enter 0 to skip.','Зміни секунди за потреби. 0 — пропуск.','При необходимости измени время в секундах. 0 — пропуск.')}</p>
   ${[...groups].map(([i,rows])=>`<article class="card"><h3>${esc(name({kind:'work',i}))}</h3>${rows.join('')}</article>`).join('')}
-  <div class="card">${difficultySlider(s.feedbackDraft||{})}
-  <label>${copy("Any pain?","Був біль?","Была боль?")}<select id="pool-pain"><option value="">—</option><option value="no">No</option><option value="yes">Yes</option></select></label></div>
   ${poolButton('save',copy('Finish workout','Завершити тренування','Закончить тренировку'))}</section>`;
  }
  const next=p.steps[p.at+1],left=poolLeft(p);
  const action=(id,label,icon,disabled=false)=>`<button class="btn" data-action="pool-${id}" aria-label="${label}" ${disabled?'disabled':''}><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="${icon}"/></svg>${label}</button>`;
  return `<section id="pool-display" data-no-translate class="${left<=5?'soon':item.kind}">
- <output id="pool-clock" class="${left>=60?'long':''}">${left<60?left:formatTime(left).replace(/^0/,'')}</output>
+ <output id="pool-clock" class="${left>=60?'long':''}">${formatTime(left)}</output>
  <strong>${esc(name(item))}</strong>
  <div>${next?copy('Next','Далі','Далее')+' · '+esc(name(next))+' · '+next.sec+copy(' s',' с',' с'):copy('Final interval','Останній інтервал','Последний интервал')}</div>
  <small>${p.at+1} / ${p.steps.length}</small><small id="pool-power"></small>
@@ -170,8 +168,8 @@ function poolTick(){
  }
  savePoolCheckpoint(s);
  const left=poolLeft(p),clock=document.getElementById('pool-clock');
- if(left<=3&&clock&&clock.textContent!==String(left))countdownBeep(false);
- if(clock)clock.classList?.toggle?.('long',left>=60);if(clock)clock.textContent=left<60?String(left):formatTime(left).replace(/^0/,'');
+ if(left<=3&&clock&&clock.textContent!==formatTime(left))countdownBeep(false);
+ if(clock)clock.textContent=formatTime(left);
  if(left<=5)document.getElementById('pool-display')?.classList?.add('soon');
 }
 

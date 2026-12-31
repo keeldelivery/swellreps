@@ -1,3 +1,4 @@
+import { continuousCardio } from './cardio.js';
 import { recordTimerEvent, archiveTimerAttempt } from './timing.js';
 import { actualTimeInputValue } from './time-input.js';
 import { sessionSeconds, pauseClock, activeTimerInfo, remaining, updateTimerDraft, TIMING_KINDS, _initializeSessions55, elapsedMsAt, initTiming, trackPhase, setTimingMeta, phaseEqual, syncTiming, measuredTotals, recordTime, sessionLifecycle, timerElapsed, pauseWork, rowDraft, upgradeActiveTimers } from './timing.js';
@@ -517,7 +518,7 @@ function heartbeat() {
       }
       const v = document.querySelector(`[data-timer-value="${n}"]`),
         l = document.querySelector(`[data-timer-label="${n}"]`);
-      if (v) {if(typeof v.value!=='undefined'){if(document.activeElement!==v&&v.dataset.editing!=='true')v.value=timerDisplay(t).padStart(5,'0');}else v.textContent=timerDisplay(t);}
+      if (v) {if(typeof v.value!=='undefined'){if(document.activeElement!==v&&v.dataset.editing!=='true'&&(!item.we.targetDurationSec||!d.actualTimeEdited))v.value=timerDisplay(t).padStart(5,'0');}else v.textContent=timerDisplay(t);}
       const readout=document.querySelector(`[data-work-clock="${n}"]`);
       if(readout)readout.textContent=timerDisplay(t);
       const ring=document.querySelector(`[data-work-ring="${n}"]`);if(ring)ring.style.strokeDashoffset=2*Math.PI*88*(1-(t.stage==='prepare'?1:Math.max(0,remaining(t))/Math.max(1,t.totalMs)));
@@ -590,6 +591,7 @@ function timerAction(n, action) {
       attemptId:uid(),
       mode: repsMode ? 'reps' : 'target',
       continuous: timed,
+      countUp: timed&&continuousCardio(item.ex),
       measuredFromStart: true,
       stage: 'prepare',
       running: false,
@@ -607,9 +609,9 @@ function timerAction(n, action) {
   }
   const t = d.timer;
   t.attemptId ||= uid();recordTimerEvent(s,t.stage==='prepare'?'start':'resume',{instanceId:item.we.instanceId,setNumber:n,attemptId:t.attemptId});
-  delete d.timeText;
-  d.actualTimeEdited = false;
+  if(!d.actualTimeEdited)delete d.timeText;
   lastPrepareBeat = null;
+  if(t.countUp){t.stage='work';t.startedWallAt=Date.now();t.segmentMs=t.totalMs;t.remainingMs=t.totalMs;}
   t.running = true;
   t.lastObservedAt = Date.now();
   if (t.milestoneReached) t.overrunSince = Date.now();else t.deadline = Date.now() + t.remainingMs;
@@ -634,6 +636,7 @@ function setSetTarget(n, seconds, redraw=true) {
   d.targetEdited=true;
   const t=d.timer;
   if(!t&&!d.actualTimeEdited)d.seconds=String(seconds*(item.ex.perSide?2:1));
+  if(t?.countUp){t.totalMs=seconds*1000;t.targetAdjustedAt=Date.now();persistAll();refreshPrediction(s);if(redraw)requestRender();return true;}
   if(t){
     t.totalMs=seconds*1000*(t.parts||1);
     if(t.stage==='work'){
@@ -658,18 +661,18 @@ function setSetTarget(n, seconds, redraw=true) {
   persistAll();refreshPrediction(s);if(redraw)requestRender();return true;
 }
 function setTimerValue(n, seconds, redraw=true) {
-  if(!Number.isInteger(seconds)||seconds<0||seconds>3600||storageConflict)return false;
+  if(!Number.isInteger(seconds)||seconds<0||seconds>86400||storageConflict)return false;
   const item=currentPlayerItem();if(!item||state.session?.endedAt)return false;
   const d=rowDraft(item.we,n),timer=d.timer;
   if(item.we.actualSets.some(l=>l.setNumber===n))return false;
   // A completed countdown is now actual-work entry. Keep the original prescription.
-  if(timer?.stage==='ready'){
+  if(timer?.stage==='ready'||timer?.countUp||continuousCardio(item.ex)){
     if(seconds<=0)return false;
-    recordTimerEvent(state.session,'edit_actual',{instanceId:item.we.instanceId,setNumber:n,attemptId:timer.attemptId,seconds});
-    const priorSides=(timer.sideDurationsMs||[]).reduce((a,b)=>a+b,0);
+    recordTimerEvent(state.session,'edit_actual',{instanceId:item.we.instanceId,setNumber:n,attemptId:timer?.attemptId,seconds});
+    const priorSides=(timer?.sideDurationsMs||[]).reduce((a,b)=>a+b,0);
     const actualMs=seconds*1000;
-    timer.reportedSideSec=seconds;
-    const priorReported=timer.reportedSideDurationsSec?.reduce((a,b)=>a+b,0)??priorSides/1000;
+    if(timer)timer.reportedSideSec=seconds;
+    const priorReported=timer?.reportedSideDurationsSec?.reduce((a,b)=>a+b,0)??priorSides/1000;
     d.seconds=String(priorReported+seconds);d.timeText=actualTimeInputValue(Number(d.seconds));d.actualTimeEdited=true;d.timeEditScope='current_side';
     persistAll();if(redraw)requestRender();return true;
   }
@@ -721,6 +724,7 @@ function nextTimerSide(n) {
 function markTimerInterruption(at = Date.now()) {
   const info = activeTimerInfo(),
     t = info?.timer;
+  if(t?.running&&t.countUp){recordTimerEvent(state.session,'background',{instanceId:info.we.instanceId,setNumber:info.setNumber,attemptId:t.attemptId});return;}
   if (t?.running) {
     recordTimerEvent(state.session,'interruption',{instanceId:info.we.instanceId,setNumber:info.setNumber,attemptId:t.attemptId});
     t.interrupted = true;
@@ -920,7 +924,7 @@ function saveEditedSet(we, n) {
     if (log.actualDurationSec !== sec) log.timing = {
       source: 'manual',
       precision: 'reported',
-      activeSec: null
+      activeSec: log.timing?.activeSec??null
     };
     log.actualDurationSec = sec;
   } else log.actualReps = reps;
@@ -1033,9 +1037,9 @@ function logSet(n) {
       }),
       timing: {
         attemptId:d.timer?.attemptId,
-        source: d.timer?.measuredFromStart && timerElapsed(d.timer) > 0 ? 'set_timer' : 'manual',
+        source: !d.actualTimeEdited&&d.timer?.measuredFromStart&&timerElapsed(d.timer)>0?'set_timer':'manual',
         precision: !d.actualTimeEdited && !d.timer?.interrupted && d.timer?.measuredFromStart && timerElapsed(d.timer) > 0 && (!isTimed || Math.abs(timerElapsed(d.timer) / 1000 - actual) < 1) ? 'measured' : 'reported',
-        activeSec: d.timer?.measuredFromStart ? Math.floor(timerElapsed(d.timer) / 1000) : null
+        activeSec: d.timer?.measuredFromStart?Math.floor(timerElapsed(d.timer)/1000):null
       },
       actualWeightKg: weight,
       countScope: ex.perSide ? isTimed ? 'both_sides_total_seconds' : 'reps_per_side' : 'total',
@@ -1236,7 +1240,7 @@ function settleTimers() {
       t = info?.timer;
     if (t?.running) {
       let guard = 0;
-      while (t.running && !t.milestoneReached && Date.now() >= t.deadline && guard++ < 6) {
+      while (t.running && !t.countUp && !t.milestoneReached && Date.now() >= t.deadline && guard++ < 6) {
         const at = t.deadline;
         if (t.stage === 'prepare') {
           trackPhase(s, t.interrupted ? 'waiting' : 'work', t.interrupted ? {
@@ -1471,16 +1475,18 @@ function reorderCurrent(direction) {
 }
 function manualControls(we) {
   return function (we) {
-    return `<div class="manual-controls"><button class="btn btn-secondary" data-action="add-exercise">＋ Add Exercise</button>${manualEditable(we) ? '<div class="btn-row"><button class="btn btn-ghost btn-sm" data-action="edit-manual">Edit added exercise</button><button class="btn btn-ghost btn-sm" data-action="remove-manual">Remove added exercise</button></div>' : ''}</div>`;
+    return `<div class="manual-controls"><button class="btn btn-secondary" data-action="add-exercise" aria-label="Add Exercise" title="Add Exercise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">Add Exercise</span></button>${manualEditable(we) ? '<div class="btn-row"><button class="btn btn-ghost btn-sm" data-action="edit-manual">Edit added exercise</button><button class="btn btn-ghost btn-sm" data-action="remove-manual">Remove added exercise</button></div>' : ''}</div>`;
   }(we);
 }
 function timerDisplay(t) {
+  if(t.countUp)return formatTime(Math.floor(timerElapsed(t)/1000));
   return t.continuous && t.stage === 'ready' ? actualTimeInputValue(t.reportedSideSec??Math.round((timerElapsed(t)-(t.sideDurationsMs||[]).reduce((a,b)=>a+b,0))/1000)) : t.continuous && t.stage !== 'prepare' ? formatTime(Math.ceil(remaining(t) / 1000)) : function (t) {
     if (t.continuous && t.milestoneReached) return formatTime(timerElapsed(t) / 1000);
     return formatTime(t.mode === 'reps' && t.stage !== 'prepare' ? Math.floor(timerElapsed(t) / 1000) : Math.ceil(remaining(t) / 1000));
   }(t);
 }
 function timerText(t, ex) {
+  if(continuousCardio(ex))return '';
   return t?.continuous ? t.stage === 'ready' ? t.parts === 2 && t.side === 0 ? 'Side 1 complete · Next side, or log a partial result' : '' : t.stage === 'prepare' ? t.side ? 'Switch sides · get ready' : 'Get into position' : '' + (t.parts === 2 ? ' · side ' + (t.side + 1) + ' of 2' : '') : function (t, ex) {
     return ['SG-0234', 'ex_treadmill_walk'].includes(ex.id) && t?.stage === 'work' ? 'Walk at a comfortable pace; stop if footing is uncertain.' : function (t, ex) {
       if (!t) return '3-second preparation before starting';

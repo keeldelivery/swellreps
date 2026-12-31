@@ -1,0 +1,206 @@
+{
+  "build": "eabf3e63fe21f394",
+  "unchangedBuild": true,
+  "version": "0.2.4",
+  "date": "2026-12-31T06:10:20.322Z",
+  "success": true,
+  "passed": 1478,
+  "total": 1478,
+  "suites": [
+    {
+      "suite": "patch24.cjs",
+      "passed": 14,
+      "total": 14,
+      "environment": "Synthetic timers, lifecycle, schema4 and generation using production modules; no physical Android"
+    },
+    {
+      "suite": "patch23.cjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Sequential synthetic observations; forecasts evaluated before adding each result, no owner data or physical efficacy claims"
+    },
+    {
+      "suite": "patch22.cjs",
+      "passed": 226,
+      "total": 226,
+      "environment": "Synthetic Node VM; full combined no-soreness duration matrix plus semantic regressions. Broader owner-history matrix is local and separate."
+    },
+    {
+      "suite": "patch21.cjs",
+      "passed": 10,
+      "total": 10,
+      "environment": "Node VM / synthetic profiles, DOM, storage and clock; 81 duration combinations within one semantic group"
+    },
+    {
+      "suite": "backup21.test.mjs",
+      "passed": 5,
+      "total": 5,
+      "environment": "Node Request/Response and isolated fake Blob store; synthetic 5+ MiB/1001-record backup; no network or owner history"
+    },
+    {
+      "suite": "balance20.cjs",
+      "passed": 5,
+      "total": 5,
+      "environment": "Node VM, synthetic histories"
+    },
+    {
+      "suite": "integration20.test.mjs",
+      "passed": 27,
+      "total": 27,
+      "environment": "Native built ES modules and VM; simulated DOM/storage; fixed clock"
+    },
+    {
+      "suite": "duration20.cjs",
+      "passed": 768,
+      "total": 768,
+      "environment": "Node VM, synthetic history; not device"
+    },
+    {
+      "suite": "progression20.cjs",
+      "passed": 14,
+      "total": 14,
+      "environment": "Node VM, synthetic history"
+    },
+    {
+      "suite": "patch15.mjs",
+      "passed": 8,
+      "total": 8,
+      "environment": "Node simulated DOM/time/storage"
+    },
+    {
+      "suite": "v12-tests.cjs",
+      "passed": 31,
+      "total": 31,
+      "environment": "Node VM, simulated DOM/time/storage; not browser or physical Android"
+    },
+    {
+      "suite": "v13-tests.cjs",
+      "passed": 23,
+      "total": 23,
+      "environment": "Node VM / simulated DOM, clocks and storage; not Android or browser rendering"
+    },
+    {
+      "suite": "v13-1-tests.cjs",
+      "passed": 17,
+      "total": 17,
+      "environment": "Node VM simulated DOM/time/storage; not physical Android or real browser"
+    },
+    {
+      "suite": "v14-tests.cjs",
+      "passed": 4,
+      "total": 4,
+      "environment": "Node VM simulated DOM/time/storage; not a rendering browser or physical Android"
+    },
+    {
+      "suite": "v15-native.test.mjs",
+      "passed": 23,
+      "total": 23,
+      "environment": "Actual production native ES module graph; simulated DOM, storage, clock and audio. Not physical Android."
+    },
+    {
+      "suite": "v15-1-native.test.mjs",
+      "passed": 15,
+      "total": 15,
+      "environment": "Actual production native ES modules; simulated DOM/time/storage/audio; not physical Android"
+    },
+    {
+      "suite": "v16-native.test.mjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Production native modules; simulated DOM/time/storage/audio, NOT physical Android"
+    },
+    {
+      "suite": "v17-native.test.mjs",
+      "passed": 29,
+      "total": 29,
+      "environment": "Pure statistics plus production native modules in simulated DOM/time/storage; NOT physical Android"
+    },
+    {
+      "suite": "v18-native.test.mjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Production native modules with simulated DOM/time/storage/audio; NOT physical Android"
+    },
+    {
+      "suite": "v19-native.test.mjs",
+      "passed": 19,
+      "total": 19,
+      "environment": "Production native modules with simulated DOM/time/storage/network, NOT Android"
+    },
+    {
+      "suite": "v20-native.test.mjs",
+      "passed": 19,
+      "total": 19,
+      "environment": "Production native modules; simulated DOM/time/storage and synthetic histories; NOT physiological validation or physical Android"
+    },
+    {
+      "suite": "v21-native.test.mjs",
+      "passed": 16,
+      "total": 16,
+      "environment": "Production native modules; simulated DOM/time/storage; NOT physical Android"
+    },
+    {
+      "suite": "v22-native.test.mjs",
+      "passed": 24,
+      "total": 24,
+      "environment": "Production native modules and Request/Response; simulated DOM/clock/storage/network, NOT live Netlify or Android"
+    },
+    {
+      "suite": "v23-native.test.mjs",
+      "passed": 18,
+      "total": 18,
+      "environment": "Native production modules and mock private Blobs; simulated DOM/clock"
+    },
+    {
+      "suite": "server-export.test.mjs",
+      "passed": 14,
+      "total": 14,
+      "environment": "Real Request/Response/crypto; simulated Netlify Blobs, NOT live service"
+    },
+    {
+      "suite": "web-flows.cjs",
+      "passed": 12,
+      "total": 12,
+      "environment": "Node VM / lxml simulated DOM and clocks; not physical Android"
+    },
+    {
+      "suite": "native-modules.test.mjs",
+      "passed": 7,
+      "total": 7,
+      "environment": "Actual compiled production native ES module graph and PWA client imported by Node, simulated DOM/registration/storage; not a browser"
+    },
+    {
+      "suite": "pwa.test.mjs",
+      "passed": 22,
+      "total": 22,
+      "environment": "Service worker production code in Node VM with real Request/Response, simulated CacheStorage and clients; not a browser"
+    },
+    {
+      "suite": "v1-native.test.mjs",
+      "passed": 20,
+      "total": 20,
+      "environment": "Production native modules with simulated DOM/time/localStorage; IndexedDB/browser evidence separate"
+    },
+    {
+      "suite": "database.test.mjs",
+      "passed": 12,
+      "total": 12,
+      "environment": "Asynchronous transaction/failure double; not real browser IndexedDB"
+    },
+    {
+      "suite": "analytics-export.test.mjs",
+      "passed": 1,
+      "total": 1,
+      "environment": "Pure whitelist export; synthetic privacy markers"
+    },
+    {
+      "suite": "language-packs.test.mjs",
+      "passed": 3,
+      "total": 3,
+      "environment": "Isolated real Node build and imported locale module; no browser"
+    }
+  ],
+  "realBrowser": false,
+  "physicalAndroid": false,
+  "scopeNote": "Current release suite covers active product requirements. The historical tests/run-all.cjs is retained unchanged as test:legacy; several cases assert superseded UI behavior (visible actual-time input, inventory-gated manual selection, checklist confirmations, and old duration options) and are not counted as current release checks."
+}

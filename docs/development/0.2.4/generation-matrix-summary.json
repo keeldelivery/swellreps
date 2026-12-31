@@ -1,0 +1,70 @@
+{
+  "build": "e931f4dc44ea4798",
+  "scenarios": 20736,
+  "axes": {
+    "zones": [
+      "gym",
+      "cabin",
+      "deck",
+      "pool"
+    ],
+    "seaState": [
+      "calm",
+      "slight",
+      "moderate",
+      "rough"
+    ],
+    "energy": [
+      "low",
+      "normal",
+      "high"
+    ],
+    "soreness": [
+      "none",
+      "upper_body",
+      "lower_body",
+      "back",
+      "shoulders",
+      "knees"
+    ],
+    "restQuality": [
+      "not_reported",
+      "rested",
+      "interrupted",
+      "poor"
+    ],
+    "duration": [
+      20,
+      45,
+      60
+    ],
+    "history": [
+      "empty",
+      "snapshot_3_sessions"
+    ],
+    "selectionSeed": [
+      0,
+      2999135418
+    ]
+  },
+  "totals": {
+    "total": 20736,
+    "statuses": {
+      "generated": 16518,
+      "empty": 762,
+      "ui_blocked_pool_sea": 3456
+    },
+    "belowPreferred": 8908,
+    "belowHalf": 5870,
+    "disallowed": 0
+  },
+  "full60Delivery": {
+    "within_preferred_duration": 2212,
+    "unavailable_for_full_selected_duration": 1156,
+    "shorter_plan_needs_consent": 88
+  },
+  "scope": "Final unchanged build. Fixed local profile/equipment, two deterministic seeds, clean and prior history. Pool sea blocks and constrained plans are separate outcomes, not evidence that every selection reaches its duration. Personal inputs/results excluded.",
+  "finalReleaseBuild": "8a5f7aaca47dde0d",
+  "generationSourceEquivalent": true,
+  "sourceVerification": "matrix-final-source-check.json"
+}

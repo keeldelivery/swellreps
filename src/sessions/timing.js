@@ -1,3 +1,4 @@
+import { continuousCardio } from './cardio.js';
 import { state, uid } from '../core/model.js';
 import { flatSequence, exerciseForPlan } from './model.js';
 import { actualTimeInputValue } from './time-input.js';
@@ -133,7 +134,7 @@ function syncTiming(s = state.session) {
     kind: r.measurement.kind,
     ...r.measurement,
     restId: r.measurement.id
-  };else if (info?.timer?.running && info.timer.interrupted) next = {
+  };else if (info?.timer?.running && info.timer.interrupted && !info.timer.countUp) next = {
     kind: 'waiting',
     context: 'timer_unverified'
   };else if (info?.timer?.running && ['prepare', 'work'].includes(info.timer.stage)) next = {
@@ -180,6 +181,7 @@ function sessionLifecycle(s) {
 }
 function timerElapsed(t) {
   if (!t) return 0;
+  if(t.countUp)return Math.max(0,t.completedMs+(t.running&&t.startedWallAt!=null?Date.now()-t.startedWallAt:0));
   if (t.continuous) return Math.max(0, t.completedMs + (t.stage === 'work' ? t.segmentMs - remaining(t) + (t.overrunMs || 0) + (t.overrunSince != null && t.running ? Math.max(0, Date.now() - t.overrunSince) : 0) : 0));
   return Math.max(0, Math.min(t.totalMs, t.completedMs + (t.stage === 'work' ? t.segmentMs - remaining(t) : 0)));
 }
@@ -187,6 +189,7 @@ function pauseWork() {
   const a = activeTimerInfo();
   if (a?.timer?.running) {
     const t = a.timer;
+    if(t.countUp){t.completedMs=timerElapsed(t);t.startedWallAt=null;}
     t.remainingMs = remaining(t);
     if (t.overrunSince != null) {
       t.overrunMs = (t.overrunMs || 0) + Math.max(0, Date.now() - t.overrunSince);
@@ -224,7 +227,7 @@ function upgradeActiveTimers() {
     if (!s || s.endedAt) return;
     const info = activeTimerInfo(s),
       t = info?.timer;
-    if (t?.running && (!t.lastObservedAt || Date.now() - t.lastObservedAt > 15000)) {
+    if (t?.running && !t.countUp && (!t.lastObservedAt || Date.now() - t.lastObservedAt > 15000)) {
       t.interrupted = true;
       trackPhase(s, 'waiting', {
         context: 'timer_unverified'

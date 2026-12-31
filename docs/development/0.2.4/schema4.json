@@ -1,0 +1,8 @@
+{
+  "passed": 2,
+  "total": 2,
+  "ownerHistoryUnchanged": true,
+  "forward": "Existing schema4 accepted without mutation",
+  "backward": "0.2.4 plan/percentage/prescription snapshot accepted by0.2.3;427IDs retained",
+  "scope": "Import and recorded results; an old0.2.3 runtime does not implement the new continuous cardio policy"
+}

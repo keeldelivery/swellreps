@@ -1,0 +1,64 @@
+{
+  "version": "0.2.4",
+  "environment": "Synthetic timers, lifecycle, schema4 and generation using production modules; no physical Android",
+  "passed": 14,
+  "total": 14,
+  "results": [
+    {
+      "name": "ex_cardio_bike: elapsed work passes target in background, pause/resume and schema4",
+      "passed": true
+    },
+    {
+      "name": "ex_treadmill_walk: elapsed work passes target in background, pause/resume and schema4",
+      "passed": true
+    },
+    {
+      "name": "Manual duration overrides running timer and remains separate from elapsed chronology",
+      "passed": true
+    },
+    {
+      "name": "Explicit manual result survives pausing an active cardio timer",
+      "passed": true
+    },
+    {
+      "name": "A continuous cardio timer survives active-session serialization and recovery",
+      "passed": true
+    },
+    {
+      "name": "Non-cardio timer retains interruption classification",
+      "passed": true
+    },
+    {
+      "name": "Knee clap retains primary legs and exposes assisting core",
+      "passed": true
+    },
+    {
+      "name": "Pool actual review has no rating; final saved summary has one optional rating",
+      "passed": true
+    },
+    {
+      "name": "Difficulty anchors are Easy/Hard while existing category buckets remain stable",
+      "passed": true
+    },
+    {
+      "name": "Pool countdown uses MM:SS on both sides of the minute boundary",
+      "passed": true
+    },
+    {
+      "name": "Low energy and poor sleep keep a full selected hour where easy work is available",
+      "passed": true
+    },
+    {
+      "name": "Bodyweight-only gym keeps the hour using allowed easy marching, not invented machines",
+      "passed": true
+    },
+    {
+      "name": "Specific legacy muscle guidance survives the SVG card upgrade",
+      "passed": true
+    },
+    {
+      "name": "Manual bike time without starting a timer is actual work, not a changed prescription",
+      "passed": true
+    }
+  ]
+}

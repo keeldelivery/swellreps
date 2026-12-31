@@ -71,6 +71,7 @@ function movementSimilarity(a, b) {
   return null;
 }
 function muscleWeights(ex) {
+  if(ex.id==='sg16_knee_clap')return {legs:1,core:.25};
   if(ex.id==='SG-0211')return {core:1,glutes:.55,shoulders:.4};
   if(ex.id==='SG-0166')return {arms:1,shoulders:.2,core:.15};
   if(ex.deepRail)return {[ex.muscleGroup]:1,shoulders:.25,arms:.2};

@@ -1,9 +1,9 @@
-# SwellReps 0.2.3
+# SwellReps 0.2.4
 
-Offline workout PWA for seafarers. Native JavaScript modules, durable local storage, editable actual performance, portable JSON and service-worker updates. Schema4; all427 IDs from0.2.2 retained.
+Offline workout PWA for seafarers. Native ES modules, durable local storage and portable schema4 JSON. All427 previous exercise IDs retained.
 
-Node22: `npm ci`, `npm run build`, `npm test`; `npm run preview` serves `dist`. Current browser acceptance: `node tests/browser23.mjs`, using installed Playwright/Chromium through PLAYWRIGHT_MODULE and PLAYWRIGHT_EXECUTABLE. `tests/browser-update23.mjs` accepts SWELLREPS_PREVIOUS_DIST for0.2.2.
+Node22: `npm ci`, `npm run build`, `npm test`; `npm run preview` serves dist. Browser acceptance: `node tests/browser24.mjs`, reusing installed Playwright/Chromium via PLAYWRIGHT_MODULE / PLAYWRIGHT_EXECUTABLE. Update acceptance uses the actual0.2.3 build through SWELLREPS_PREVIOUS_DIST.
 
-[Changes](Release_Notes.md) · [Checks and limits](QA_Report.md) · [Russian overview](README_RU.md) · [Server export](docs/development/Server_JSON_Export_RU.md).
+Exercise cards have local dynamic muscle SVGs; existing primary-group placement is retained. Workout/rest actions, pool feedback and continuous bike/treadmill accounting follow the owner requirements. GitHub publication authorized by owner; see RELEASE_STATUS.json and QA_Report.md.
 
-GitHub publication was authorized by the owner on2026-12-30. Hosting verification is separate. Server upload credential configuration was deferred by the owner: server uploads are unavailable; local JSON export remains available. The frontend/drop ZIP contains static files; backend functions deploy from source/CI.
+Publish through GitHub→Netlify CI. No new Netlify/dropZIP is produced from0.2.4. Source Recovery includes backend functions; historical packages stay unchanged. Server uploads require explicit user action but no user code when the server upload opt-in is enabled; read/delete remain private. No secrets are embedded in the app.

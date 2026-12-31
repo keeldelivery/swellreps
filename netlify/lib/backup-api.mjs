@@ -23,8 +23,8 @@ function createBackupHandler({getStore,env}){
   const upload=env('SEAGYM_BACKUP_UPLOAD_TOKEN'),read=env('SEAGYM_BACKUP_READ_TOKEN');
   const automatic=env('SEAGYM_BACKUP_UPLOAD_ENABLED')==='true';
   if(method==='DELETE'){const secret=env('SEAGYM_BACKUP_DELETE_TOKEN');if(!secret||secret.length<32||secret===read||secret===upload)return backupResponse(503,{error:'delete_not_configured'});}
-  if(!read||read.length<32||!upload||upload.length<32||upload===read)return backupResponse(503,{error:'server_not_configured'});
-  if(!backupAuth(request,method==='POST'?upload:method==='DELETE'?env('SEAGYM_BACKUP_DELETE_TOKEN'):read))return backupResponse(401,{error:'unauthorized'});
+  if(!read||read.length<32||(!automatic&&(!upload||upload.length<32||upload===read)))return backupResponse(503,{error:'server_not_configured'});
+  if(!(method==='POST'&&automatic)&&!backupAuth(request,method==='POST'?upload:method==='DELETE'?env('SEAGYM_BACKUP_DELETE_TOKEN'):read))return backupResponse(401,{error:'unauthorized'});
   const requestURL=new URL(request.url),origin=request.headers.get('origin');
   if(method!=='GET'&&origin&&origin!==requestURL.origin)return backupResponse(403,{error:'origin_not_allowed'});
   try{

@@ -1,0 +1,1050 @@
+{
+  "version": "0.2.4",
+  "build": "8a5f7aaca47dde0d",
+  "environment": "Isolated real Chromium, synthetic profile; no physical Android",
+  "passed": 260,
+  "total": 260,
+  "rows": [
+    {
+      "name": "continue/delete ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "continue/delete en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "weight en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "pool intro en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "summary/slider en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Checkin chip keeps focus and has no scope exception",
+      "passed": true
+    },
+    {
+      "name": "Replacement only, modal traps forward/backward keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "Legacy pool rest can enter the contrast player without losing logged work",
+      "passed": true
+    },
+    {
+      "name": "Netlify public badge has reserved space below the modal",
+      "passed": true
+    },
+    {
+      "name": "Navigation stays fixed at viewport bottom while badge is above it",
+      "passed": true
+    },
+    {
+      "name": "Explicit upload button sends without user code or Authorization",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable ru/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable uk/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/light/320/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/light/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/light/393/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/light/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/light/430/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/light/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/dark/320/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/dark/320/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/dark/393/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/dark/393/1.3",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/dark/430/1",
+      "passed": true
+    },
+    {
+      "name": "New set grid/dose/actions en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Rest actions reachable en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Pool size stable en/dark/430/1.3",
+      "passed": true
+    },
+    {
+      "name": "Manual cardio time survives input commit, heartbeat, rerender and saved log",
+      "passed": true
+    },
+    {
+      "name": "Manual treadmill duration with no timer preserves the original plan target",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

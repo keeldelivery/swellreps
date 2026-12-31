@@ -1,0 +1,41 @@
+{
+  "environment": "Real Chromium/Playwright against production dist",
+  "status": "passed",
+  "passed": 8,
+  "total": 8,
+  "results": [
+    {
+      "name": "Rendered Quick Start at 320 px",
+      "passed": true
+    },
+    {
+      "name": "Rendered Quick Start at 360 px",
+      "passed": true
+    },
+    {
+      "name": "Rendered Quick Start at 390 px",
+      "passed": true
+    },
+    {
+      "name": "Rendered Quick Start at 430 px",
+      "passed": true
+    },
+    {
+      "name": "Generate enters Player and actual work persists",
+      "passed": true
+    },
+    {
+      "name": "Real waiting worker does not replace an active workout (staged release ID)",
+      "passed": true
+    },
+    {
+      "name": "Actual offline reload restores exact workout and log count",
+      "passed": true
+    },
+    {
+      "name": "No browser JavaScript errors",
+      "passed": true
+    }
+  ],
+  "physicalAndroid": false
+}

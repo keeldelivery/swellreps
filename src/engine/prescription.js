@@ -217,7 +217,7 @@ function makeExtraPlan(ex, s, sets = 1) {
 }
 function finalPrescription(plan,ex,session,gym){
  const recovery=session.recovery??recoveryAssessment(session.dailyCheckIn);
- if(plan.origin!=='manual_addition'&&plan.progression?.workingTarget){
+ if(plan.origin!=='manual_addition'&&!plan.durationFillCardio&&plan.progression?.workingTarget){
   if(recovery.level!=='standard'){
    const cap=Math.max(plan.targetDurationSec?5:1,Math.floor(plan.progression.workingTarget*.8));
    if(plan.targetReps)plan.targetReps=Math.min(plan.targetReps,cap);

@@ -1,0 +1,32 @@
+{
+  "version": "0.2.4",
+  "build": "8a5f7aaca47dde0d",
+  "previousVersion": "0.2.3",
+  "environment": "Real Playwright Chromium and service workers; actual local 0.2.3 and 0.2.4 builds, isolated browser, no production/network deployment",
+  "passed": 5,
+  "total": 5,
+  "physicalAndroid": false,
+  "limitation": "All427 exercise IDs are retained. Real device and browser install metadata were not tested.",
+  "results": [
+    {
+      "name": "Released 0.2.3 creates an isolated unfinished workout with one recorded set",
+      "passed": true
+    },
+    {
+      "name": "Actual 0.2.4 activation request receives a veto from the active 0.2.3 workout",
+      "passed": true
+    },
+    {
+      "name": "0.2.3 to 0.2.4 activation/reload preserves the finalized prescriptions/results/context (transient notice excluded)",
+      "passed": true
+    },
+    {
+      "name": "Updated 0.2.4 starts offline with all prior prescriptions/results/context",
+      "passed": true
+    },
+    {
+      "name": "Rollback to 0.2.3 preserves pre-upgrade history with no newly introduced IDs",
+      "passed": true
+    }
+  ]
+}

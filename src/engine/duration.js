@@ -148,7 +148,7 @@ function fitDuration(s, finalize) {
   }
   // Longer low-effort intervals are useful work, not inflated recovery or extra calf variants.
   if(!blocked&&!flatSequence(s).some(x=>x.we.actualSets.length)&&estimate().totalSec<fillTarget){
-    const ids=c.zone==='deck'?['deck_walk']:c.zone==='gym'?['SG-0234','bike_easy','ex_cardio_bike']:['cabin_march'];
+    const ids=c.zone==='deck'?['deck_walk']:c.zone==='gym'?['SG-0234','bike_easy','ex_cardio_bike','cabin_march']:['cabin_march'];
     const gentle=ids.map(findExercise).find(ex=>ex&&exerciseAllowed(ex,g,c));
     if(gentle){
       // Keep a distinct brief movement preparation rather than listing the same
@@ -159,14 +159,24 @@ function fitDuration(s, finalize) {
       }
       let row=s.blocks.main.find(w=>w.exerciseId===gentle.id&&!w.actualSets.length);
       if(!row){row=makeExtraPlan(gentle,s,1);row.targetDurationSec=60;row.targetReps=null;row.origin='duration_balance';s.blocks.main.push(row);}
+      row.durationFillCardio=true;
       const original={sets:row.targetSets,seconds:row.targetDurationSec};
       let guard=0;
-      while(estimate().totalSec<fillTarget&&guard++<160){
+      while(estimate().totalSec<fillTarget&&guard++<240){
         const before={sets:row.targetSets,seconds:row.targetDurationSec};
-        if(row.targetDurationSec<Math.min(600,s.durationTargetMin*15))row.targetDurationSec+=30;
-        else if(row.targetSets<Math.max(1,Math.floor(s.durationTargetMin*15/600))){row.targetSets++;row.targetDurationSec=Math.ceil((before.sets*before.seconds+30)/row.targetSets/30)*30;}
+        if(row.targetDurationSec<600)row.targetDurationSec=Math.min(600,row.targetDurationSec+Math.max(30,Math.ceil((fillTarget-estimate().totalSec)/row.targetSets/30)*30));
+        else if(row.targetSets<Math.min(20,Math.ceil(hi/600))){row.targetSets++;row.targetDurationSec=Math.ceil((before.sets*before.seconds+30)/row.targetSets/30)*30;}
         else break;
-        if(estimate().totalSec>hi){row.targetSets=before.sets;row.targetDurationSec=before.seconds;break;}
+        if(estimate().totalSec>hi){
+          const attempted={sets:row.targetSets,seconds:row.targetDurationSec};
+          row.targetSets=before.sets;row.targetDurationSec=before.seconds;
+          // A coarse jump can overshoot even when a smaller useful increment fits.
+          if(attempted.sets===before.sets)for(let sec=attempted.seconds-30;sec>before.seconds;sec-=30){
+            row.targetDurationSec=sec;if(estimate().totalSec<=hi)break;
+          }
+          if(estimate().totalSec>hi)row.targetDurationSec=before.seconds;
+          break;
+        }
       }
       if(estimate().totalSec>hi){row.targetSets=original.sets;row.targetDurationSec=original.seconds;s.blocks.main=s.blocks.main.filter(w=>w!==row);}
       else if(row.targetSets!==original.sets||row.targetDurationSec!==original.seconds)changes.push('gentle cardio intervals');

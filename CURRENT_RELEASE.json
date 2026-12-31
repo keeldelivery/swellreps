@@ -1,24 +1,38 @@
 {
-  "version": "0.2.3",
-  "build": "69d94f5fd6e5ad41",
-  "date": "2026-12-30",
+  "version": "0.2.4",
+  "build": "8a5f7aaca47dde0d",
+  "date": "2026-12-31",
   "status": "GitHub release authorized by owner; hosting verification tracked separately",
   "schemaVersion": 4,
   "runtimeExerciseIds": 427,
   "retainedPreviousIds": 427,
   "tests": {
-    "node": {
-      "passed": 1464,
-      "total": 1464,
+    "fullNode": {
+      "passed": 1478,
+      "total": 1478,
+      "build": "eabf3e63fe21f394",
       "unchangedBuild": true
     },
-    "browser": {
-      "passed": 158,
-      "total": 158
+    "finalAffected": {
+      "build": "8a5f7aaca47dde0d",
+      "patch24": 14,
+      "sourceAudit": true,
+      "pwa": true,
+      "reason": "Only the obsolete legacy cardio detail hint and a pure predicate import changed after the full run"
+    },
+    "browserUI": {
+      "passed": 260,
+      "total": 260,
+      "build": "8a5f7aaca47dde0d"
+    },
+    "browserBasic": {
+      "passed": 8,
+      "total": 8
     },
     "actualUpdateOfflineRollback": {
       "passed": 5,
-      "total": 5
+      "total": 5,
+      "build": "8a5f7aaca47dde0d"
     },
     "schema4": {
       "passed": 2,
@@ -26,10 +40,13 @@
     },
     "generationScenarios": 20736,
     "generationExceptions": 0,
-    "disallowedExercises": 0
+    "disallowedExercises": 0,
+    "generationExecutedBuild": "e931f4dc44ea4798",
+    "generationDependenciesUnchanged": true
   },
-  "physicalAndroid": "NOT RUN; no device attached",
+  "physicalAndroid": "NOT RUN; sandbox blocked adb enumeration",
   "fieldAdaptiveAcceptance": "OPEN",
-  "evidence": "docs/development/0.2.3/QA_results.json",
-  "serverUpload": "Disabled: owner deferred server upload credential configuration on2026-12-30; local JSON export available"
+  "serverUpload": "Button-only/no user code; locally tested; no live API calls or environment changes",
+  "netlifyDropZIP": "Not produced under owner policy from0.2.4",
+  "evidence": "docs/development/0.2.4/QA_results.json"
 }
