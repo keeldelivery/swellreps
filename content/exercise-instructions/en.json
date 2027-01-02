@@ -1,0 +1,132 @@
+{
+  "SG-0011": {
+    "setup": "Stand with feet about hip-width apart. Hold a dumbbell in each hand at shoulder height, palms facing forward or slightly inward, elbows close to your sides.",
+    "steps": [
+      "Brace your stomach and keep your chest tall.",
+      "Push both dumbbells straight up until your arms are nearly straight overhead.",
+      "Keep your ribs down and do not lean back.",
+      "Lower the dumbbells slowly to shoulder height."
+    ],
+    "counting": "One press overhead and one lowering is one repetition.",
+    "breathing": "Breathe out as you press up and in as you lower.",
+    "commonMistakes": ["Arching the lower back to press the weight up.", "Letting the dumbbells drift forward.", "Flaring the elbows too wide."],
+    "shipNotes": "Check overhead clearance. Use a moderate load and stop if the deck motion affects balance."
+  },
+  "SG-0012": {
+    "setup": "Stand with feet wider than shoulders, toes turned out comfortably. Hold one dumbbell vertically with both hands between your legs, arms straight down.",
+    "steps": [
+      "Keep your chest tall and let the dumbbell hang close to your body.",
+      "Bend knees and hips together, letting knees travel over your toes.",
+      "Keep your heels down and your back flat.",
+      "Lower to a comfortable depth, then push through the floor to stand."
+    ],
+    "counting": "One lowering and one stand-up is one repetition.",
+    "breathing": "Breathe in as you lower and out as you stand.",
+    "commonMistakes": ["Letting the dumbbell pull you forward.", "Letting knees collapse inward.", "Rounding the back at the bottom."],
+    "shipNotes": "Keep the dumbbell clear of the deck and use a moderate load."
+  },
+  "SG-0013": {
+    "setup": "Set a barbell in a secure rack at about upper-chest height. Step under it, place it across the upper back, grip it wider than shoulders and stand it out of the rack with feet about hip-width apart.",
+    "steps": [
+      "Brace your stomach and keep chest tall.",
+      "Push hips back and bend knees together to lower with control.",
+      "Keep heels down and knees over your second toes.",
+      "Lower to a comfortable depth, then drive through the floor to stand and re-rack safely."
+    ],
+    "counting": "One lowering and one stand-up is one repetition.",
+    "breathing": "Breathe in and brace before lowering; breathe out as you stand.",
+    "commonMistakes": ["Rounding the back under the bar.", "Letting knees cave inward.", "Taking the bar out of the rack without a secure setup."],
+    "shipNotes": "Use only a secured rack, calm conditions and a conservative load. Do not train to failure."
+  },
+  "SG-0014": {
+    "setup": "Set a barbell in a secure rack at about upper-chest height. Place the bar across the front of your shoulders, elbows high, grip just outside shoulder width and stand it out of the rack with feet about hip-width apart.",
+    "steps": [
+      "Keep elbows high and chest tall.",
+      "Brace your stomach and lower by bending knees and hips together.",
+      "Keep heels down and knees over your second toes.",
+      "Lower to a comfortable depth, then push through the floor to stand and re-rack safely."
+    ],
+    "counting": "One lowering and one stand-up is one repetition.",
+    "breathing": "Breathe in and brace before lowering; breathe out as you stand.",
+    "commonMistakes": ["Letting elbows drop and the bar roll forward.", "Rounding the upper back.", "Letting knees cave inward."],
+    "shipNotes": "Use only a secured rack, calm conditions and a conservative load. Do not train to failure."
+  },
+  "SG-0015": {
+    "setup": "Stand in a split stance: one foot forward, the other foot back with heel lifted. Keep your torso upright and hands on hips or at your sides.",
+    "steps": [
+      "Keep your front shin close to vertical and your weight mostly on the front leg.",
+      "Bend both knees to lower straight down.",
+      "Stop before the back knee touches the floor or when the front knee starts to move too far forward.",
+      "Push through the front foot to return to the start."
+    ],
+    "counting": "Recorded per side: one lower and return on one leg is one rep for that side. Complete the prescribed reps on one side, then the other.",
+    "breathing": "Breathe in as you lower and out as you return.",
+    "commonMistakes": ["Leaning the torso far forward.", "Letting the front knee cave inward.", "Pushing mainly from the back leg."],
+    "shipNotes": "Keep the stance narrower than a stepping lunge and use a fixed support if balance is difficult."
+  },
+  "SG-0016": {
+    "setup": "Stand in a split stance beside a fixed, dry support. Hold it lightly with one hand, torso upright, front foot flat and back heel lifted.",
+    "steps": [
+      "Keep your weight mostly on the front leg.",
+      "Bend both knees to lower straight down.",
+      "Use the support only for balance, not to pull yourself up.",
+      "Push through the front foot to return to the start."
+    ],
+    "counting": "Recorded per side: one lower and return on one leg is one rep for that side. Complete the prescribed reps on one side, then the other.",
+    "breathing": "Breathe in as you lower and out as you return.",
+    "commonMistakes": ["Pulling on the support.", "Letting the front knee cave inward.", "Leaning the torso too far forward."],
+    "shipNotes": "SeaGym adaptation: light support on a fixed structure is added for shipboard balance."
+  },
+  "SG-0017": {
+    "setup": "Stand in a split stance with one foot forward and the other back, heel lifted. Keep torso upright; use a fixed support nearby if needed.",
+    "steps": [
+      "Bend both knees to lower into a comfortable split-squat position.",
+      "Keep the front knee over the second toe and the back knee under the hip.",
+      "Hold this position without moving or bouncing.",
+      "Return to standing when the hold ends."
+    ],
+    "counting": "Timed hold: the result is the time held. Complete the prescribed time on one side, then the other.",
+    "breathing": "Breathe steadily; do not hold your breath.",
+    "commonMistakes": ["Letting the front knee cave inward.", "Leaning the torso forward.", "Bouncing to maintain the position."],
+    "shipNotes": "Use a fixed support if the deck moves. Keep the stance narrower than a stepping lunge."
+  },
+  "SG-0018": {
+    "setup": "Stand tall with feet about hip-width apart, arms at your sides or hands on hips. Leave clear space behind you.",
+    "steps": [
+      "Take one foot straight back and place the ball of that foot on the floor.",
+      "Bend both knees to lower straight down, keeping torso upright.",
+      "Stop before the back knee touches the floor.",
+      "Push through the front foot to return both feet to the start, then repeat with the other leg."
+    ],
+    "counting": "Recorded per side: one reverse step, lower and return on one leg is one rep for that side. Complete the prescribed reps on one side, then the other.",
+    "breathing": "Breathe in as you lower and out as you return.",
+    "commonMistakes": ["Taking too long a step.", "Letting the front knee cave inward.", "Leaning the torso far forward."],
+    "shipNotes": "Use a clear, dry area and avoid fast steps. Keep a fixed support nearby if balance is difficult."
+  },
+  "SG-0019": {
+    "setup": "Stand beside a fixed, dry support with feet about hip-width apart. Hold it lightly with one hand and keep your torso upright.",
+    "steps": [
+      "Take one foot straight back and place the ball of that foot on the floor.",
+      "Bend both knees to lower straight down.",
+      "Use the support only for balance, not to pull yourself up.",
+      "Push through the front foot to return to the start, then repeat with the other leg."
+    ],
+    "counting": "Recorded per side: one reverse step, lower and return on one leg is one rep for that side. Complete the prescribed reps on one side, then the other.",
+    "breathing": "Breathe in as you lower and out as you return.",
+    "commonMistakes": ["Pulling on the support.", "Taking too long a step.", "Letting the front knee cave inward."],
+    "shipNotes": "SeaGym adaptation: light support on a fixed structure is added for shipboard balance."
+  },
+  "SG-0020": {
+    "setup": "Stand tall with feet about hip-width apart, arms at your sides or hands on hips. Leave clear space in front of you.",
+    "steps": [
+      "Take one foot forward and place the whole foot flat on the floor.",
+      "Bend both knees to lower straight down, keeping torso upright.",
+      "Stop before the back knee touches the floor or when the front knee moves too far forward.",
+      "Push through the front foot to return both feet to the start, then repeat with the other leg."
+    ],
+    "counting": "Recorded per side: one forward step, lower and return on one leg is one rep for that side. Complete the prescribed reps on one side, then the other.",
+    "breathing": "Breathe in as you lower and out as you return.",
+    "commonMistakes": ["Taking too long a step.", "Letting the front knee cave inward.", "Leaning the torso far forward."],
+    "shipNotes": "Use only in calm conditions with a clear, dry area. Keep a fixed support nearby if balance is difficult."
+  }
+}
